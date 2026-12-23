@@ -8,7 +8,7 @@ A Forge mod for Minecraft: Java Edition 1.8.9 that lets you choose, for each par
 
 This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/urntt/version), which brings the feel of 1.8.9 and 1.7.10 to the latest Minecraft release on Fabric. This mod goes the other way: it brings newer behavior to 1.8.9.
 
-**This mod is in early development.** It has its first two features, and there is no release to download yet.
+**This mod is in early development.** It has its first four features and the newer game rules, and there is no release to download yet.
 
 - Every feature can be set on its own to the behavior of 1.8.9 or of 26.4.1, some also to that of 1.7.10, and presets set all of them at once. [docs/behavior.md](docs/behavior.md) describes each one.
 - Everything starts on 1.8.9's own behavior, so installing the mod changes nothing until you choose.
@@ -30,6 +30,8 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Feature | Kind | 1.8.9 | 26.4.1 | 1.7.10 |
 | --- | --- | --- | --- | --- |
 | Velocity Cutoff | Client feel | Each axis of your speed is set to 0 on its own below 0.005 blocks per tick, so your highest jump is 1.24919 blocks. | Your horizontal speed is set to 0 below 0.003, and your vertical speed below 0.003, so your highest jump is 1.25220 blocks. | As 1.8.9. |
+| Entity Pushing | Server rule | Mobs push each other apart from 0.2 blocks away. Nothing pushes you. | Mobs push each other apart when they touch, except on ladders. Mobs and other players also push you. | As 1.8.9. |
+| Air Refill | Server rule | Above the water, you get all of your air back at once. | You get it back bit by bit, all of it within 3.75 seconds, and under water too with Water Breathing. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
 
 The kinds decide where a feature works:
@@ -67,6 +69,43 @@ A dedicated server with the mod applies the server rule features to everyone, an
 | `/version reload` | Reads `config/version-server.json` again. |
 
 In singleplayer and LAN worlds, the world follows the host's settings screen instead, and the commands that change settings say so.
+
+## Game Rules
+
+Newer versions control much of what a world does with game rules. The mod adds those that 1.8.9 lacks to `/gamerule`, for each world. They work without mods on the players' side, and the versions chosen for the features do not change them. Every rule starts on 1.8.9's behavior; the third column shows 26.4.1's default. For example, `/gamerule tntExplosionDropDecay false` makes TNT drop every block it destroys.
+
+| Rule | Default | 26.4.1 | Effect |
+| --- | --- | --- | --- |
+| `allowEnteringNetherUsingPortals` | `true` | same | Nether portals take players and mobs to the nether. The way back always works. |
+| `blockExplosionDropDecay` | `true` | same | Blocks that a bed blows up may drop nothing. |
+| `commandBlocksEnabled` | `true` | same | Command blocks run. |
+| `commandModificationBlockLimit` | `32768` | same | The most blocks one `/fill` or `/clone` may cover. |
+| `disablePlayerMovementCheck` | `false` | same | The server no longer puts back players who move too far at once. |
+| `doImmediateRespawn` | `false` | same | Players respawn without the death screen, except in hardcore. |
+| `doVinesSpread` | `true` | same | Vines grow. |
+| `doWeatherCycle` | `true` | same | The weather changes. |
+| `drowningDamage` | `true` | same | Drowning hurts players. |
+| `enderPearlsVanishOnDeath` | `true` | same | Ender pearls in the air vanish when their thrower dies. |
+| `fallDamage` | `true` | same | Falling hurts players. |
+| `fireDamage` | `true` | same | Fire and lava hurt players. |
+| `fireSpreadRadiusAroundPlayer` | `-1` | `128` | Fire only spreads this close to a player; `-1` is everywhere. |
+| `globalSoundEvents` | `true` | same | Everyone hears a wither appear and the ender dragon die. |
+| `lavaSourceConversion` | `false` | same | Lava between two sources becomes a source. |
+| `maxEntityCramming` | `0` | `24` | Entities that touch at least this many others suffocate; `0` is never. |
+| `mobExplosionDropDecay` | `true` | same | Blocks that creepers, ghasts, and withers blow up may drop nothing. |
+| `playersNetherPortalCreativeDelay` | `0` | same | How many ticks a portal takes in creative mode. |
+| `playersNetherPortalDefaultDelay` | `80` | same | How many ticks a portal takes otherwise. |
+| `playersSleepingPercentage` | `100` | same | The share of the players that has to sleep to skip the night. Any other value than `100` also shows how many sleep; above `100` nobody can skip it. |
+| `pvp` | `true` | same | Players can hurt each other. |
+| `snowAccumulationHeight` | `1` | same | The most layers of snow that pile up while it snows, up to 8. |
+| `spawnMonsters` | `true` | same | Monsters appear, except from spawners. |
+| `spawnRadius` | `-1` | `10` | How far from the world's spawn point players appear; `-1` keeps the area Forge uses. |
+| `spawnerBlocksEnabled` | `true` | same | Spawners work. |
+| `tntExplodes` | `true` | same | TNT can be lit and explodes. |
+| `tntExplosionDropDecay` | `true` | `false` | Blocks that TNT blows up may drop nothing. Turn it off and TNT drops every block, as in 26.4.1. |
+| `waterSourceConversion` | `true` | same | Water between two sources becomes a source. |
+
+The names are written like those of 1.8.9's own rules; 26.4.1 writes them differently, for example `tnt_explosion_drop_decay`. Worlds keep the rules even if you remove the mod; they do nothing then.
 
 ## Development
 
@@ -112,7 +151,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 这是 [version](https://github.com/urntt/version) 的 Minecraft 1.8.9 Forge 版。原模组把 1.8.9 和 1.7.10 的手感带到最新版 Minecraft（Fabric），这个模组则反过来，把更新版本的行为带到 1.8.9。
 
-**这个模组还在开发初期。** 目前有最初的两项功能，还没有可以下载的版本。
+**这个模组还在开发初期。** 目前有最初的四项功能和新版的游戏规则，还没有可以下载的版本。
 
 - 每项功能都可以单独设成 1.8.9 或 26.4.1 的行为，有些还可以设成 1.7.10 的，也可以用预设一次设置所有功能。[docs/behavior.md](docs/behavior.md)（英文）说明了每一项。
 - 一切默认都是 1.8.9 原本的行为，所以在你选择之前，安装本模组不会改变任何东西。
@@ -134,6 +173,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 功能 | 类别 | 1.8.9 | 26.4.1 | 1.7.10 |
 | --- | --- | --- | --- | --- |
 | 小速度归零 | 客户端手感 | 每个方向的速度低于每刻 0.005 格时各自归零，所以最高能跳 1.24919 格。 | 水平速度低于 0.003 时归零，竖直速度低于 0.003 时归零，所以最高能跳 1.25220 格。 | 和 1.8.9 一样。 |
+| 实体推挤 | 服务端规则 | 生物之间相距 0.2 格就会互相推开。没有东西会推动你。 | 生物碰到时才互相推开，在梯子上时不会。生物和其他玩家也会推动你。 | 和 1.8.9 一样。 |
+| 氧气恢复 | 服务端规则 | 离开水后，氧气立刻全部恢复。 | 氧气逐渐恢复，全部恢复最多需要 3.75 秒；有水下呼吸效果时，在水里也会恢复。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
 
 功能的类别决定它在哪里生效：
@@ -171,6 +212,43 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `/version reload` | 重新读取 `config/version-server.json`。 |
 
 在单人游戏和局域网世界里，世界跟随房主的设置界面，修改设置的命令会提示这一点。
+
+## 游戏规则
+
+更新的版本用游戏规则控制世界的很多行为。本模组把 1.8.9 没有的这些规则加进 `/gamerule`，每个世界单独设置。玩家不需要装本模组，它们也和各项功能选择的版本无关。每条规则默认都保持 1.8.9 的行为，第三列是 26.4.1 的默认值。例如 `/gamerule tntExplosionDropDecay false` 会让 TNT 掉落它炸掉的全部方块。
+
+| 规则 | 默认值 | 26.4.1 | 作用 |
+| --- | --- | --- | --- |
+| `allowEnteringNetherUsingPortals` | `true` | 相同 | 下界传送门能把玩家和生物送到下界。返回主世界始终可以。 |
+| `blockExplosionDropDecay` | `true` | 相同 | 床炸掉的方块可能什么都不掉落。 |
+| `commandBlocksEnabled` | `true` | 相同 | 命令方块能运行。 |
+| `commandModificationBlockLimit` | `32768` | 相同 | 一条 `/fill` 或 `/clone` 最多能覆盖多少个方块。 |
+| `disablePlayerMovementCheck` | `false` | 相同 | 服务器不再拉回一次移动太远的玩家。 |
+| `doImmediateRespawn` | `false` | 相同 | 玩家死亡后直接重生，不显示死亡界面（极限模式除外）。 |
+| `doVinesSpread` | `true` | 相同 | 藤蔓会生长。 |
+| `doWeatherCycle` | `true` | 相同 | 天气会变化。 |
+| `drowningDamage` | `true` | 相同 | 溺水会伤害玩家。 |
+| `enderPearlsVanishOnDeath` | `true` | 相同 | 投掷者死亡时，飞行中的末影珍珠会消失。 |
+| `fallDamage` | `true` | 相同 | 摔落会伤害玩家。 |
+| `fireDamage` | `true` | 相同 | 火和熔岩会伤害玩家。 |
+| `fireSpreadRadiusAroundPlayer` | `-1` | `128` | 火只在玩家周围这么多格内蔓延；`-1` 表示任何地方。 |
+| `globalSoundEvents` | `true` | 相同 | 所有人都能听到凋灵生成和末影龙死亡的声音。 |
+| `lavaSourceConversion` | `false` | 相同 | 两个熔岩源之间的熔岩会变成熔岩源。 |
+| `maxEntityCramming` | `0` | `24` | 同时碰到至少这么多个其他实体时会窒息；`0` 表示不会。 |
+| `mobExplosionDropDecay` | `true` | 相同 | 苦力怕、恶魂和凋灵炸掉的方块可能什么都不掉落。 |
+| `playersNetherPortalCreativeDelay` | `0` | 相同 | 创造模式下在传送门里要等多少刻。 |
+| `playersNetherPortalDefaultDelay` | `80` | 相同 | 其他模式下在传送门里要等多少刻。 |
+| `playersSleepingPercentage` | `100` | 相同 | 跳过夜晚需要多少比例的玩家睡觉。设成 `100` 以外的值时还会显示有多少人在睡；大于 `100` 时不能跳过。 |
+| `pvp` | `true` | 相同 | 玩家可以互相伤害。 |
+| `snowAccumulationHeight` | `1` | 相同 | 下雪时最多积多少层雪，最多 8 层。 |
+| `spawnMonsters` | `true` | 相同 | 怪物会生成（刷怪笼不受影响）。 |
+| `spawnRadius` | `-1` | `10` | 玩家出现在世界出生点周围多少格内；`-1` 使用 Forge 原本的范围。 |
+| `spawnerBlocksEnabled` | `true` | 相同 | 刷怪笼能工作。 |
+| `tntExplodes` | `true` | 相同 | TNT 可以点燃并爆炸。 |
+| `tntExplosionDropDecay` | `true` | `false` | TNT 炸掉的方块可能什么都不掉落。关闭后 TNT 会掉落全部方块，和 26.4.1 一样。 |
+| `waterSourceConversion` | `true` | 相同 | 两个水源之间的水会变成水源。 |
+
+规则的名字按 1.8.9 自己的规则那样书写；26.4.1 的写法不同，例如 `tnt_explosion_drop_decay`。移除本模组后，世界仍会保留这些规则，但它们不再起作用。
 
 ## 开发
 

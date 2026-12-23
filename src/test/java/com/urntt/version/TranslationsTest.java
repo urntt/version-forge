@@ -14,6 +14,7 @@ import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.feature.Kind;
+import com.urntt.version.text.ServerTexts;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -69,15 +70,9 @@ class TranslationsTest {
 		TreeSet<String> keys = new TreeSet<>(Arrays.asList(ClientProxy.KEY_CATEGORY, ClientProxy.TOGGLE_KEY_NAME,
 				ClientProxy.OPEN_SETTINGS_KEY_NAME, ClientEventHandler.LIMITED_MESSAGE_KEY,
 				ClientEventHandler.UNAVAILABLE_MESSAGE_KEY));
-		for (Field field : SettingKeys.class.getFields()) {
-			if (Modifier.isStatic(field.getModifiers()) && !field.getName().equals("DESCRIPTION")) {
-				try {
-					keys.add((String) field.get(null));
-				} catch (IllegalAccessException e) {
-					throw new AssertionError(e);
-				}
-			}
-		}
+		keys.addAll(constants(SettingKeys.class));
+		keys.remove(SettingKeys.DESCRIPTION);
+		keys.addAll(constants(ServerTexts.class));
 		// Settings whose tooltip is their own description.
 		for (String key : Arrays.asList(SettingKeys.PRESET, SettingKeys.ENABLED, SettingKeys.FOLLOW_SERVER,
 				SettingKeys.SINGLEPLAYER_DEFAULT, SettingKeys.MULTIPLAYER_DEFAULT, SettingKeys.RESET_ON_WORLD_EXIT,
@@ -106,6 +101,21 @@ class TranslationsTest {
 			keys.add("commands.version." + key);
 		}
 		return keys;
+	}
+
+	/** The values of the public text constants of {@code type}. */
+	private static List<String> constants(final Class<?> type) {
+		List<String> values = new ArrayList<>();
+		for (Field field : type.getFields()) {
+			if (Modifier.isStatic(field.getModifiers()) && field.getType() == String.class) {
+				try {
+					values.add((String) field.get(null));
+				} catch (IllegalAccessException e) {
+					throw new AssertionError(e);
+				}
+			}
+		}
+		return values;
 	}
 
 	/** Reads a 1.8.9 {@code .lang} file: one {@code key=value} per line. */

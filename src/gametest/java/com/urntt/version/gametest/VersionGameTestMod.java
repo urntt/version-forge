@@ -23,7 +23,9 @@ public final class VersionGameTestMod {
 	/** Names the classes of the tests to run, separated by commas; without it, all of them run. */
 	private static final String SELECTION_PROPERTY = "version.gametests";
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionClientGameTest(),
-			new VersionMovementGameTest(), new VersionBlocksGameTest(), new VersionServerGameTest());
+			new VersionMovementGameTest(), new VersionServerRulesGameTest(), new VersionBlocksGameTest(),
+			new VersionWorldRulesGameTest(), new VersionPlayerRulesGameTest(),
+			new VersionMobRulesGameTest(), new VersionServerGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 15;
 	/** Time allowed for a normal shutdown before the process is halted. */

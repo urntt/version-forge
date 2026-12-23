@@ -6,6 +6,7 @@ import com.urntt.version.feature.GameVersion;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.EntityLivingBase;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
@@ -36,6 +37,7 @@ public abstract class VelocityCutoffMixin {
 		return this.version$isNewer() ? CUTOFF_26_4_1 : cutoff;
 	}
 
+	@Unique
 	private boolean version$isNewer() {
 		return (Object) this instanceof EntityPlayerSP
 				&& VersionRules.client(Features.VELOCITY_CUTOFF) == GameVersion.V26_4_1;

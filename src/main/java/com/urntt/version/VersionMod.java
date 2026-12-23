@@ -1,6 +1,7 @@
 package com.urntt.version;
 
 import com.urntt.version.command.VersionCommand;
+import com.urntt.version.gamerule.GameRuleEvents;
 import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
 import net.minecraftforge.common.MinecraftForge;
@@ -34,6 +35,7 @@ public final class VersionMod {
 	@Mod.EventHandler
 	public void preInit(final FMLPreInitializationEvent event) {
 		MinecraftForge.EVENT_BUS.register(new VersionNetworking());
+		MinecraftForge.EVENT_BUS.register(new GameRuleEvents());
 		proxy.preInit(event.getModConfigurationDirectory());
 	}
 

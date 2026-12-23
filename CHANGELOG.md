@@ -13,3 +13,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A multiplayer mode that keeps every feature that changes movement, timing, or rules off on servers without the mod until you allow them.
 - Velocity Cutoff: when a small speed counts as zero, which sets the highest jump.
 - Mining Fatigue: how much each level slows breaking blocks.
+- Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
+- Air Refill: whether your air comes back at once or bit by bit above the water.
+- 28 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, and `doImmediateRespawn`. They start on 1.8.9's behavior.

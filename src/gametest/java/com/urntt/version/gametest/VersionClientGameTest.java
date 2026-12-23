@@ -23,6 +23,9 @@ import com.urntt.version.text.ServerTexts;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -49,8 +52,9 @@ import net.minecraftforge.fml.common.ModContainer;
 import org.lwjgl.input.Keyboard;
 
 /**
- * Checks that Forge loads the mod with its metadata, the defaults, the settings screens in both languages, the keys, and
- * that a world follows its host and tells so in the command. The rules of the settings themselves are unit-tested.
+ * Checks that Forge loads the mod with its metadata and Mixin all of its mixins, the defaults, the settings screens in
+ * both languages, the keys, and that a world follows its host and tells so in the command. The rules of the settings
+ * themselves are unit-tested.
  */
 final class VersionClientGameTest implements ClientGameTest {
 	/** More would cover much of the screen at its smallest size, 320 x 240. */
@@ -79,6 +83,18 @@ final class VersionClientGameTest implements ClientGameTest {
 		context.leaveWorld();
 		context.waitFor("the controller to see the disconnect",
 				client -> ClientProxy.controller().scene().kind() == Scene.Kind.NONE);
+		checkMixins();
+	}
+
+	/** Two mixins for the same class must not add methods with the same name: Mixin leaves one out and only logs that. */
+	private static void checkMixins() {
+		try {
+			for (String line : Files.readAllLines(Paths.get("logs", "latest.log"), StandardCharsets.UTF_8)) {
+				check(!line.contains("overwrite conflict"), "every method of the mixins should be there: " + line);
+			}
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 
 	private static void checkMetadata() {

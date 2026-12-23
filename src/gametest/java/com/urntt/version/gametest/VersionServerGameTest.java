@@ -9,6 +9,7 @@ import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.gamerule.NewerGameRule;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -17,11 +18,21 @@ import java.nio.file.Files;
 import java.util.Collections;
 import java.util.Optional;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.BlockPos;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
 
 /** Joins real dedicated servers, with the mod and without it. */
 final class VersionServerGameTest implements ClientGameTest {
 	/** Far longer than a server on the same machine takes to answer. */
 	private static final int SILENCE_TICKS = 40;
+	private static final double JUMP_AHEAD = 12.0;
+	private static final long NIGHT = 18000L;
+	private static final long TICKS_PER_DAY = 24000L;
+	/** What a bed's metadata adds to its direction for the half with the pillow. */
+	private static final int BED_HEAD = 8;
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -61,6 +72,8 @@ final class VersionServerGameTest implements ClientGameTest {
 		Settings.choose(context, Features.VELOCITY_CUTOFF, GameVersion.V26_4_1);
 
 		checkCommand(context, server, changed);
+		checkMovementRule(context, server);
+		checkSleepingRule(context, server);
 
 		context.leaveServer();
 		context.waitFor("the controller to see the disconnect",
@@ -101,6 +114,53 @@ final class VersionServerGameTest implements ClientGameTest {
 			server.run("version reload", "Reloaded the server's versions");
 			waitForSuggestions(context, Choices.VANILLA.with(Features.MINING_FATIGUE, GameVersion.V1_7_10));
 		}
+	}
+
+	/** A server puts back a player who moved 12 blocks at once, unless its rule turns that check off. */
+	private static void checkMovementRule(final ClientGameTestContext context, final DedicatedServer server) {
+		double refused = jumpAhead(context);
+		setRule(server, NewerGameRule.DISABLE_PLAYER_MOVEMENT_CHECK, true);
+		double allowed = jumpAhead(context);
+		setRule(server, NewerGameRule.DISABLE_PLAYER_MOVEMENT_CHECK, false);
+		LOGGER.info("After {} blocks at once, a player is {} blocks further, and {} without the check", JUMP_AHEAD, refused, allowed);
+		check(refused < 1.0 && allowed == JUMP_AHEAD, "the server should only allow the jump without its check, but the player got "
+				+ refused + " and " + allowed + " blocks far");
+	}
+
+	/** Moves the player at once, and returns how far they are from there after the server has answered. */
+	private static double jumpAhead(final ClientGameTestContext context) {
+		double before = context.computeOnClient(client -> client.thePlayer.posX);
+		context.runOnClient(client -> client.thePlayer.setPosition(before + JUMP_AHEAD, client.thePlayer.posY, client.thePlayer.posZ));
+		context.waitTicks(SILENCE_TICKS);
+		return context.computeOnClient(client -> client.thePlayer.posX) - before;
+	}
+
+	/** Who goes to bed sees above the hotbar that the night will be skipped, once a percentage is set. */
+	private static void checkSleepingRule(final ClientGameTestContext context, final DedicatedServer server) {
+		BlockPos foot = context.computeOnClient(client -> new BlockPos(client.thePlayer).east());
+		BlockPos head = foot.east();
+		setRule(server, NewerGameRule.PLAYERS_SLEEPING_PERCENTAGE, 50);
+		server.run("time set " + NIGHT, "Set the time to " + NIGHT);
+		int facingEast = EnumFacing.EAST.getHorizontalIndex();
+		server.run(String.format("setblock %d %d %d bed %d", foot.getX(), foot.getY(), foot.getZ(), facingEast), "Block placed");
+		server.run(String.format("setblock %d %d %d bed %d", head.getX(), head.getY(), head.getZ(), facingEast + BED_HEAD), "Block placed");
+		try (ChatRecorder chat = new ChatRecorder()) {
+			context.waitFor("the bed", client -> client.theWorld.getBlockState(head).getBlock() == Blocks.bed
+					&& isNight(client.theWorld));
+			context.runOnClient(client -> client.playerController.onPlayerRightClick(client.thePlayer, client.theWorld, null, head,
+					EnumFacing.UP, new Vec3(head.getX() + 0.5, head.getY() + 0.5, head.getZ() + 0.5)));
+			context.waitFor("the message above the hotbar", client -> chat.contains("Sleeping through this night"));
+		}
+		context.waitFor("the morning", client -> !isNight(client.theWorld) && client.currentScreen == null);
+		setRule(server, NewerGameRule.PLAYERS_SLEEPING_PERCENTAGE, NewerGameRule.EVERYONE);
+	}
+
+	private static boolean isNight(final World world) {
+		return world.getWorldTime() % TICKS_PER_DAY >= NIGHT;
+	}
+
+	private static void setRule(final DedicatedServer server, final NewerGameRule rule, final Object value) {
+		server.run("gamerule " + rule.id() + " " + value, "Game rule has been updated");
 	}
 
 	/** Without the mod on the server, the multiplayer mode decides whether the player's own versions apply. */

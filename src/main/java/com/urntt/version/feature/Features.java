@@ -21,6 +21,15 @@ public final class Features {
 	public static final Feature VELOCITY_CUTOFF = Feature.of("velocity_cutoff", Category.MOVEMENT, Kind.CLIENT_FEEL);
 
 	/**
+	 * How entities that touch push each other apart: in 1.8.9 mobs push each other from 0.2 blocks away, and nothing pushes
+	 * a player; now they have to touch, and mobs and other players push the player too.
+	 */
+	public static final Feature ENTITY_PUSH = Feature.of("entity_push", Category.MOVEMENT, Kind.SERVER_RULE);
+
+	/** How air comes back above the water: all of it at once in 1.8.9, within 75 ticks now. */
+	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE);
+
+	/**
 	 * How much Mining Fatigue slows breaking: by 0.3 to the power of its level now; in 1.8.9 the levels III and IV took
 	 * 0.0027 and 0.00081, ten times as slow. In 1.7.10 each level took away 0.2 of the speed, all of it from level V on.
 	 */
@@ -28,7 +37,7 @@ public final class Features {
 
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
-			VELOCITY_CUTOFF, MINING_FATIGUE));
+			VELOCITY_CUTOFF, ENTITY_PUSH, AIR_REFILL, MINING_FATIGUE));
 
 	private static final Map<String, Feature> BY_ID = byId();
 
