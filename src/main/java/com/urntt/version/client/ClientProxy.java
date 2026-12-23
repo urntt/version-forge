@@ -2,18 +2,23 @@ package com.urntt.version.client;
 
 import com.urntt.version.CommonProxy;
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.assets.NewerAssetEvents;
+import com.urntt.version.client.combat.AttackEffects;
 import com.urntt.version.client.config.VersionConfig;
+import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.feature.Choices;
+import com.urntt.version.network.AttackPayload;
 import com.urntt.version.network.SuggestionsPayload;
 import com.urntt.version.server.ServerRules;
 import java.io.File;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import org.lwjgl.input.Keyboard;
 
-/** Sets up the client part of the mod: the settings, the controller, the key bindings, and the suggestions' channel. */
+/** Sets up the client part of the mod: the settings, the controller, the key bindings, the newer sounds and textures, and the channels. */
 public final class ClientProxy extends CommonProxy {
 	public static final String KEY_CATEGORY = "key.category.version.general";
 	public static final String TOGGLE_KEY_NAME = "key.version.toggle";
@@ -23,6 +28,10 @@ public final class ClientProxy extends CommonProxy {
 	private static VersionController controller;
 	/** The host's versions, which an integrated server reads on its own thread. */
 	private static volatile Choices hostChoices = Choices.VANILLA;
+
+	private static NewerAssetEvents newerAssets;
+	private static final AttackEffects ATTACK_EFFECTS = new AttackEffects();
+	private static final ArmorSounds ARMOR_SOUNDS = new ArmorSounds();
 
 	private ClientEventHandler events;
 
@@ -41,8 +50,12 @@ public final class ClientProxy extends CommonProxy {
 		ClientRegistry.registerKeyBinding(openSettingsKey);
 		this.events = new ClientEventHandler(controller, toggleKey, openSettingsKey);
 		MinecraftForge.EVENT_BUS.register(this.events);
+		MinecraftForge.EVENT_BUS.register(ARMOR_SOUNDS);
+		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
+		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.
 		NetworkRegistry.INSTANCE.newEventDrivenChannel(SuggestionsPayload.CHANNEL).register(this.events);
+		NetworkRegistry.INSTANCE.newEventDrivenChannel(AttackPayload.CHANNEL).register(this.events);
 	}
 
 	public static VersionConfig config() {
@@ -51,6 +64,19 @@ public final class ClientProxy extends CommonProxy {
 
 	public static VersionController controller() {
 		return controller;
+	}
+
+	/** The newer release's sounds and textures. */
+	public static NewerAssetEvents newerAssets() {
+		return newerAssets;
+	}
+
+	public static AttackEffects attackEffects() {
+		return ATTACK_EFFECTS;
+	}
+
+	public static ArmorSounds armorSounds() {
+		return ARMOR_SOUNDS;
 	}
 
 	/**

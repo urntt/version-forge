@@ -6,6 +6,8 @@
   "refmap": "mixins.version.refmap.json",
   "mixins": [
     "block.MiningFatigueMixin",
+    "combat.PlayerAttackMixin",
+    "combat.PlayerConnectionAccessor",
     "gamerule.CommandBlockMixin",
     "gamerule.CommandCloneLimitMixin",
     "gamerule.CommandFillLimitMixin",
@@ -40,9 +42,13 @@
     "survival.AirRefillMixin"
   ],
   "client": [
+    "client.assets.MinecraftAccessor",
+    "client.hud.AirBubblesMixin",
     "client.movement.LocalPlayerPushMixin",
     "client.movement.OtherPlayerPushMixin",
-    "client.movement.VelocityCutoffMixin"
+    "client.movement.VelocityCutoffMixin",
+    "client.sound.EquipmentSoundMixin",
+    "client.sound.PlayerAttackSoundMixin"
   ],
   "injectors": {
     "defaultRequire": 1

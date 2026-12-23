@@ -10,6 +10,8 @@ plugins {
     id("com.gradleup.shadow")
 }
 
+apply(from = "gradle/newer-assets.gradle.kts")
+
 val mod_version: String by project
 val minecraft_version: String by project
 val forge_version: String by project

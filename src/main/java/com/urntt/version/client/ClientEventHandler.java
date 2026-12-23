@@ -4,6 +4,7 @@ import com.urntt.version.VersionMod;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.feature.Choices;
+import com.urntt.version.network.AttackPayload;
 import com.urntt.version.network.SuggestionsPayload;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -21,7 +22,7 @@ import org.apache.logging.log4j.Logger;
 
 /**
  * Connects the {@link VersionController} to the game: handles the key bindings, and reports joining and leaving worlds
- * and the versions the server suggests.
+ * and what the server sends.
  */
 public final class ClientEventHandler {
 	private static final Logger LOGGER = LogManager.getLogger(VersionMod.MOD_ID);
@@ -37,7 +38,7 @@ public final class ClientEventHandler {
 	private final KeyBinding toggleKey;
 	private final KeyBinding openSettingsKey;
 	/**
-	 * Joins, disconnects, and suggestions reported on network threads, applied in their order on the client thread at
+	 * Joins, disconnects, and what the server sends, reported on network threads, applied in their order on the client thread at
 	 * the start of the next tick. {@link Minecraft#addScheduledTask} is not used because it locks the task queue, which
 	 * the client thread holds while it runs tasks, so it could block a network thread.
 	 */
@@ -76,6 +77,7 @@ public final class ClientEventHandler {
 		final boolean local = event.isLocal;
 		this.connectionChanges.add(() -> {
 			this.connection = joined;
+			ClientProxy.attackEffects().reset();
 			this.controller.onJoin(local ? Scene.SINGLEPLAYER : Scene.multiplayer(this.serverAddress()));
 		});
 	}
@@ -90,22 +92,27 @@ public final class ClientEventHandler {
 		this.connectionChanges.add(() -> {
 			if (this.connection == left) {
 				this.connection = null;
+				ClientProxy.armorSounds().reset();
 				this.controller.onDisconnect();
 			}
 		});
 	}
 
-	/** Fired on a network thread when a server with the mod sends its versions. */
+	/** Fired on a network thread when a server with the mod sends its versions, or tells of a hit. */
 	@SubscribeEvent
-	public void onSuggestions(final FMLNetworkEvent.ClientCustomPacketEvent event) {
-		final Choices suggestions;
+	public void onPayload(final FMLNetworkEvent.ClientCustomPacketEvent event) {
+		PacketBuffer payload = new PacketBuffer(event.packet.payload());
 		try {
-			suggestions = Choices.fromIds(SuggestionsPayload.read(new PacketBuffer(event.packet.payload())));
+			if (event.packet.channel().equals(AttackPayload.CHANNEL)) {
+				final AttackPayload attack = AttackPayload.read(payload);
+				this.connectionChanges.add(() -> ClientProxy.attackEffects().onReported(attack));
+			} else {
+				final Choices suggestions = Choices.fromIds(SuggestionsPayload.read(payload));
+				this.connectionChanges.add(() -> this.controller.setSuggestions(suggestions));
+			}
 		} catch (RuntimeException e) {
-			LOGGER.warn("Ignored malformed suggestions from the server", e);
-			return;
+			LOGGER.warn("Ignored a malformed payload from the server on {}", event.packet.channel(), e);
 		}
-		this.connectionChanges.add(() -> this.controller.setSuggestions(suggestions));
 	}
 
 	private String serverAddress() {

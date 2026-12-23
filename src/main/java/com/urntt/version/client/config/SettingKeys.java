@@ -12,6 +12,7 @@ public final class SettingKeys {
 	public static final String SECTION_PRESETS = PREFIX + "section.presets";
 	public static final String PRESET = PREFIX + "preset";
 	public static final String SECTION_CURRENT = PREFIX + "section.current";
+	public static final String SECTION_NEWER_ASSETS = PREFIX + "section.newer_assets";
 	public static final String SECTION_DEFAULTS = PREFIX + "section.defaults";
 	public static final String SECTION_RESET = PREFIX + "section.reset";
 	public static final String SECTION_MULTIPLAYER = PREFIX + "section.multiplayer";
@@ -19,6 +20,8 @@ public final class SettingKeys {
 	public static final String ENABLED = PREFIX + "enabled";
 	public static final String FOLLOW_SERVER = PREFIX + "follow_server";
 	public static final String SUGGESTED = PREFIX + "suggested";
+
+	public static final String NEWER_ASSETS = PREFIX + "newer_assets";
 
 	public static final String SINGLEPLAYER_DEFAULT = PREFIX + "singleplayer_default";
 	public static final String MULTIPLAYER_DEFAULT = PREFIX + "multiplayer_default";

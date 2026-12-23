@@ -1,0 +1,482 @@
+{
+	"minecraft": "26.4.1",
+	"client": "https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar",
+	"objects": "https://resources.download.minecraft.net",
+	"sounds": {
+		"entity.player.attack.crit": [
+			{
+				"name": "entity/player/attack/crit1",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/crit2",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/crit3",
+				"volume": 0.7
+			}
+		],
+		"entity.player.attack.knockback": [
+			{
+				"name": "entity/player/attack/knockback1",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/knockback2",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/knockback3",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/knockback4",
+				"volume": 0.7
+			}
+		],
+		"entity.player.attack.nodamage": [
+			{
+				"name": "entity/player/attack/weak1",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/weak2",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/weak3",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/weak4",
+				"volume": 0.7
+			}
+		],
+		"entity.player.attack.strong": [
+			{
+				"name": "entity/player/attack/strong1",
+				"volume": 0.6
+			},
+			{
+				"name": "entity/player/attack/strong2",
+				"volume": 0.6
+			},
+			{
+				"name": "entity/player/attack/strong3",
+				"volume": 0.6
+			},
+			{
+				"name": "entity/player/attack/strong4",
+				"volume": 0.6
+			},
+			{
+				"name": "entity/player/attack/strong5",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/strong6",
+				"volume": 0.7
+			}
+		],
+		"entity.player.attack.sweep": [
+			{
+				"name": "entity/player/attack/sweep1",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/sweep2",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/sweep3",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/sweep4",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/sweep5",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/sweep6",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/sweep7",
+				"volume": 0.7
+			}
+		],
+		"entity.player.attack.weak": [
+			{
+				"name": "entity/player/attack/weak1",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/weak2",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/weak3",
+				"volume": 0.7
+			},
+			{
+				"name": "entity/player/attack/weak4",
+				"volume": 0.7
+			}
+		],
+		"item.armor.equip_chain": [
+			"item/armor/equip_chain1",
+			"item/armor/equip_chain2",
+			"item/armor/equip_chain3",
+			"item/armor/equip_chain4",
+			"item/armor/equip_chain5",
+			"item/armor/equip_chain6"
+		],
+		"item.armor.equip_diamond": [
+			"item/armor/equip_diamond1",
+			"item/armor/equip_diamond2",
+			"item/armor/equip_diamond3",
+			"item/armor/equip_diamond4",
+			"item/armor/equip_diamond5",
+			"item/armor/equip_diamond6"
+		],
+		"item.armor.equip_generic": [
+			"item/armor/equip_generic1",
+			"item/armor/equip_generic2",
+			"item/armor/equip_generic3",
+			"item/armor/equip_generic4",
+			"item/armor/equip_generic5",
+			"item/armor/equip_generic6"
+		],
+		"item.armor.equip_gold": [
+			"item/armor/equip_gold1",
+			"item/armor/equip_gold2",
+			"item/armor/equip_gold3",
+			"item/armor/equip_gold4",
+			"item/armor/equip_gold5",
+			"item/armor/equip_gold6"
+		],
+		"item.armor.equip_iron": [
+			"item/armor/equip_iron1",
+			"item/armor/equip_iron2",
+			"item/armor/equip_iron3",
+			"item/armor/equip_iron4",
+			"item/armor/equip_iron5",
+			"item/armor/equip_iron6"
+		],
+		"item.armor.equip_leather": [
+			"item/armor/equip_leather1",
+			"item/armor/equip_leather2",
+			"item/armor/equip_leather3",
+			"item/armor/equip_leather4",
+			"item/armor/equip_leather5",
+			"item/armor/equip_leather6"
+		],
+		"ui.hud.bubble_pop": [
+			"ui/hud/hud_bubble"
+		]
+	},
+	"files": {
+		"sounds/entity/player/attack/crit1.ogg": {
+			"sha1": "caa8f5d2de3c3fa53eca358967e930a45cafca18",
+			"size": 8946
+		},
+		"sounds/entity/player/attack/crit2.ogg": {
+			"sha1": "3a27444995a679ffa6b87daf3fde2a02451629ef",
+			"size": 10257
+		},
+		"sounds/entity/player/attack/crit3.ogg": {
+			"sha1": "0366f0465a1b6a3f186b495b4578c7b1c8929943",
+			"size": 8878
+		},
+		"sounds/entity/player/attack/knockback1.ogg": {
+			"sha1": "75d437919fe1cbd8b594762778abe50262adddf6",
+			"size": 8531
+		},
+		"sounds/entity/player/attack/knockback2.ogg": {
+			"sha1": "9c20f972468b42ef0e91d36f163059b8cad93677",
+			"size": 8108
+		},
+		"sounds/entity/player/attack/knockback3.ogg": {
+			"sha1": "3083ff465e1d177eebb73788a43a1855b9ec64ed",
+			"size": 8516
+		},
+		"sounds/entity/player/attack/knockback4.ogg": {
+			"sha1": "93c50c20f4eb2d3f6116f8b354fb5d5090e78712",
+			"size": 8962
+		},
+		"sounds/entity/player/attack/strong1.ogg": {
+			"sha1": "999bdf382687457820f934783e6ef38dc01c508b",
+			"size": 5577
+		},
+		"sounds/entity/player/attack/strong2.ogg": {
+			"sha1": "f71fa38e886f8a6c60803422c286e347efb65676",
+			"size": 6138
+		},
+		"sounds/entity/player/attack/strong3.ogg": {
+			"sha1": "cc9728d993ea4ea9e87b86cb7c36459ecd48207d",
+			"size": 5730
+		},
+		"sounds/entity/player/attack/strong4.ogg": {
+			"sha1": "521749fe4b753428e2ddf3273a7639f95da8524f",
+			"size": 5739
+		},
+		"sounds/entity/player/attack/strong5.ogg": {
+			"sha1": "bf544e65cfdec0512f9e89320d0453f94a5883e7",
+			"size": 6180
+		},
+		"sounds/entity/player/attack/strong6.ogg": {
+			"sha1": "46baa8602f9e40edf48f5c0ac7a280474140033b",
+			"size": 5478
+		},
+		"sounds/entity/player/attack/sweep1.ogg": {
+			"sha1": "89741b2005ca27c98454e0cc000afe33b5af86fb",
+			"size": 6067
+		},
+		"sounds/entity/player/attack/sweep2.ogg": {
+			"sha1": "5350ba0ce6e2d5deeb53849704ce4702c0ee4a85",
+			"size": 5836
+		},
+		"sounds/entity/player/attack/sweep3.ogg": {
+			"sha1": "8740a15ba2100a68975842c571d40edf970f5bef",
+			"size": 5866
+		},
+		"sounds/entity/player/attack/sweep4.ogg": {
+			"sha1": "98dfc1ea33b18d387dfbed5cbdc919250538c42e",
+			"size": 5605
+		},
+		"sounds/entity/player/attack/sweep5.ogg": {
+			"sha1": "bf3558e6fb0cacdf87d0d35f1a470acbe5842af4",
+			"size": 5642
+		},
+		"sounds/entity/player/attack/sweep6.ogg": {
+			"sha1": "2b9277d2e4542d106bca65e63092c6fcaadf40ea",
+			"size": 5586
+		},
+		"sounds/entity/player/attack/sweep7.ogg": {
+			"sha1": "dcbf16528e0835b5638c782cede362aa8743fccd",
+			"size": 5934
+		},
+		"sounds/entity/player/attack/weak1.ogg": {
+			"sha1": "5bdac09a1d22de188f771f9d9e372440d9e40523",
+			"size": 4684
+		},
+		"sounds/entity/player/attack/weak2.ogg": {
+			"sha1": "4e441f1e9f9035d97aba12de0bea604d71f47d69",
+			"size": 4687
+		},
+		"sounds/entity/player/attack/weak3.ogg": {
+			"sha1": "af751e5757eb23cba6e7bec6ecab54339d801a18",
+			"size": 4761
+		},
+		"sounds/entity/player/attack/weak4.ogg": {
+			"sha1": "0f30dad25ab6d5570ab52bdcc2c03e26cb7cf6cb",
+			"size": 4837
+		},
+		"sounds/item/armor/equip_chain1.ogg": {
+			"sha1": "16a50dd79cc72f718738607427b07a3bddbaab80",
+			"size": 6448
+		},
+		"sounds/item/armor/equip_chain2.ogg": {
+			"sha1": "7de7d162c2a937e135f8c3ec948d2a3ae495a069",
+			"size": 7403
+		},
+		"sounds/item/armor/equip_chain3.ogg": {
+			"sha1": "f9bec7e8b1980155e375c12e4656fcc4903f0bda",
+			"size": 7342
+		},
+		"sounds/item/armor/equip_chain4.ogg": {
+			"sha1": "9234258d13f8cf39b01b8f25a7cc5bf1008e5103",
+			"size": 7692
+		},
+		"sounds/item/armor/equip_chain5.ogg": {
+			"sha1": "951186e27f7e5a070f750f2c1a5d63a8fcb25ebf",
+			"size": 6230
+		},
+		"sounds/item/armor/equip_chain6.ogg": {
+			"sha1": "2292d8ff33d68fd4892d28911a04582e30ef1e24",
+			"size": 7637
+		},
+		"sounds/item/armor/equip_diamond1.ogg": {
+			"sha1": "5280bbe1c5d5ddabd622b4458c3aa31c4616a3da",
+			"size": 8066
+		},
+		"sounds/item/armor/equip_diamond2.ogg": {
+			"sha1": "4598667fd060396fc26fa163baa3a2388db67088",
+			"size": 7392
+		},
+		"sounds/item/armor/equip_diamond3.ogg": {
+			"sha1": "1a3e1070c746c70ecfb0c8a9f615a80d2ecd4581",
+			"size": 7328
+		},
+		"sounds/item/armor/equip_diamond4.ogg": {
+			"sha1": "74c8d4ddfb43716d39f20d4e9db5f59997343a5a",
+			"size": 7496
+		},
+		"sounds/item/armor/equip_diamond5.ogg": {
+			"sha1": "8ddeb231655f45d98e62f3281a1c50cd9035576b",
+			"size": 6577
+		},
+		"sounds/item/armor/equip_diamond6.ogg": {
+			"sha1": "4e1465768a779370a37ee82ca170e47b3bd14edd",
+			"size": 7423
+		},
+		"sounds/item/armor/equip_generic1.ogg": {
+			"sha1": "2571600f0f6a7e6ca98587bea590952e5a5c6670",
+			"size": 5408
+		},
+		"sounds/item/armor/equip_generic2.ogg": {
+			"sha1": "b4b28147d0656f3fb171ebbc276165b32031ae99",
+			"size": 5910
+		},
+		"sounds/item/armor/equip_generic3.ogg": {
+			"sha1": "1b8082ca84b25a3275154ad1aa7e58df923c9d46",
+			"size": 5749
+		},
+		"sounds/item/armor/equip_generic4.ogg": {
+			"sha1": "3618580be0e536a804509d28141b684c272f6ae4",
+			"size": 5745
+		},
+		"sounds/item/armor/equip_generic5.ogg": {
+			"sha1": "8511ad612a1499370e1078f1c3745ca2df124ccb",
+			"size": 6067
+		},
+		"sounds/item/armor/equip_generic6.ogg": {
+			"sha1": "e6708a29725381e43e77c7f9344244b7444ff8b8",
+			"size": 6606
+		},
+		"sounds/item/armor/equip_gold1.ogg": {
+			"sha1": "d549abd369ef84357e4d29873f70b0a2448c9c21",
+			"size": 7200
+		},
+		"sounds/item/armor/equip_gold2.ogg": {
+			"sha1": "f96c84e93272817d89dc0350484e8cd40c17bd53",
+			"size": 6863
+		},
+		"sounds/item/armor/equip_gold3.ogg": {
+			"sha1": "1eede2d3b33f29b1a7d1bb75c0da88f26f5e68b9",
+			"size": 7482
+		},
+		"sounds/item/armor/equip_gold4.ogg": {
+			"sha1": "9f1e922e758c8cc7ce48305be7f1d9a834486c5d",
+			"size": 7716
+		},
+		"sounds/item/armor/equip_gold5.ogg": {
+			"sha1": "d757702418266a5530799911184d72d42c45fe91",
+			"size": 6579
+		},
+		"sounds/item/armor/equip_gold6.ogg": {
+			"sha1": "79c7d561ef22929fbfd0c1c05f9f4bb50b485660",
+			"size": 7526
+		},
+		"sounds/item/armor/equip_iron1.ogg": {
+			"sha1": "c5feca44b10c0afe361f2bb6b5715d71aacc0422",
+			"size": 7831
+		},
+		"sounds/item/armor/equip_iron2.ogg": {
+			"sha1": "c43f8116f0e0571b77d62041573f27e263fbacd8",
+			"size": 8012
+		},
+		"sounds/item/armor/equip_iron3.ogg": {
+			"sha1": "7f5891d061e4df605c1f0fc317d8066399d5192e",
+			"size": 8663
+		},
+		"sounds/item/armor/equip_iron4.ogg": {
+			"sha1": "a4d790e99aee7b2e903e28ad6058ef91fb62b7f2",
+			"size": 8180
+		},
+		"sounds/item/armor/equip_iron5.ogg": {
+			"sha1": "64dac1b222bb4a269089949c4e4f03e57de5e618",
+			"size": 7444
+		},
+		"sounds/item/armor/equip_iron6.ogg": {
+			"sha1": "8aeec53d877af725b710614572f276954c7d0f17",
+			"size": 7410
+		},
+		"sounds/item/armor/equip_leather1.ogg": {
+			"sha1": "190fc3c07ce94bbb446911d1de5e71826e427162",
+			"size": 6631
+		},
+		"sounds/item/armor/equip_leather2.ogg": {
+			"sha1": "5ed8873c9403762b7e267c0fe90e414379216519",
+			"size": 7556
+		},
+		"sounds/item/armor/equip_leather3.ogg": {
+			"sha1": "2d63137e2ea2e90b1f24b98d72382f8ea26236dc",
+			"size": 7253
+		},
+		"sounds/item/armor/equip_leather4.ogg": {
+			"sha1": "637f51dad0819a54a95b0bf80931b54ec6acdcbb",
+			"size": 7441
+		},
+		"sounds/item/armor/equip_leather5.ogg": {
+			"sha1": "9501ca012db1c1484af6920b3e84fac716d5b197",
+			"size": 6261
+		},
+		"sounds/item/armor/equip_leather6.ogg": {
+			"sha1": "f4f12db42aa3ae8138adbcaf7a2e2d236ab094b0",
+			"size": 7226
+		},
+		"sounds/ui/hud/hud_bubble.ogg": {
+			"sha1": "08706ea135117fcc5b3385e817c3ad27765f03d7",
+			"size": 8133
+		},
+		"textures/gui/sprites/hud/air_empty.png": {
+			"sha1": "64f0875941ec791f1adcc09f03c948267c397920",
+			"size": 96,
+			"offset": 14147723,
+			"compressed": 91
+		},
+		"textures/particle/sweep_0.png": {
+			"sha1": "8c7d923d146cad394c8caaf1a4badf68ca29753e",
+			"size": 108,
+			"offset": 14927979,
+			"compressed": 105
+		},
+		"textures/particle/sweep_1.png": {
+			"sha1": "ef57d3910c34c4d76e8baa6acd50e43d3da985bc",
+			"size": 121,
+			"offset": 14928176,
+			"compressed": 120
+		},
+		"textures/particle/sweep_2.png": {
+			"sha1": "bf99457c805323fb7733d11be2f9d61f03ff8ca4",
+			"size": 125,
+			"offset": 14928388,
+			"compressed": 123
+		},
+		"textures/particle/sweep_3.png": {
+			"sha1": "4785e75fc3f22d0452d42b8905f0fe6b3ec60f54",
+			"size": 134,
+			"offset": 14928603,
+			"compressed": 132
+		},
+		"textures/particle/sweep_4.png": {
+			"sha1": "f0d3509efe3e0f068eac9f0bc7dff0fce2758b17",
+			"size": 124,
+			"offset": 14928827,
+			"compressed": 122
+		},
+		"textures/particle/sweep_5.png": {
+			"sha1": "f0945f4c7e7dd0433d411ec31814ad6067f212c9",
+			"size": 119,
+			"offset": 14929041,
+			"compressed": 117
+		},
+		"textures/particle/sweep_6.png": {
+			"sha1": "8dfa2cdc7d0288f52a193ff70610628cee836c91",
+			"size": 112,
+			"offset": 14929250,
+			"compressed": 109
+		},
+		"textures/particle/sweep_7.png": {
+			"sha1": "276ae2fcc4d436e35ba8f61afb1adc7149b8eb4e",
+			"size": 101,
+			"offset": 14929451,
+			"compressed": 98
+		}
+	}
+}

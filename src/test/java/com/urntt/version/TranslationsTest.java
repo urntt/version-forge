@@ -3,6 +3,7 @@ package com.urntt.version;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.urntt.version.client.ClientEventHandler;
 import com.urntt.version.client.ClientProxy;
@@ -16,6 +17,7 @@ import com.urntt.version.feature.GameVersion;
 import com.urntt.version.feature.Kind;
 import com.urntt.version.text.ServerTexts;
 import java.io.BufferedReader;
+import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -35,11 +37,15 @@ import org.junit.jupiter.api.Test;
 /** Checks that both translations hold exactly the keys the mod uses, with the same values filled in. */
 class TranslationsTest {
 	private static final String LANG_DIRECTORY = "/assets/" + VersionMod.MOD_ID + "/lang/";
+	private static final String GLYPH_WIDTHS = "/assets/minecraft/font/glyph_sizes.bin";
 	private static final Pattern PLACEHOLDER = Pattern.compile("%[^%]|%%");
 	/** The command writes its keys out where it uses them. */
 	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
 			"rules.entry", "set.success", "set.unchanged", "set.unknown_feature", "set.unsupported", "preset.success",
 			"preset.unchanged", "preset.unknown", "reload.changed", "reload.unchanged", "hosted");
+	/** The screen about the newer sounds and textures does the same. */
+	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("title", "question", "otherwise", "download", "retry",
+			"decline", "progress", "failed", "complete");
 
 	@Test
 	void bothLanguagesHoldExactlyTheUsedKeys() throws IOException {
@@ -53,6 +59,26 @@ class TranslationsTest {
 		Map<String, String> chinese = load("zh_CN");
 		for (Map.Entry<String, String> english : load("en_US").entrySet()) {
 			assertEquals(placeholders(english.getValue()), placeholders(chinese.get(english.getKey())), english.getKey());
+		}
+	}
+
+	/**
+	 * 1.8.9 reads the width of a glyph from one signed byte, so one that starts in the right half of its cell, such as the
+	 * fullwidth left parenthesis, moves the rest of the line far off the screen.
+	 */
+	@Test
+	void everyCharacterHasAWidth() throws IOException {
+		byte[] widths = new byte[Character.MAX_VALUE + 1];
+		try (DataInputStream stream = new DataInputStream(TranslationsTest.class.getResourceAsStream(GLYPH_WIDTHS))) {
+			stream.readFully(widths);
+		}
+		for (String language : new String[] {"en_US", "zh_CN"}) {
+			for (Map.Entry<String, String> entry : load(language).entrySet()) {
+				for (char character : entry.getValue().toCharArray()) {
+					assertTrue(widths[character] > 0 || character == ' ',
+							language + ": " + entry.getKey() + " uses \"" + character + "\", which the game cannot show");
+				}
+			}
 		}
 	}
 
@@ -76,7 +102,7 @@ class TranslationsTest {
 		// Settings whose tooltip is their own description.
 		for (String key : Arrays.asList(SettingKeys.PRESET, SettingKeys.ENABLED, SettingKeys.FOLLOW_SERVER,
 				SettingKeys.SINGLEPLAYER_DEFAULT, SettingKeys.MULTIPLAYER_DEFAULT, SettingKeys.RESET_ON_WORLD_EXIT,
-				SettingKeys.RESET_ON_GAME_EXIT, SettingKeys.EDIT_SERVERS)) {
+				SettingKeys.RESET_ON_GAME_EXIT, SettingKeys.EDIT_SERVERS, SettingKeys.NEWER_ASSETS)) {
 			keys.add(key + SettingKeys.DESCRIPTION);
 		}
 		for (ConfigMode mode : ConfigMode.values()) {
@@ -99,6 +125,9 @@ class TranslationsTest {
 		}
 		for (String key : COMMAND_KEYS) {
 			keys.add("commands.version." + key);
+		}
+		for (String key : NEWER_ASSETS_KEYS) {
+			keys.add("screen.version.newer_assets." + key);
 		}
 		return keys;
 	}

@@ -1,0 +1,98 @@
+package com.urntt.version.client.assets;
+
+import com.urntt.version.client.ClientProxy;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.GuiButton;
+import org.lwjgl.input.Keyboard;
+
+/**
+ * Lets the client game tests, which live in another package, see which of the newer release's files are there, and use
+ * the screen about them. Call it on the client thread.
+ */
+public final class NewerAssetsAccess {
+	private NewerAssetsAccess() {
+	}
+
+	private static NewerAssets assets() {
+		return ClientProxy.newerAssets().assets();
+	}
+
+	/** Answers for the player, so that nothing asks during the other tests. */
+	public static void allowDownloads(final boolean allowed) {
+		assets().allow(allowed);
+	}
+
+	public static boolean areDownloadsAllowed() {
+		return assets().isAllowed();
+	}
+
+	/** Makes it as if the player had never answered, in this session and before. */
+	public static void forgetAnswer() {
+		try {
+			Files.deleteIfExists(Minecraft.getMinecraft().mcDataDir.toPath().resolve(NewerFileStore.FOLDER).resolve("download.json"));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	/** Makes it as if the game had just started: the player may be asked again unless they have answered. */
+	public static void askAgain() {
+		assets().setAsked(false);
+	}
+
+	/** The paths of the files that are missing. */
+	public static List<String> missing() {
+		List<String> paths = new ArrayList<>();
+		for (NewerFile file : assets().missing()) {
+			paths.add(file.path());
+		}
+		return paths;
+	}
+
+	/** The files each event of the newer release's sounds chooses from. */
+	public static List<String> filesOf(final String event) {
+		List<String> paths = new ArrayList<>();
+		for (NewerFile file : assets().files().filesOf(event)) {
+			paths.add(file.path());
+		}
+		return paths;
+	}
+
+	/** Presses the button with {@code caption}. */
+	public static void press(final NewerAssetsScreen screen, final String caption) {
+		for (GuiButton button : buttons(screen)) {
+			if (button.displayString.equals(caption)) {
+				screen.actionPerformed(button);
+				return;
+			}
+		}
+		throw new AssertionError("there is no button " + caption + " among " + captions(screen));
+	}
+
+	public static List<String> captions(final NewerAssetsScreen screen) {
+		List<String> captions = new ArrayList<>();
+		for (GuiButton button : buttons(screen)) {
+			captions.add(button.displayString);
+		}
+		return captions;
+	}
+
+	private static List<GuiButton> buttons(final NewerAssetsScreen screen) {
+		return screen.buttons();
+	}
+
+	public static void escape(final NewerAssetsScreen screen) throws IOException {
+		screen.keyTyped('\0', Keyboard.KEY_ESCAPE);
+	}
+
+	/** How many pixels lie between the end of the text and the buttons; negative if they overlap. */
+	public static int roomBelowText(final NewerAssetsScreen screen, final FontRenderer font) {
+		return screen.buttons().get(0).yPosition - screen.textTop() - screen.lines().size() * font.FONT_HEIGHT;
+	}
+}

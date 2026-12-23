@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -15,7 +14,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * Development-only mod, loaded by the {@code runClientGameTest} Gradle task, that runs the client game tests once
- * the title screen opens and then quits the game with exit code 0 on success and 1 on failure.
+ * the first screen opens, normally the title screen, and then quits the game with exit code 0 on success and 1 on failure.
  */
 @Mod(modid = "version_gametest", name = "version client game tests", version = "test", clientSideOnly = true,
 		acceptableRemoteVersions = "*")
@@ -23,7 +22,8 @@ public final class VersionGameTestMod {
 	/** Names the classes of the tests to run, separated by commas; without it, all of them run. */
 	private static final String SELECTION_PROPERTY = "version.gametests";
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionClientGameTest(),
-			new VersionMovementGameTest(), new VersionServerRulesGameTest(), new VersionBlocksGameTest(),
+			new VersionAssetsGameTest(), new VersionMovementGameTest(), new VersionServerRulesGameTest(),
+			new VersionBlocksGameTest(), new VersionCombatGameTest(), new VersionSoundsGameTest(), new VersionHudGameTest(),
 			new VersionWorldRulesGameTest(), new VersionPlayerRulesGameTest(),
 			new VersionMobRulesGameTest(), new VersionServerGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
@@ -35,12 +35,13 @@ public final class VersionGameTestMod {
 
 	@Mod.EventHandler
 	public void init(final FMLInitializationEvent event) {
+		StartQuestion.prepare();
 		MinecraftForge.EVENT_BUS.register(this);
 	}
 
 	@SubscribeEvent
 	public void onGuiOpen(final GuiOpenEvent event) {
-		if (event.gui instanceof GuiMainMenu && this.started.compareAndSet(false, true)) {
+		if (event.gui != null && this.started.compareAndSet(false, true)) {
 			ClientGameTestContext context = new ClientGameTestContext();
 			MinecraftForge.EVENT_BUS.register(context);
 			startDaemon("version game test watchdog", () -> {
@@ -57,6 +58,7 @@ public final class VersionGameTestMod {
 		try {
 			// Xvfb windows may never get focus; keep the game from pausing itself.
 			context.runOnClient(client -> client.gameSettings.pauseOnLostFocus = false);
+			StartQuestion.check(context);
 			for (ClientGameTest test : selectedTests()) {
 				String name = test.getClass().getSimpleName();
 				ClientGameTestContext.LOGGER.info("Running {}", name);

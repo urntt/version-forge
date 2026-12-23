@@ -170,7 +170,7 @@ final class VersionClientGameTest implements ClientGameTest {
 					"exactly the features servers suggest should have a follow server button, not so for " + feature);
 		}
 		for (Map.Entry<String, GuiButton> button : buttons.entrySet()) {
-			boolean expected = editable || button.getKey().equals(SettingKeys.MODE);
+			boolean expected = editable || button.getKey().equals(SettingKeys.MODE) || button.getKey().equals(SettingKeys.NEWER_ASSETS);
 			check(button.getValue().enabled == expected, button.getKey() + " should be " + (expected ? "enabled" : "disabled"));
 		}
 	}

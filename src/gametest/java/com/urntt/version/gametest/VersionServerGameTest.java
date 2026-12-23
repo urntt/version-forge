@@ -17,7 +17,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Collections;
 import java.util.Optional;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
@@ -28,6 +30,8 @@ import net.minecraft.world.World;
 final class VersionServerGameTest implements ClientGameTest {
 	/** Far longer than a server on the same machine takes to answer. */
 	private static final int SILENCE_TICKS = 40;
+	/** Enough for the server's answer to a hit, and too few for the target to recover from it. */
+	private static final int ANSWER_TICKS = 3;
 	private static final double JUMP_AHEAD = 12.0;
 	private static final long NIGHT = 18000L;
 	private static final long TICKS_PER_DAY = 24000L;
@@ -183,7 +187,52 @@ final class VersionServerGameTest implements ClientGameTest {
 			config.setMultiplayerMode(MultiplayerMode.DISABLED);
 			config.setServers(Collections.<String>emptyList());
 		});
+		checkOwnAttackSounds(context, server);
 		context.leaveServer();
+	}
+
+	/** Nobody tells the client what its hits were, so it works that out itself. */
+	private static void checkOwnAttackSounds(final ClientGameTestContext context, final DedicatedServer server) {
+		String player = context.computeOnClient(client -> client.thePlayer.getName());
+		// The server removes animals and monsters.
+		server.run("execute " + player + " ~ ~ ~ summon VillagerGolem ~2 ~ ~ {NoAI:1b}", "successfully summoned");
+		context.waitFor("the golem", client -> golem(client) != null);
+		String silent = ownAttack(context, false);
+		check(silent.isEmpty(), "1.8.9 has no attack sounds, was " + silent);
+		Settings.choose(context, Features.ATTACK_SOUNDS, GameVersion.V26_4_1);
+		// The golem can be hurt again 10 ticks after each hit.
+		context.waitFor("the golem to recover", client -> golem(client).hurtResistantTime == 0);
+		String first = ownAttack(context, false);
+		context.waitFor("the server to hurt the golem", client -> golem(client).hurtResistantTime > 0);
+		String second = ownAttack(context, false);
+		context.waitFor("the golem to recover", client -> golem(client).hurtResistantTime == 0);
+		String sprinting = ownAttack(context, true);
+		LOGGER.info("On a server without the mod, the player's hits sound like \"{}\", right after it like \"{}\", and while sprinting "
+				+ "like \"{}\"", first, second, sprinting);
+		check(first.equals("strong") && second.equals("nodamage") && sprinting.equals("knockback strong"),
+				"the player's own hits should sound like what they are, were \"" + first + "\", \"" + second + "\", and \"" + sprinting
+						+ "\"");
+		Settings.choose(context, Features.ATTACK_SOUNDS, GameVersion.VANILLA);
+	}
+
+	/** Lets the player hit the golem as a click does, and returns what is heard. */
+	private static String ownAttack(final ClientGameTestContext context, final boolean sprinting) {
+		PlayedSounds.take(context);
+		context.runOnClient(client -> {
+			client.thePlayer.setSprinting(sprinting);
+			client.playerController.attackEntity(client.thePlayer, golem(client));
+		});
+		context.waitTicks(ANSWER_TICKS);
+		return PlayedSounds.takeNames(context, "entity.player.attack.");
+	}
+
+	private static EntityIronGolem golem(final Minecraft client) {
+		for (Object entity : client.theWorld.loadedEntityList) {
+			if (entity instanceof EntityIronGolem) {
+				return (EntityIronGolem) entity;
+			}
+		}
+		return null;
 	}
 
 	private static void waitForSuggestions(final ClientGameTestContext context, final Choices expected) {

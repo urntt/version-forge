@@ -8,7 +8,7 @@ A Forge mod for Minecraft: Java Edition 1.8.9 that lets you choose, for each par
 
 This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/urntt/version), which brings the feel of 1.8.9 and 1.7.10 to the latest Minecraft release on Fabric. This mod goes the other way: it brings newer behavior to 1.8.9.
 
-**This mod is in early development.** It has its first four features and the newer game rules, and there is no release to download yet.
+**This mod is in early development.** It has its first eight features and the newer game rules, and there is no release to download yet.
 
 - Every feature can be set on its own to the behavior of 1.8.9 or of 26.4.1, some also to that of 1.7.10, and presets set all of them at once. [docs/behavior.md](docs/behavior.md) describes each one.
 - Everything starts on 1.8.9's own behavior, so installing the mod changes nothing until you choose.
@@ -31,8 +31,12 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | --- | --- | --- | --- | --- |
 | Velocity Cutoff | Client feel | Each axis of your speed is set to 0 on its own below 0.005 blocks per tick, so your highest jump is 1.24919 blocks. | Your horizontal speed is set to 0 below 0.003, and your vertical speed below 0.003, so your highest jump is 1.25220 blocks. | As 1.8.9. |
 | Entity Pushing | Server rule | Mobs push each other apart from 0.2 blocks away. Nothing pushes you. | Mobs push each other apart when they touch, except on ladders. Mobs and other players also push you. | As 1.8.9. |
+| Sweeping | Server rule | A sword's hit only hurts its target. | On the ground, unless you sprint, a sword's hit also hurts those within a block of the target by 1 and knocks them back. | As 1.8.9. |
 | Air Refill | Server rule | Above the water, you get all of your air back at once. | You get it back bit by bit, all of it within 3.75 seconds, and under water too with Water Breathing. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
+| Attack Sounds | Display | None. | Strong, sweeping, critical, and knockback hits and hits without damage sound different. On servers without the mod, you only hear your own hits. | As 1.8.9. |
+| Armor Sounds | Display | None. | Putting on armor sounds like its material, for you and for others. | As 1.8.9. |
+| Air Bubbles | Display | Shown only underwater, and only those that are left. | Also shown while your air comes back, with empty bubbles for the air that is gone, and a sound when one pops. | As 1.8.9. |
 
 The kinds decide where a feature works:
 
@@ -53,9 +57,20 @@ The configuration screen, from top to bottom:
 - **Presets.** **All 26.4.1**, **All 1.8.9**, and **All 1.7.10** set every feature at once. You can still change each one afterwards.
 - **version.** The main toggle, the same one the toggle key switches.
 - **One section per category**, with a button per feature that chooses its version. Its tooltip explains the feature, how the chosen version behaves, and its kind. Next to client feel and server rule features, **Follow Server** decides whether a server with the mod chooses the version for you (on by default). Turn it off to keep your own choice, even though your game and the server then disagree.
+- **Newer Sounds and Textures.** How many of them are there; the button opens the screen described [below](#newer-sounds-and-textures).
 - **Defaults**, **Reset to Default**, and **Multiplayer**, as in the author's other mods: the state of the main toggle a reset restores in singleplayer and on servers, whether every world or the first world after restarting the game starts from it, and the **Multiplayer Mode** (**Disabled** by default, **Whitelist**, or **Blacklist**) with its **Server List**, which decides on which servers without the mod the client feel and server rule features may work.
 
 The settings are saved to `config/version.json` as soon as you change them. In singleplayer, and in worlds you open to LAN, the world follows your own choices; players who join your LAN world receive them as suggestions.
+
+## Newer Sounds and Textures
+
+Attack Sounds, Armor Sounds, Air Bubbles, and Sweeping use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+
+1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
+2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is about 0.4 MB for 70 files; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
+3. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod. Everything else works the same.
+
+The files are kept in `newer-assets` in the game's folder. Delete that folder to remove them and to be asked again. Servers do not need any of this.
 
 ## Servers
 
@@ -151,7 +166,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 这是 [version](https://github.com/urntt/version) 的 Minecraft 1.8.9 Forge 版。原模组把 1.8.9 和 1.7.10 的手感带到最新版 Minecraft（Fabric），这个模组则反过来，把更新版本的行为带到 1.8.9。
 
-**这个模组还在开发初期。** 目前有最初的四项功能和新版的游戏规则，还没有可以下载的版本。
+**这个模组还在开发初期。** 目前有最初的八项功能和新版的游戏规则，还没有可以下载的版本。
 
 - 每项功能都可以单独设成 1.8.9 或 26.4.1 的行为，有些还可以设成 1.7.10 的，也可以用预设一次设置所有功能。[docs/behavior.md](docs/behavior.md)（英文）说明了每一项。
 - 一切默认都是 1.8.9 原本的行为，所以在你选择之前，安装本模组不会改变任何东西。
@@ -174,8 +189,12 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | --- | --- | --- | --- | --- |
 | 小速度归零 | 客户端手感 | 每个方向的速度低于每刻 0.005 格时各自归零，所以最高能跳 1.24919 格。 | 水平速度低于 0.003 时归零，竖直速度低于 0.003 时归零，所以最高能跳 1.25220 格。 | 和 1.8.9 一样。 |
 | 实体推挤 | 服务端规则 | 生物之间相距 0.2 格就会互相推开。没有东西会推动你。 | 生物碰到时才互相推开，在梯子上时不会。生物和其他玩家也会推动你。 | 和 1.8.9 一样。 |
+| 横扫 | 服务端规则 | 剑只伤到目标。 | 在地面上且没有疾跑时，剑还会对目标旁边一格内的生物造成 1 点伤害并把它们击退。 | 和 1.8.9 一样。 |
 | 氧气恢复 | 服务端规则 | 离开水后，氧气立刻全部恢复。 | 氧气逐渐恢复，全部恢复最多需要 3.75 秒；有水下呼吸效果时，在水里也会恢复。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
+| 攻击音效 | 显示 | 没有。 | 重击、横扫、暴击、击退和没有造成伤害的攻击各有音效。在没装本模组的服务器上，只能听到自己攻击的音效。 | 和 1.8.9 一样。 |
+| 盔甲穿戴音效 | 显示 | 没有。 | 你和别人穿上盔甲时，按材料播放音效。 | 和 1.8.9 一样。 |
+| 氧气泡 | 显示 | 只在水下显示，并且只显示剩下的。 | 氧气恢复时也显示，用空泡表示用掉的氧气，气泡破裂时有音效。 | 和 1.8.9 一样。 |
 
 功能的类别决定它在哪里生效：
 
@@ -196,9 +215,20 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **预设。** **全部 26.4.1**、**全部 1.8.9** 和**全部 1.7.10** 会一次设置所有功能，之后仍可以逐项修改。
 - **version。** 总开关，就是切换键切换的那个设置。
 - **每个类别一节**，每项功能一个按钮，用来选择它的版本。按钮的提示会说明这项功能、所选版本的行为以及它的类别。客户端手感和服务端规则类功能旁边的**跟随服务器**决定是否由装了本模组的服务器替你选择版本（默认开启）。关闭后使用你自己的选择，即使你的游戏会和服务器不一致。
+- **新版音效和材质。** 显示已经有多少个；按钮会打开[下面](#新版音效和材质)说明的界面。
 - **默认值**、**重置为默认**和**多人游戏**，和作者的其他模组一样：重置时在单人游戏和服务器上恢复的总开关状态；是否每个世界都从默认状态开始，或者重新启动游戏后的第一个世界从默认状态开始；以及**多人游戏模式**（默认**禁用**，可选**白名单**或**黑名单**）和**服务器列表**，决定在哪些没装本模组的服务器上，客户端手感和服务端规则类功能可以生效。
 
 设置一改就会保存到 `config/version.json`。在单人游戏和你开放到局域网的世界里，世界使用你自己的选择；加入你局域网世界的玩家会把它们当作建议收到。
+
+## 新版音效和材质
+
+攻击音效、盔甲穿戴音效、氧气泡和横扫会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+
+1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
+2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共 70 个文件，约 0.4 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
+3. 没有这些文件时，会播放 1.8.9 里相近的音效，显示为本模组画的简单材质，其他一切不变。
+
+这些文件保存在游戏文件夹的 `newer-assets` 里。删除这个文件夹就会移除它们，并且会重新询问。服务器不需要这些文件。
 
 ## 服务器
 

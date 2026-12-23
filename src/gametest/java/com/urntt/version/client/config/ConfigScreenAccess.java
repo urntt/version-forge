@@ -46,6 +46,11 @@ public final class ConfigScreenAccess {
 		screen.mouseReleased(x, y, 0);
 	}
 
+	/** Presses Escape on the settings. */
+	public static void escape(final VersionConfigScreen screen) {
+		screen.keyTyped('\0', Keyboard.KEY_ESCAPE);
+	}
+
 	/** Presses "Add" on the server list and types {@code address} into the new entry. */
 	public static void addServer(final ServerListScreen screen, final String address) throws IOException {
 		click(screen, screen.addButton());

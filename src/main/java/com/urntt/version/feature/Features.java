@@ -29,15 +29,30 @@ public final class Features {
 	/** How air comes back above the water: all of it at once in 1.8.9, within 75 ticks now. */
 	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE);
 
+	/** Whether a sword's hit also hurts those next to the target: not in 1.8.9; now it does, on the ground. */
+	public static final Feature SWEEP = Feature.of("sweep", Category.SERVER_RULES, Kind.SERVER_RULE);
+
 	/**
 	 * How much Mining Fatigue slows breaking: by 0.3 to the power of its level now; in 1.8.9 the levels III and IV took
 	 * 0.0027 and 0.00081, ten times as slow. In 1.7.10 each level took away 0.2 of the speed, all of it from level V on.
 	 */
 	public static final Feature MINING_FATIGUE = Feature.ofAll("mining_fatigue", Category.BLOCKS, Kind.SERVER_RULE);
 
+	/** The sounds of attacking: none in 1.8.9; now strong, sweeping, critical, knockback, and no damage. */
+	public static final Feature ATTACK_SOUNDS = Feature.of("attack_sounds", Category.BLOCKS, Kind.DISPLAY);
+
+	/** The sound of putting on armor: none in 1.8.9; now one for each material. */
+	public static final Feature ARMOR_SOUNDS = Feature.of("armor_sounds", Category.BLOCKS, Kind.DISPLAY);
+
+	/**
+	 * The air bubbles above the hunger bar: in 1.8.9 only underwater and only those that are left; now also while the air
+	 * comes back, with empty ones for the air that is gone and a sound when one pops.
+	 */
+	public static final Feature AIR_BUBBLES = Feature.of("air_bubbles", Category.HUD, Kind.DISPLAY);
+
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
-			VELOCITY_CUTOFF, ENTITY_PUSH, AIR_REFILL, MINING_FATIGUE));
+			VELOCITY_CUTOFF, ENTITY_PUSH, SWEEP, AIR_REFILL, MINING_FATIGUE, ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

@@ -15,4 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Mining Fatigue: how much each level slows breaking blocks.
 - Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
 - Air Refill: whether your air comes back at once or bit by bit above the water.
+- Sweeping: whether sword hits also hurt mobs next to the target, with the newer particle.
+- Attack Sounds and Armor Sounds: the newer sounds of hitting and of putting on armor.
+- Air Bubbles: the newer air bubbles, which also show while your air comes back, with empty ones and a sound when one pops.
+- The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - 28 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, and `doImmediateRespawn`. They start on 1.8.9's behavior.

@@ -2,6 +2,7 @@ package com.urntt.version.client.config;
 
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.Texts;
+import com.urntt.version.client.assets.NewerAssetEvents;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -27,8 +28,8 @@ import org.lwjgl.input.Keyboard;
 /**
  * The configuration screen, built from vanilla widgets and laid out like vanilla's video settings: a scrolling list
  * of rows of buttons under section headers. The mode button comes first, then the presets and the main toggle, then the
- * features by category, each with its version and, if servers suggest one, whether it follows the server. Everything
- * below the mode button can only be edited in custom mode; in disabled mode it is greyed out and shows what applies.
+ * features by category, each with its version and, if servers suggest one, whether it follows the server. The settings
+ * below the mode button can only be edited in custom mode; in disabled mode they are greyed out and show what applies.
  * Every change is saved immediately.
  */
 public final class VersionConfigScreen extends GuiScreen {
@@ -96,6 +97,7 @@ public final class VersionConfigScreen extends GuiScreen {
 		for (Category category : Category.values()) {
 			this.addFeatures(entries, category, shown, editable);
 		}
+		this.addNewerAssets(entries);
 		SceneRules rules = shown.sceneRules();
 		if (rules != null) {
 			this.addSceneRules(entries, rules, editable);
@@ -124,6 +126,16 @@ public final class VersionConfigScreen extends GuiScreen {
 							shown.followsServer(feature), editable, value -> this.config.setFollowServer(feature, value)))
 					: this.row(version));
 		}
+	}
+
+	/** Adds the button that opens the screen about the newer sounds and textures, which works in every mode. */
+	private void addNewerAssets(final List<Entry> entries) {
+		NewerAssetEvents assets = ClientProxy.newerAssets();
+		entries.add(new HeaderEntry(SettingKeys.SECTION_NEWER_ASSETS));
+		entries.add(this.row(new ActionOption(SettingKeys.NEWER_ASSETS, ROW_WIDTH,
+				I18n.format(SettingKeys.NEWER_ASSETS, assets.present(), assets.total()),
+				I18n.format(SettingKeys.NEWER_ASSETS + SettingKeys.DESCRIPTION), true,
+				() -> this.mc.displayGuiScreen(assets.screen(this)))));
 	}
 
 	/** What the feature changes, how it behaves in the version on its button, its kind, and the server's suggestion. */
@@ -254,7 +266,8 @@ public final class VersionConfigScreen extends GuiScreen {
 	}
 
 	private void close() {
-		this.mc.displayGuiScreen(this.parent);
+		// Features that now follow the newer version may lack their sounds and textures.
+		this.mc.displayGuiScreen(ClientProxy.newerAssets().before(this.parent));
 	}
 
 	/** Returns the wrapped tooltip lines of the button under the mouse, or an empty list if there are none. */

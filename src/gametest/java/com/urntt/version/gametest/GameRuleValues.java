@@ -14,6 +14,7 @@ final class GameRuleValues {
 	/** How many blocks around the origin have to be loaded; entities only move with 32 around them. */
 	private static final int LOADED_REACH = 80;
 	private static final int CHUNK_TICKS = 400;
+	private static final int CLIENT_TICKS = 2;
 
 	private GameRuleValues() {
 	}
@@ -52,6 +53,15 @@ final class GameRuleValues {
 	static void waitForServer(final ClientGameTestContext context, final int ticks) {
 		int end = context.computeOnServer(server -> server.getTickCounter()) + ticks;
 		context.waitFor("the server's tick " + end, client -> client.getIntegratedServer().getTickCounter() >= end);
+	}
+
+	/**
+	 * Waits until the client knows what the server did in its next {@code ticks} ticks. A server that was slow catches up
+	 * with many ticks at once, so the client gets some of its own too.
+	 */
+	static void waitForAnswer(final ClientGameTestContext context, final int ticks) {
+		waitForServer(context, ticks);
+		context.waitTicks(CLIENT_TICKS);
 	}
 
 	static WorldServer world(final MinecraftServer server) {

@@ -1,0 +1,120 @@
+package com.urntt.version.client.assets;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.urntt.version.feature.Feature;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Which sounds and textures of the newer Minecraft release the features use. The mod does not contain them, because
+ * they are Mojang's. {@code features.json} names them by feature, and {@code files.json}, which the Gradle task {@code
+ * updateNewerAssets} writes from it, says what they have to be and where they are.
+ */
+public final class NewerFiles {
+	private static final String FOLDER = "/assets/version/newer_assets/";
+	private static final String SOUNDS = "sounds";
+	private static final String TEXTURES = "textures";
+
+	private final JsonObject source;
+	private final Map<String, NewerFile> files = new LinkedHashMap<>();
+	private final Map<String, Set<NewerFile>> filesByFeature = new HashMap<>();
+
+	NewerFiles(final JsonObject features, final JsonObject source) {
+		this.source = source;
+		for (Map.Entry<String, JsonElement> entry : source.getAsJsonObject("files").entrySet()) {
+			JsonObject file = entry.getValue().getAsJsonObject();
+			this.files.put(entry.getKey(), new NewerFile(entry.getKey(), file.get("sha1").getAsString(), file.get("size").getAsInt(),
+					file.has("offset") ? file.get("offset").getAsInt() : 0, file.has("compressed") ? file.get("compressed").getAsInt() : 0));
+		}
+		for (Map.Entry<String, JsonElement> feature : features.entrySet()) {
+			this.filesByFeature.put(feature.getKey(), this.filesOf(feature.getValue().getAsJsonObject()));
+		}
+	}
+
+	/** Reads the lists in the mod's jar. */
+	public static NewerFiles load() {
+		return new NewerFiles(read("features.json"), read("files.json"));
+	}
+
+	private static JsonObject read(final String name) {
+		try (InputStream stream = NewerFiles.class.getResourceAsStream(FOLDER + name);
+				Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+			return new JsonParser().parse(reader).getAsJsonObject();
+		} catch (IOException e) {
+			throw new IllegalStateException("The mod's jar lacks " + name, e);
+		}
+	}
+
+	/** The release the files are taken from, for example 26.4.1. */
+	public String minecraftVersion() {
+		return this.source.get("minecraft").getAsString();
+	}
+
+	/** Where Mojang's server has the release's jar. */
+	String clientUrl() {
+		return this.source.get("client").getAsString();
+	}
+
+	/** Where Mojang's server has the objects of the asset index. */
+	String objectsUrl() {
+		return this.source.get("objects").getAsString();
+	}
+
+	public Collection<NewerFile> all() {
+		return Collections.unmodifiableCollection(this.files.values());
+	}
+
+	/** The files {@code feature} uses in its newer version; none for most features. */
+	public Set<NewerFile> neededBy(final Feature feature) {
+		Set<NewerFile> needed = this.filesByFeature.get(feature.id());
+		return needed == null ? Collections.<NewerFile>emptySet() : needed;
+	}
+
+	/** The files of the sounds and textures that {@code names} lists. */
+	private Set<NewerFile> filesOf(final JsonObject names) {
+		Set<NewerFile> needed = new LinkedHashSet<>();
+		if (names.has(SOUNDS)) {
+			for (JsonElement event : names.getAsJsonArray(SOUNDS)) {
+				needed.addAll(this.filesOf(event.getAsString()));
+			}
+		}
+		if (names.has(TEXTURES)) {
+			for (JsonElement texture : names.getAsJsonArray(TEXTURES)) {
+				needed.add(this.files.get(TEXTURES + "/" + texture.getAsString() + ".png"));
+			}
+		}
+		return Collections.unmodifiableSet(needed);
+	}
+
+	/** The names of the sound events with the newer release's choice of sounds, as its {@code sounds.json} lists them. */
+	Map<String, JsonArray> soundEvents() {
+		Map<String, JsonArray> events = new LinkedHashMap<>();
+		for (Map.Entry<String, JsonElement> entry : this.source.getAsJsonObject(SOUNDS).entrySet()) {
+			events.put(entry.getKey(), entry.getValue().getAsJsonArray());
+		}
+		return events;
+	}
+
+	/** The files that {@code event} chooses from. */
+	Set<NewerFile> filesOf(final String event) {
+		Set<NewerFile> sounds = new LinkedHashSet<>();
+		for (JsonElement sound : this.source.getAsJsonObject(SOUNDS).getAsJsonArray(event)) {
+			String name = sound.isJsonObject() ? sound.getAsJsonObject().get("name").getAsString() : sound.getAsString();
+			sounds.add(this.files.get(SOUNDS + "/" + name + ".ogg"));
+		}
+		return sounds;
+	}
+}
