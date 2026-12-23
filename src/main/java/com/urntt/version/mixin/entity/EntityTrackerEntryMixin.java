@@ -1,6 +1,7 @@
 package com.urntt.version.mixin.entity;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.combat.KeptSpeed;
 import com.urntt.version.entity.Bouncing;
 import com.urntt.version.entity.MovementReport;
 import com.urntt.version.feature.Features;
@@ -14,6 +15,7 @@ import net.minecraft.entity.EntityTrackerEntry;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S12PacketEntityVelocity;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,13 +23,14 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * How the server tells clients that an entity moved, for {@link Features#ENTITY_PRECISION} and {@link Features#ENTITY_LERP};
- * see {@link MovementReport}.
+ * see {@link MovementReport}. Also how it tells them of the speed of a hit player, see {@link KeptSpeed}.
  */
 @Mixin(EntityTrackerEntry.class)
 public abstract class EntityTrackerEntryMixin {
@@ -88,6 +91,14 @@ public abstract class EntityTrackerEntryMixin {
 			at = @At(value = "FIELD", target = "Lnet/minecraft/entity/EntityTrackerEntry;ridingEntity:Z", opcode = Opcodes.PUTFIELD, ordinal = 1))
 	private void version$ride(final List<EntityPlayer> players, final CallbackInfo info) {
 		this.version$report.ride();
+	}
+
+	/** The one packet about a speed that a hit changed. */
+	@ModifyArg(method = "updatePlayerList",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityTrackerEntry;func_151261_b(Lnet/minecraft/network/Packet;)V"))
+	private Packet<?> version$speedOfHit(final Packet<?> packet) {
+		return packet instanceof S12PacketEntityVelocity ? KeptSpeed.packet(this.trackedEntity, (S12PacketEntityVelocity) packet)
+				: packet;
 	}
 
 	/** After the packet that makes the entity known to {@code player}. */

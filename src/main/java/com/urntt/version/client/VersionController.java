@@ -113,6 +113,15 @@ public final class VersionController {
 		return Optional.ofNullable(this.effectiveSuggestions());
 	}
 
+	/** Whether the server the player is on applies {@code version} of {@code feature}, as far as the mod knows. */
+	public boolean isServers(final Feature feature, final GameVersion version) {
+		if (this.scene.kind() != Scene.Kind.MULTIPLAYER) {
+			return this.version(feature) == version;
+		}
+		Choices suggestions = this.effectiveSuggestions();
+		return suggestions != null && suggestions.get(feature) == version;
+	}
+
 	private Choices effectiveSuggestions() {
 		return this.suggestions != null ? this.suggestions : this.scene.expected();
 	}

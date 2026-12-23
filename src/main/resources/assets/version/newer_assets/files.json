@@ -430,6 +430,24 @@
 			"offset": 14147723,
 			"compressed": 91
 		},
+		"textures/gui/sprites/hud/crosshair_attack_indicator_background.png": {
+			"sha1": "98152e90f180b555df8b4fd9573b2db004bc26e7",
+			"size": 86,
+			"offset": 14148764,
+			"compressed": 83
+		},
+		"textures/gui/sprites/hud/crosshair_attack_indicator_full.png": {
+			"sha1": "4da794718ad849c4429e395c9fcf786ab750c12f",
+			"size": 120,
+			"offset": 14148970,
+			"compressed": 117
+		},
+		"textures/gui/sprites/hud/crosshair_attack_indicator_progress.png": {
+			"sha1": "7b07dfece0af1ec2d8708e49efb1bdfa78d50928",
+			"size": 103,
+			"offset": 14149214,
+			"compressed": 101
+		},
 		"textures/particle/sweep_0.png": {
 			"sha1": "8c7d923d146cad394c8caaf1a4badf68ca29753e",
 			"size": 108,

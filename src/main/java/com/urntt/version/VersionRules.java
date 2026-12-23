@@ -6,6 +6,7 @@ import com.urntt.version.server.ServerRules;
 import java.util.Objects;
 import java.util.function.Function;
 import net.minecraft.entity.Entity;
+import net.minecraftforge.fml.common.FMLCommonHandler;
 
 /**
  * The one question every mixin asks: which version does a feature follow right now, on this side?
@@ -33,6 +34,11 @@ public final class VersionRules {
 	/** The version {@code feature} follows on the server. */
 	public static GameVersion server(final Feature feature) {
 		return ServerRules.version(feature);
+	}
+
+	/** The version {@code feature} follows on the side that the current thread belongs to, for code that knows no entity. */
+	public static GameVersion here(final Feature feature) {
+		return FMLCommonHandler.instance().getEffectiveSide().isClient() ? client(feature) : server(feature);
 	}
 
 	/** The version {@code feature} follows for {@code entity}, on the side the entity lives on. */

@@ -4,6 +4,7 @@ import com.urntt.version.gamerule.NewerGameRule;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
@@ -73,11 +74,13 @@ final class GameRuleValues {
 	}
 
 	/** Calls a method of the game that only it may call, by its name in the development environment. */
-	static void call(final Object target, final Class<?> owner, final String name) {
+	static void call(final Object target, final Class<?> owner, final String name, final Integer... arguments) {
 		try {
-			Method method = owner.getDeclaredMethod(name);
+			Class<?>[] types = new Class<?>[arguments.length];
+			Arrays.fill(types, int.class);
+			Method method = owner.getDeclaredMethod(name, types);
 			method.setAccessible(true);
-			method.invoke(target);
+			method.invoke(target, (Object[]) arguments);
 		} catch (IllegalAccessException | NoSuchMethodException e) {
 			throw new AssertionError(e);
 		} catch (InvocationTargetException e) {

@@ -71,8 +71,26 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Blocks Behind Entities | Client feel | When an entity out of reach is in front of a block within reach, you target nothing. | As 1.8.9. | You target the block. |
 | Mob Movement | Client feel | Mobs only follow the server. | As 1.8.9. | Your game moves mobs by their speed itself, so they fly off at once when they are hit, and the server corrects them. |
 | Movement of Others | Client feel | Players and mobs move straight to the newest position from the server, in 3 ticks, so stops, turns, and jumps look different. | They follow every position the server sent, one after the other, players in 2 ticks. | As 1.8.9. |
+| Hand Dip | Display | Your hand stays up after a swing. | It dips, and rises again as your attack charges. | As 1.8.9. |
+| Attack Cooldown | Server rule | Every hit deals full damage, however quickly you click. | A hit deals less damage, down to a fifth, until your attack has charged: 0.25 seconds with an empty hand, about 0.6 with a sword, and 1 with a diamond axe. A bar below the crosshair shows how far it has charged. | As 1.8.9. |
 | Sweeping | Server rule | A sword's hit only hurts its target. | On the ground, unless you sprint, a sword's hit also hurts those within a block of the target by 1 and knocks them back. | As 1.8.9. |
+| Critical Hits | Server rule | A falling hit is critical even while you sprint. | Not while you sprint, and only with a charged attack. | As 1.8.9. |
+| Knockback | Server rule | Hits push their target up in the air too; knockback resistance is a chance to ignore a push; sprinting and the Knockback enchantment add their push on top, with a little lift. | Hits only lift a target on the ground; resistance weakens every push; the further push of sprinting needs a charged attack. | As 1.8.9, but a player who is hit keeps the speed on the server, so the hits of a combo add up and push further. |
+| Attack Exhaustion | Server rule | A hit costs 0.3 exhaustion. | 0.1 exhaustion. | As 1.8.9. |
+| Weapon Damage | Server rule | Swords add 4, axes 3, pickaxes 2, and shovels 1 to your damage, plus 0 for wood and gold, 1 for stone, 2 for iron, and 3 for diamond. | Axes add 6 for wood and gold and 8 for the others. Swords add 3, pickaxes 1, and shovels 1.5, plus the same for the material. A change applies when you next take the weapon in hand. | As 1.8.9. |
+| Sharpness | Server rule | Sharpness adds 1.25 damage per level. | 1, plus 0.5 per level above I. | As 1.8.9. |
+| Strength and Weakness | Server rule | Strength multiplies your attack damage by 1 + 1.3 per level; Weakness takes 0.5. | Strength adds 3 per level; Weakness takes 4. | As 1.8.9. |
+| Armor | Server rule | Each armor point takes 4% of any hit. | Armor takes less of a big hit, except that the toughness of diamond armor helps. | As 1.8.9. |
+| Protection Enchantments | Server rule | The armor's protection enchantments add up with a random part, to at most 80% less damage. | A fixed amount per level, to at most 80%. | As 1.8.9. |
+| Natural Regeneration | Server rule | From 18 food you heal 1 health every 4 seconds for 3 exhaustion; full food does not heal faster. | Full food heals quickly from saturation; the slow healing costs 6 exhaustion. | As 1.8.9. |
+| Enchanted Golden Apple | Server rule | Regeneration V for 30 seconds and Absorption I, plus Resistance and Fire Resistance. | Regeneration II for 20 seconds and Absorption IV, plus the same. | As 1.8.9. |
+| Sword Blocking | Server rule | Using a sword blocks: you take about half the damage, before armor. | Swords cannot block. Servers do not hear of your right-clicks with a sword then, so what they or other mods bind to those does not work either. | As 1.8.9. |
+| Fishing Rod Hits | Server rule | A bobber hurts the mob it hits by 0, which knocks it back, and then hooks it. Players ignore damage of 0, so they are neither pushed nor hooked, as in vanilla 1.8.9. | The bobber only hooks what it hits. | As 1.8.9. |
+| Falling Through Water | Server rule | Water takes away your fall if you are in it when a tick ends, so a fast fall through a thin layer of it can still hurt. | Water you pass through within a tick takes it away too. | As 1.8.9. |
+| Fall Damage | Server rule | The way you fall in the tick you land in does not count, and the damage is rounded up. | The whole fall counts, and the damage is rounded down. | As 1.8.9. |
 | Air Refill | Server rule | Above the water, you get all of your air back at once. | You get it back bit by bit, all of it within 3.75 seconds, and under water too with Water Breathing. | As 1.8.9. |
+| Arrows in Water | Server rule | Arrows keep 60% of their speed each tick in water. | As 1.8.9. | 80%, so they go twice as far. |
+| Food in Peaceful | Server rule | Peaceful difficulty restores health and food. | As 1.8.9. | Only health. |
 | Position Precision | Server rule | The server tells you where others are to 1/32 of a block, once they moved by 1/8 along an axis, so you see them up to 1/8 of a block off. | To 1/4096 of a block, at almost every move. Players without this mod get 1/32. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
 | Attack Sounds | Display | None. | Strong, sweeping, critical, and knockback hits and hits without damage sound different. On servers without the mod, you only hear your own hits. | As 1.8.9. |
@@ -107,10 +125,10 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, and Sweeping use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, and Attack Cooldown use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
-2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is about 0.4 MB for 70 files; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
+2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is about 0.4 MB for 73 files; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
 3. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod. Everything else works the same.
 
 The files are kept in `newer-assets` in the game's folder. Delete that folder to remove them and to be asked again. Servers do not need any of this.
@@ -280,8 +298,26 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 实体身后的方块 | 客户端手感 | 够得着的方块前面有个够不着的实体时，什么都瞄不中。 | 和 1.8.9 一样。 | 瞄中方块。 |
 | 生物的移动 | 客户端手感 | 生物只跟随服务器。 | 和 1.8.9 一样。 | 你的游戏自己按速度移动生物，所以生物被打中后马上飞出去，再由服务器纠正。 |
 | 其他人的移动 | 客户端手感 | 玩家和生物直线走向服务器发来的最新位置，3 刻走完，所以急停、变向和跳跃看起来不同。 | 依次走过服务器发来的每一个位置，玩家 2 刻走完。 | 和 1.8.9 一样。 |
+| 挥手后手臂下沉 | 显示 | 挥手后手一直举着。 | 会往下沉，随着攻击蓄力再抬起。 | 和 1.8.9 一样。 |
+| 攻击冷却 | 服务端规则 | 不管点得多快，每一下都是满伤害。 | 蓄力没满时伤害更低，最低五分之一。蓄满要的时间：空手 0.25 秒，剑约 0.6 秒，钻石斧 1 秒。准星下方有一条蓄力条。 | 和 1.8.9 一样。 |
 | 横扫 | 服务端规则 | 剑只伤到目标。 | 在地面上且没有疾跑时，剑还会对目标旁边一格内的生物造成 1 点伤害并把它们击退。 | 和 1.8.9 一样。 |
+| 暴击 | 服务端规则 | 疾跑时下落攻击也能暴击。 | 疾跑时不能暴击，而且要满蓄力。 | 和 1.8.9 一样。 |
+| 击退 | 服务端规则 | 在空中被打也会往上飞；击退抗性是完全不被击退的概率；疾跑和击退附魔的额外击退直接叠加，还会往上推一点。 | 只有在地面上才会往上推；击退抗性按比例减弱每次击退；疾跑的额外击退要满蓄力。 | 和 1.8.9 一样，但被击中的玩家在服务器上会保留速度，所以连击的几下会叠加，推得更远。 |
+| 攻击饥饿消耗 | 服务端规则 | 每次命中消耗 0.3 点饥饿值。 | 0.1 点。 | 和 1.8.9 一样。 |
+| 武器伤害 | 服务端规则 | 剑加 4、斧加 3、镐加 2、锹加 1，木和金再加 0，石加 1，铁加 2，钻石加 3。 | 斧：木和金加 6，其余加 8。剑加 3、镐加 1、锹加 1.5，再按材质加同样的数值。改动从下次把武器拿到手上时生效。 | 和 1.8.9 一样。 |
+| 锋利 | 服务端规则 | 锋利每级加 1.25 伤害。 | 1 级加 1，之后每级再加 0.5。 | 和 1.8.9 一样。 |
+| 力量和虚弱 | 服务端规则 | 力量每级让攻击伤害乘以 1 + 1.3；虚弱减 0.5。 | 力量每级加 3；虚弱减 4。 | 和 1.8.9 一样。 |
+| 护甲 | 服务端规则 | 每点护甲固定减少 4% 的伤害。 | 伤害越大，护甲减得越少；钻石盔甲的韧性会减轻这一点。 | 和 1.8.9 一样。 |
+| 保护附魔 | 服务端规则 | 护甲上的保护类附魔叠加时带随机成分，最多减伤 80%。 | 每级固定，最多减伤 80%。 | 和 1.8.9 一样。 |
+| 自然回血 | 服务端规则 | 饱食度 18 以上时每 4 秒回 1 点血，消耗 3 点饥饿值；饱食度满时不会回得更快。 | 饱食度满时用饱和度快速回血；慢速回血消耗 6 点。 | 和 1.8.9 一样。 |
+| 附魔金苹果 | 服务端规则 | 再生 V 30 秒、伤害吸收 I，另有抗性提升和抗火。 | 再生 II 20 秒、伤害吸收 IV，另有同样的抗性提升和抗火。 | 和 1.8.9 一样。 |
+| 剑格挡 | 服务端规则 | 使用剑会格挡：受到的伤害在算护甲前约减半。 | 剑不能格挡。这时服务器收不到你用剑的右键点击，所以服务器或其他模组绑在剑右键上的功能也用不了。 | 和 1.8.9 一样。 |
+| 钓竿击中 | 服务端规则 | 浮漂打中生物时造成 0 伤害，会把它击退，然后钩住。玩家会忽略 0 伤害，所以不会被击退也不会被钩住，和原版 1.8.9 一样。 | 浮漂只钩住打中的东西。 | 和 1.8.9 一样。 |
+| 穿过水的摔落 | 服务端规则 | 一刻结束时在水里才会抵消摔落，所以快速穿过一层薄水后落地仍可能受伤。 | 一刻之内穿过的水也会抵消。 | 和 1.8.9 一样。 |
+| 摔落伤害 | 服务端规则 | 落地那一刻下落的距离不算，伤害向上取整。 | 全部距离都算，伤害向下取整。 | 和 1.8.9 一样。 |
 | 氧气恢复 | 服务端规则 | 离开水后，氧气立刻全部恢复。 | 氧气逐渐恢复，全部恢复最多需要 3.75 秒；有水下呼吸效果时，在水里也会恢复。 | 和 1.8.9 一样。 |
+| 水中的箭 | 服务端规则 | 箭在水里每刻保留 60% 的速度。 | 和 1.8.9 一样。 | 80%，所以能射远一倍。 |
+| 和平难度的饥饿值 | 服务端规则 | 和平难度会恢复生命值和饥饿值。 | 和 1.8.9 一样。 | 只恢复生命值。 |
 | 位置的精度 | 服务端规则 | 服务器告诉你其他人的位置时精确到 1/32 格，某个方向移动满 1/8 格才发送，所以看到的位置最多差 1/8 格。 | 精确到 1/4096 格，几乎一动就发送。没装本模组的玩家只能精确到 1/32 格。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
 | 攻击音效 | 显示 | 没有。 | 重击、横扫、暴击、击退和没有造成伤害的攻击各有音效。在没装本模组的服务器上，只能听到自己攻击的音效。 | 和 1.8.9 一样。 |
@@ -316,10 +352,10 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡和横扫会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫和攻击冷却会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
-2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共 70 个文件，约 0.4 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
+2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共 73 个文件，约 0.4 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
 3. 没有这些文件时，会播放 1.8.9 里相近的音效，显示为本模组画的简单材质，其他一切不变。
 
 这些文件保存在游戏文件夹的 `newer-assets` 里。删除这个文件夹就会移除它们，并且会重新询问。服务器不需要这些文件。

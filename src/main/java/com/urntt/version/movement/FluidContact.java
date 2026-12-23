@@ -117,7 +117,7 @@ public final class FluidContact {
 	}
 
 	/** How much of its block a fluid fills: all of it below more of the same fluid. */
-	private static double height(final World world, final BlockPos pos, final IBlockState state, final Material fluid) {
+	static double height(final World world, final BlockPos pos, final IBlockState state, final Material fluid) {
 		Block block = state.getBlock();
 		if (world.getBlockState(pos.up()).getBlock().getMaterial() == fluid) {
 			return 1.0;

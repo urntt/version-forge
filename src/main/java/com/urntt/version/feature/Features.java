@@ -218,11 +218,91 @@ public final class Features {
 	 */
 	public static final Feature ENTITY_LERP = Feature.of("entity_lerp", Category.COMBAT_FEEL, Kind.CLIENT_FEEL, Protocol.V26_3);
 
+	/**
+	 * Whether the first-person hand dips after every swing and rises as the attack charges: not in 1.8.9, which had no
+	 * cooldown to show.
+	 */
+	public static final Feature HAND_DIP = Feature.display("hand_dip", Category.COMBAT_FEEL);
+
+	/**
+	 * Whether a hit's damage depends on how long the attacker waited: not in 1.8.9; now attacks have to charge, which a bar
+	 * below the crosshair shows.
+	 */
+	public static final Feature ATTACK_COOLDOWN = Feature.of("attack_cooldown", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
 	/** Whether a sword's hit also hurts those next to the target: not in 1.8.9; now it does, on the ground. */
 	public static final Feature SWEEP = Feature.of("sweep", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
+	/** Whether a sprinting player can land a critical hit: yes in 1.8.9, no now. */
+	public static final Feature CRITS = Feature.of("crits", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/**
+	 * How hits push their target: in 1.8.9 also upwards in the air, with knockback resistance as a chance to ignore it, and
+	 * the extra knockback of sprinting and the Knockback enchantment added with a little lift on top; now resistance weakens
+	 * it, and only targets on the ground are lifted. 1.7.10 did as 1.8.9, but kept a hit player's speed on the server, so
+	 * that the next hit added to it.
+	 */
+	public static final Feature KNOCKBACK = Feature.ofAll("knockback", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_16);
+
+	/** The exhaustion a hit costs the attacker: 0.3 in 1.8.9, 0.1 now. */
+	public static final Feature ATTACK_EXHAUSTION = Feature.of("attack_exhaustion", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_11);
+
+	/**
+	 * The damage of swords, axes, pickaxes, and shovels: in 1.8.9, 4, 3, 2, and 1 plus the material's bonus of 0 to 3, on top
+	 * of the wielder's own; now swords deal 1 less and axes the most.
+	 */
+	public static final Feature WEAPONS = Feature.of("weapons", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** Sharpness's damage: 1.25 for each level in 1.8.9; now 1, and 0.5 for each further level. */
+	public static final Feature SHARPNESS = Feature.of("sharpness", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/**
+	 * Strength and Weakness: in 1.8.9, Strength multiplied the damage of attacks by 1 + 1.3 for each level, and Weakness took
+	 * 0.5 for each; now Strength adds 3 and Weakness takes 4.
+	 */
+	public static final Feature STRENGTH = Feature.of("strength", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** How armor reduces damage: by 4 percent for each point in 1.8.9; now by less for harder hits, against which toughness helps. */
+	public static final Feature ARMOR = Feature.of("armor", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** How the armor's protection enchantments add up: with a random part in 1.8.9; now by a fixed amount for each level. */
+	public static final Feature PROTECTION = Feature.of("protection", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/**
+	 * Natural regeneration: in 1.8.9, 1 health every 80 ticks from 18 food on for 3 exhaustion; now for 6, and players who are
+	 * full heal quickly from their saturation.
+	 */
+	public static final Feature REGEN = Feature.of("regen", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_11);
+
+	/** What the enchanted golden apple gives: Regeneration V and Absorption I in 1.8.9, Regeneration II and Absorption IV now. */
+	public static final Feature NOTCH_APPLE = Feature.of("notch_apple", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** Whether a sword can block: in 1.8.9 it can, which halves the damage taken (plus a half); now it cannot. */
+	public static final Feature SWORD_BLOCK = Feature.of("sword_block", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** What a bobber does to those it hits: in 1.8.9, 0 damage with knockback before it hooks them; now it only hooks them. */
+	public static final Feature ROD_HIT = Feature.of("rod_hit", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/**
+	 * Whether water that a player only passes through within a tick takes away their fall: not in 1.8.9, where they have to
+	 * be in it at the end of the tick; now it does.
+	 */
+	public static final Feature WATER_FALL = Feature.of("water_fall", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V26_4);
+
+	/**
+	 * How fall damage is rounded: in 1.8.9, the fall distance less 3 blocks was rounded up, so any longer fall hurt; now it is
+	 * rounded down.
+	 */
+	public static final Feature FALL_DAMAGE = Feature.of("fall_damage", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_21_5);
+
 	/** How air comes back above the water: all of it at once in 1.8.9, within 75 ticks now. */
 	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/** How much of its speed an arrow keeps in each tick in water: 0.8 in 1.7.10, 0.6 in 1.8.9. */
+	public static final Feature ARROW_WATER = Feature.ofOldest("arrow_water", Category.SERVER_RULES, Kind.SERVER_RULE);
+
+	/** Whether peaceful difficulty fills up the food bar: not in 1.7.10, where it only heals; it does both in 1.8.9. */
+	public static final Feature PEACEFUL_FOOD = Feature.ofOldest("peaceful_food", Category.SERVER_RULES, Kind.SERVER_RULE);
 
 	/**
 	 * How exactly the server tells where others are: in 32nds of a block and from 1/8 of a block on in 1.8.9; now in 4096ths
@@ -255,8 +335,10 @@ public final class Features {
 			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, FLUID_BOX,
 			FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SNEAK_CAMERA,
 			BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, TARGET_MARGIN, CREATIVE_REACH,
-			MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, SWEEP, AIR_REFILL, ENTITY_PRECISION, MINING_FATIGUE,
-			ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
+			MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS, KNOCKBACK,
+			ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK, ROD_HIT,
+			WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, MINING_FATIGUE, ATTACK_SOUNDS,
+			ARMOR_SOUNDS, AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

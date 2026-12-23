@@ -27,7 +27,7 @@ class AttackPayloadTest {
 	@Test
 	void theFormatIsKept() {
 		PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
-		buffer.writeByte(0xE0 | Attack.SWEEP | Attack.KNOCKBACK);
+		buffer.writeByte(0xC0 | Attack.SWEEP | Attack.KNOCKBACK);
 		buffer.writeDouble(1.5);
 		buffer.writeDouble(64.0);
 		buffer.writeDouble(-3.25);

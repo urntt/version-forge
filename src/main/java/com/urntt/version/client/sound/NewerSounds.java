@@ -15,6 +15,7 @@ public final class NewerSounds {
 	public static final String ATTACK_NO_DAMAGE = "entity.player.attack.nodamage";
 	public static final String ATTACK_STRONG = "entity.player.attack.strong";
 	public static final String ATTACK_SWEEP = "entity.player.attack.sweep";
+	public static final String ATTACK_WEAK = "entity.player.attack.weak";
 	public static final String ARMOR_CHAIN = "item.armor.equip_chain";
 	public static final String ARMOR_DIAMOND = "item.armor.equip_diamond";
 	public static final String ARMOR_GENERIC = "item.armor.equip_generic";

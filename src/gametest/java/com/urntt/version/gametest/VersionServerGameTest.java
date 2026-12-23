@@ -39,6 +39,7 @@ final class VersionServerGameTest implements ClientGameTest {
 	private static final int SILENCE_TICKS = 40;
 	/** Enough for the server's answer to a hit, and too few for the target to recover from it. */
 	private static final int ANSWER_TICKS = 3;
+	private static final int BLOCK_TICKS = 10;
 	private static final double JUMP_AHEAD = 12.0;
 	private static final long NIGHT = 18000L;
 	private static final long TICKS_PER_DAY = 24000L;
@@ -83,6 +84,7 @@ final class VersionServerGameTest implements ClientGameTest {
 		Settings.choose(context, Features.VELOCITY_CUTOFF, GameVersion.V26_4_1);
 
 		checkCommand(context, server, changed);
+		checkSwordBlocking(context, server);
 		checkMovementRule(context, server);
 		checkSleepingRule(context, server);
 		checkOtherServerOfProxy(context, server);
@@ -126,6 +128,49 @@ final class VersionServerGameTest implements ClientGameTest {
 			server.run("version reload", "Reloaded the server's versions");
 			waitForSuggestions(context, Choices.VANILLA.with(Features.MINING_FATIGUE, GameVersion.V1_7_10));
 		}
+	}
+
+	/** The sword blocks for whoever's version says so, and the server never blocks with one the client does not use. */
+	private static void checkSwordBlocking(final ClientGameTestContext context, final DedicatedServer server) {
+		Choices before = suggestions(context).get();
+		server.run("replaceitem entity @a slot.hotbar.0 iron_sword", "Replaced slot 0 with 1 * [Iron Sword]");
+		context.runOnClient(client -> client.thePlayer.inventory.currentItem = 0);
+		context.waitFor("the sword", client -> client.thePlayer.getHeldItem() != null);
+		checkBlocks(context, "with 1.8.9's rule on both sides", true, true);
+
+		Settings.configure(context, config -> config.setFollowServer(Features.SWORD_BLOCK, false));
+		Settings.choose(context, Features.SWORD_BLOCK, GameVersion.V26_4_1);
+		checkBlocks(context, "with 26.4.1's on the client only", false, false);
+
+		server.run("version set sword_block 26.4.1", "Sword Blocking now follows 26.4.1 on this server");
+		Choices blockless = before.with(Features.SWORD_BLOCK, GameVersion.V26_4_1);
+		waitForSuggestions(context, blockless);
+		checkBlocks(context, "with 26.4.1's on both sides", false, false);
+		Settings.choose(context, Features.SWORD_BLOCK, GameVersion.V1_8_9);
+		checkBlocks(context, "with 26.4.1's on the server only", true, false);
+
+		server.run("version set sword_block 1.8.9", "Sword Blocking now follows 1.8.9 on this server");
+		waitForSuggestions(context, before);
+		Settings.configure(context, config -> config.setFollowServer(Features.SWORD_BLOCK, true));
+		server.run("clear @a", "Cleared the inventory");
+	}
+
+	/** Uses the held sword and lets it go. A player's own client only learns from the server that the server sees them use an item. */
+	private static void checkBlocks(final ClientGameTestContext context, final String when, final boolean onClient, final boolean onServer) {
+		context.runOnClient(client -> client.playerController.sendUseItem(client.thePlayer, client.theWorld, client.thePlayer.getHeldItem()));
+		context.holdKey(settings -> settings.keyBindUseItem);
+		int ticks = 0;
+		for (int i = 0; i < BLOCK_TICKS; i++) {
+			context.waitTick();
+			ticks += context.computeOnClient(client -> client.thePlayer.isBlocking()) ? 1 : 0;
+		}
+		boolean blocksOnServer = context.computeOnClient(client -> client.thePlayer.isEating());
+		context.releaseKey(settings -> settings.keyBindUseItem);
+		context.waitTicks(BLOCK_TICKS);
+		LOGGER.info("Using a sword {}, the player blocks for themselves in {} of {} ticks, for the server: {}", when, ticks, BLOCK_TICKS,
+				blocksOnServer);
+		check(ticks == (onClient ? BLOCK_TICKS : 0) && blocksOnServer == onServer, "using a sword " + when + " should block for the player: "
+				+ onClient + ", for the server: " + onServer + ", was in " + ticks + " of " + BLOCK_TICKS + " ticks, " + blocksOnServer);
 	}
 
 	/** A server puts back a player who moved 12 blocks at once, unless its rule turns that check off. */

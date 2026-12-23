@@ -278,7 +278,86 @@ A server without the mod still moves every player as a standing one: it puts bac
 
 ## Combat
 
-What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knocking back while the player sprints; critical by the rule of 1.8.9 (`EntityPlayer.attackTargetEntityWithCurrentItem`), under which a sprinting player's hit can be critical too; and without damage when `attackEntityFrom` refuses it, for example because the target was hurt within the last 10 ticks. Hits always have full strength, because 1.8.9 has no attack cooldown. `PlayerAttackMixin` works it out on the server right before the target is hurt and acts on it right after.
+What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knocking back while the player sprints; critical by the rule of 1.8.9 (`EntityPlayer.attackTargetEntityWithCurrentItem`), under which a sprinting player's hit can be critical too; and without damage when `attackEntityFrom` refuses it, for example because the target was hurt within the last 10 ticks. Whether it has its full strength is up to Attack Cooldown. `PlayerAttackMixin` works it out on the server right before the target is hurt and acts on it right after.
+
+### Attack Cooldown (`attack_cooldown`, server rule)
+
+- **1.8.9** (`EntityPlayer.attackTargetEntityWithCurrentItem`): every hit has its full damage. 1.7.10 does the same.
+- **26.4.1** (`Player.getAttackStrengthScale`, `baseDamageScaleFactor`), since 1.9: an attack charges for 20 ticks divided by the speed of the held item (4 attacks a second with an empty hand, 1.6 with a sword, 1.2 with a pickaxe, 1 with a shovel, 0.8 to 1 with an axe, 1 to 4 with a hoe; 10% more per level of Haste and less per level of Mining Fatigue). With the strength s, the weapon deals 0.2 + 0.8 · s² of its damage and an enchantment s of its own. Critical hits, sweeping, and the further push of sprinting need more than 0.9. Attacks, misses, dropping an item, and another item in the hand start it over, and mining does until it ends.
+- **Here.** `AttackStrength` counts it on both sides, `AttackSpeeds` has the speeds. 1.8.9's client tells of an attack's swing before the attack, where 26.4.1's tells of it afterwards, so a swing only starts the charge over at the end of the tick when no attack followed. The players that machines of other mods use hit at full strength. `AttackIndicator` draws the bar below the crosshair, which 26.4.1 has by default; its other place, next to the hotbar, is left out. The sound of a weak attack belongs to Attack Sounds.
+- **Measured.** Damage of an iron sword 0, 6, 11, and 12 ticks after an attack: 1.409, 2.914, 6.14, and 7 in 26.4.1, 7 each time in 1.8.9; with Sharpness IV 1.609, 5.514, 10.74, and 12. Also clicks on the client: after a hit, after a miss, and after mining.
+
+### Hand Dip (`hand_dip`, display)
+
+- **1.8.9** (`ItemRenderer.updateEquippedItem`): the hand only goes down when the held item changes. 1.7.10 does the same.
+- **26.4.1** (`FirstPersonHandsAndItems.tick`), since 1.9: it is as high as the charge of the attack to the third power, so it goes down after every swing. It moves by at most 0.4 per tick.
+- **Measured.** How high the hand is in the ticks after a swing with an iron sword: 0.6, 0.2, 0.014, 0.033, 0.064, 0.111, 0.176, 0.262, 0.373, 0.512, 0.681, 0.885 in 26.4.1; 1 in 1.8.9.
+
+### Critical Hits (`crits`, server rule)
+
+- **1.8.9**: a hit while falling deals 1.5 times the weapon's damage, also while sprinting. 1.7.10 does the same.
+- **26.4.1** (`Player.canCriticalAttack`), since 1.9: not while sprinting.
+- **Measured.** A falling hit of an iron sword while walking and while sprinting: 10.5 and 10.5 in 1.8.9, 10.5 and 7 in 26.4.1.
+
+### Knockback (`knockback`, server rule)
+
+- **1.8.9** (`EntityLivingBase.knockBack`): a hit halves the target's speed and adds 0.4 away from the attacker and 0.4 up, to at most 0.4 up, in the air too. Knockback resistance is the chance that nothing happens. Sprinting and each level of Knockback then add 0.5 away and 0.1 up. A player who is hit is told of the speed at once, and the server then restores the one from before.
+- **26.4.1** (`LivingEntity.knockback`), since 1.16: resistance makes the push weaker instead, and only targets on the ground are lifted. The further push goes the same way, so it halves the speed again and does not lift higher.
+- **1.7.10** (`PlayerEntity.attack`, `TrackedEntity`): as 1.8.9, but the server kept the speed of a player who was hit, so the hits of a combo add up. Clients were told at the end of the tick. The server handled the packets of one connection after the other, so an attacker who had joined before the target got there first, and the target's own packet had already moved the speed on by a tick.
+- **Here.** `Knockback` for 26.4.1, `KeptSpeed` for 1.7.10; the order of joining comes from the server's list of connections, because 1.8.9 handles packets as they arrive.
+- **Measured.** Speeds after a hit, away and up. On the ground: 0.4 and 0.4 in all. Falling at 0.5: 0.4 and 0.15 in 1.8.9, 0.4 and −0.5 in 26.4.1. Sprinting or with Knockback I, also a zombie's: 0.9 and 0.5 in 1.8.9, 0.7 and 0.4 in 26.4.1. With a resistance of 0.5: either 0 or 0.4 in 1.8.9, always 0.2 in 26.4.1. Two hits in one tick on a player: told of 0.4 and 0.4 twice in 1.8.9, of 0.6 and 0.4 once in 1.7.10, and of 0.218 and 0.314 after one hit of an attacker who had joined first.
+
+### Attack Exhaustion (`attack_exhaustion`, server rule)
+
+- **1.8.9**: a hit costs 0.3 exhaustion. 1.7.10 does the same.
+- **26.4.1** (`Player.attack`), since 1.11: 0.1.
+- **Measured.** The exhaustion of a hit.
+
+### Weapon Damage (`weapons`, server rule)
+
+- **1.8.9**: on top of the player's 1, in wood, stone, iron, diamond, and gold, swords add 4, 5, 6, 7, and 4, axes 3, 4, 5, 6, and 3, pickaxes 2, 3, 4, 5, and 2, and shovels 1, 2, 3, 4, and 1. 1.7.10 does the same.
+- **26.4.1** (`Items`, `ToolMaterial`), since 1.9: swords 3, 4, 5, 6, and 3, axes 6, 8, 8, 8, and 6, pickaxes 1, 2, 3, 4, and 1, shovels 1.5, 2.5, 3.5, 4.5, and 1.5.
+- **Here.** The game adds the damage to its holder's attributes when the item is taken in hand, which is where `WeaponDamage` changes it. So a changed setting applies from the next time on; tooltips show it at once. Weapons of other mods and those with a damage from a command keep theirs.
+- **Measured.** All of the above, a weapon with 20 of its own, a zombie with a stone sword, and the tooltip.
+
+### Sharpness (`sharpness`, server rule)
+
+- **1.8.9** (`EnchantmentDamage.calcDamageByCreature`): 1.25 per level. 1.7.10 does the same.
+- **26.4.1** (`enchantment/sharpness.json`), since 1.9: 1 for the first level and 0.5 for each further one. Smite and Bane of Arthropods are the same in both, 2.5 per level.
+- **Measured.** An iron sword with Sharpness V deals 13.25 and 10; its tooltip says so too. Smite V adds 12.5 against a zombie in both.
+
+### Strength and Weakness (`strength`, server rule)
+
+- **1.8.9** (`Potion.damageBoost`, `PotionAttackDamage`): Strength multiplies the damage by 1 + 1.3 per level, Weakness takes away 0.5 per level. 1.7.10 does the same.
+- **26.4.1** (`MobEffects`), since 1.9: Strength adds 3 per level, Weakness takes away 4.
+- **Here.** As with weapons, a changed setting applies when an effect starts or changes; the tooltips of potions show it at once.
+- **Measured.** An iron sword under Strength I, Strength II, and Weakness: 16.1, 25.2, and 6.5 in 1.8.9, 10, 13, and 3 in 26.4.1.
+
+### Armor (`armor`, server rule)
+
+- **1.8.9** (`EntityLivingBase.applyArmorCalculations`, Forge's `ISpecialArmor` for players): each point takes off 4%. 1.7.10 does the same.
+- **26.4.1** (`CombatRules.getDamageAfterAbsorb`), since 1.9: a point per 2 damage does not count, down to a fifth of them. Diamond armor, with a toughness of 2 per piece, loses fewer.
+- **Here.** Together with armor of another mod that decides itself how it protects, Forge's calculation stays.
+- **Measured.** What 10 and 2 damage leave: 4 and 0.8 in iron armor in 1.8.9, 6 and 0.88 in 26.4.1; 2 and 0.4, and 3 and 0.44 in diamond armor. A skeleton's armor does the same as a player's. Damage that ignores armor stays, and a hit wears armor by the same amount.
+
+### Protection Enchantments (`protection`, server rule)
+
+- **1.8.9** (`EnchantmentProtection.calcModifierDamage`, `EnchantmentHelper.getEnchantmentModifierDamage`): each level protects by more than the one before, and each hit picks between half and all of the sum at random; at most 80% in total. 1.7.10 does the same.
+- **26.4.1** (`enchantment/*protection.json`), since 1.9: always 4% per level of Protection, 8% of Fire, Blast, and Projectile Protection, and 12% of Feather Falling, also at most 80%.
+- **Measured.** The points of 4% over many hits, for Protection IV on one piece, on two, on four, and more: always 4, 8, and 16 in 26.4.1, for example 3 to 5 and 5 to 9 in 1.8.9.
+
+### Sword Blocking (`sword_block`, server rule)
+
+- **1.8.9** (`ItemSword`, `EntityPlayer.damageEntity`): using a sword blocks, which leaves half of 1 + the damage. 1.7.10 does the same.
+- **26.4.1**, since 1.9: swords do nothing when used.
+- **Here.** With 26.4.1's, the client does not tell a server without blocking of the click at all, as 26.4.1's does not. What another mod or a server without the mod binds to using a sword does not work then either. A server with 26.4.1's does not send the inventory again after such a click (`SwordUseMixin`), which would interrupt a player who blocks for themselves.
+- **Measured.** Whether the client and the server see the player block, and what 10 damage leaves: 5.5 and 10.
+
+### Fishing Rod Hits (`rod_hit`, server rule)
+
+- **1.8.9** (`EntityFishHook.onUpdate`): a bobber hurts whom it hits by 0 and hooks them if that counted. Mobs are pushed by it. Players ignore a damage of 0, so nothing happens to them; the push known from servers is CraftBukkit's. 1.7.10 does the same.
+- **26.4.1** (`FishingHook.onHitEntity`), since 1.13: it hooks whom it hits, players too, and hurts nobody. It also hooks dropped items, which is not part of this.
+- **Measured.** What a bobber does to a zombie and to another player.
 
 ### Targeting Margin (`target_margin`, client feel)
 
@@ -328,6 +407,43 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Measured.** The damage of pigs 0.9 and 1.1 blocks beside the target, 3.1 blocks from the player, and 0.2 and 0.3 blocks above the target; with Sharpness and Fire Aspect; with a speed of 0.249 and 0.251, sprinting, falling, rising, with an axe, and with an empty hand; the knockback in two directions; and the particle's place, pictures, and pixels.
 
 ## Survival and other server rules
+
+### Natural Regeneration (`regen`, server rule)
+
+- **1.8.9** (`FoodStats.onUpdate`): with 18 or more food, 1 health every 80 ticks for 3 exhaustion. 1.7.10 does the same.
+- **26.4.1** (`FoodData.tick`), since 1.11: with full food and saturation, up to 1 health every 10 ticks for up to 6 saturation; otherwise 1 health every 80 ticks for 6 exhaustion.
+- **Measured.** With full food and 5 saturation for 40 ticks: nothing in 1.8.9, 2.5 health in 26.4.1. With 18 food and none for 85 ticks: 1 health in both, for 3 and 6 exhaustion.
+
+### Enchanted Golden Apple (`notch_apple`, server rule)
+
+- **1.8.9** (`ItemAppleGold.onFoodEaten`): Regeneration V for 30 seconds and Absorption I. 1.7.10 does the same.
+- **26.4.1** (`Consumables.ENCHANTED_GOLDEN_APPLE`), since 1.9: Regeneration II for 20 seconds and Absorption IV. Both add Resistance and Fire Resistance for 5 minutes, and the normal golden apple is the same.
+- **Measured.** The effects of both apples.
+
+### Fall Damage (`fall_damage`, server rule)
+
+- **1.8.9** (`Entity.updateFallState`, `EntityLivingBase.fall`): the movement of the tick that lands is not added to the fall, and what is left past 3 blocks is rounded up. 1.7.10 does the same.
+- **26.4.1** (`Entity.updateFallDistanceAndCheckFallDamage`, `LivingEntity.calculateFallDamage`), since 1.21.5: it is added, and the damage is rounded down.
+- **Measured.** What counts of a real fall of 10 blocks, of a player and of a cow: 9.667 and 10. What falls that count for 3, 3.5, 4.25, and 5 blocks take: 0, 1, 2, and 2; 0, 0, 1, and 2.
+
+### Falling Through Water (`water_fall`, server rule)
+
+- **1.8.9** (`EntityLivingBase.updateFallState`, `Entity.handleWaterMovement`): a player who is in water at the end of a tick has not fallen. A fast fall can pass a layer of water between two ticks. 1.7.10 does the same.
+- **26.4.1** (`Entity.collidedWithFluid`, `ServerPlayer.fallDamageResettingHack`), since 26.4: water anywhere along the way ends the fall.
+- **Here.** `WaterPath` looks along the way from the last place the client told of, for players on the server.
+- **Measured.** Of a fall of 62 blocks past a layer of water between two ticks, 61.705 blocks count in 1.8.9 and 6.925 in 26.4.1. Of a fall of 10 blocks onto the floor of a pool one block deep, nothing counts in both.
+
+### Arrows in Water (`arrow_water`, server rule)
+
+- **1.8.9** (`EntityArrow.onUpdate`): an arrow keeps 0.6 of its speed per tick in water. 26.4.1 does the same.
+- **1.7.10** (`ArrowEntity.tick`): 0.8.
+- **Measured.** The share of its speed an arrow keeps.
+
+### Food in Peaceful (`peaceful_food`, server rule)
+
+- **1.8.9** (`EntityPlayer.onLivingUpdate`): on peaceful difficulty, health comes back every second and food every half second. 26.4.1 does the same.
+- **1.7.10** (`PlayerEntity.tickAI`): only health.
+- **Measured.** Whether each comes back.
 
 ### Air Refill (`air_refill`, server rule)
 
@@ -382,20 +498,20 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping |
-| 1.11 | Sneak Edge, Targeting Delay |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking |
+| 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water |
 | 1.14.2 | Sprint: Slow Input |
 | 1.15 | Ground Block, Sneak Slowdown, Soul Sand |
-| 1.16 | Shallow Lava, Lava Currents |
+| 1.16 | Shallow Lava, Lava Currents, Knockback |
 | 1.18 | Sprint: Walls |
 | 1.18.2 | Position Updates |
 | 1.20.5 | Creative Reach |
 | 1.21 | Step-Up |
-| 1.21.5 | Sprint: Blindness and Water, Sprint: Double Tap, Blocks Along a Move |
+| 1.21.5 | Sprint: Blindness and Water, Sprint: Double Tap, Blocks Along a Move, Fall Damage |
 | 26.3 | Mining Fatigue |
-| 26.4 | Leaving Fluids |
+| 26.4 | Leaving Fluids, Falling Through Water |
 
 - ViaForge changes nothing about how the player moves or hits, so nothing is applied twice.
 - Its connection remembers the version chosen for it (`ExtendedNetworkManager.viaForge$getTrackedVersion`). Its numbers for versions before 1.7 do not follow the order of the releases, so `ViaForgeIntegration` compares the versions themselves.
@@ -404,7 +520,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 ## Newer sounds and textures
 
-Four features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 12 sound events with their sounds, the empty bubble, and the 8 pictures of the sweep. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
+Five features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, and the 3 parts of the attack indicator. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
 
 - **From an installed copy**, the sounds are found by their hash in the launcher's `assets/objects`, which all versions share, and the textures in the version's jar.
 - **From Mojang's servers**, sounds are single files. Of the client's jar, only the bytes of the wanted entries are requested (`Range`), and the mod unpacks them.

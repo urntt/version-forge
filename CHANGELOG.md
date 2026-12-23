@@ -34,6 +34,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Delay After a Miss, Blocks Behind Entities, and Mob Movement: 1.7.10's clicks and mobs that fly off at once when hit.
 - Movement of Others and Position Precision: how your game follows players and mobs, and how exactly the server tells where they are.
 - Air Refill: whether your air comes back at once or bit by bit above the water.
+- Attack Cooldown and Hand Dip: whether attacks have to charge after each swing, with the newer indicator below the crosshair, and whether your hand shows it.
+- Critical Hits, Attack Exhaustion, and Knockback: whether sprinting players land critical hits, what a hit costs, and how it pushes, the last also as in 1.7.10, where the hits of a combo add up.
+- Weapon Damage, Sharpness, and Strength and Weakness: how hard weapons, enchantments, and potions make you hit, which tooltips show.
+- Armor, Protection Enchantments, and Sword Blocking: how much armor and its enchantments protect, and whether swords block.
+- Natural Regeneration, Enchanted Golden Apple, and Food in Peaceful: how you heal and what the apple gives, the last as in 1.7.10.
+- Fishing Rod Hits and Arrows in Water: whether a bobber pushes mobs and hooks players, and how far arrows fly in water.
+- Fall Damage and Falling Through Water: how the damage of a fall is counted, and whether water you pass through takes it away.
 - Sweeping: whether sword hits also hurt mobs next to the target, with the newer particle.
 - Attack Sounds and Armor Sounds: the newer sounds of hitting and of putting on armor.
 - Air Bubbles: the newer air bubbles, which also show while your air comes back, with empty ones and a sound when one pops.

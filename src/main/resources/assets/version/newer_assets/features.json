@@ -1,4 +1,11 @@
 {
+	"attack_cooldown": {
+		"textures": [
+			"gui/sprites/hud/crosshair_attack_indicator_background",
+			"gui/sprites/hud/crosshair_attack_indicator_full",
+			"gui/sprites/hud/crosshair_attack_indicator_progress"
+		]
+	},
 	"attack_sounds": {
 		"sounds": [
 			"entity.player.attack.crit",

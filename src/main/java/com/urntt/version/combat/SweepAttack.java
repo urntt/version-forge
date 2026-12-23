@@ -39,8 +39,8 @@ public final class SweepAttack {
 	 * Whether a hit by {@code player} that hurts its target sweeps. The server asks right before the hit. A critical hit
 	 * never does, because it happens in the air.
 	 */
-	public static boolean applies(final EntityPlayerMP player) {
-		if (VersionRules.server(Features.SWEEP) != GameVersion.V26_4_1 || player.isSprinting() || !player.onGround) {
+	public static boolean applies(final EntityPlayerMP player, final float strength) {
+		if (!AttackStrength.isFull(strength) || VersionRules.server(Features.SWEEP) != GameVersion.V26_4_1 || player.isSprinting() || !player.onGround) {
 			return false;
 		}
 		if (player.playerNetServerHandler == null) {
@@ -58,8 +58,8 @@ public final class SweepAttack {
 		return stack != null && stack.getItem() instanceof ItemSword;
 	}
 
-	/** Hurts those next to {@code target}, which {@code player} has just hurt. */
-	public static void sweep(final EntityPlayer player, final Entity target) {
+	/** Hurts those next to {@code target}, which {@code player} has just hurt with {@code strength}. */
+	public static void sweep(final EntityPlayer player, final Entity target, final float strength) {
 		ItemStack sword = player.getHeldItem();
 		double sin = MathHelper.sin(player.rotationYaw * (float) Math.PI / 180.0F);
 		double cos = MathHelper.cos(player.rotationYaw * (float) Math.PI / 180.0F);
@@ -71,7 +71,7 @@ public final class SweepAttack {
 					|| player.getDistanceSqToEntity(nearby) >= MAX_DISTANCE_SQUARED) {
 				continue;
 			}
-			float damage = DAMAGE + EnchantmentHelper.getModifierForCreature(sword, nearby.getCreatureAttribute());
+			float damage = (DAMAGE + EnchantmentHelper.getModifierForCreature(sword, nearby.getCreatureAttribute())) * strength;
 			if (nearby.attackEntityFrom(DamageSource.causePlayerDamage(player), damage)) {
 				nearby.knockBack(player, KNOCKBACK, sin, -cos);
 				EnchantmentHelper.applyThornEnchantments(nearby, player);

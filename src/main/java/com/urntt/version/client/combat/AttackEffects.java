@@ -3,6 +3,7 @@ package com.urntt.version.client.combat;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.sound.NewerSounds;
 import com.urntt.version.combat.Attack;
+import com.urntt.version.combat.AttackStrength;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.network.AttackPayload;
@@ -48,8 +49,9 @@ public final class AttackEffects {
 	/** {@code player}, who plays this game, hits {@code target}. */
 	public void onOwnAttack(final EntityPlayer player, final Entity target) {
 		if (!this.reported) {
-			play(Attack.of(player.isSprinting(), Attack.isCritical(player, target), false, canBeHurt(target)), player.posX,
-					player.posY, player.posZ);
+			float strength = AttackStrength.of(player).lastAttack();
+			play(Attack.of(player.isSprinting(), Attack.isCritical(player, target, strength), false, canBeHurt(target),
+					AttackStrength.isFull(strength)), player.posX, player.posY, player.posZ);
 		}
 	}
 
@@ -70,6 +72,7 @@ public final class AttackEffects {
 		playIf(attack, Attack.SWEEP, NewerSounds.ATTACK_SWEEP, x, y, z);
 		playIf(attack, Attack.CRITICAL, NewerSounds.ATTACK_CRITICAL, x, y, z);
 		playIf(attack, Attack.STRONG, NewerSounds.ATTACK_STRONG, x, y, z);
+		playIf(attack, Attack.WEAK, NewerSounds.ATTACK_WEAK, x, y, z);
 		playIf(attack, Attack.NO_DAMAGE, NewerSounds.ATTACK_NO_DAMAGE, x, y, z);
 	}
 
