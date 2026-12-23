@@ -1,0 +1,128 @@
+package com.urntt.version;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import com.urntt.version.client.ClientEventHandler;
+import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.config.ConfigMode;
+import com.urntt.version.client.config.MultiplayerMode;
+import com.urntt.version.client.config.SettingKeys;
+import com.urntt.version.feature.Category;
+import com.urntt.version.feature.Feature;
+import com.urntt.version.feature.Features;
+import com.urntt.version.feature.GameVersion;
+import com.urntt.version.feature.Kind;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.junit.jupiter.api.Test;
+
+/** Checks that both translations hold exactly the keys the mod uses, with the same values filled in. */
+class TranslationsTest {
+	private static final String LANG_DIRECTORY = "/assets/" + VersionMod.MOD_ID + "/lang/";
+	private static final Pattern PLACEHOLDER = Pattern.compile("%[^%]|%%");
+	/** The command writes its keys out where it uses them. */
+	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
+			"rules.entry", "set.success", "set.unchanged", "set.unknown_feature", "set.unsupported", "preset.success",
+			"preset.unchanged", "preset.unknown", "reload.changed", "reload.unchanged", "hosted");
+
+	@Test
+	void bothLanguagesHoldExactlyTheUsedKeys() throws IOException {
+		TreeSet<String> used = usedKeys();
+		assertEquals(used, new TreeSet<>(load("en_US").keySet()), "en_US.lang should hold exactly the keys in use");
+		assertEquals(used, new TreeSet<>(load("zh_CN").keySet()), "zh_CN.lang should hold exactly the keys in use");
+	}
+
+	@Test
+	void bothLanguagesFillInTheSameValues() throws IOException {
+		Map<String, String> chinese = load("zh_CN");
+		for (Map.Entry<String, String> english : load("en_US").entrySet()) {
+			assertEquals(placeholders(english.getValue()), placeholders(chinese.get(english.getKey())), english.getKey());
+		}
+	}
+
+	private static List<String> placeholders(final String text) {
+		List<String> placeholders = new ArrayList<>();
+		Matcher matcher = PLACEHOLDER.matcher(text);
+		while (matcher.find()) {
+			placeholders.add(matcher.group());
+		}
+		return placeholders;
+	}
+
+	/** The keys the code refers to, directly or through the registry, the enums, and the settings' descriptions. */
+	private static TreeSet<String> usedKeys() {
+		TreeSet<String> keys = new TreeSet<>(Arrays.asList(ClientProxy.KEY_CATEGORY, ClientProxy.TOGGLE_KEY_NAME,
+				ClientProxy.OPEN_SETTINGS_KEY_NAME, ClientEventHandler.LIMITED_MESSAGE_KEY,
+				ClientEventHandler.UNAVAILABLE_MESSAGE_KEY));
+		for (Field field : SettingKeys.class.getFields()) {
+			if (Modifier.isStatic(field.getModifiers()) && !field.getName().equals("DESCRIPTION")) {
+				try {
+					keys.add((String) field.get(null));
+				} catch (IllegalAccessException e) {
+					throw new AssertionError(e);
+				}
+			}
+		}
+		// Settings whose tooltip is their own description.
+		for (String key : Arrays.asList(SettingKeys.PRESET, SettingKeys.ENABLED, SettingKeys.FOLLOW_SERVER,
+				SettingKeys.SINGLEPLAYER_DEFAULT, SettingKeys.MULTIPLAYER_DEFAULT, SettingKeys.RESET_ON_WORLD_EXIT,
+				SettingKeys.RESET_ON_GAME_EXIT, SettingKeys.EDIT_SERVERS)) {
+			keys.add(key + SettingKeys.DESCRIPTION);
+		}
+		for (ConfigMode mode : ConfigMode.values()) {
+			keys.addAll(Arrays.asList(mode.labelKey(), mode.descriptionKey()));
+		}
+		for (MultiplayerMode mode : MultiplayerMode.values()) {
+			keys.addAll(Arrays.asList(mode.labelKey(), mode.descriptionKey()));
+		}
+		for (Category category : Category.values()) {
+			keys.add(category.nameKey());
+		}
+		for (Kind kind : Kind.values()) {
+			keys.add(kind.descriptionKey());
+		}
+		for (Feature feature : Features.ALL) {
+			keys.addAll(Arrays.asList(feature.nameKey(), feature.descriptionKey()));
+			for (GameVersion version : feature.versions()) {
+				keys.add(feature.behaviorKey(version));
+			}
+		}
+		for (String key : COMMAND_KEYS) {
+			keys.add("commands.version." + key);
+		}
+		return keys;
+	}
+
+	/** Reads a 1.8.9 {@code .lang} file: one {@code key=value} per line. */
+	private static Map<String, String> load(final String language) throws IOException {
+		Map<String, String> entries = new LinkedHashMap<>();
+		try (InputStream stream = TranslationsTest.class.getResourceAsStream(LANG_DIRECTORY + language + ".lang")) {
+			assertNotNull(stream, language + ".lang should exist");
+			BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));
+			String line;
+			while ((line = reader.readLine()) != null) {
+				if (!line.isEmpty() && !line.startsWith("#")) {
+					String[] parts = line.split("=", 2);
+					assertEquals(2, parts.length, "every line should be key=value: " + line);
+					assertNull(entries.put(parts[0], parts[1]), "duplicate key " + parts[0]);
+				}
+			}
+		}
+		return entries;
+	}
+}

@@ -8,23 +8,71 @@ A Forge mod for Minecraft: Java Edition 1.8.9 that lets you choose, for each par
 
 This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/urntt/version), which brings the feel of 1.8.9 and 1.7.10 to the latest Minecraft release on Fabric. This mod goes the other way: it brings newer behavior to 1.8.9.
 
-**This mod is in early development.** It has no features yet, and there is no release to download.
+**This mod is in early development.** It has its first two features, and there is no release to download yet.
+
+- Every feature can be set on its own to the behavior of 1.8.9 or of 26.4.1, some also to that of 1.7.10, and presets set all of them at once. [docs/behavior.md](docs/behavior.md) describes each one.
+- Everything starts on 1.8.9's own behavior, so installing the mod changes nothing until you choose.
+- The mod works on its own in singleplayer and on servers. Servers can install it too: they then apply the server-side rules to every player and suggest their settings to players who have the mod, who can follow or decline each suggestion.
 
 ## Risks
 
 **Read this before using the mod in multiplayer.**
 
-- **Anti-cheat.** Many of the planned features change how your player moves, when your attacks happen, which entities your hits reach, or how you collide with blocks. Servers that run anti-cheat systems expect a 1.8.9 client to move like 1.8.9. They may detect the difference and set your movement back, kick you, or ban you, and some features give an advantage that breaks a server's rules. The mod does not try to hide itself from or bypass any anti-cheat. Check each server's rules first, and use it in multiplayer at your own risk.
-- **Disabled on servers by default.** Features that change movement, timing, hit detection, or collisions stay off on servers until you allow the server in the mod's settings. Features that only change what you see or hear are not limited.
-- **Disagreeing with the server.** If you choose a different version than the server uses, your game and the server work by different rules. Expect rubber-banding, blocks that reappear, hits that do not count, or getting stuck.
+- **Anti-cheat.** Many features, most of them still planned, change how your player moves, when your attacks happen, which entities your hits reach, or how you collide with blocks. Servers that run anti-cheat systems expect a 1.8.9 client to move like 1.8.9. They may detect the difference and set your movement back, kick you, or ban you, and some features give an advantage that breaks a server's rules. The mod does not try to hide itself from or bypass any anti-cheat. Check each server's rules first, and use it in multiplayer at your own risk.
+- **Disabled on servers by default.** On servers without the mod, every feature that changes movement, timing, hit detection, or server-side rules stays off until you allow the server in the multiplayer settings. Features that only change what you see or hear are not limited.
+- **Disagreeing with the server.** If you choose a different version than the server uses, or decline a server's suggestion, your game and the server work by different rules. Expect rubber-banding, blocks that reappear, hits that do not count, or getting stuck.
+- **Server-side rules affect everyone.** On a server or in a world where the server-side features are on, they change the rules for every player and every mob.
 - **Not the newer game.** The newer behavior is reproduced inside 1.8.9, not by running newer code, so some details cannot be identical.
 - **Other mods.** Mods that change the same things, such as combat, animation, or protocol mods, may conflict with this one.
+
+## Features
+
+| Feature | Kind | 1.8.9 | 26.4.1 | 1.7.10 |
+| --- | --- | --- | --- | --- |
+| Velocity Cutoff | Client feel | Each axis of your speed is set to 0 on its own below 0.005 blocks per tick, so your highest jump is 1.24919 blocks. | Your horizontal speed is set to 0 below 0.003, and your vertical speed below 0.003, so your highest jump is 1.25220 blocks. | As 1.8.9. |
+| Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
+
+The kinds decide where a feature works:
+
+- **Display** features only change what you see or hear, and always follow your own choice.
+- **Client feel** features change how your player moves or when your input counts. On servers without the mod, the multiplayer mode decides whether they may work; servers with the mod suggest a version.
+- **Server rule** features are computed by the server. They work in singleplayer, in worlds you open to LAN, and on servers with the mod; there, the server decides, and your game follows it.
+
+## Usage
+
+The mod adds two key bindings in **Options → Controls**, both unbound by default:
+
+- **Toggle version** turns the mod on or off and shows the new state above the hotbar. While it is off, everything behaves like 1.8.9.
+- **Open version Settings** opens the configuration screen. **Mods → version → Config** opens it too.
+
+The configuration screen, from top to bottom:
+
+- **Mode.** **Disabled**: every feature behaves like 1.8.9, and the toggle key changes nothing. **Custom**: the settings on the screen apply.
+- **Presets.** **All 26.4.1**, **All 1.8.9**, and **All 1.7.10** set every feature at once. You can still change each one afterwards.
+- **version.** The main toggle, the same one the toggle key switches.
+- **One section per category**, with a button per feature that chooses its version. Its tooltip explains the feature, how the chosen version behaves, and its kind. Next to client feel and server rule features, **Follow Server** decides whether a server with the mod chooses the version for you (on by default). Turn it off to keep your own choice, even though your game and the server then disagree.
+- **Defaults**, **Reset to Default**, and **Multiplayer**, as in the author's other mods: the state of the main toggle a reset restores in singleplayer and on servers, whether every world or the first world after restarting the game starts from it, and the **Multiplayer Mode** (**Disabled** by default, **Whitelist**, or **Blacklist**) with its **Server List**, which decides on which servers without the mod the client feel and server rule features may work.
+
+The settings are saved to `config/version.json` as soon as you change them. In singleplayer, and in worlds you open to LAN, the world follows your own choices; players who join your LAN world receive them as suggestions.
+
+## Servers
+
+A dedicated server with the mod applies the server rule features to everyone, and sends its versions of the client feel and server rule features to players who have the mod. Players without the mod can join too. Its settings are in `config/version-server.json`, which lists every feature; every feature starts on 1.8.9. Operators can change them while the server runs:
+
+| Command | Effect |
+| --- | --- |
+| `/version rules` | Lists the server's version of each feature it suggests. Everyone may use it. |
+| `/version set <feature> <version>` | Sets one feature, for example `/version set velocity_cutoff 26.4.1`. |
+| `/version preset <version>` | Sets every feature to how `26.4.1`, `1.8.9`, or `1.7.10` behaved. |
+| `/version reload` | Reads `config/version-server.json` again. |
+
+In singleplayer and LAN worlds, the world follows the host's settings screen instead, and the commands that change settings say so.
 
 ## Development
 
 Gradle runs on the JDK version set by `gradle_jdk_version` in `gradle.properties`. It compiles and runs the mod with the Java version set by `java_version` (Java 8, which Minecraft 1.8.9 requires), and downloads that JDK automatically if it is not installed.
 
-Build the mod:
+Build the mod and run its unit tests:
 
 ```bash
 ./gradlew build
@@ -38,7 +86,7 @@ Start the game with the mod:
 ./gradlew runClient
 ```
 
-Run the client game tests, which start Minecraft, create test worlds, and measure how the game behaves:
+Run the client game tests, which start Minecraft and dedicated servers, create test worlds, and measure how the game behaves:
 
 ```bash
 ./gradlew runClientGameTest
@@ -64,23 +112,71 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 这是 [version](https://github.com/urntt/version) 的 Minecraft 1.8.9 Forge 版。原模组把 1.8.9 和 1.7.10 的手感带到最新版 Minecraft（Fabric），这个模组则反过来，把更新版本的行为带到 1.8.9。
 
-**这个模组还在开发初期。** 目前没有任何功能，也没有可以下载的版本。
+**这个模组还在开发初期。** 目前有最初的两项功能，还没有可以下载的版本。
+
+- 每项功能都可以单独设成 1.8.9 或 26.4.1 的行为，有些还可以设成 1.7.10 的，也可以用预设一次设置所有功能。[docs/behavior.md](docs/behavior.md)（英文）说明了每一项。
+- 一切默认都是 1.8.9 原本的行为，所以在你选择之前，安装本模组不会改变任何东西。
+- 模组在单人游戏和服务器上都能单独使用。服务器也可以安装：这时服务端的规则对所有玩家生效，并把服务器的设置建议给装了本模组的玩家，玩家可以逐项跟随或拒绝。
 
 ## 风险
 
 **在多人游戏中使用之前，请先阅读这一节。**
 
-- **反作弊。** 计划中的很多功能会改变玩家的移动、攻击的时机、能打到哪些实体，或者和方块的碰撞。装有反作弊系统的服务器会按 1.8.9 的规则检查 1.8.9 客户端的移动，可能因此发现差异，把你拉回原位、踢出或封禁；有些功能还会带来优势，违反服务器的规则。本模组不会尝试隐藏自己，也不会绕过任何反作弊。请先查看服务器的规则，在多人游戏中使用的风险由你自己承担。
-- **在服务器上默认关闭。** 会改变移动、时机、命中判定或碰撞的功能，在你到模组设置里允许某个服务器之前，都不会在服务器上生效。只改变画面或声音的功能不受限制。
-- **和服务器不一致。** 如果你选的版本和服务器不同，你的游戏和服务器就按不同的规则运行，可能会被拉回、方块重新出现、打击不算数，或者卡住。
+- **反作弊。** 很多功能（大部分还在计划中）会改变玩家的移动、攻击的时机、能打到哪些实体，或者和方块的碰撞。装有反作弊系统的服务器会按 1.8.9 的规则检查 1.8.9 客户端的移动，可能因此发现差异，把你拉回原位、踢出或封禁；有些功能还会带来优势，违反服务器的规则。本模组不会尝试隐藏自己，也不会绕过任何反作弊。请先查看服务器的规则，在多人游戏中使用的风险由你自己承担。
+- **在服务器上默认关闭。** 在没装本模组的服务器上，会改变移动、时机、命中判定或服务端规则的功能，在你到多人游戏设置里允许这个服务器之前都不会生效。只改变画面或声音的功能不受限制。
+- **和服务器不一致。** 如果你选的版本和服务器不同，或者拒绝了服务器的建议，你的游戏和服务器就按不同的规则运行，可能会被拉回、方块重新出现、打击不算数，或者卡住。
+- **服务端规则影响所有人。** 在开启了服务端功能的服务器或世界里，它们会改变所有玩家和所有生物的规则。
 - **不是真正的新版本。** 新版本的行为是在 1.8.9 里重新实现的，并不是运行新版本的代码，所以有些细节不可能完全一样。
 - **其他模组。** 修改同样内容的模组（例如战斗、动画或协议模组）可能和本模组冲突。
+
+## 功能
+
+| 功能 | 类别 | 1.8.9 | 26.4.1 | 1.7.10 |
+| --- | --- | --- | --- | --- |
+| 小速度归零 | 客户端手感 | 每个方向的速度低于每刻 0.005 格时各自归零，所以最高能跳 1.24919 格。 | 水平速度低于 0.003 时归零，竖直速度低于 0.003 时归零，所以最高能跳 1.25220 格。 | 和 1.8.9 一样。 |
+| 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
+
+功能的类别决定它在哪里生效：
+
+- **显示**类功能只改变你看到或听到的内容，始终使用你自己的选择。
+- **客户端手感**类功能改变玩家的移动方式或输入生效的时机。在没装本模组的服务器上，由多人游戏模式决定它们能否生效；装了本模组的服务器会建议一个版本。
+- **服务端规则**类功能由服务器计算。它们在单人游戏、你开放到局域网的世界和装了本模组的服务器上生效；在服务器上由服务器决定，你的游戏会跟随它。
+
+## 使用
+
+模组在**选项 → 控制**中添加了两个按键，默认都没有绑定：
+
+- **切换 version** 会开启或关闭模组，并在快捷栏上方显示新的状态。关闭时，一切都和 1.8.9 一样。
+- **打开 version 设置**会打开设置界面。也可以从 **Mods → version → Config** 打开。
+
+设置界面从上到下依次是：
+
+- **模式。** **禁用**：所有功能都和 1.8.9 一样，切换键也不会改变任何设置。**自定义**：使用界面上的设置。
+- **预设。** **全部 26.4.1**、**全部 1.8.9** 和**全部 1.7.10** 会一次设置所有功能，之后仍可以逐项修改。
+- **version。** 总开关，就是切换键切换的那个设置。
+- **每个类别一节**，每项功能一个按钮，用来选择它的版本。按钮的提示会说明这项功能、所选版本的行为以及它的类别。客户端手感和服务端规则类功能旁边的**跟随服务器**决定是否由装了本模组的服务器替你选择版本（默认开启）。关闭后使用你自己的选择，即使你的游戏会和服务器不一致。
+- **默认值**、**重置为默认**和**多人游戏**，和作者的其他模组一样：重置时在单人游戏和服务器上恢复的总开关状态；是否每个世界都从默认状态开始，或者重新启动游戏后的第一个世界从默认状态开始；以及**多人游戏模式**（默认**禁用**，可选**白名单**或**黑名单**）和**服务器列表**，决定在哪些没装本模组的服务器上，客户端手感和服务端规则类功能可以生效。
+
+设置一改就会保存到 `config/version.json`。在单人游戏和你开放到局域网的世界里，世界使用你自己的选择；加入你局域网世界的玩家会把它们当作建议收到。
+
+## 服务器
+
+装了本模组的专用服务器会对所有人应用服务端规则类功能，并把客户端手感和服务端规则类功能的版本发送给装了本模组的玩家。没装本模组的玩家也可以加入。服务器的设置在 `config/version-server.json` 里，其中列出了所有功能，默认都是 1.8.9。管理员可以在服务器运行时修改：
+
+| 命令 | 作用 |
+| --- | --- |
+| `/version rules` | 列出服务器为每项建议的功能使用的版本。所有人都能用。 |
+| `/version set <功能> <版本>` | 设置一项功能，例如 `/version set velocity_cutoff 26.4.1`。 |
+| `/version preset <版本>` | 让所有功能都和 `26.4.1`、`1.8.9` 或 `1.7.10` 一样。 |
+| `/version reload` | 重新读取 `config/version-server.json`。 |
+
+在单人游戏和局域网世界里，世界跟随房主的设置界面，修改设置的命令会提示这一点。
 
 ## 开发
 
 Gradle 使用 `gradle.properties` 里 `gradle_jdk_version` 指定的 JDK 版本运行，并用 `java_version` 指定的 Java 版本（Java 8，Minecraft 1.8.9 需要它）编译和运行模组。如果没有安装这个 JDK，Gradle 会自动下载。
 
-构建模组：
+构建模组并运行单元测试：
 
 ```bash
 ./gradlew build
@@ -94,7 +190,7 @@ Gradle 使用 `gradle.properties` 里 `gradle_jdk_version` 指定的 JDK 版本�
 ./gradlew runClient
 ```
 
-运行客户端游戏测试。它会启动 Minecraft、创建测试世界，并测量游戏的行为：
+运行客户端游戏测试。它会启动 Minecraft 和专用服务器、创建测试世界，并测量游戏的行为：
 
 ```bash
 ./gradlew runClientGameTest

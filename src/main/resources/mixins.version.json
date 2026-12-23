@@ -4,7 +4,11 @@
   "package": "com.urntt.version.mixin",
   "compatibilityLevel": "JAVA_${java_version}",
   "refmap": "mixins.version.refmap.json",
+  "mixins": [
+    "block.MiningFatigueMixin"
+  ],
   "client": [
+    "client.movement.VelocityCutoffMixin"
   ],
   "injectors": {
     "defaultRequire": 1

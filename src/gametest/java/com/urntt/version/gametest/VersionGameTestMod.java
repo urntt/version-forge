@@ -1,6 +1,7 @@
 package com.urntt.version.gametest;
 
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -19,7 +20,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 @Mod(modid = "version_gametest", name = "version client game tests", version = "test", clientSideOnly = true,
 		acceptableRemoteVersions = "*")
 public final class VersionGameTestMod {
-	private static final List<ClientGameTest> TESTS = Collections.<ClientGameTest>singletonList(new VersionClientGameTest());
+	/** Names the classes of the tests to run, separated by commas; without it, all of them run. */
+	private static final String SELECTION_PROPERTY = "version.gametests";
+	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionClientGameTest(),
+			new VersionMovementGameTest(), new VersionBlocksGameTest(), new VersionServerGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 15;
 	/** Time allowed for a normal shutdown before the process is halted. */
@@ -51,7 +55,7 @@ public final class VersionGameTestMod {
 		try {
 			// Xvfb windows may never get focus; keep the game from pausing itself.
 			context.runOnClient(client -> client.gameSettings.pauseOnLostFocus = false);
-			for (ClientGameTest test : TESTS) {
+			for (ClientGameTest test : selectedTests()) {
 				String name = test.getClass().getSimpleName();
 				ClientGameTestContext.LOGGER.info("Running {}", name);
 				test.run(context);
@@ -71,6 +75,24 @@ public final class VersionGameTestMod {
 		});
 		context.release();
 		FMLCommonHandler.instance().exitJava(code, false);
+	}
+
+	private static List<ClientGameTest> selectedTests() {
+		String selection = System.getProperty(SELECTION_PROPERTY);
+		if (selection == null) {
+			return TESTS;
+		}
+		List<ClientGameTest> selected = new ArrayList<>();
+		for (String name : selection.split(",")) {
+			int before = selected.size();
+			for (ClientGameTest test : TESTS) {
+				if (test.getClass().getSimpleName().equals(name)) {
+					selected.add(test);
+				}
+			}
+			ClientGameTestContext.check(selected.size() > before, "there is no test named " + name);
+		}
+		return selected;
 	}
 
 	private static void startDaemon(final String name, final Runnable task) {

@@ -17,6 +17,7 @@ val mcp_mappings: String by project
 val java_version: String by project
 val mixin_version: String by project
 val mixin_processor_version: String by project
+val junit_version: String by project
 
 val mixinTweaker = "org.spongepowered.asm.launch.MixinTweaker"
 
@@ -100,10 +101,18 @@ dependencies {
     }
     annotationProcessor("org.spongepowered:mixin:$mixin_processor_version:processor")
     "gametestAnnotationProcessor"("org.spongepowered:mixin:$mixin_processor_version:processor")
+
+    testImplementation(platform("org.junit:junit-bom:$junit_version"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 tasks.withType<RunGameTask>().configureEach {
@@ -118,6 +127,8 @@ val cleanClientGameTestRun by tasks.registering(Delete::class) {
 }
 tasks.withType<RunGameTask>().matching { it.name == "runClientGameTest" }.configureEach {
     dependsOn(cleanClientGameTestRun)
+    // -PgameTests=<class>,<class> runs only those tests.
+    providers.gradleProperty("gameTests").orNull?.let { systemProperty("version.gametests", it) }
 }
 
 tasks.processResources {

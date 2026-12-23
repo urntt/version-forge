@@ -1,0 +1,539 @@
+package com.urntt.version.client.config;
+
+import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.Texts;
+import com.urntt.version.feature.Category;
+import com.urntt.version.feature.Choices;
+import com.urntt.version.feature.Feature;
+import com.urntt.version.feature.Features;
+import com.urntt.version.feature.GameVersion;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.GuiListExtended;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.util.EnumChatFormatting;
+import org.lwjgl.input.Keyboard;
+
+/**
+ * The configuration screen, built from vanilla widgets and laid out like vanilla's video settings: a scrolling list
+ * of rows of buttons under section headers. The mode button comes first, then the presets and the main toggle, then the
+ * features by category, each with its version and, if servers suggest one, whether it follows the server. Everything
+ * below the mode button can only be edited in custom mode; in disabled mode it is greyed out and shows what applies.
+ * Every change is saved immediately.
+ */
+public final class VersionConfigScreen extends GuiScreen {
+	private static final int DONE_BUTTON_ID = 200;
+	private static final int ROW_WIDTH = 310;
+	private static final int HALF_WIDTH = 150;
+	/** Three presets share a row. */
+	private static final int PRESET_WIDTH = 100;
+	/** A feature's version and whether it follows the server share a row. */
+	private static final int FOLLOW_WIDTH = 105;
+	private static final int VERSION_WIDTH = 200;
+	private static final int ROW_HEIGHT = 25;
+	private static final int BUTTON_HEIGHT = 20;
+	private static final int LIST_TOP = 32;
+	private static final int LIST_BOTTOM_MARGIN = 32;
+	private static final int TITLE_Y = 15;
+	/** Width the tooltips wrap at. */
+	static final int TOOLTIP_WIDTH = 220;
+	private static final int WHITE = 0xFFFFFF;
+
+	private final GuiScreen parent;
+	private final VersionConfig config = ClientProxy.config();
+	/** The buttons in the list by the translation key of their caption, with the version for presets. */
+	private final Map<String, Option> options = new LinkedHashMap<>();
+	private OptionList optionList;
+
+	/**
+	 * Creates the screen. Forge's mod list calls this constructor reflectively.
+	 *
+	 * @param parent the screen to return to, or {@code null} to return to the game
+	 */
+	public VersionConfigScreen(final GuiScreen parent) {
+		this.parent = parent;
+	}
+
+	@Override
+	public void initGui() {
+		this.buttonList.clear();
+		this.buttonList.add(new GuiButton(DONE_BUTTON_ID, this.width / 2 - 100, this.height - 27, I18n.format("gui.done")));
+		this.options.clear();
+
+		ConfigMode mode = this.config.mode();
+		boolean editable = mode == ConfigMode.CUSTOM;
+		VersionSettings shown = this.config.effective();
+
+		List<Entry> entries = new ArrayList<>();
+		// Everything below the mode changes its value and whether it can be edited, so choosing one starts over.
+		entries.add(this.row(new CycleOption<>(SettingKeys.MODE, ROW_WIDTH, Arrays.asList(ConfigMode.values()), mode, true,
+				value -> I18n.format(value.labelKey()), value -> Collections.singletonList(I18n.format(value.descriptionKey())),
+				value -> this.changeAndReopen(() -> this.config.setMode(value)))));
+
+		entries.add(new HeaderEntry(SettingKeys.SECTION_PRESETS));
+		List<Option> presets = new ArrayList<>();
+		for (GameVersion version : GameVersion.NEWEST_FIRST) {
+			presets.add(new ActionOption(SettingKeys.PRESET + "." + version.id(), PRESET_WIDTH,
+					I18n.format(SettingKeys.PRESET, version.id()),
+					I18n.format(SettingKeys.PRESET + SettingKeys.DESCRIPTION, version.id()), editable,
+					() -> this.changeAndReopen(() -> this.config.applyPreset(version))));
+		}
+		entries.add(this.row(presets.toArray(new Option[0])));
+
+		entries.add(new HeaderEntry(SettingKeys.SECTION_CURRENT));
+		entries.add(this.row(toggle(SettingKeys.ENABLED, ROW_WIDTH, shown.enabled(), editable, this.config::setEnabled)));
+
+		for (Category category : Category.values()) {
+			this.addFeatures(entries, category, shown, editable);
+		}
+		SceneRules rules = shown.sceneRules();
+		if (rules != null) {
+			this.addSceneRules(entries, rules, editable);
+		}
+		this.optionList = new OptionList(entries);
+	}
+
+	/** Adds the features of {@code category}, if there are any, under its name. */
+	private void addFeatures(final List<Entry> entries, final Category category, final VersionSettings shown,
+			final boolean editable) {
+		boolean first = true;
+		for (final Feature feature : Features.ALL) {
+			if (feature.category() != category) {
+				continue;
+			}
+			if (first) {
+				entries.add(new HeaderEntry(category.nameKey()));
+				first = false;
+			}
+			boolean suggested = feature.kind().isSuggested();
+			Option version = new CycleOption<>(feature.nameKey(), suggested ? VERSION_WIDTH : ROW_WIDTH, feature.versions(),
+					shown.choices().get(feature), editable, GameVersion::id, value -> featureTooltip(feature, value),
+					value -> this.config.setVersion(feature, value));
+			entries.add(suggested
+					? this.row(version, new BooleanOption(followKey(feature), SettingKeys.FOLLOW_SERVER, FOLLOW_WIDTH,
+							shown.followsServer(feature), editable, value -> this.config.setFollowServer(feature, value)))
+					: this.row(version));
+		}
+	}
+
+	/** What the feature changes, how it behaves in the version on its button, its kind, and the server's suggestion. */
+	private static List<String> featureTooltip(final Feature feature, final GameVersion version) {
+		List<String> lines = new ArrayList<>(Arrays.asList(I18n.format(feature.descriptionKey()), "",
+				I18n.format(feature.behaviorKey(version)),
+				EnumChatFormatting.GRAY + I18n.format(feature.kind().descriptionKey())));
+		Optional<Choices> suggestions = ClientProxy.controller().suggestions();
+		if (feature.kind().isSuggested() && suggestions.isPresent()) {
+			lines.add(I18n.format(SettingKeys.SUGGESTED, suggestions.get().get(feature).id()));
+		}
+		return lines;
+	}
+
+	/** Adds the defaults, the reset rules, and the multiplayer rules. */
+	private void addSceneRules(final List<Entry> entries, final SceneRules rules, final boolean editable) {
+		entries.add(new HeaderEntry(SettingKeys.SECTION_DEFAULTS));
+		entries.add(this.row(
+				toggle(SettingKeys.SINGLEPLAYER_DEFAULT, HALF_WIDTH, rules.singleplayerDefault(), editable,
+						this.config::setSingleplayerDefault),
+				toggle(SettingKeys.MULTIPLAYER_DEFAULT, HALF_WIDTH, rules.multiplayerDefault(), editable,
+						this.config::setMultiplayerDefault)));
+
+		entries.add(new HeaderEntry(SettingKeys.SECTION_RESET));
+		entries.add(this.row(
+				toggle(SettingKeys.RESET_ON_WORLD_EXIT, HALF_WIDTH, rules.resetOnWorldExit(), editable,
+						this.config::setResetOnWorldExit),
+				toggle(SettingKeys.RESET_ON_GAME_EXIT, HALF_WIDTH, rules.resetOnGameExit(), editable,
+						this.config::setResetOnGameExit)));
+
+		entries.add(new HeaderEntry(SettingKeys.SECTION_MULTIPLAYER));
+		entries.add(this.row(
+				new CycleOption<>(SettingKeys.MULTIPLAYER_MODE, HALF_WIDTH, Arrays.asList(MultiplayerMode.values()),
+						rules.multiplayerMode(), editable, value -> I18n.format(value.labelKey()),
+						value -> Arrays.asList(I18n.format(value.descriptionKey()), "", I18n.format(SettingKeys.MULTIPLAYER_WARNING)),
+						this.config::setMultiplayerMode),
+				new ActionOption(SettingKeys.EDIT_SERVERS, HALF_WIDTH, I18n.format(SettingKeys.EDIT_SERVERS),
+						I18n.format(SettingKeys.EDIT_SERVERS + SettingKeys.DESCRIPTION), editable,
+						() -> this.mc.displayGuiScreen(this.serverListScreen()))));
+	}
+
+	/** Applies a change that affects other buttons, and lays the screen out again with their new state. */
+	private void changeAndReopen(final Runnable change) {
+		change.run();
+		this.mc.displayGuiScreen(new VersionConfigScreen(this.parent));
+	}
+
+	/** The server list's editor; the game test also opens it, because its row is out of view at small sizes. */
+	ServerListScreen serverListScreen() {
+		return new ServerListScreen(this, this.config);
+	}
+
+	/** The name of a feature's "follow server" button in {@link #buttons()}; all of them share their caption. */
+	static String followKey(final Feature feature) {
+		return SettingKeys.FOLLOW_SERVER + "." + feature.id();
+	}
+
+	private RowEntry row(final Option... options) {
+		for (Option option : options) {
+			this.options.put(option.name, option);
+		}
+		return new RowEntry(Arrays.asList(options));
+	}
+
+	/** The buttons in the list by name, so the game test can inspect them. */
+	Map<String, GuiButton> buttons() {
+		Map<String, GuiButton> buttons = new LinkedHashMap<>();
+		for (Map.Entry<String, Option> entry : this.options.entrySet()) {
+			entry.getValue().button.displayString = entry.getValue().label();
+			buttons.put(entry.getKey(), entry.getValue().button);
+		}
+		return Collections.unmodifiableMap(buttons);
+	}
+
+	/** The wrapped lines of the tooltip of the button {@code name}, so the game test can measure it. */
+	List<String> tooltipLines(final String name) {
+		return this.wrap(this.options.get(name).tooltip());
+	}
+
+	/** Scrolls the list so that the row of the button {@code name} is in view, for the game test. */
+	void scrollTo(final String name) {
+		this.optionList.scrollTo(this.options.get(name));
+	}
+
+	@Override
+	public void handleMouseInput() throws IOException {
+		super.handleMouseInput();
+		this.optionList.handleMouseInput();
+	}
+
+	@Override
+	protected void mouseClicked(final int mouseX, final int mouseY, final int mouseButton) throws IOException {
+		super.mouseClicked(mouseX, mouseY, mouseButton);
+		this.optionList.mouseClicked(mouseX, mouseY, mouseButton);
+	}
+
+	@Override
+	protected void mouseReleased(final int mouseX, final int mouseY, final int state) {
+		super.mouseReleased(mouseX, mouseY, state);
+		this.optionList.mouseReleased(mouseX, mouseY, state);
+	}
+
+	@Override
+	protected void actionPerformed(final GuiButton button) {
+		if (button.enabled && button.id == DONE_BUTTON_ID) {
+			this.close();
+		}
+	}
+
+	@Override
+	protected void keyTyped(final char typedChar, final int keyCode) {
+		if (keyCode == Keyboard.KEY_ESCAPE) {
+			this.close();
+		}
+	}
+
+	@Override
+	public void drawScreen(final int mouseX, final int mouseY, final float partialTicks) {
+		this.drawDefaultBackground();
+		this.optionList.drawScreen(mouseX, mouseY, partialTicks);
+		this.drawCenteredString(this.fontRendererObj, I18n.format(SettingKeys.TITLE), this.width / 2, TITLE_Y, WHITE);
+		super.drawScreen(mouseX, mouseY, partialTicks);
+
+		List<String> tooltip = this.hoveredTooltip(mouseX, mouseY);
+		if (!tooltip.isEmpty()) {
+			this.drawHoveringText(tooltip, mouseX, mouseY);
+		}
+	}
+
+	private void close() {
+		this.mc.displayGuiScreen(this.parent);
+	}
+
+	/** Returns the wrapped tooltip lines of the button under the mouse, or an empty list if there are none. */
+	private List<String> hoveredTooltip(final int mouseX, final int mouseY) {
+		if (!this.optionList.isMouseYWithinSlotBounds(mouseY)) {
+			return Collections.emptyList();
+		}
+		int index = this.optionList.getSlotIndexFromScreenCoords(mouseX, mouseY);
+		return index >= 0 ? this.wrap(this.optionList.getListEntry(index).hoveredTooltip())
+				: Collections.<String>emptyList();
+	}
+
+	private List<String> wrap(final List<String> paragraphs) {
+		List<String> lines = new ArrayList<>();
+		for (String paragraph : paragraphs) {
+			if (paragraph.isEmpty()) {
+				lines.add("");
+			} else {
+				lines.addAll(this.fontRendererObj.listFormattedStringToWidth(paragraph, TOOLTIP_WIDTH));
+			}
+		}
+		return lines;
+	}
+
+	/** An on/off setting whose name is the translation key of its caption. */
+	private static BooleanOption toggle(final String key, final int width, final boolean value, final boolean enabled,
+			final Consumer<Boolean> setter) {
+		return new BooleanOption(key, key, width, value, enabled, setter);
+	}
+
+	private final class OptionList extends GuiListExtended {
+		private final List<Entry> entries;
+
+		private OptionList(final List<Entry> entries) {
+			super(VersionConfigScreen.this.mc, VersionConfigScreen.this.width, VersionConfigScreen.this.height, LIST_TOP,
+					VersionConfigScreen.this.height - LIST_BOTTOM_MARGIN, ROW_HEIGHT);
+			this.entries = entries;
+		}
+
+		private void scrollTo(final Option option) {
+			for (int i = 0; i < this.entries.size(); i++) {
+				if (this.entries.get(i) instanceof RowEntry && ((RowEntry) this.entries.get(i)).options.contains(option)) {
+					this.scrollBy(i * ROW_HEIGHT - this.getAmountScrolled());
+				}
+			}
+		}
+
+		@Override
+		public Entry getListEntry(final int index) {
+			return this.entries.get(index);
+		}
+
+		@Override
+		protected int getSize() {
+			return this.entries.size();
+		}
+
+		@Override
+		public int getListWidth() {
+			return ROW_WIDTH;
+		}
+
+		@Override
+		protected int getScrollBarX() {
+			return this.width / 2 + ROW_WIDTH / 2 + 10;
+		}
+	}
+
+	private abstract static class Entry implements GuiListExtended.IGuiListEntry {
+		/** The tooltip's paragraphs for the mouse position last drawn, see {@link Option#tooltip}; empty for none. */
+		List<String> hoveredTooltip() {
+			return Collections.emptyList();
+		}
+
+		@Override
+		public void setSelected(final int slotIndex, final int x, final int y) {
+		}
+
+		@Override
+		public boolean mousePressed(final int slotIndex, final int mouseX, final int mouseY, final int mouseButton,
+				final int relativeX, final int relativeY) {
+			return false;
+		}
+
+		@Override
+		public void mouseReleased(final int slotIndex, final int x, final int y, final int mouseButton,
+				final int relativeX, final int relativeY) {
+		}
+	}
+
+	private final class HeaderEntry extends Entry {
+		private final String key;
+
+		private HeaderEntry(final String key) {
+			this.key = key;
+		}
+
+		@Override
+		public void drawEntry(final int slotIndex, final int x, final int y, final int listWidth, final int slotHeight,
+				final int mouseX, final int mouseY, final boolean isSelected) {
+			String text = EnumChatFormatting.BOLD + I18n.format(this.key);
+			int textY = y + (BUTTON_HEIGHT - VersionConfigScreen.this.fontRendererObj.FONT_HEIGHT) / 2 + 1;
+			VersionConfigScreen.this.drawCenteredString(VersionConfigScreen.this.fontRendererObj, text,
+					VersionConfigScreen.this.width / 2, textY, WHITE);
+		}
+	}
+
+	/** A row of buttons, spread over the row's width. */
+	private final class RowEntry extends Entry {
+		private final List<Option> options;
+
+		private RowEntry(final List<Option> options) {
+			this.options = options;
+		}
+
+		@Override
+		List<String> hoveredTooltip() {
+			for (Option option : this.options) {
+				if (option.button.isMouseOver()) {
+					return option.tooltip();
+				}
+			}
+			return Collections.emptyList();
+		}
+
+		@Override
+		public void drawEntry(final int slotIndex, final int x, final int y, final int listWidth, final int slotHeight,
+				final int mouseX, final int mouseY, final boolean isSelected) {
+			int spare = ROW_WIDTH;
+			for (Option option : this.options) {
+				spare -= option.button.width;
+			}
+			int left = VersionConfigScreen.this.width / 2 - ROW_WIDTH / 2;
+			for (Option option : this.options) {
+				option.button.xPosition = left;
+				option.button.yPosition = y;
+				option.button.displayString = option.label();
+				option.button.drawButton(VersionConfigScreen.this.mc, mouseX, mouseY);
+				left += option.button.width + (this.options.size() > 1 ? spare / (this.options.size() - 1) : 0);
+			}
+		}
+
+		@Override
+		public boolean mousePressed(final int slotIndex, final int mouseX, final int mouseY, final int mouseButton,
+				final int relativeX, final int relativeY) {
+			for (Option option : this.options) {
+				// A disabled button never reports a press.
+				if (mouseButton == 0 && option.button.mousePressed(VersionConfigScreen.this.mc, mouseX, mouseY)) {
+					option.button.playPressSound(VersionConfigScreen.this.mc.getSoundHandler());
+					option.press();
+					return true;
+				}
+			}
+			return false;
+		}
+
+		@Override
+		public void mouseReleased(final int slotIndex, final int x, final int y, final int mouseButton,
+				final int relativeX, final int relativeY) {
+			for (Option option : this.options) {
+				option.button.mouseReleased(x, y);
+			}
+		}
+	}
+
+	/** A button in the list. */
+	private abstract static class Option {
+		/** What {@link VersionConfigScreen#buttons()} calls it: usually the translation key of its caption. */
+		final String name;
+		final GuiButton button;
+
+		Option(final String name, final int width, final boolean enabled) {
+			this.name = name;
+			this.button = new GuiButton(0, 0, 0, width, BUTTON_HEIGHT, "");
+			this.button.enabled = enabled;
+		}
+
+		/** The button's current text. */
+		abstract String label();
+
+		/** The tooltip's paragraphs, not wrapped; an empty one stands for an empty line. */
+		abstract List<String> tooltip();
+
+		abstract void press();
+	}
+
+	/** An on/off setting whose tooltip is the translation of {@code key + ".description"}. */
+	private static final class BooleanOption extends Option {
+		private final String key;
+		private final Consumer<Boolean> setter;
+		private boolean value;
+
+		BooleanOption(final String name, final String key, final int width, final boolean value, final boolean enabled,
+				final Consumer<Boolean> setter) {
+			super(name, width, enabled);
+			this.key = key;
+			this.value = value;
+			this.setter = setter;
+		}
+
+		@Override
+		String label() {
+			return Texts.optionStatus(this.key, this.value);
+		}
+
+		@Override
+		List<String> tooltip() {
+			return Collections.singletonList(I18n.format(this.key + SettingKeys.DESCRIPTION));
+		}
+
+		@Override
+		void press() {
+			this.value = !this.value;
+			this.setter.accept(this.value);
+		}
+	}
+
+	/** Cycles through {@code values}; the tooltip describes the selected one. */
+	private static final class CycleOption<T> extends Option {
+		private final List<T> values;
+		private final Function<T, String> valueLabel;
+		private final Function<T, List<String>> tooltip;
+		private final Consumer<T> setter;
+		private T value;
+
+		CycleOption(final String key, final int width, final List<T> values, final T value, final boolean enabled,
+				final Function<T, String> valueLabel, final Function<T, List<String>> tooltip, final Consumer<T> setter) {
+			super(key, width, enabled);
+			this.values = values;
+			this.value = value;
+			this.valueLabel = valueLabel;
+			this.tooltip = tooltip;
+			this.setter = setter;
+		}
+
+		@Override
+		String label() {
+			return Texts.labelled(this.name, this.valueLabel.apply(this.value));
+		}
+
+		@Override
+		List<String> tooltip() {
+			return this.tooltip.apply(this.value);
+		}
+
+		@Override
+		void press() {
+			this.value = this.values.get((this.values.indexOf(this.value) + 1) % this.values.size());
+			this.setter.accept(this.value);
+		}
+	}
+
+	/** A button that runs an action. */
+	private static final class ActionOption extends Option {
+		private final String label;
+		private final String tooltip;
+		private final Runnable action;
+
+		ActionOption(final String name, final int width, final String label, final String tooltip, final boolean enabled,
+				final Runnable action) {
+			super(name, width, enabled);
+			this.label = label;
+			this.tooltip = tooltip;
+			this.action = action;
+		}
+
+		@Override
+		String label() {
+			return this.label;
+		}
+
+		@Override
+		List<String> tooltip() {
+			return Collections.singletonList(this.tooltip);
+		}
+
+		@Override
+		void press() {
+			this.action.run();
+		}
+	}
+}

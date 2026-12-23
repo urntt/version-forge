@@ -1,19 +1,63 @@
 package com.urntt.version;
 
+import com.urntt.version.command.VersionCommand;
+import com.urntt.version.network.VersionNetworking;
+import com.urntt.version.server.ServerRules;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 
 /**
- * The mod's entry point. Name and description come from {@code mcmod.info} and the version from
+ * The mod's entry point, and the part of it that both sides load: the server's rules, the payload that suggests them to
+ * clients, and the {@code /version} command. Name and description come from {@code mcmod.info} and the version from
  * {@code version.properties}, both filled in by the build. The mixins in {@code mixins.version.json} are loaded by
  * Mixin's tweaker, which the jar's manifest names.
  */
 @Mod(
 		modid = VersionMod.MOD_ID,
 		useMetadata = true,
-		clientSideOnly = true,
 		acceptedMinecraftVersions = "[1.8.9]",
-		// Client-only: joining servers must not depend on whether they have this mod.
-		acceptableRemoteVersions = "*")
+		// Players and servers may each have the mod without the other.
+		acceptableRemoteVersions = "*",
+		guiFactory = "com.urntt.version.client.config.VersionGuiFactory")
 public final class VersionMod {
 	public static final String MOD_ID = "version";
+
+	@SidedProxy(clientSide = "com.urntt.version.client.ClientProxy", serverSide = "com.urntt.version.CommonProxy")
+	public static CommonProxy proxy;
+
+	@Mod.EventHandler
+	public void preInit(final FMLPreInitializationEvent event) {
+		MinecraftForge.EVENT_BUS.register(new VersionNetworking());
+		proxy.preInit(event.getModConfigurationDirectory());
+	}
+
+	@Mod.EventHandler
+	public void init(final FMLInitializationEvent event) {
+		proxy.init();
+	}
+
+	/**
+	 * The rules belong to the running server: a dedicated server reads them from its file when it starts, an integrated
+	 * server follows its host. They are dropped when the server stops.
+	 */
+	@Mod.EventHandler
+	public void serverAboutToStart(final FMLServerAboutToStartEvent event) {
+		ServerRules.start(event.getServer());
+	}
+
+	@Mod.EventHandler
+	public void serverStarting(final FMLServerStartingEvent event) {
+		event.registerServerCommand(new VersionCommand());
+	}
+
+	@Mod.EventHandler
+	public void serverStopped(final FMLServerStoppedEvent event) {
+		ServerRules.stop();
+	}
 }

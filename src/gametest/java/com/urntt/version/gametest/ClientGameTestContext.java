@@ -12,12 +12,21 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiDisconnected;
 import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.multiplayer.GuiConnecting;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.resources.Language;
+import net.minecraft.client.resources.LanguageManager;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.BlockPos;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ScreenShotHelper;
 import net.minecraft.world.WorldSettings;
@@ -27,6 +36,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.lwjgl.input.Mouse;
 
 /**
  * Drives a running client from the test thread, in the spirit of Fabric's client game test API. The client and the
@@ -154,7 +164,7 @@ final class ClientGameTestContext {
 		this.waitFor("the client's scheduled tasks", client -> done.isDone());
 	}
 
-	private void waitForFrames(final int count) {
+	void waitForFrames(final int count) {
 		long target = this.computeOnClient(client -> FrameCounter.frames()) + count;
 		this.waitFor(count + " frames", client -> FrameCounter.frames() >= target);
 	}
@@ -171,13 +181,120 @@ final class ClientGameTestContext {
 		this.runOnClient(client -> KeyBinding.setKeyBindState(key.apply(client.gameSettings).getKeyCode(), pressed));
 	}
 
+	KeyBinding keyBinding(final String name) {
+		return this.computeOnClient(client -> {
+			for (KeyBinding key : client.gameSettings.keyBindings) {
+				if (key.getKeyDescription().equals(name)) {
+					return key;
+				}
+			}
+			throw new AssertionError("no key binding named " + name);
+		});
+	}
+
+	/** Binds the key binding {@code name}, which is unbound by default, to {@code keyCode}. */
+	KeyBinding bindKey(final String name, final int keyCode) {
+		KeyBinding key = this.keyBinding(name);
+		this.setKeyCode(key, keyCode);
+		return key;
+	}
+
+	void unbindKey(final KeyBinding key) {
+		this.setKeyCode(key, key.getKeyCodeDefault());
+	}
+
+	private void setKeyCode(final KeyBinding key, final int keyCode) {
+		this.runOnClient(client -> {
+			key.setKeyCode(keyCode);
+			KeyBinding.resetKeyBindingArrayAndHash();
+		});
+	}
+
+	/** Presses and releases {@code key} once, as the game does for a key press event, then waits a tick. */
+	void pressKey(final KeyBinding key) {
+		this.runOnClient(client -> KeyBinding.onTick(key.getKeyCode()));
+		this.waitTick();
+	}
+
+	void setScreen(final Supplier<GuiScreen> screen) {
+		this.runOnClient(client -> client.displayGuiScreen(screen.get()));
+		this.waitTick();
+	}
+
+	/** Moves the mouse cursor, given in the scaled coordinates screens use, from the top left corner. */
+	void moveCursor(final int scaledX, final int scaledY) {
+		this.runOnClient(client -> {
+			int factor = new ScaledResolution(client).getScaleFactor();
+			Mouse.setCursorPosition(scaledX * factor, client.displayHeight - 1 - scaledY * factor);
+		});
+	}
+
+	/** Switches the game's language the way the language screen does. */
+	void switchLanguage(final String code) {
+		this.runOnClient(client -> {
+			LanguageManager languages = client.getLanguageManager();
+			Language language = null;
+			for (Language candidate : languages.getLanguages()) {
+				if (candidate.getLanguageCode().equals(code)) {
+					language = candidate;
+				}
+			}
+			check(language != null, "the language " + code + " should be available");
+			languages.setCurrentLanguage(language);
+			client.gameSettings.language = code;
+			client.refreshResources();
+			client.fontRendererObj.setUnicodeFlag(languages.isCurrentLocaleUnicode() || client.gameSettings.forceUnicodeFont);
+			client.fontRendererObj.setBidiFlag(languages.isCurrentLanguageBidirectional());
+		});
+	}
+
+	/** Sends {@code message} as if the player had typed it in the chat; one with a slash is a command. */
+	void sendChat(final String message) {
+		this.runOnClient(client -> client.thePlayer.sendChatMessage(message));
+	}
+
+	/** Runs {@code action} on the integrated server's thread and waits for it. */
+	void runOnServer(final Consumer<MinecraftServer> action) {
+		this.computeOnServer(server -> {
+			action.accept(server);
+			return null;
+		});
+	}
+
+	/** Runs {@code function} on the integrated server's thread and returns its result. */
+	<T> T computeOnServer(final Function<MinecraftServer, T> function) {
+		MinecraftServer server = this.computeOnClient(Minecraft::getIntegratedServer);
+		check(server != null, "there is no integrated server");
+		FutureTask<T> future = new FutureTask<>(() -> function.apply(server));
+		server.addScheduledTask(future);
+		return await(future, "server task");
+	}
+
+	/** Joins the server at {@code address} as the server list does, and waits until the player stands in its world. */
+	void joinServer(final String address) {
+		this.runOnClient(client -> client.displayGuiScreen(new GuiConnecting(new GuiMainMenu(), client,
+				new ServerData("test", address, false))));
+		this.waitFor("the player to stand in the world of " + address, client -> {
+			check(!(client.currentScreen instanceof GuiDisconnected), "the server refused the player");
+			// A player who arrives before the ground sinks into it for a moment, until the server puts them back.
+			return client.thePlayer != null && client.theWorld != null && client.currentScreen == null
+					&& client.thePlayer.onGround && client.theWorld.isAirBlock(new BlockPos(client.thePlayer));
+		});
+	}
+
+	/** Leaves a server as the pause menu's "Disconnect" button does. */
+	void leaveServer() {
+		this.runOnClient(client -> {
+			client.theWorld.sendQuittingDisconnectingPacket();
+			client.loadWorld(null);
+			client.displayGuiScreen(new GuiMainMenu());
+		});
+		this.waitFor("the title screen", client -> client.theWorld == null && client.currentScreen instanceof GuiMainMenu);
+	}
+
 	/** Runs {@code command} as the integrated server, with every permission, and checks that it succeeded. */
 	void runCommand(final String command) {
-		MinecraftServer server = this.computeOnClient(Minecraft::getIntegratedServer);
-		check(server != null, "no integrated server to run /" + command);
-		FutureTask<Integer> future = new FutureTask<>(() -> server.getCommandManager().executeCommand(server, command));
-		server.addScheduledTask(future);
-		int result = await(future, "the command /" + command);
+		int result = this.computeOnServer(server -> server.getCommandManager().executeCommand(server, command));
 		LOGGER.info("Ran /{}: {}", command, result);
 		check(result > 0, "the command /" + command + " should succeed");
 	}
