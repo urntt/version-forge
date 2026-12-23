@@ -1,5 +1,6 @@
 package com.urntt.version.client;
 
+import com.urntt.version.feature.Choices;
 import java.util.Objects;
 
 /**
@@ -15,15 +16,17 @@ public final class Scene {
 		MULTIPLAYER
 	}
 
-	public static final Scene NONE = new Scene(Kind.NONE, null);
-	public static final Scene SINGLEPLAYER = new Scene(Kind.SINGLEPLAYER, null);
+	public static final Scene NONE = new Scene(Kind.NONE, null, null);
+	public static final Scene SINGLEPLAYER = new Scene(Kind.SINGLEPLAYER, null, null);
 
 	private final Kind kind;
 	private final String address;
+	private final Choices expected;
 
-	private Scene(final Kind kind, final String address) {
+	private Scene(final Kind kind, final String address, final Choices expected) {
 		this.kind = kind;
 		this.address = address;
+		this.expected = expected;
 	}
 
 	/**
@@ -32,7 +35,18 @@ public final class Scene {
 	 * @param address the address the player connected to, or {@code null} if it is unknown
 	 */
 	public static Scene multiplayer(final String address) {
-		return new Scene(Kind.MULTIPLAYER, address);
+		return new Scene(Kind.MULTIPLAYER, address, null);
+	}
+
+	/**
+	 * Returns the scene of a remote server that takes this client for one of another version, because a mod translates
+	 * between them.
+	 *
+	 * @param address  the address the player connected to, or {@code null} if it is unknown
+	 * @param protocol the protocol version the server speaks
+	 */
+	public static Scene translated(final String address, final int protocol) {
+		return new Scene(Kind.MULTIPLAYER, address, Choices.expectedAt(protocol));
 	}
 
 	public Kind kind() {
@@ -44,6 +58,11 @@ public final class Scene {
 		return this.address;
 	}
 
+	/** What the server expects of a client of its own version, or {@code null} if it knows that this client runs 1.8.9. */
+	public Choices expected() {
+		return this.expected;
+	}
+
 	@Override
 	public boolean equals(final Object other) {
 		if (this == other) {
@@ -53,12 +72,12 @@ public final class Scene {
 			return false;
 		}
 		Scene scene = (Scene) other;
-		return this.kind == scene.kind && Objects.equals(this.address, scene.address);
+		return this.kind == scene.kind && Objects.equals(this.address, scene.address) && Objects.equals(this.expected, scene.expected);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.kind, this.address);
+		return Objects.hash(this.kind, this.address, this.expected);
 	}
 
 	@Override

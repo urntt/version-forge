@@ -278,6 +278,31 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** `AirBubblesMixin` draws them in Forge's place, on the row Forge reserves for them. The full and the popping bubble are those of 1.8.9's `icons.png`, so they follow the player's resource pack. Whether the air comes back at once or bit by bit is Air Refill.
 - **Measured.** The ten bubbles, read from the frame, with 300, 271, 150, 149, 121, 1, and 0 ticks of air, underwater and above; and the volume and pitch of each pop.
 
+## Servers of other versions
+
+With ViaForge, a server takes this client for one of its own version. `Choices.expectedAt` then says what it expects of a player, and that acts as its suggestion: the newer behavior of each client feel and server rule feature from the release on that brought it, 1.7.10's before 1.8, and 1.8.9's otherwise. The releases were found in the changes ViaFabricPlus undoes for older servers, and in the clients around them:
+
+| From | Newer behavior |
+| --- | --- |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Sweeping |
+| 1.11 | Sneak Edge |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill |
+| 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water |
+| 1.14.2 | Sprint: Slow Input |
+| 1.15 | Ground Block, Sneak Slowdown, Soul Sand |
+| 1.16 | Shallow Lava, Lava Currents |
+| 1.18 | Sprint: Walls |
+| 1.18.2 | Position Updates |
+| 1.21 | Step-Up |
+| 1.21.5 | Sprint: Blindness and Water, Sprint: Double Tap, Blocks Along a Move |
+| 26.3 | Mining Fatigue |
+| 26.4 | Leaving Fluids |
+
+- ViaForge changes nothing about how the player moves or hits, so nothing is applied twice.
+- Its connection remembers the version chosen for it (`ExtendedNetworkManager.viaForge$getTrackedVersion`). Its numbers for versions before 1.7 do not follow the order of the releases, so `ViaForgeIntegration` compares the versions themselves.
+- **Behind a proxy**, a player gets to another server on the same connection. Every server names itself (`MC|Brand`) while a player joins it, before the mod can suggest anything, so the earlier server's suggestions end there (`ServerBrandMixin`).
+- **Measured.** On Mojang's 1.16.5 server, joined through ViaForge with the default settings: the highest jump is 1.25220 blocks, and a sneaking player gets under a ceiling of 1.5 blocks, where the server sees them too. Without following the server for Sneak Hitbox, the ceiling stops them.
+
 ## Newer sounds and textures
 
 Four features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 12 sound events with their sounds, the empty bubble, and the 8 pictures of the sweep. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.

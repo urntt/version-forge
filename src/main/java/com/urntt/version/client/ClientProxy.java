@@ -4,6 +4,8 @@ import com.urntt.version.CommonProxy;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.assets.NewerAssetEvents;
 import com.urntt.version.client.combat.AttackEffects;
+import com.urntt.version.client.compat.ViaForgeBridge;
+import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.feature.Choices;
@@ -15,6 +17,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import org.lwjgl.input.Keyboard;
 
@@ -33,7 +36,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final AttackEffects ATTACK_EFFECTS = new AttackEffects();
 	private static final ArmorSounds ARMOR_SOUNDS = new ArmorSounds();
 
-	private ClientEventHandler events;
+	private static ClientEventHandler events;
 
 	@Override
 	public void preInit(final File configDirectory) {
@@ -48,14 +51,21 @@ public final class ClientProxy extends CommonProxy {
 		KeyBinding openSettingsKey = new KeyBinding(OPEN_SETTINGS_KEY_NAME, Keyboard.KEY_NONE, KEY_CATEGORY);
 		ClientRegistry.registerKeyBinding(toggleKey);
 		ClientRegistry.registerKeyBinding(openSettingsKey);
-		this.events = new ClientEventHandler(controller, toggleKey, openSettingsKey);
-		MinecraftForge.EVENT_BUS.register(this.events);
+		events = new ClientEventHandler(controller, toggleKey, openSettingsKey);
+		MinecraftForge.EVENT_BUS.register(events);
 		MinecraftForge.EVENT_BUS.register(ARMOR_SOUNDS);
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.
-		NetworkRegistry.INSTANCE.newEventDrivenChannel(SuggestionsPayload.CHANNEL).register(this.events);
-		NetworkRegistry.INSTANCE.newEventDrivenChannel(AttackPayload.CHANNEL).register(this.events);
+		NetworkRegistry.INSTANCE.newEventDrivenChannel(SuggestionsPayload.CHANNEL).register(events);
+		NetworkRegistry.INSTANCE.newEventDrivenChannel(AttackPayload.CHANNEL).register(events);
+	}
+
+	@Override
+	public void init() {
+		if (Loader.isModLoaded(ViaForgeBridge.MOD_ID)) {
+			ViaForgeIntegration.register();
+		}
 	}
 
 	public static VersionConfig config() {
@@ -64,6 +74,11 @@ public final class ClientProxy extends CommonProxy {
 
 	public static VersionController controller() {
 		return controller;
+	}
+
+	/** What hears of the connection to a server. */
+	public static ClientEventHandler events() {
+		return events;
 	}
 
 	/** The newer release's sounds and textures. */

@@ -13,8 +13,12 @@ import com.urntt.version.client.config.SceneRules;
 import com.urntt.version.client.config.VersionValues;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
+import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.feature.TestFeatures;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -86,6 +90,40 @@ class VersionControllerTest {
 
 		this.settings.declined = Collections.singleton(CLIENT_FEEL);
 		this.expect(NEW, NEW, GameVersion.V1_7_10, "after declining one suggestion");
+	}
+
+	@Test
+	void aServerThatTakesTheClientForItsOwnVersionSuggestsWhatItExpects() {
+		Scene newer = Scene.translated("a.example.com", TestFeatures.NEWER_SINCE);
+		// The features of the tests are not in the registry, which the expected versions are taken from.
+		this.controller.onJoin(newer);
+		this.expect(NEW, OLD, OLD, "on a newer server that expects nothing of them");
+		assertEquals(Optional.of(Choices.expectedAt(TestFeatures.NEWER_SINCE)), this.controller.suggestions());
+		assertEquals(NEW, this.controller.version(Features.VELOCITY_CUTOFF), "the server expects its own velocity cutoff");
+		assertFalse(this.controller.isLimited(), "the multiplayer mode does not limit such a server");
+
+		this.settings.declined = new HashSet<>(Arrays.asList(CLIENT_FEEL, Features.VELOCITY_CUTOFF));
+		this.expect(NEW, NEW, OLD, "after declining one suggestion");
+		assertEquals(OLD, this.controller.version(Features.VELOCITY_CUTOFF), "the player's own velocity cutoff");
+
+		this.controller.setSuggestions(Choices.VANILLA.with(SERVER_RULE, NEW));
+		this.expect(NEW, NEW, NEW, "on a newer server with the mod");
+		this.controller.onServerNamed();
+		this.expect(NEW, NEW, OLD, "on the next server behind the proxy");
+
+		this.controller.onJoin(SERVER_A);
+		assertEquals(Optional.empty(), this.controller.suggestions());
+	}
+
+	@Test
+	void suggestionsEndWhenAnotherServerBehindTheProxyNamesItself() {
+		this.controller.onJoin(SERVER_A);
+		this.controller.setSuggestions(ALL_NEW);
+		this.controller.onServerNamed();
+		this.expect(NEW, OLD, OLD, "on the next server behind the proxy");
+		assertTrue(this.controller.isLimited());
+		this.controller.setSuggestions(ALL_NEW);
+		this.expect(NEW, NEW, NEW, "after that server's suggestions");
 	}
 
 	@Test

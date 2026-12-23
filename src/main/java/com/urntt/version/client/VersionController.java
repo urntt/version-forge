@@ -20,8 +20,8 @@ import java.util.function.Supplier;
  *   <li>While the main toggle is off, or in disabled mode, every feature behaves like vanilla.</li>
  *   <li>{@linkplain Kind#DISPLAY Display} features always follow the player's own version.</li>
  *   <li>The other features follow the player's own version in singleplayer, the server's suggestion on a server with
- *       the mod unless the player declined it, and on a server without the mod the player's own version only where
- *       the multiplayer mode allows that server.</li>
+ *       the mod, or on one that takes this client for one of another version, unless the player declined it, and on any
+ *       other server the player's own version only where the multiplayer mode allows that server.</li>
  * </ul>
  */
 public final class VersionController {
@@ -92,14 +92,29 @@ public final class VersionController {
 		this.suggestions = null;
 	}
 
+	/**
+	 * Called when a server names itself, which it does once for each player who joins it, before it can suggest anything.
+	 * Behind a proxy that is another server than before, while the connection stays the same.
+	 */
+	public void onServerNamed() {
+		this.suggestions = null;
+	}
+
 	/** Called when the server, which has the mod, sends the versions it applies. */
 	public void setSuggestions(final Choices suggestions) {
 		this.suggestions = suggestions;
 	}
 
-	/** The versions the server suggests, if it has the mod. */
+	/**
+	 * The versions the server suggests: those a server with the mod sent, or what the server expects of a client of its own
+	 * version if it takes this one for such.
+	 */
 	public Optional<Choices> suggestions() {
-		return Optional.ofNullable(this.suggestions);
+		return Optional.ofNullable(this.effectiveSuggestions());
+	}
+
+	private Choices effectiveSuggestions() {
+		return this.suggestions != null ? this.suggestions : this.scene.expected();
 	}
 
 	/** The version {@code feature} follows on the client right now. */
@@ -112,18 +127,19 @@ public final class VersionController {
 		if (feature.kind() == Kind.DISPLAY || this.scene.kind() != Scene.Kind.MULTIPLAYER) {
 			return own;
 		}
-		if (this.suggestions != null) {
-			return settings.followsServer(feature) ? this.suggestions.get(feature) : own;
+		Choices suggestions = this.effectiveSuggestions();
+		if (suggestions != null) {
+			return settings.followsServer(feature) ? suggestions.get(feature) : own;
 		}
 		return this.allowsServerWithoutMod(settings) ? own : GameVersion.VANILLA;
 	}
 
 	/**
 	 * Whether the multiplayer mode rules out the current server for the movement, timing, and server-rule features:
-	 * the player is on a server without the mod, and the multiplayer mode does not allow it.
+	 * the player is on a server that suggests no versions, and the multiplayer mode does not allow it.
 	 */
 	public boolean isLimited() {
-		return this.scene.kind() == Scene.Kind.MULTIPLAYER && this.suggestions == null
+		return this.scene.kind() == Scene.Kind.MULTIPLAYER && this.effectiveSuggestions() == null
 				&& !this.allowsServerWithoutMod(this.settings.get());
 	}
 

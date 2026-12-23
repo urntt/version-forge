@@ -18,99 +18,99 @@ public final class Features {
 	 * When a small velocity counts as zero: each axis below 0.005 in 1.8.9, a horizontal speed below 0.003 now. It sets
 	 * the highest jump (1.24919 blocks in 1.8.9, 1.25220 now) and how far the player slides after letting go.
 	 */
-	public static final Feature VELOCITY_CUTOFF = Feature.of("velocity_cutoff", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature VELOCITY_CUTOFF = Feature.of("velocity_cutoff", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_9);
 
 	/**
 	 * The order in which a player's movement is resolved against blocks: always Y, X, Z in 1.8.9; Y and then the larger
 	 * horizontal axis first now. It decides where a player ends up after moving diagonally into a corner.
 	 */
-	public static final Feature COLLISION_ORDER = Feature.of("collision_order", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature COLLISION_ORDER = Feature.of("collision_order", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_14);
 
 	/**
 	 * How a player steps up: 1.8.9 raises the whole box from where it was before the move by the step height, which lets a
 	 * player who lands next to a full block step onto it; now the tops of nearby blocks are tried from where the player
 	 * lands. 1.7.10 raised the box too, but only by 0.5 blocks instead of 0.6.
 	 */
-	public static final Feature STEP_UP = Feature.ofAll("step_up", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature STEP_UP = Feature.ofAll("step_up", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_21);
 
 	/**
 	 * How sneaking keeps a player on an edge: 1.8.9 only checks on the ground, with the whole box lowered by one block; now
 	 * a thin layer below the feet is checked down to the step height, also just after leaving the ground.
 	 */
-	public static final Feature SNEAK_EDGE = Feature.of("sneak_edge", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SNEAK_EDGE = Feature.of("sneak_edge", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_11);
 
 	/**
 	 * The block whose friction slows a player on the ground: in 1.8.9 the one under the player's center, now the one that
 	 * holds the player up.
 	 */
-	public static final Feature MOVEMENT_BLOCK = Feature.of("movement_block", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature MOVEMENT_BLOCK = Feature.of("movement_block", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_15);
 
 	/** Whether holding jump climbs a ladder: only walking into it climbs in 1.8.9; now jumping does too. */
-	public static final Feature LADDER_JUMP = Feature.of("ladder_jump", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature LADDER_JUMP = Feature.of("ladder_jump", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_14);
 
 	/** How far the player moves before the client tells the server: 0.03 blocks in 1.8.9, 0.0002 now. */
-	public static final Feature POSITION_PACKETS = Feature.of("position_packets", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature POSITION_PACKETS = Feature.of("position_packets", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_18_2);
 
 	/** Whether brushing a wall stops sprinting: any wall does in 1.8.9; now only one that is run into. */
-	public static final Feature SPRINT_WALLS = Feature.of("sprint_walls", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SPRINT_WALLS = Feature.of("sprint_walls", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_18);
 
 	/**
 	 * Whether sneaking or using an item stops sprinting: both slow the forward input below 0.8 in 1.8.9, which stops it; now
 	 * they only keep it from starting.
 	 */
-	public static final Feature SPRINT_SLOW_INPUT = Feature.of("sprint_slow_input", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SPRINT_SLOW_INPUT = Feature.of("sprint_slow_input", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_14_2);
 
 	/**
 	 * Whether blindness and shallow water stop sprinting: neither does in 1.8.9, where blindness only keeps it from
 	 * starting; now both stop it and keep it from starting.
 	 */
-	public static final Feature SPRINT_BLIND_WATER = Feature.of("sprint_blind_water", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SPRINT_BLIND_WATER = Feature.of("sprint_blind_water", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_21_5);
 
 	/**
 	 * Starting to sprint by double-tapping forward: in 1.8.9 only on the ground, and only using an item cancels a first tap;
 	 * now also in the air, and walking backward or sneaking cancels it too. In 1.7.10, letting go of the sneak key while
 	 * forward was held counted as a tap.
 	 */
-	public static final Feature SPRINT_START = Feature.ofAll("sprint_start", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SPRINT_START = Feature.ofAll("sprint_start", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_21_5);
 
 	/** How long a sprint lasts: 600 ticks in 1.8.9, after which only a held sprint key starts the next one; now forever. */
-	public static final Feature SPRINT_LIMIT = Feature.of("sprint_limit", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SPRINT_LIMIT = Feature.of("sprint_limit", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_9);
 
 	/**
 	 * When sneaking slows the player: in 1.8.9 exactly while the sneak key is held, also while flying; now while the player
 	 * crouches, which starts and ends a tick after the key, and never while flying.
 	 */
-	public static final Feature SNEAK_SLOWDOWN = Feature.of("sneak_slowdown", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SNEAK_SLOWDOWN = Feature.of("sneak_slowdown", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_15);
 
 	/**
 	 * The eye height while sneaking: 1.54 in 1.8.9 (1.62 minus 0.08), 1.27 in 26.4.1. In 1.7.10 only the client lowered the
 	 * eyes to 1.54; on the server they stayed at 1.62, so arrows started above the crosshair.
 	 */
-	public static final Feature SNEAK_EYE = Feature.ofAll("sneak_eye", Category.MOVEMENT, Kind.SERVER_RULE);
+	public static final Feature SNEAK_EYE = Feature.ofAll("sneak_eye", Category.MOVEMENT, Kind.SERVER_RULE, Protocol.V1_14);
 
 	/** The player's box while sneaking: 0.6 x 1.8 in 1.8.9, where sneaking does not change it, 0.6 x 1.5 in 26.4.1. */
-	public static final Feature SNEAK_BOX = Feature.of("sneak_box", Category.MOVEMENT, Kind.SERVER_RULE);
+	public static final Feature SNEAK_BOX = Feature.of("sneak_box", Category.MOVEMENT, Kind.SERVER_RULE, Protocol.V1_14);
 
 	/** Whether players swim when they sprint under water, and crawl in gaps one block high, as in 26.4.1. */
-	public static final Feature POSES = Feature.of("poses", Category.MOVEMENT, Kind.SERVER_RULE);
+	public static final Feature POSES = Feature.of("poses", Category.MOVEMENT, Kind.SERVER_RULE, Protocol.V1_14);
 
 	/** Whether sprinting doubles the speed of flying: not in 1.7.10; since 1.8 it does. */
 	public static final Feature FLY_SPRINT = Feature.ofOldest("fly_sprint", Category.MOVEMENT, Kind.CLIENT_FEEL);
 
 	/** How fast a player sinks in water: in 1.8.9, 0.02 per tick after the drag; now a sixteenth of the gravity, 0.005. */
-	public static final Feature WATER_SINKING = Feature.of("water_sinking", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature WATER_SINKING = Feature.of("water_sinking", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_13);
 
 	/** The water's drag on a sprinting player: 0.8 as for walking in 1.8.9; now 0.9, so sprinting is faster in water. */
-	public static final Feature WATER_SPRINT_DRAG = Feature.of("water_sprint_drag", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature WATER_SPRINT_DRAG = Feature.of("water_sprint_drag", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_13);
 
 	/**
 	 * How water currents push a player: in 1.8.9 always with the full 0.014 along the sum of the currents; now with
 	 * their average, weaker where the water is shallow or the currents disagree.
 	 */
-	public static final Feature WATER_CURRENT = Feature.of("water_current", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature WATER_CURRENT = Feature.of("water_current", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_13);
 
 	/** Whether ladders climb in water: not in 1.8.9, where climbing only happened out of water. */
-	public static final Feature WATER_LADDER = Feature.of("water_ladder", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature WATER_LADDER = Feature.of("water_ladder", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_14);
 
 	/**
 	 * Which fluid blocks a player counts as being in. In 1.8.9, any water block that the box shrunk by 0.4 at the top and
@@ -118,62 +118,62 @@ public final class Features {
 	 * and 0.1 at the sides touches; now any fluid that reaches above the bottom of the whole box. Both sides apply it:
 	 * the server decides falling into water and burning in lava with it.
 	 */
-	public static final Feature FLUID_BOX = Feature.of("fluid_box", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature FLUID_BOX = Feature.of("fluid_box", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_13);
 
 	/** Jumping in a fluid: in 1.8.9 always swimming up; now a jump from the ground where the fluid is 0.4 blocks deep or less. */
-	public static final Feature FLUID_JUMP = Feature.of("fluid_jump", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature FLUID_JUMP = Feature.of("fluid_jump", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_13);
 
 	/** The lift of 0.3 out of a fluid at a wall with room above: in 1.8.9 without jumping; now only while jumping or swimming. */
-	public static final Feature FLUID_LEDGE = Feature.of("fluid_ledge", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature FLUID_LEDGE = Feature.of("fluid_ledge", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V26_4);
 
 	/** The drag in lava: 0.5 in every direction in 1.8.9; now 0.8 up and down where the lava is 0.4 blocks deep or less. */
-	public static final Feature LAVA_MOVEMENT = Feature.of("lava_movement", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature LAVA_MOVEMENT = Feature.of("lava_movement", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_16);
 
 	/** Whether flowing lava pushes a player: not in 1.8.9. */
-	public static final Feature LAVA_CURRENT = Feature.of("lava_current", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature LAVA_CURRENT = Feature.of("lava_current", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_16);
 
 	/**
 	 * How soul sand slows a player: in 1.8.9, every soul sand block the box touches multiplied the horizontal speed by
 	 * 0.4, so walking on a seam slowed twice; now only the block the player stands on counts, once.
 	 */
-	public static final Feature SOUL_SAND = Feature.of("soul_sand", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature SOUL_SAND = Feature.of("soul_sand", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_15);
 
 	/**
 	 * Which blocks a move touches: in 1.8.9 only the blocks the box is in after the tick's movement, so a fast move
 	 * through a cobweb, a vine, or a ladder passes them by; now every block along the move. Both sides apply it: the
 	 * server clears the fall distance and deals block damage with it.
 	 */
-	public static final Feature BLOCK_PATH = Feature.of("block_path", Category.MOVEMENT, Kind.CLIENT_FEEL);
+	public static final Feature BLOCK_PATH = Feature.of("block_path", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_21_5);
 
 	/**
 	 * How entities that touch push each other apart: in 1.8.9 mobs push each other from 0.2 blocks away, and nothing pushes
 	 * a player; now they have to touch, and mobs and other players push the player too.
 	 */
-	public static final Feature ENTITY_PUSH = Feature.of("entity_push", Category.MOVEMENT, Kind.SERVER_RULE);
+	public static final Feature ENTITY_PUSH = Feature.of("entity_push", Category.MOVEMENT, Kind.SERVER_RULE, Protocol.V1_9);
 
 	/** How air comes back above the water: all of it at once in 1.8.9, within 75 ticks now. */
-	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE);
+	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
 
 	/** Whether a sword's hit also hurts those next to the target: not in 1.8.9; now it does, on the ground. */
-	public static final Feature SWEEP = Feature.of("sweep", Category.SERVER_RULES, Kind.SERVER_RULE);
+	public static final Feature SWEEP = Feature.of("sweep", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
 	/**
 	 * How much Mining Fatigue slows breaking: by 0.3 to the power of its level now; in 1.8.9 the levels III and IV took
 	 * 0.0027 and 0.00081, ten times as slow. In 1.7.10 each level took away 0.2 of the speed, all of it from level V on.
 	 */
-	public static final Feature MINING_FATIGUE = Feature.ofAll("mining_fatigue", Category.BLOCKS, Kind.SERVER_RULE);
+	public static final Feature MINING_FATIGUE = Feature.ofAll("mining_fatigue", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V26_3);
 
 	/** The sounds of attacking: none in 1.8.9; now strong, sweeping, critical, knockback, and no damage. */
-	public static final Feature ATTACK_SOUNDS = Feature.of("attack_sounds", Category.BLOCKS, Kind.DISPLAY);
+	public static final Feature ATTACK_SOUNDS = Feature.display("attack_sounds", Category.BLOCKS);
 
 	/** The sound of putting on armor: none in 1.8.9; now one for each material. */
-	public static final Feature ARMOR_SOUNDS = Feature.of("armor_sounds", Category.BLOCKS, Kind.DISPLAY);
+	public static final Feature ARMOR_SOUNDS = Feature.display("armor_sounds", Category.BLOCKS);
 
 	/**
 	 * The air bubbles above the hunger bar: in 1.8.9 only underwater and only those that are left; now also while the air
 	 * comes back, with empty ones for the air that is gone and a sound when one pops.
 	 */
-	public static final Feature AIR_BUBBLES = Feature.of("air_bubbles", Category.HUD, Kind.DISPLAY);
+	public static final Feature AIR_BUBBLES = Feature.display("air_bubbles", Category.HUD);
 
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(

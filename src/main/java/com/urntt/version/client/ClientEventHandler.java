@@ -1,11 +1,13 @@
 package com.urntt.version.client;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.AttackPayload;
 import com.urntt.version.network.SuggestionsPayload;
+import java.util.OptionalInt;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import net.minecraft.client.Minecraft;
@@ -78,7 +80,7 @@ public final class ClientEventHandler {
 		this.connectionChanges.add(() -> {
 			this.connection = joined;
 			ClientProxy.attackEffects().reset();
-			this.controller.onJoin(local ? Scene.SINGLEPLAYER : Scene.multiplayer(this.serverAddress()));
+			this.controller.onJoin(local ? Scene.SINGLEPLAYER : this.serverScene(joined));
 		});
 	}
 
@@ -94,6 +96,14 @@ public final class ClientEventHandler {
 				this.connection = null;
 				this.controller.onDisconnect();
 			}
+		});
+	}
+
+	/** Called on a network thread when a server names itself, which every server does while a player joins it. */
+	public void onServerNamed() {
+		this.connectionChanges.add(() -> {
+			ClientProxy.attackEffects().reset();
+			this.controller.onServerNamed();
 		});
 	}
 
@@ -114,9 +124,11 @@ public final class ClientEventHandler {
 		}
 	}
 
-	private String serverAddress() {
+	private Scene serverScene(final NetworkManager joined) {
 		ServerData server = this.minecraft.getCurrentServerData();
-		return server != null ? server.serverIP : null;
+		String address = server != null ? server.serverIP : null;
+		OptionalInt translated = ViaForgeBridge.translatedProtocol(joined);
+		return translated.isPresent() ? Scene.translated(address, translated.getAsInt()) : Scene.multiplayer(address);
 	}
 
 	/** Flips the main toggle in the settings of the configuration mode and shows the outcome on the action bar. */

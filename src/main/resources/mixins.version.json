@@ -65,6 +65,7 @@
     "client.movement.SoulSandMixin",
     "client.movement.SwimmingModelMixin",
     "client.movement.VelocityCutoffMixin",
+    "client.network.ServerBrandMixin",
     "client.sound.EquipmentSoundMixin",
     "client.sound.PlayerAttackSoundMixin"
   ],

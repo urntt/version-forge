@@ -112,6 +112,12 @@ A dedicated server with the mod applies the server rule features to everyone, an
 
 In singleplayer and LAN worlds, the world follows the host's settings screen instead, and the commands that change settings say so.
 
+## Servers of Other Versions
+
+With [ViaForge](https://modrinth.com/mod/viaforge), a 1.8.9 client can join newer and older servers. Such a server takes you for a player of its own version and expects you to move like one. The mod knows from which version on each feature works the newer way, and treats that as the server's suggestion: on a 1.16.5 server, for example, your jumps are as high as in 1.16.5, and you fit under 1.5 blocks while sneaking. The multiplayer mode does not limit these servers; turn off **Follow Server** next to a feature to keep your own version instead. ViaForge is optional.
+
+If a server supports 1.8.9 by itself, for example with ViaVersion and ViaBackwards, it knows that you play 1.8.9. For the mod, it is then a server like any other.
+
 ## Game Rules
 
 Newer versions control much of what a world does with game rules. The mod adds those that 1.8.9 lacks to `/gamerule`, for each world. They work without mods on the players' side, and the versions chosen for the features do not change them. Every rule starts on 1.8.9's behavior; the third column shows 26.4.1's default. For example, `/gamerule tntExplosionDropDecay false` makes TNT drop every block it destroys.
@@ -178,6 +184,8 @@ The game tests need a display. On a headless Linux machine, run them under Xvfb 
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
+
+With `-PviaForgeRuntime=true`, the tests run with ViaForge and join Mojang's 1.16.5 server through it. The build downloads that server from Mojang.
 
 Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshots/`.
 
@@ -297,6 +305,12 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 在单人游戏和局域网世界里，世界跟随房主的设置界面，修改设置的命令会提示这一点。
 
+## 其他版本的服务器
+
+装上 [ViaForge](https://modrinth.com/mod/viaforge) 后，1.8.9 客户端可以加入更新或更旧的服务器。这样的服务器会把你当成它那个版本的玩家，也按那个版本的方式要求你移动。本模组知道每项功能从哪个版本开始是新的行为，并把它当作服务器的建议：例如在 1.16.5 的服务器上，你能跳得和 1.16.5 一样高，潜行时能通过 1.5 格高的空隙。多人游戏模式不限制这些服务器；想用自己的版本，可以关闭功能旁边的**跟随服务器**。ViaForge 是可选的。
+
+如果服务器自己支持 1.8.9（例如装了 ViaVersion 和 ViaBackwards），它知道你用的是 1.8.9，对本模组来说和其他服务器一样。
+
 ## 游戏规则
 
 更新的版本用游戏规则控制世界的很多行为。本模组把 1.8.9 没有的这些规则加进 `/gamerule`，每个世界单独设置。玩家不需要装本模组，它们也和各项功能选择的版本无关。每条规则默认都保持 1.8.9 的行为，第三列是 26.4.1 的默认值。例如 `/gamerule tntExplosionDropDecay false` 会让 TNT 掉落它炸掉的全部方块。
@@ -363,6 +377,8 @@ Gradle 使用 `gradle.properties` 里 `gradle_jdk_version` 指定的 JDK 版本�
 ```bash
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
+
+加上 `-PviaForgeRuntime=true` 后，测试会带着 ViaForge 运行，并通过它加入 Mojang 的 1.16.5 服务器。构建时会从 Mojang 下载这个服务器。
 
 测试的截图保存在 `build/run/clientGameTest/screenshots/`。
 

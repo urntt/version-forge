@@ -28,6 +28,15 @@ public final class Choices {
 		return of(versions);
 	}
 
+	/** Every feature set to what a server that speaks {@code protocol} expects, see {@link Feature#behaviorAt}. */
+	public static Choices expectedAt(final int protocol) {
+		Map<Feature, GameVersion> versions = new HashMap<>();
+		for (Feature feature : Features.ALL) {
+			versions.put(feature, feature.behaviorAt(protocol));
+		}
+		return of(versions);
+	}
+
 	/** The given versions, leaving out those a feature does not support. */
 	public static Choices of(final Map<Feature, GameVersion> versions) {
 		Map<Feature, GameVersion> supported = new HashMap<>();

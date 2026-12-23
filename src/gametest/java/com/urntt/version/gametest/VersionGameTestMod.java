@@ -27,9 +27,10 @@ public final class VersionGameTestMod {
 			new VersionPoseGameTest(), new VersionPoseLooksGameTest(),
 			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionCombatGameTest(),
 			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionWorldRulesGameTest(),
-			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest());
+			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),
+			new VersionViaForgeGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
-	private static final long RUN_TIMEOUT_MINUTES = 15;
+	private static final long RUN_TIMEOUT_MINUTES = 25;
 	/** Time allowed for a normal shutdown before the process is halted. */
 	private static final long SHUTDOWN_TIMEOUT_SECONDS = 60;
 

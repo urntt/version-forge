@@ -10,6 +10,8 @@ import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.gamerule.NewerGameRule;
+import io.netty.buffer.Unpooled;
+import io.netty.channel.Channel;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -21,6 +23,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.init.Blocks;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.server.S3FPacketCustomPayload;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.Vec3;
@@ -78,6 +82,7 @@ final class VersionServerGameTest implements ClientGameTest {
 		checkCommand(context, server, changed);
 		checkMovementRule(context, server);
 		checkSleepingRule(context, server);
+		checkOtherServerOfProxy(context, server);
 
 		context.leaveServer();
 		context.waitFor("the controller to see the disconnect",
@@ -157,6 +162,21 @@ final class VersionServerGameTest implements ClientGameTest {
 		}
 		context.waitFor("the morning", client -> !isNight(client.theWorld) && client.currentScreen == null);
 		setRule(server, NewerGameRule.PLAYERS_SLEEPING_PERCENTAGE, NewerGameRule.EVERYONE);
+	}
+
+	/** Behind a proxy, the next server names itself on the same connection, and suggests nothing if it lacks the mod. */
+	private static void checkOtherServerOfProxy(final ClientGameTestContext context, final DedicatedServer server) {
+		check(suggestions(context).isPresent(), "the server should still suggest its versions");
+		context.runOnClient(client -> {
+			Channel channel = client.getNetHandler().getNetworkManager().channel();
+			PacketBuffer name = new PacketBuffer(Unpooled.buffer()).writeString("another server");
+			// As if the packet had just been read from the connection, on its own thread.
+			channel.eventLoop().execute(() -> channel.pipeline().fireChannelRead(new S3FPacketCustomPayload("MC|Brand", name)));
+		});
+		context.waitFor("the suggestions to end", client -> !ClientProxy.controller().suggestions().isPresent());
+		check(context.computeOnClient(client -> ClientProxy.controller().isLimited()), "the next server should be ruled out by default");
+		server.run("version set mining_fatigue 26.4.1", "Mining Fatigue now follows 26.4.1 on this server");
+		waitForSuggestions(context, Choices.VANILLA.with(Features.MINING_FATIGUE, GameVersion.V26_4_1));
 	}
 
 	private static boolean isNight(final World world) {

@@ -42,4 +42,27 @@ class FeaturesTest {
 		assertEquals(GameVersion.VANILLA, TestFeatures.CLIENT_FEEL.behaviorOf(GameVersion.V1_7_10));
 		assertEquals(GameVersion.V26_4_1, TestFeatures.CLIENT_FEEL.behaviorOf(GameVersion.V26_4_1));
 	}
+
+	@Test
+	void aServerExpectsWhatItsOwnVersionBroughtOrStillHad() {
+		int older = Protocol.V1_8 - 1;
+		int newer = TestFeatures.NEWER_SINCE;
+		assertEquals(GameVersion.V1_7_10, TestFeatures.SERVER_RULE.behaviorAt(older));
+		assertEquals(GameVersion.VANILLA, TestFeatures.CLIENT_FEEL.behaviorAt(older));
+		assertEquals(GameVersion.VANILLA, TestFeatures.SERVER_RULE.behaviorAt(Protocol.V1_8));
+		assertEquals(GameVersion.VANILLA, TestFeatures.SERVER_RULE.behaviorAt(newer - 1));
+		assertEquals(GameVersion.V26_4_1, TestFeatures.SERVER_RULE.behaviorAt(newer));
+		assertEquals(GameVersion.V26_4_1, TestFeatures.CLIENT_FEEL.behaviorAt(newer + 1));
+		assertEquals(GameVersion.VANILLA, TestFeatures.DISPLAY.behaviorAt(newer), "no server expects what a client only shows");
+	}
+
+	@Test
+	void aServerOfTheSameVersionExpectsVanilla() {
+		assertEquals(Choices.VANILLA, Choices.expectedAt(Protocol.V1_8));
+		for (Feature feature : Features.ALL) {
+			boolean changes = feature.kind() != Kind.DISPLAY && feature.supports(GameVersion.V26_4_1);
+			assertEquals(changes ? GameVersion.V26_4_1 : GameVersion.VANILLA, Choices.expectedAt(Protocol.V26_4).get(feature),
+					feature + " on a server of the newest release");
+		}
+	}
 }

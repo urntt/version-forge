@@ -9,10 +9,14 @@ import java.util.List;
  * One low-level behavior that differs between Minecraft versions and can be chosen on its own.
  */
 public final class Feature {
+	/** The protocol version of a behavior that no server expects. */
+	private static final int NEVER = Integer.MAX_VALUE;
+
 	private final String id;
 	private final Category category;
 	private final Kind kind;
 	private final List<GameVersion> versions;
+	private final int newerSince;
 
 	/**
 	 * @param id       the id used in configuration files, network payloads, commands, and translation keys
@@ -20,27 +24,34 @@ public final class Feature {
 	 * @param kind     where the feature applies and who decides which version it follows
 	 * @param versions the versions whose behavior the feature can reproduce, in release order, including
 	 *                 {@link GameVersion#VANILLA}
+	 * @param newerSince the protocol version of the first release that behaves like the newest one, or {@link #NEVER}
 	 */
-	private Feature(final String id, final Category category, final Kind kind, final GameVersion... versions) {
+	private Feature(final String id, final Category category, final Kind kind, final int newerSince, final GameVersion... versions) {
 		this.id = id;
 		this.category = category;
 		this.kind = kind;
 		this.versions = Collections.unmodifiableList(new ArrayList<>(Arrays.asList(versions)));
+		this.newerSince = newerSince;
 	}
 
 	/** A feature with the behavior of 1.8.9 and of the newest release; 1.7.10 behaved like 1.8.9. */
-	static Feature of(final String id, final Category category, final Kind kind) {
-		return new Feature(id, category, kind, GameVersion.V1_8_9, GameVersion.V26_4_1);
+	static Feature of(final String id, final Category category, final Kind kind, final int newerSince) {
+		return new Feature(id, category, kind, newerSince, GameVersion.V1_8_9, GameVersion.V26_4_1);
 	}
 
 	/** A feature that differed in each of the three versions, or in 1.7.10 and the newest release alike. */
-	static Feature ofAll(final String id, final Category category, final Kind kind) {
-		return new Feature(id, category, kind, GameVersion.V1_7_10, GameVersion.V1_8_9, GameVersion.V26_4_1);
+	static Feature ofAll(final String id, final Category category, final Kind kind, final int newerSince) {
+		return new Feature(id, category, kind, newerSince, GameVersion.V1_7_10, GameVersion.V1_8_9, GameVersion.V26_4_1);
 	}
 
 	/** A feature that differed in 1.7.10 only: the newest release behaves like 1.8.9. */
 	static Feature ofOldest(final String id, final Category category, final Kind kind) {
-		return new Feature(id, category, kind, GameVersion.V1_7_10, GameVersion.V1_8_9);
+		return new Feature(id, category, kind, NEVER, GameVersion.V1_7_10, GameVersion.V1_8_9);
+	}
+
+	/** A display feature with the behavior of 1.8.9 and of the newest release, which no server expects. */
+	static Feature display(final String id, final Category category) {
+		return new Feature(id, category, Kind.DISPLAY, NEVER, GameVersion.V1_8_9, GameVersion.V26_4_1);
 	}
 
 	public String id() {
@@ -70,6 +81,17 @@ public final class Feature {
 	 */
 	public GameVersion behaviorOf(final GameVersion version) {
 		return this.supports(version) ? version : GameVersion.VANILLA;
+	}
+
+	/**
+	 * The version to choose to get what a server that speaks {@code protocol} expects of its players: the newest release's
+	 * behavior from the release on that brought it, 1.7.10's before 1.8, and 1.8.9's otherwise.
+	 */
+	public GameVersion behaviorAt(final int protocol) {
+		if (protocol >= this.newerSince) {
+			return this.behaviorOf(GameVersion.V26_4_1);
+		}
+		return this.behaviorOf(protocol < Protocol.V1_8 ? GameVersion.V1_7_10 : GameVersion.V1_8_9);
 	}
 
 	/** The translation key of the feature's name. */
