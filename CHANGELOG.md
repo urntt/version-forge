@@ -30,6 +30,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Targeting Delay: whether your clicks aim where the camera looks or where you looked at the last tick.
 - Raw Mouse Input: whether your system's pointer speed and acceleration apply in the game.
 - Cinematic Camera Timing: whether the cinematic camera follows the mouse every frame or every tick.
+- Targeting Margin and Creative Reach: how close to an entity you have to aim, and how far you reach entities in creative mode.
+- Delay After a Miss, Blocks Behind Entities, and Mob Movement: 1.7.10's clicks and mobs that fly off at once when hit.
+- Movement of Others and Position Precision: how your game follows players and mobs, and how exactly the server tells where they are.
 - Air Refill: whether your air comes back at once or bit by bit above the water.
 - Sweeping: whether sword hits also hurt mobs next to the target, with the newer particle.
 - Attack Sounds and Armor Sounds: the newer sounds of hitting and of putting on armor.

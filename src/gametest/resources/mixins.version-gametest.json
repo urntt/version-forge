@@ -7,6 +7,7 @@
   "client": [
     "EntityRendererInvoker",
     "MinecraftMixin",
+    "RemoteMovementMixin",
     "SoundHandlerMixin",
     "WindowFocusMixin"
   ],

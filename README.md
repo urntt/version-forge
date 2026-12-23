@@ -65,8 +65,15 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Raw Mouse Input | Display | The game reads how far the cursor moved, so your system's pointer speed and "Enhance pointer precision" apply. | The game reads how far the mouse itself moved, whatever the pointer settings are. | As 1.8.9. |
 | Cinematic Camera Timing | Display | The cinematic camera follows the mouse once per tick, so the view starts turning up to a tick after you move the mouse. | It follows every frame, from the frame you move the mouse in. | As 1.8.9. |
 | Bobbing Timing | Display | View bobbing follows your speed right after you move. | It follows a tick later. | As 1.8.9. |
+| Targeting Margin | Client feel | Every entity counts as 0.1 blocks bigger on each side when you aim at it. | Only the entity's own box counts. | As 1.8.9. |
+| Creative Reach | Client feel | In creative mode you reach entities up to where you look into the last block of air within 5 blocks, which is 4 to 5 blocks away. | Always up to 5 blocks. | As 1.8.9. |
+| Delay After a Miss | Client feel | After a click that hits nothing, holding attack does nothing for 10 ticks, and a second click within the same tick is lost. | As 1.8.9. | A click that hits nothing has no consequences. |
+| Blocks Behind Entities | Client feel | When an entity out of reach is in front of a block within reach, you target nothing. | As 1.8.9. | You target the block. |
+| Mob Movement | Client feel | Mobs only follow the server. | As 1.8.9. | Your game moves mobs by their speed itself, so they fly off at once when they are hit, and the server corrects them. |
+| Movement of Others | Client feel | Players and mobs move straight to the newest position from the server, in 3 ticks, so stops, turns, and jumps look different. | They follow every position the server sent, one after the other, players in 2 ticks. | As 1.8.9. |
 | Sweeping | Server rule | A sword's hit only hurts its target. | On the ground, unless you sprint, a sword's hit also hurts those within a block of the target by 1 and knocks them back. | As 1.8.9. |
 | Air Refill | Server rule | Above the water, you get all of your air back at once. | You get it back bit by bit, all of it within 3.75 seconds, and under water too with Water Breathing. | As 1.8.9. |
+| Position Precision | Server rule | The server tells you where others are to 1/32 of a block, once they moved by 1/8 along an axis, so you see them up to 1/8 of a block off. | To 1/4096 of a block, at almost every move. Players without this mod get 1/32. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
 | Attack Sounds | Display | None. | Strong, sweeping, critical, and knockback hits and hits without damage sound different. On servers without the mod, you only hear your own hits. | As 1.8.9. |
 | Armor Sounds | Display | None. | Putting on armor sounds like its material, for you and for others. | As 1.8.9. |
@@ -267,8 +274,15 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 鼠标原始输入 | 显示 | 游戏读取光标移动了多远，所以会套用系统的指针速度和“提高指针精确度”。 | 游戏读取鼠标本身移动了多远，不受指针设置影响。 | 和 1.8.9 一样。 |
 | 电影视角的时机 | 显示 | 电影视角每刻跟随一次鼠标，所以移动鼠标后最多晚一刻视角才开始转。 | 每帧都跟随，移动鼠标的那一帧就开始转。 | 和 1.8.9 一样。 |
 | 视角摇晃的时机 | 显示 | 视角摇晃在你移动之后马上跟上速度。 | 晚一刻才跟上。 | 和 1.8.9 一样。 |
+| 判定框外扩 | 客户端手感 | 瞄准时，每个实体各方向都算大 0.1 格。 | 只算实体本身的碰撞箱。 | 和 1.8.9 一样。 |
+| 创造模式攻击距离 | 客户端手感 | 创造模式下，能打到视线进入 5 格内最后一格空气的地方为止的实体，也就是 4 到 5 格。 | 总是 5 格。 | 和 1.8.9 一样。 |
+| 打空后的延迟 | 客户端手感 | 什么都没打中之后，按住攻击键 10 刻内没有反应，同一刻里的第二次点击也会作废。 | 和 1.8.9 一样。 | 打空没有任何影响。 |
+| 实体身后的方块 | 客户端手感 | 够得着的方块前面有个够不着的实体时，什么都瞄不中。 | 和 1.8.9 一样。 | 瞄中方块。 |
+| 生物的移动 | 客户端手感 | 生物只跟随服务器。 | 和 1.8.9 一样。 | 你的游戏自己按速度移动生物，所以生物被打中后马上飞出去，再由服务器纠正。 |
+| 其他人的移动 | 客户端手感 | 玩家和生物直线走向服务器发来的最新位置，3 刻走完，所以急停、变向和跳跃看起来不同。 | 依次走过服务器发来的每一个位置，玩家 2 刻走完。 | 和 1.8.9 一样。 |
 | 横扫 | 服务端规则 | 剑只伤到目标。 | 在地面上且没有疾跑时，剑还会对目标旁边一格内的生物造成 1 点伤害并把它们击退。 | 和 1.8.9 一样。 |
 | 氧气恢复 | 服务端规则 | 离开水后，氧气立刻全部恢复。 | 氧气逐渐恢复，全部恢复最多需要 3.75 秒；有水下呼吸效果时，在水里也会恢复。 | 和 1.8.9 一样。 |
+| 位置的精度 | 服务端规则 | 服务器告诉你其他人的位置时精确到 1/32 格，某个方向移动满 1/8 格才发送，所以看到的位置最多差 1/8 格。 | 精确到 1/4096 格，几乎一动就发送。没装本模组的玩家只能精确到 1/32 格。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
 | 攻击音效 | 显示 | 没有。 | 重击、横扫、暴击、击退和没有造成伤害的攻击各有音效。在没装本模组的服务器上，只能听到自己攻击的音效。 | 和 1.8.9 一样。 |
 | 盔甲穿戴音效 | 显示 | 没有。 | 你和别人穿上盔甲时，按材料播放音效。 | 和 1.8.9 一样。 |

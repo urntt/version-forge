@@ -280,6 +280,45 @@ A server without the mod still moves every player as a standing one: it puts bac
 
 What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knocking back while the player sprints; critical by the rule of 1.8.9 (`EntityPlayer.attackTargetEntityWithCurrentItem`), under which a sprinting player's hit can be critical too; and without damage when `attackEntityFrom` refuses it, for example because the target was hurt within the last 10 ticks. Hits always have full strength, because 1.8.9 has no attack cooldown. `PlayerAttackMixin` works it out on the server right before the target is hurt and acts on it right after.
 
+### Targeting Margin (`target_margin`, client feel)
+
+- **1.8.9** (`Entity.getCollisionBorderSize`, `EntityRenderer.getMouseOver`): the box the player has to look into is 0.1 blocks bigger than the entity's on every side, 1 block for fireballs and 0 for item frames. 1.7.10 does the same.
+- **26.4.1** (`Entity.getPickRadius`), since 1.9: only fireballs still have theirs.
+- **Here.** `TargetMixin` and `TargetReach` drop margins of 0.1, only while the client looks for the player's target. The server does not check it in any version.
+- **Measured.** How far from the middle of a pig and of a fireball the player can look and still aim at it: 0.55 and 1.5 blocks in 1.8.9, 0.45 and 1.5 in 26.4.1.
+
+### Creative Reach (`creative_reach`, client feel)
+
+- **1.8.9** (`EntityRenderer.getMouseOver`): in creative mode, entities are looked for within 6 blocks, but only up to the block the player aims at. Without a block, that is the last one the player looks into within 5 blocks (`World.rayTraceBlocks` with `returnLastUncollidableBlock`), at the side the view enters it by. So the reach depends on where in a block the player stands: 4 to 5 blocks along an axis, never 6. 1.7.10 does the same.
+- **26.4.1** (`Player.entityInteractionRange`, `LocalPlayer.raycastHitResult`), since 1.20.5: 3 blocks plus 2 in creative mode, wherever the player stands. A block still hides what is behind it.
+- **Measured.** How far away the near side of a pig can be, from three places in a block: 4.9, 4.5, and 4.1 blocks in 1.8.9, 5 in 26.4.1; with a block 4.5 blocks away, 4.5 in both. The reach in survival mode stays 3.
+
+### Delay After a Miss (`miss_delay`, client feel)
+
+- **1.8.9** (`Minecraft.clickMouse`): a click that hits nothing makes the attack key do nothing for 10 ticks (`leftClickCounter`), unless the player is in creative mode or lets go of the key. So holding attack while turning to a block starts to mine late, and of two clicks within a tick the second is lost. 26.4.1 does the same.
+- **1.7.10** (`Minecraft.doAttack`): only without any target at all, and when the block was already gone.
+- **Measured.** How long it takes until mining starts after a click into the air when the player turns to a block without letting go: 10 ticks in 1.8.9, 1 in 1.7.10.
+
+### Blocks Behind Entities (`target_behind`, client feel)
+
+- **1.8.9** (`EntityRenderer.getMouseOver`): an entity in front of everything else but farther than 3 blocks away makes the player aim at nothing, although a block within 4.5 blocks may be behind it. 26.4.1 does the same.
+- **1.7.10** (`GameRenderer.updateTargetedEntity`): entities were only looked for within 3 blocks, so the player aims at the block.
+- **Measured.** What the player aims at with a pig 2.8 and 3.2 blocks away in front of a block 3.5 blocks away.
+
+### Mob Movement (`mob_motion`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): only the server moves mobs; the client ignores the speed the server tells it. 26.4.1 does the same.
+- **1.7.10** (`LivingEntity.moveRelative`): the client moved mobs by their speed, too, with gravity, friction, and collisions, after following the server's position. The server tells the speed after a hit, before the mob has moved, so mobs flew off a little earlier and higher.
+- **Here.** `MobMotionMixin` applies to mobs only: other players did not move by themselves in 1.7.10 either, and it had no armor stands.
+- **Measured.** How far the client moves a mob in the ticks after it is told a speed, without a word from the server about its position.
+
+### Movement of Others (`entity_lerp`, client feel)
+
+- **1.8.9** (`EntityLivingBase.setPositionAndRotation2`, `onLivingUpdate`, `EntityOtherPlayerMP`): a position from the server replaces the one before, and the entity goes there in the next 3 ticks. So it cuts corners, and a new position without a turn stops the turn before it. A teleport by less than 1/32 of a block (1/64 of its height) did not move it. 1.7.10 does the same.
+- **26.4.1** (`SteppedInterpolationHandler`, `ServerEntity.sendChanges`), since 26.3: every position is a step of the way that lasts as long as the server took for it. All steps are gone by the time the next position is due, 2 ticks later for players and 3 for mobs, so the entity hurries when more of them wait. After a hit, an entity starts at once and forgets the rest of its way. Where a block threw an entity back up is a step of its own, so the lowest point can be seen.
+- **Here.** `StepQueue` is the way, and `RemoteMovement` fills it; `MobPathMixin` and `OtherPlayerPathMixin` let vanilla go there. On servers without the mod, every step counts as the 2 or 3 ticks it usually takes, and hits and bounces are not told. Servers with the mod tell these, too, once they follow 26.4.1 themselves (`MovementReport`, `MovePayload`). Boats, minecarts, and items move as in 1.8.9. 26.4.1 also adds to the way whatever else moved the entity on the client, which the mod leaves out.
+- **Measured.** Where a mob and a player are after each tick when they are told to go a block east and, a tick later, a block south: the mob at (0.33, 0), (0.56, 0.33), (0.78, 0.67), (1, 1) in 1.8.9 and at (0.33, 0), (0.89, 0), (1, 0.44), (1, 1) in 26.4.1. Also a turn, a small teleport, steps with a time of their own, a start at once, and whether the server tells that mobs falling from four heights touched a slime block.
+
 ### Sweeping (`sweep`, server rule)
 
 - **1.8.9**: a hit only hurts its target. 1.7.10 does the same.
@@ -288,7 +327,7 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** `SweepAttack` does this on the server. The movement is what the last movement packet moved the player by (`PlayerConnectionAccessor`), as in 26.4.1. 1.8.9 cannot show the particle, so clients with the mod draw it themselves (`SweepParticle`) when the server tells them about the hit, whichever version they chose for this feature, because the server decides it. Its sound belongs to Attack Sounds.
 - **Measured.** The damage of pigs 0.9 and 1.1 blocks beside the target, 3.1 blocks from the player, and 0.2 and 0.3 blocks above the target; with Sharpness and Fire Aspect; with a speed of 0.249 and 0.251, sprinting, falling, rising, with an axe, and with an empty hand; the knockback in two directions; and the particle's place, pictures, and pixels.
 
-## Survival
+## Survival and other server rules
 
 ### Air Refill (`air_refill`, server rule)
 
@@ -296,6 +335,13 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (`LivingEntity.baseTick`, `increaseAirSupply`): the air comes back by 4 in each tick, so within 75 ticks. Under water it also comes back while nothing can drown the entity, for example with Water Breathing.
 - **Here.** `AirRefillMixin` replaces the value on both sides, because 1.8.9 counts the air on both. 1.8.9 only shows the bubbles under water, so the air that is still missing is seen on the next dive, unless Air Bubbles follows 26.4.1.
 - **Measured.** The air of a pig after one tick on each side.
+
+### Position Precision (`entity_precision`, server rule)
+
+- **1.8.9** (`EntityTrackerEntry.updatePlayerList`): the server tells positions in 32nds of a block, turns in 256ths of a circle, and both only once they changed by 4 of these, or every 20 looks (3 seconds for mobs). Speeds are told from a change of 0.02 on. 1.7.10 does the same.
+- **26.4.1** (`ServerEntity.sendChanges`, `VecDeltaCodec`), since 1.9: positions in 4096ths of a block from a movement of 1/362 of a block on, turns from one step on, and speeds from a change of 0.0003 on.
+- **Here.** `EntityTrackerEntryMixin` makes vanilla's packets come from one 32nd and one step on, for everyone. `MovementReport` adds the exact position for clients with the mod (`MovePayload`), alone if the movement was too small for a packet. The client goes there as long as vanilla's packets name the same 32nd.
+- **Measured.** Where the client has a mob that the server put at 0.013 blocks beside a 32nd, and moved by 0.08, 1.02, and 0.005 blocks: at (0, 0, 1.094, 1.094) in 1.8.9 and within 1/4096 of a block in 26.4.1, and that vanilla's packet told of the 0.08, too. Also where the client has it after it left the player's sight and came back.
 
 ## Blocks and sounds
 
@@ -336,7 +382,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Sweeping |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping |
 | 1.11 | Sneak Edge, Targeting Delay |
 | 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water |
@@ -345,6 +391,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 | 1.16 | Shallow Lava, Lava Currents |
 | 1.18 | Sprint: Walls |
 | 1.18.2 | Position Updates |
+| 1.20.5 | Creative Reach |
 | 1.21 | Step-Up |
 | 1.21.5 | Sprint: Blindness and Water, Sprint: Double Tap, Blocks Along a Move |
 | 26.3 | Mining Fatigue |

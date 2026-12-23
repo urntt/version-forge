@@ -4,9 +4,11 @@ import com.urntt.version.VersionMod;
 import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
+import com.urntt.version.client.entity.RemoteMovement;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.AttackPayload;
 import com.urntt.version.network.HurtPayload;
+import com.urntt.version.network.MovePayload;
 import com.urntt.version.network.SuggestionsPayload;
 import java.util.OptionalInt;
 import java.util.Queue;
@@ -128,6 +130,11 @@ public final class ClientEventHandler {
 				case HurtPayload.CHANNEL:
 					// At once, because the client may draw the hit before its next tick.
 					ClientProxy.hurtTilt().onHurt(HurtPayload.read(payload));
+					break;
+				case MovePayload.CHANNEL:
+					// In turn with the packets it belongs to.
+					final MovePayload move = MovePayload.read(payload);
+					this.minecraft.addScheduledTask(() -> RemoteMovement.onTold(move));
 					break;
 				case SuggestionsPayload.CHANNEL:
 					final Choices suggestions = Choices.fromIds(SuggestionsPayload.read(payload));

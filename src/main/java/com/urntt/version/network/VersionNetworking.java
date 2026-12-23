@@ -20,8 +20,8 @@ import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 
 /**
- * Sends the server's versions, what players' hits are, and where players are hit from to clients that have the mod. Clients
- * without it never receive anything.
+ * Sends the server's versions, what players' hits are, where players are hit from, and how entities move to clients that
+ * have the mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -31,7 +31,7 @@ public final class VersionNetworking {
 	private static final String REGISTER = "REGISTER";
 	/** The channels to clients, and what is set on the connection of a client that registered one. */
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
-			HurtPayload.CHANNEL);
+			HurtPayload.CHANNEL, MovePayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -101,6 +101,11 @@ public final class VersionNetworking {
 	/** Tells the client of {@code player}, if it has the mod, that they are hurt from {@code direction}, in degrees from their yaw. */
 	public static void sendHurt(final EntityPlayerMP player, final float direction) {
 		send(player, HurtPayload.CHANNEL, buffer -> HurtPayload.write(buffer, direction));
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, more about how an entity moves than vanilla does. */
+	public static void sendMove(final EntityPlayerMP player, final MovePayload move) {
+		send(player, MovePayload.CHANNEL, move::write);
 	}
 
 	/** Sends a payload to {@code player}, if their client takes the channel. */

@@ -185,11 +185,50 @@ public final class Features {
 	/** When view bobbing follows the player's speed: right after the movement in 1.8.9, a tick later now. */
 	public static final Feature BOB_TIMING = Feature.display("bob_timing", Category.CAMERA);
 
+	/** How much bigger than its box an entity is to aim at: 0.1 blocks on every side in 1.8.9, nothing now. */
+	public static final Feature TARGET_MARGIN = Feature.of("target_margin", Category.COMBAT_FEEL, Kind.CLIENT_FEEL, Protocol.V1_9);
+
+	/**
+	 * How far a player in creative mode reaches entities: 5 blocks now; in 1.8.9 up to where they look into the last block of
+	 * those 5, which is up to a block closer.
+	 */
+	public static final Feature CREATIVE_REACH = Feature.of("creative_reach", Category.COMBAT_FEEL, Kind.CLIENT_FEEL, Protocol.V1_20_5);
+
+	/**
+	 * What follows a click that hits nothing: 1.8.9 ignores the attack key for 10 ticks or until it is let go, so mining a block
+	 * after a miss starts late and a second click within the same tick is lost; 1.7.10 went on.
+	 */
+	public static final Feature MISS_DELAY = Feature.ofOldest("miss_delay", Category.COMBAT_FEEL, Kind.CLIENT_FEEL);
+
+	/**
+	 * What the player targets when an entity too far away to hit is in front of a block within reach: nothing in 1.8.9; the block
+	 * in 1.7.10, which only looked for entities within reach.
+	 */
+	public static final Feature TARGET_BEHIND = Feature.ofOldest("target_behind", Category.COMBAT_FEEL, Kind.CLIENT_FEEL);
+
+	/**
+	 * Whether the client moves mobs by their speed itself: 1.8.9 only follows the server's positions; in 1.7.10 it did, with
+	 * gravity, friction, and collisions, so a mob flew off at once when it was hit.
+	 */
+	public static final Feature MOB_MOTION = Feature.ofOldest("mob_motion", Category.COMBAT_FEEL, Kind.CLIENT_FEEL);
+
+	/**
+	 * How players and mobs follow the positions the server sends: in 1.8.9 straight to the newest one within 3 ticks; now along
+	 * every one of them.
+	 */
+	public static final Feature ENTITY_LERP = Feature.of("entity_lerp", Category.COMBAT_FEEL, Kind.CLIENT_FEEL, Protocol.V26_3);
+
 	/** Whether a sword's hit also hurts those next to the target: not in 1.8.9; now it does, on the ground. */
 	public static final Feature SWEEP = Feature.of("sweep", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
 	/** How air comes back above the water: all of it at once in 1.8.9, within 75 ticks now. */
 	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/**
+	 * How exactly the server tells where others are: in 32nds of a block and from 1/8 of a block on in 1.8.9; now in 4096ths
+	 * of a block, at almost any move.
+	 */
+	public static final Feature ENTITY_PRECISION = Feature.of("entity_precision", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
 	/**
 	 * How much Mining Fatigue slows breaking: by 0.3 to the power of its level now; in 1.8.9 the levels III and IV took
@@ -215,7 +254,8 @@ public final class Features {
 			SPRINT_WALLS, SPRINT_SLOW_INPUT, SPRINT_BLIND_WATER, SPRINT_START, SPRINT_LIMIT, SNEAK_SLOWDOWN, SNEAK_EYE,
 			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, FLUID_BOX,
 			FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SNEAK_CAMERA,
-			BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, SWEEP, AIR_REFILL, MINING_FATIGUE,
+			BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, TARGET_MARGIN, CREATIVE_REACH,
+			MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, SWEEP, AIR_REFILL, ENTITY_PRECISION, MINING_FATIGUE,
 			ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();

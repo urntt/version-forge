@@ -25,6 +25,7 @@ public final class VersionGameTestMod {
 			new VersionClientGameTest(), new VersionAssetsGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
 			new VersionSprintGameTest(), new VersionFluidGameTest(), new VersionTouchedBlocksGameTest(),
 			new VersionPoseGameTest(), new VersionPoseLooksGameTest(), new VersionCameraGameTest(),
+			new VersionAimGameTest(), new VersionEntitiesGameTest(),
 			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionCombatGameTest(),
 			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionWorldRulesGameTest(),
 			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),
