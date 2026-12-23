@@ -171,6 +171,8 @@ tasks.shadowJar {
 }
 
 tasks.named<RemapJarTask>("remapJar") {
+    // Loom reads the compiled game test too, whose resources go into the same directory.
+    mustRunAfter(tasks.named("processGametestResources"))
     inputFile.set(tasks.shadowJar.flatMap { it.archiveFile })
     archiveClassifier.set("")
 }
