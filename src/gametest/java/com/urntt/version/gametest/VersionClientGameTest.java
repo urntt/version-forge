@@ -7,6 +7,7 @@ import com.mojang.authlib.GameProfile;
 import com.urntt.version.VersionMod;
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.Scene;
+import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.config.ConfigScreenAccess;
 import com.urntt.version.client.config.ServerListScreen;
@@ -130,7 +131,11 @@ final class VersionClientGameTest implements ClientGameTest {
 		context.setScreen(() -> new VersionConfigScreen(null));
 		checkEditable(context, true);
 		click(context, SettingKeys.MODE);
-		check(mode(context) == ConfigMode.DISABLED, "the mode button should select disabled mode");
+		if (OneConfigBridge.isAvailable()) {
+			check(mode(context) == ConfigMode.ONECONFIG, "the mode button should offer OneConfig mode, was " + mode(context));
+			click(context, SettingKeys.MODE);
+		}
+		check(mode(context) == ConfigMode.DISABLED, "the mode button should select disabled mode, was " + mode(context));
 		checkEditable(context, false);
 		context.takeScreenshot("version-settings-disabled");
 		click(context, SettingKeys.MODE);

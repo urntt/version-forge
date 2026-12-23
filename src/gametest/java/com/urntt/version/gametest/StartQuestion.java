@@ -3,6 +3,8 @@ package com.urntt.version.gametest;
 import static com.urntt.version.gametest.ClientGameTestContext.LOGGER;
 
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.compat.OneConfigBridge;
+import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.assets.NewerAssetsAccess;
 import com.urntt.version.client.assets.NewerAssetsScreen;
 import com.urntt.version.feature.Features;
@@ -15,6 +17,7 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.imageio.ImageIO;
 import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraftforge.fml.common.Loader;
 
 /**
  * Checks that a player who needs the newer release's files is asked about them as the game starts, and sees the
@@ -27,8 +30,11 @@ final class StartQuestion {
 	private StartQuestion() {
 	}
 
-	/** Makes a feature need the files, before the title screen opens. */
+	/** Makes a feature need the files, before the title screen opens. The tests change the mod's own settings. */
 	static void prepare() {
+		if (Loader.isModLoaded(OneConfigBridge.MOD_ID)) {
+			ClientProxy.config().setMode(ConfigMode.CUSTOM);
+		}
 		ClientProxy.config().setVersion(Features.ATTACK_SOUNDS, GameVersion.V26_4_1);
 	}
 

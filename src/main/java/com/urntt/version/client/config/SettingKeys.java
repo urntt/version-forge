@@ -8,6 +8,9 @@ public final class SettingKeys {
 
 	public static final String TITLE = PREFIX + "title";
 	public static final String MODE = PREFIX + "mode";
+	/** Shown instead of a mode's description while OneConfig mode is selected but OneConfig is not installed. */
+	public static final String ONECONFIG_MISSING = MODE + ".oneconfig.missing";
+	public static final String OPEN_ONECONFIG = PREFIX + "open_oneconfig";
 
 	public static final String SECTION_PRESETS = PREFIX + "section.presets";
 	public static final String PRESET = PREFIX + "preset";
@@ -31,6 +34,14 @@ public final class SettingKeys {
 	public static final String MULTIPLAYER_MODE = PREFIX + "multiplayer_mode";
 	public static final String MULTIPLAYER_WARNING = MULTIPLAYER_MODE + ".warning";
 	public static final String EDIT_SERVERS = PREFIX + "edit_servers";
+
+	/** The texts only the page in OneConfig has. */
+	public static final String ONECONFIG_GENERAL = PREFIX + "oneconfig_general";
+	public static final String ONECONFIG_PRESET = PREFIX + "oneconfig_preset";
+	public static final String ONECONFIG_SCREEN_DESCRIPTION = PREFIX + "oneconfig_screen.description";
+	public static final String ONECONFIG_OPEN = PREFIX + "oneconfig_open";
+	public static final String ONECONFIG_SUGGESTED = PREFIX + "oneconfig_suggested";
+	public static final String ONECONFIG_OTHERS = PREFIX + "oneconfig_others";
 
 	public static final String SERVERS_TITLE = PREFIX + "servers.title";
 	public static final String SERVERS_ADD = PREFIX + "servers.add";

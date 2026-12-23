@@ -19,7 +19,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 **Read this before using the mod in multiplayer.**
 
 - **Anti-cheat.** Many features, most of them still planned, change how your player moves, when your attacks happen, which entities your hits reach, or how you collide with blocks. Servers that run anti-cheat systems expect a 1.8.9 client to move like 1.8.9. They may detect the difference and set your movement back, kick you, or ban you, and some features give an advantage that breaks a server's rules. The mod does not try to hide itself from or bypass any anti-cheat. Check each server's rules first, and use it in multiplayer at your own risk.
-- **Disabled on servers by default.** On servers without the mod, every feature that changes movement, timing, hit detection, or server-side rules stays off until you allow the server in the multiplayer settings. Features that only change what you see or hear are not limited.
+- **Disabled on servers by default.** On servers without the mod, every feature that changes movement, timing, hit detection, or server-side rules stays off until you allow the server in the multiplayer settings. Features that only change what you see or hear are not limited. In OneConfig mode, the mod is off until you turn it on there, and then applies on every server.
 - **Disagreeing with the server.** If you choose a different version than the server uses, or decline a server's suggestion, your game and the server work by different rules. Expect rubber-banding, blocks that reappear, hits that do not count, or getting stuck.
 - **Server-side rules affect everyone.** On a server or in a world where the server-side features are on, they change the rules for every player and every mob.
 - **Not the newer game.** The newer behavior is reproduced inside 1.8.9, not by running newer code, so some details cannot be identical.
@@ -80,14 +80,16 @@ The mod adds two key bindings in **Options → Controls**, both unbound by defau
 
 The configuration screen, from top to bottom:
 
-- **Mode.** **Disabled**: every feature behaves like 1.8.9, and the toggle key changes nothing. **Custom**: the settings on the screen apply.
+- **Mode.** **Disabled**: every feature behaves like 1.8.9, and the toggle key changes nothing. **Custom**: the settings on the screen apply. **OneConfig**, only offered when [OneConfig](https://polyfrost.org/) is installed: the settings on the mod's OneConfig page apply. Until you choose a mode, OneConfig mode applies when OneConfig is installed and custom mode otherwise.
 - **Presets.** **All 26.4.1**, **All 1.8.9**, and **All 1.7.10** set every feature at once. You can still change each one afterwards.
 - **version.** The main toggle, the same one the toggle key switches.
 - **One section per category**, with a button per feature that chooses its version. Its tooltip explains the feature, how the chosen version behaves, and its kind. Next to client feel and server rule features, **Follow Server** decides whether a server with the mod chooses the version for you (on by default). Turn it off to keep your own choice, even though your game and the server then disagree.
 - **Newer Sounds and Textures.** How many of them are there; the button opens the screen described [below](#newer-sounds-and-textures).
 - **Defaults**, **Reset to Default**, and **Multiplayer**, as in the author's other mods: the state of the main toggle a reset restores in singleplayer and on servers, whether every world or the first world after restarting the game starts from it, and the **Multiplayer Mode** (**Disabled** by default, **Whitelist**, or **Blacklist**) with its **Server List**, which decides on which servers without the mod the client feel and server rule features may work.
 
-The settings are saved to `config/version.json` as soon as you change them. In singleplayer, and in worlds you open to LAN, the world follows your own choices; players who join your LAN world receive them as suggestions.
+In OneConfig mode, the mod's own screen shows OneConfig's values greyed out, with a button that opens the mod's OneConfig page. That page has the main toggle, the presets, and the version and **Follow Server** setting of every feature. The main toggle, which is also the switch on the mod's card, is off at first, and the toggle key switches it. There are no defaults, reset rules, or multiplayer settings: once you turn the main toggle on, the features apply in singleplayer and on every server. Use OneConfig's profiles to vary them by server. The page is always in English, because OneConfig cannot draw Chinese. If you remove OneConfig, the custom settings apply until you install it again or choose another mode.
+
+The mod's own settings are saved to `config/version.json` as soon as you change them, and OneConfig's to `version-oneconfig.json` in OneConfig's current profile. In singleplayer, and in worlds you open to LAN, the world follows your own choices; players who join your LAN world receive them as suggestions.
 
 ## Newer Sounds and Textures
 
@@ -185,7 +187,7 @@ The game tests need a display. On a headless Linux machine, run them under Xvfb 
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
 
-With `-PviaForgeRuntime=true`, the tests run with ViaForge and join Mojang's 1.16.5 server through it. The build downloads that server from Mojang.
+With `-PviaForgeRuntime=true`, the tests run with ViaForge and join Mojang's 1.16.5 server through it. The build downloads that server from Mojang. With `-PoneConfigRuntime=true`, they run with OneConfig, which its own loader downloads, and also check OneConfig mode.
 
 Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshots/`.
 
@@ -212,7 +214,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 **在多人游戏中使用之前，请先阅读这一节。**
 
 - **反作弊。** 很多功能（大部分还在计划中）会改变玩家的移动、攻击的时机、能打到哪些实体，或者和方块的碰撞。装有反作弊系统的服务器会按 1.8.9 的规则检查 1.8.9 客户端的移动，可能因此发现差异，把你拉回原位、踢出或封禁；有些功能还会带来优势，违反服务器的规则。本模组不会尝试隐藏自己，也不会绕过任何反作弊。请先查看服务器的规则，在多人游戏中使用的风险由你自己承担。
-- **在服务器上默认关闭。** 在没装本模组的服务器上，会改变移动、时机、命中判定或服务端规则的功能，在你到多人游戏设置里允许这个服务器之前都不会生效。只改变画面或声音的功能不受限制。
+- **在服务器上默认关闭。** 在没装本模组的服务器上，会改变移动、时机、命中判定或服务端规则的功能，在你到多人游戏设置里允许这个服务器之前都不会生效。只改变画面或声音的功能不受限制。在 OneConfig 模式下，模组默认关闭，你在 OneConfig 里打开后会在所有服务器上生效。
 - **和服务器不一致。** 如果你选的版本和服务器不同，或者拒绝了服务器的建议，你的游戏和服务器就按不同的规则运行，可能会被拉回、方块重新出现、打击不算数，或者卡住。
 - **服务端规则影响所有人。** 在开启了服务端功能的服务器或世界里，它们会改变所有玩家和所有生物的规则。
 - **不是真正的新版本。** 新版本的行为是在 1.8.9 里重新实现的，并不是运行新版本的代码，所以有些细节不可能完全一样。
@@ -273,14 +275,16 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 设置界面从上到下依次是：
 
-- **模式。** **禁用**：所有功能都和 1.8.9 一样，切换键也不会改变任何设置。**自定义**：使用界面上的设置。
+- **模式。** **禁用**：所有功能都和 1.8.9 一样，切换键也不会改变任何设置。**自定义**：使用界面上的设置。**OneConfig**（安装了 [OneConfig](https://polyfrost.org/) 才能选择）：使用本模组的 OneConfig 页面上的设置。在你选择模式之前，装了 OneConfig 就使用 OneConfig 模式，否则使用自定义模式。
 - **预设。** **全部 26.4.1**、**全部 1.8.9** 和**全部 1.7.10** 会一次设置所有功能，之后仍可以逐项修改。
 - **version。** 总开关，就是切换键切换的那个设置。
 - **每个类别一节**，每项功能一个按钮，用来选择它的版本。按钮的提示会说明这项功能、所选版本的行为以及它的类别。客户端手感和服务端规则类功能旁边的**跟随服务器**决定是否由装了本模组的服务器替你选择版本（默认开启）。关闭后使用你自己的选择，即使你的游戏会和服务器不一致。
 - **新版音效和材质。** 显示已经有多少个；按钮会打开[下面](#新版音效和材质)说明的界面。
 - **默认值**、**重置为默认**和**多人游戏**，和作者的其他模组一样：重置时在单人游戏和服务器上恢复的总开关状态；是否每个世界都从默认状态开始，或者重新启动游戏后的第一个世界从默认状态开始；以及**多人游戏模式**（默认**禁用**，可选**白名单**或**黑名单**）和**服务器列表**，决定在哪些没装本模组的服务器上，客户端手感和服务端规则类功能可以生效。
 
-设置一改就会保存到 `config/version.json`。在单人游戏和你开放到局域网的世界里，世界使用你自己的选择；加入你局域网世界的玩家会把它们当作建议收到。
+在 OneConfig 模式下，本模组自己的界面会变灰，显示 OneConfig 中的值，并提供一个按钮打开本模组的 OneConfig 页面。那个页面上有总开关、预设，以及每项功能的版本和**跟随服务器**设置。总开关（也就是模组卡片上的开关）默认关闭，切换键切换的就是它。那里没有默认值、重置规则和多人游戏设置：打开总开关后，各项功能在单人游戏和所有服务器上都生效，可以用 OneConfig 的配置档按服务器区分。这个页面始终是英文的，因为 OneConfig 显示不了中文。如果卸载了 OneConfig，会使用自定义设置，直到你重新安装它或选择其他模式。
+
+本模组自己的设置一改就会保存到 `config/version.json`，OneConfig 的设置保存在它当前配置档的 `version-oneconfig.json` 里。在单人游戏和你开放到局域网的世界里，世界使用你自己的选择；加入你局域网世界的玩家会把它们当作建议收到。
 
 ## 新版音效和材质
 
@@ -378,7 +382,7 @@ Gradle 使用 `gradle.properties` 里 `gradle_jdk_version` 指定的 JDK 版本�
 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
 ```
 
-加上 `-PviaForgeRuntime=true` 后，测试会带着 ViaForge 运行，并通过它加入 Mojang 的 1.16.5 服务器。构建时会从 Mojang 下载这个服务器。
+加上 `-PviaForgeRuntime=true` 后，测试会带着 ViaForge 运行，并通过它加入 Mojang 的 1.16.5 服务器。构建时会从 Mojang 下载这个服务器。加上 `-PoneConfigRuntime=true` 后，测试会带着 OneConfig 运行（由它自己的加载器下载），同时检查 OneConfig 模式。
 
 测试的截图保存在 `build/run/clientGameTest/screenshots/`。
 

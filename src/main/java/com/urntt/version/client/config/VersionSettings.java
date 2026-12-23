@@ -4,8 +4,8 @@ import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 
 /**
- * The values the mod reads. Implemented by the mod's own configuration and by the constant {@link VersionValues}
- * sets.
+ * The values the mod reads. Implemented by the mod's own configuration, by the settings registered with
+ * OneConfig, and by the constant {@link VersionValues} sets.
  */
 public interface VersionSettings {
 	/** The main toggle: while it is off, every feature behaves like vanilla. */

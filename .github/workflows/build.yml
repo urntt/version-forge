@@ -17,6 +17,8 @@ jobs:
             arguments: ''
           - variant: with ViaForge
             arguments: -PviaForgeRuntime=true
+          - variant: with OneConfig
+            arguments: -PoneConfigRuntime=true
     steps:
       - name: checkout repository
         uses: actions/checkout@v6

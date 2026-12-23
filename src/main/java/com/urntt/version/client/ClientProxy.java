@@ -4,7 +4,9 @@ import com.urntt.version.CommonProxy;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.assets.NewerAssetEvents;
 import com.urntt.version.client.combat.AttackEffects;
+import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.client.compat.ViaForgeBridge;
+import com.urntt.version.client.compat.oneconfig.OneConfigIntegration;
 import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.sound.ArmorSounds;
@@ -65,6 +67,11 @@ public final class ClientProxy extends CommonProxy {
 	public void init() {
 		if (Loader.isModLoaded(ViaForgeBridge.MOD_ID)) {
 			ViaForgeIntegration.register();
+		}
+		if (Loader.isModLoaded(OneConfigBridge.MOD_ID)) {
+			OneConfigIntegration.register(ClientProxy::settingsChanged);
+			// OneConfig's settings may apply from now on.
+			settingsChanged();
 		}
 	}
 

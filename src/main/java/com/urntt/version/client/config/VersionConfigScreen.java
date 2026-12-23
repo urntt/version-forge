@@ -3,6 +3,7 @@ package com.urntt.version.client.config;
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.Texts;
 import com.urntt.version.client.assets.NewerAssetEvents;
+import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -29,8 +30,9 @@ import org.lwjgl.input.Keyboard;
  * The configuration screen, built from vanilla widgets and laid out like vanilla's video settings: a scrolling list
  * of rows of buttons under section headers. The mode button comes first, then the presets and the main toggle, then the
  * features by category, each with its version and, if servers suggest one, whether it follows the server. The settings
- * below the mode button can only be edited in custom mode; in disabled mode they are greyed out and show what applies.
- * Every change is saved immediately.
+ * below the mode button can only be edited in custom mode; in the other modes they are greyed out and show what applies.
+ * OneConfig mode has no defaults, reset rules, or multiplayer rules, so their sections are left out there, and a button
+ * opens the mod's page in OneConfig. Every change is saved immediately.
  */
 public final class VersionConfigScreen extends GuiScreen {
 	private static final int DONE_BUTTON_ID = 200;
@@ -77,9 +79,13 @@ public final class VersionConfigScreen extends GuiScreen {
 
 		List<Entry> entries = new ArrayList<>();
 		// Everything below the mode changes its value and whether it can be edited, so choosing one starts over.
-		entries.add(this.row(new CycleOption<>(SettingKeys.MODE, ROW_WIDTH, Arrays.asList(ConfigMode.values()), mode, true,
-				value -> I18n.format(value.labelKey()), value -> Collections.singletonList(I18n.format(value.descriptionKey())),
+		entries.add(this.row(new CycleOption<>(SettingKeys.MODE, ROW_WIDTH, offeredModes(), mode, true,
+				value -> I18n.format(value.labelKey()), this::modeTooltip,
 				value -> this.changeAndReopen(() -> this.config.setMode(value)))));
+		if (mode == ConfigMode.ONECONFIG) {
+			entries.add(this.row(new ActionOption(SettingKeys.OPEN_ONECONFIG, ROW_WIDTH, I18n.format(SettingKeys.OPEN_ONECONFIG),
+					I18n.format(SettingKeys.OPEN_ONECONFIG + SettingKeys.DESCRIPTION), true, OneConfigBridge::openPage)));
+		}
 
 		entries.add(new HeaderEntry(SettingKeys.SECTION_PRESETS));
 		List<Option> presets = new ArrayList<>();
@@ -103,6 +109,22 @@ public final class VersionConfigScreen extends GuiScreen {
 			this.addSceneRules(entries, rules, editable);
 		}
 		this.optionList = new OptionList(entries);
+	}
+
+	/** The modes the player can choose: OneConfig mode only while OneConfig is installed. */
+	private static List<ConfigMode> offeredModes() {
+		return OneConfigBridge.isAvailable() ? Arrays.asList(ConfigMode.values())
+				: Arrays.asList(ConfigMode.DISABLED, ConfigMode.CUSTOM);
+	}
+
+	/** Describes the mode. OneConfig mode has no multiplayer rules, so it warns like the multiplayer mode does. */
+	private List<String> modeTooltip(final ConfigMode mode) {
+		if (this.config.storedMode() == ConfigMode.ONECONFIG && mode != ConfigMode.ONECONFIG) {
+			return Collections.singletonList(I18n.format(SettingKeys.ONECONFIG_MISSING));
+		}
+		return mode == ConfigMode.ONECONFIG
+				? Arrays.asList(I18n.format(mode.descriptionKey()), "", I18n.format(SettingKeys.MULTIPLAYER_WARNING))
+				: Collections.singletonList(I18n.format(mode.descriptionKey()));
 	}
 
 	/** Adds the features of {@code category}, if there are any, under its name. */

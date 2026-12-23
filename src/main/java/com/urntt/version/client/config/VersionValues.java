@@ -20,6 +20,13 @@ public final class VersionValues implements VersionSettings {
 	public static final VersionValues DISABLED = new VersionValues(false, SceneRules.DEFAULTS, Choices.VANILLA,
 			Collections.<Feature>emptySet());
 
+	/**
+	 * The defaults of the settings registered with OneConfig: the main toggle is off, and there are no scene rules,
+	 * because OneConfig's profiles take their place.
+	 */
+	public static final VersionValues ONECONFIG_DEFAULTS = new VersionValues(false, null, Choices.VANILLA,
+			Collections.<Feature>emptySet());
+
 	private final boolean enabled;
 	private final SceneRules sceneRules;
 	private final Choices choices;

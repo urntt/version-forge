@@ -21,8 +21,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 public final class VersionGameTestMod {
 	/** Names the classes of the tests to run, separated by commas; without it, all of them run. */
 	private static final String SELECTION_PROPERTY = "version.gametests";
-	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionClientGameTest(),
-			new VersionAssetsGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
+	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionOneConfigGameTest(),
+			new VersionClientGameTest(), new VersionAssetsGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
 			new VersionSprintGameTest(), new VersionFluidGameTest(), new VersionTouchedBlocksGameTest(),
 			new VersionPoseGameTest(), new VersionPoseLooksGameTest(),
 			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionCombatGameTest(),

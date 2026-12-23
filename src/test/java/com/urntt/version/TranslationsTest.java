@@ -102,7 +102,8 @@ class TranslationsTest {
 		// Settings whose tooltip is their own description.
 		for (String key : Arrays.asList(SettingKeys.PRESET, SettingKeys.ENABLED, SettingKeys.FOLLOW_SERVER,
 				SettingKeys.SINGLEPLAYER_DEFAULT, SettingKeys.MULTIPLAYER_DEFAULT, SettingKeys.RESET_ON_WORLD_EXIT,
-				SettingKeys.RESET_ON_GAME_EXIT, SettingKeys.EDIT_SERVERS, SettingKeys.NEWER_ASSETS)) {
+				SettingKeys.RESET_ON_GAME_EXIT, SettingKeys.EDIT_SERVERS, SettingKeys.NEWER_ASSETS,
+				SettingKeys.OPEN_ONECONFIG, SettingKeys.ONECONFIG_PRESET)) {
 			keys.add(key + SettingKeys.DESCRIPTION);
 		}
 		for (ConfigMode mode : ConfigMode.values()) {

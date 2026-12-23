@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.urntt.version.VersionMod;
+import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -85,9 +86,25 @@ public final class VersionConfig implements EditableSettings {
 		this.changeListener = listener;
 	}
 
-	/** The mode that applies: the one the player chose, or custom mode until then. */
-	public ConfigMode mode() {
+	/**
+	 * The mode the player chose, which may name OneConfig even while OneConfig is not installed, or {@code null} until
+	 * the player chooses one.
+	 */
+	public ConfigMode storedMode() {
 		return this.settings.mode;
+	}
+
+	/**
+	 * The mode that applies. Until the player chooses one, OneConfig manages the mod while it is available. OneConfig
+	 * mode falls back to the custom settings while OneConfig is not available.
+	 */
+	public ConfigMode mode() {
+		boolean oneConfig = OneConfigBridge.isAvailable();
+		ConfigMode mode = this.settings.mode;
+		if (mode == null) {
+			return oneConfig ? ConfigMode.ONECONFIG : ConfigMode.CUSTOM;
+		}
+		return mode == ConfigMode.ONECONFIG && !oneConfig ? ConfigMode.CUSTOM : mode;
 	}
 
 	public void setMode(final ConfigMode mode) {
@@ -97,13 +114,19 @@ public final class VersionConfig implements EditableSettings {
 
 	/** The settings that apply in the current {@link #mode()}. */
 	public VersionSettings effective() {
-		return this.settings.mode == ConfigMode.DISABLED ? VersionValues.DISABLED : this;
+		return this.mode() == ConfigMode.DISABLED ? VersionValues.DISABLED : this.ownOrOneConfig();
 	}
 
-	/** The settings the toggle key binding and the reset rules change: none in disabled mode, and these otherwise. */
+	/**
+	 * The settings the toggle key binding and the reset rules change: none in disabled mode, OneConfig's in OneConfig
+	 * mode, and these otherwise.
+	 */
 	public Optional<EditableSettings> editable() {
-		return this.settings.mode == ConfigMode.DISABLED ? Optional.<EditableSettings>empty()
-				: Optional.<EditableSettings>of(this);
+		return this.mode() == ConfigMode.DISABLED ? Optional.<EditableSettings>empty() : Optional.of(this.ownOrOneConfig());
+	}
+
+	private EditableSettings ownOrOneConfig() {
+		return this.mode() == ConfigMode.ONECONFIG ? OneConfigBridge.settings().get() : this;
 	}
 
 	@Override
@@ -229,7 +252,8 @@ public final class VersionConfig implements EditableSettings {
 	 * The serialized form. Field initializers are the defaults, which also apply to keys missing from the file.
 	 */
 	private static final class Settings {
-		private ConfigMode mode = ConfigMode.CUSTOM;
+		/** Missing until the player chooses a mode. */
+		private ConfigMode mode;
 		private boolean enabled = VersionValues.DEFAULTS.enabled();
 		/**
 		 * Each feature's setting by id. Features the mod no longer has are kept, so that their settings survive a
@@ -251,13 +275,11 @@ public final class VersionConfig implements EditableSettings {
 		}
 
 		/**
-		 * Replaces values Gson could not map (unknown mode names, missing maps and lists), lists every feature, and
-		 * tidies the server list. An unknown version stays in the file and counts as vanilla.
+		 * Replaces values Gson could not map (unknown multiplayer modes, missing maps and lists), lists every feature, and
+		 * tidies the server list. An unknown version stays in the file and counts as vanilla, and an unknown mode counts as
+		 * not chosen.
 		 */
 		private void normalize() {
-			if (this.mode == null) {
-				this.mode = ConfigMode.CUSTOM;
-			}
 			if (this.multiplayerMode == null) {
 				this.multiplayerMode = SceneRules.DEFAULTS.multiplayerMode();
 			}

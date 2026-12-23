@@ -22,10 +22,16 @@ val java_version: String by project
 val mixin_version: String by project
 val mixin_processor_version: String by project
 val viaforge_version: String by project
+val oneconfig_version: String by project
+val oneconfig_wrapper_version: String by project
 val junit_version: String by project
 
 // Runs the client game tests with ViaForge, through which they join a newer server.
 val viaForgeRuntime = providers.gradleProperty("viaForgeRuntime").orNull.toBoolean()
+
+// Runs the development client and the client game tests with OneConfig.
+val oneConfigRuntime = providers.gradleProperty("oneConfigRuntime").orNull.toBoolean()
+val oneConfigTweaker = "cc.polyfrost.oneconfig.loader.stage0.LaunchWrapperTweaker"
 
 val mixinTweaker = "org.spongepowered.asm.launch.MixinTweaker"
 
@@ -65,6 +71,9 @@ loom {
                 vmArgs.remove("-XstartOnFirstThread")
             }
             programArgs("--tweakClass", mixinTweaker)
+            if (oneConfigRuntime) {
+                programArgs("--tweakClass", oneConfigTweaker)
+            }
         }
         remove(getByName("server"))
         create("clientGameTest") {
@@ -75,6 +84,9 @@ loom {
             programArgs("--tweakClass", mixinTweaker)
             // The game test's own mixins, for what tests cannot reach otherwise.
             programArgs("--mixin", gameTestMixinConfig)
+            if (oneConfigRuntime) {
+                programArgs("--tweakClass", oneConfigTweaker)
+            }
             isIdeConfigGenerated = false
         }
     }
@@ -97,6 +109,11 @@ repositories {
             includeGroup("org.spongepowered")
         }
     }
+    maven("https://repo.polyfrost.org/releases") {
+        content {
+            includeGroup("cc.polyfrost")
+        }
+    }
     maven("https://api.modrinth.com/maven") {
         content {
             includeGroup("maven.modrinth")
@@ -115,8 +132,15 @@ dependencies {
     annotationProcessor("org.spongepowered:mixin:$mixin_processor_version:processor")
     "gametestAnnotationProcessor"("org.spongepowered:mixin:$mixin_processor_version:processor")
 
-    // Optional: the mod loads without it.
+    // Optional: the mod loads without them.
     modCompileOnly("maven.modrinth:viaforge:$viaforge_version")
+    modCompileOnly("cc.polyfrost:oneconfig-1.8.9-forge:$oneconfig_version") {
+        isTransitive = false
+    }
+    if (oneConfigRuntime) {
+        // Polyfrost's launch wrapper downloads and loads OneConfig when the game starts.
+        runtimeOnly("cc.polyfrost:oneconfig-wrapper-launchwrapper:$oneconfig_wrapper_version")
+    }
 
     testImplementation(platform("org.junit:junit-bom:$junit_version"))
     testImplementation("org.junit.jupiter:junit-jupiter")
