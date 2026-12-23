@@ -65,6 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Saved Hotbars: nine hotbars for creative mode that you can use in every world.
 - Ender Pearl Cooldown, Monster Spawn Light, Experience Orb Merging, and Bed Respawn Point: newer rules for pearls, monsters, experience, and beds.
 - Soft Landing, Bouncy Beds, Free Trapdoors, Trapdoors on Ladders, and Editing Signs: newer uses of hay bales, beds, trapdoors, and signs.
+- Locate Command and Tick Command: `/locate structure` finds villages, strongholds, and other structures, and `/tick` freezes the world, moves it step by step, and changes its speed.
 - Chat Length, Pick Block From Inventory, and Armor Swapping: longer messages, and items that swap places without opening the inventory.
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.

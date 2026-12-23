@@ -10,6 +10,9 @@ import com.urntt.version.network.AttackPayload;
 import com.urntt.version.network.HurtPayload;
 import com.urntt.version.network.MovePayload;
 import com.urntt.version.network.SuggestionsPayload;
+import com.urntt.version.network.TickPayload;
+import com.urntt.version.tick.TickRate;
+import com.urntt.version.tick.Ticks;
 import java.util.OptionalInt;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -65,6 +68,7 @@ public final class ClientEventHandler {
 			while ((change = this.connectionChanges.poll()) != null) {
 				change.run();
 			}
+			ClientTicks.onTickStart(this.minecraft);
 			return;
 		}
 		ClientProxy.sneakCamera().afterTick(this.minecraft);
@@ -98,6 +102,7 @@ public final class ClientEventHandler {
 		this.connectionChanges.add(() -> {
 			if (this.connection == left) {
 				this.connection = null;
+				forgetServer();
 				this.controller.onDisconnect();
 			}
 		});
@@ -111,10 +116,11 @@ public final class ClientEventHandler {
 		});
 	}
 
-	/** Forgets what the last server told about hits. */
+	/** Forgets what the last server told about hits and about the speed of its worlds. */
 	private static void forgetServer() {
 		ClientProxy.attackEffects().reset();
 		ClientProxy.hurtTilt().reset();
+		Ticks.client().set(TickRate.NORMAL, false, 0);
 	}
 
 	/** Fired on a network thread when a server with the mod sends its versions, or tells of a hit. */
@@ -135,6 +141,10 @@ public final class ClientEventHandler {
 					// In turn with the packets it belongs to.
 					final MovePayload move = MovePayload.read(payload);
 					this.minecraft.addScheduledTask(() -> RemoteMovement.onTold(move));
+					break;
+				case TickPayload.CHANNEL:
+					final TickPayload ticks = TickPayload.read(payload);
+					this.connectionChanges.add(() -> ticks.applyTo(Ticks.client()));
 					break;
 				case SuggestionsPayload.CHANNEL:
 					final Choices suggestions = Choices.fromIds(SuggestionsPayload.read(payload));

@@ -21,6 +21,7 @@ public final class Protocol {
 	static final int V1_18_2 = 758;
 	static final int V1_19_4 = 762;
 	static final int V1_20 = 763;
+	static final int V1_20_3 = 765;
 	static final int V1_20_5 = 766;
 	static final int V1_21 = 767;
 	static final int V1_21_5 = 770;

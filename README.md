@@ -101,6 +101,8 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Experience Orb Merging | Server rule | No, each stays an entity of its own, and many of them slow the game down. | Orbs of the same value merge. You still collect them one by one. | As 1.8.9. |
 | Editing Signs | Server rule | No. | Yes, with a right click. Signs that run commands stay as they are. | As 1.8.9. |
 | Chat Length | Server rule | 100 characters. | 256 characters. Works where the server is known to accept it. | As 1.8.9. |
+| Locate Command | Server rule | There is no such command. | /locate structure tells where the nearest village, stronghold, or other structure is. | As 1.8.9. |
+| Tick Command | Server rule | There is no such command. | /tick freezes the world, moves it step by step, slows it down, or speeds it up. Players can still move. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
 | Ladder Shape | Server rule | Ladders are 2/16 of a block thick. | 3/16 thick. | As 1.8.9. |
 | Lily Pad Shape | Server rule | Lily pads are the whole block wide and 0.25/16 high. | 14/16 wide and 1.5/16 high. | As 1.8.9. |
@@ -410,6 +412,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 经验球合并 | 服务端规则 | 不会，每个球都是单独的实体，太多时游戏会变卡。 | 数值相同的球会合并，捡的时候仍然一个一个地算。 | 和 1.8.9 一样。 |
 | 编辑告示牌 | 服务端规则 | 不能。 | 右键点击就可以改。会执行命令的告示牌不受影响。 | 和 1.8.9 一样。 |
 | 聊天长度 | 服务端规则 | 100 个字。 | 256 个字。只在确定服务器能接收时有效。 | 和 1.8.9 一样。 |
+| 定位命令 /locate | 服务端规则 | 没有这个命令。 | /locate structure 会告诉你最近的村庄、要塞等结构在哪里。 | 和 1.8.9 一样。 |
+| 游戏刻命令 /tick | 服务端规则 | 没有这个命令。 | /tick 可以冻结世界、逐刻前进、放慢或加速，玩家仍然可以活动。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
 | 梯子的形状 | 服务端规则 | 梯子厚 2/16 格。 | 厚 3/16 格。 | 和 1.8.9 一样。 |
 | 睡莲的形状 | 服务端规则 | 睡莲占满整格宽，高 0.25/16。 | 宽 14/16，高 1.5/16。 | 和 1.8.9 一样。 |

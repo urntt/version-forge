@@ -1,11 +1,15 @@
 package com.urntt.version;
 
 import com.urntt.version.block.BlockBoxEvents;
+import com.urntt.version.command.LocateCommand;
+import com.urntt.version.command.TickCommand;
 import com.urntt.version.command.VersionCommand;
 import com.urntt.version.gamerule.GameRuleEvents;
 import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.survival.WorldRuleEvents;
+import com.urntt.version.tick.TickEvents;
+import com.urntt.version.tick.Ticks;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -40,6 +44,7 @@ public final class VersionMod {
 		MinecraftForge.EVENT_BUS.register(new GameRuleEvents());
 		MinecraftForge.EVENT_BUS.register(new BlockBoxEvents());
 		MinecraftForge.EVENT_BUS.register(new WorldRuleEvents());
+		MinecraftForge.EVENT_BUS.register(new TickEvents());
 		proxy.preInit(event.getModConfigurationDirectory());
 	}
 
@@ -55,11 +60,14 @@ public final class VersionMod {
 	@Mod.EventHandler
 	public void serverAboutToStart(final FMLServerAboutToStartEvent event) {
 		ServerRules.start(event.getServer());
+		Ticks.startServer();
 	}
 
 	@Mod.EventHandler
 	public void serverStarting(final FMLServerStartingEvent event) {
 		event.registerServerCommand(new VersionCommand());
+		event.registerServerCommand(new LocateCommand());
+		event.registerServerCommand(new TickCommand());
 	}
 
 	@Mod.EventHandler

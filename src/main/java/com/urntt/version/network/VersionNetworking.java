@@ -1,6 +1,8 @@
 package com.urntt.version.network;
 
 import com.urntt.version.server.ServerRules;
+import com.urntt.version.tick.ServerTicks;
+import com.urntt.version.tick.Ticks;
 import io.netty.buffer.Unpooled;
 import io.netty.util.AttributeKey;
 import java.util.Collection;
@@ -20,8 +22,8 @@ import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 
 /**
- * Sends the server's versions, what players' hits are, where players are hit from, and how entities move to clients that
- * have the mod. Clients without it never receive anything.
+ * Sends the server's versions, what players' hits are, where players are hit from, how entities move, and how fast the
+ * worlds do to clients that have the mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -31,7 +33,7 @@ public final class VersionNetworking {
 	private static final String REGISTER = "REGISTER";
 	/** The channels to clients, and what is set on the connection of a client that registered one. */
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
-			HurtPayload.CHANNEL, MovePayload.CHANNEL);
+			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -68,6 +70,9 @@ public final class VersionNetworking {
 	private static void greet(final EntityPlayerMP player) {
 		sendSuggestions(player);
 		send(player, AttackPayload.HELLO);
+		if (ServerTicks.applies()) {
+			sendTickRate(player);
+		}
 	}
 
 	/** Sends the running server's suggestions to {@code player}, if the player's client has the mod. */
@@ -82,6 +87,17 @@ public final class VersionNetworking {
 	public static void broadcastSuggestions(final MinecraftServer server) {
 		for (EntityPlayerMP player : server.getConfigurationManager().getPlayerList()) {
 			sendSuggestions(player);
+		}
+	}
+
+	private static void sendTickRate(final EntityPlayerMP player) {
+		send(player, TickPayload.CHANNEL, new TickPayload(Ticks.server())::write);
+	}
+
+	/** Tells every client with the mod how fast the server's worlds move. */
+	public static void broadcastTickRate(final MinecraftServer server) {
+		for (EntityPlayerMP player : server.getConfigurationManager().getPlayerList()) {
+			sendTickRate(player);
 		}
 	}
 

@@ -13,10 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
-import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 
 /**
@@ -60,7 +57,7 @@ public final class VersionCommand extends CommandBase {
 		if (args.length == 1 && subcommand.equals(RULES)) {
 			showRules(sender);
 		} else if (!this.mayChange(sender) && Arrays.asList(SET, PRESET, RELOAD).contains(subcommand)) {
-			fail(sender, "commands.generic.permission");
+			Replies.fail(sender, "commands.generic.permission");
 		} else if (args.length == 3 && subcommand.equals(SET)) {
 			this.set(sender, args[1], args[2]);
 		} else if (args.length == 2 && subcommand.equals(PRESET)) {
@@ -68,7 +65,7 @@ public final class VersionCommand extends CommandBase {
 		} else if (args.length == 1 && subcommand.equals(RELOAD)) {
 			this.reload(sender);
 		} else {
-			fail(sender, "commands.generic.usage", ServerTexts.translatable(sender, this.getCommandUsage(sender)));
+			Replies.fail(sender, "commands.generic.usage", ServerTexts.translatable(sender, this.getCommandUsage(sender)));
 		}
 	}
 
@@ -108,13 +105,12 @@ public final class VersionCommand extends CommandBase {
 		if (!rules.isPresent()) {
 			return;
 		}
-		sender.addChatMessage(ServerTexts.translatable(sender, KEY_PREFIX + (rules.get().isHosted()
+		Replies.tell(sender, KEY_PREFIX + (rules.get().isHosted()
 				? "rules.header.hosted"
-				: "rules.header")));
+				: "rules.header"));
 		for (Feature feature : Features.ALL) {
 			if (feature.kind().isSuggested()) {
-				sender.addChatMessage(ServerTexts.translatable(sender, KEY_PREFIX + "rules.entry", name(sender, feature),
-						rules.get().choices().get(feature).id()));
+				Replies.tell(sender, KEY_PREFIX + "rules.entry", name(sender, feature), rules.get().choices().get(feature).id());
 			}
 		}
 	}
@@ -126,17 +122,17 @@ public final class VersionCommand extends CommandBase {
 		}
 		Optional<Feature> feature = Features.byId(featureId);
 		if (!feature.isPresent()) {
-			fail(sender, KEY_PREFIX + "set.unknown_feature", featureId);
+			Replies.fail(sender, KEY_PREFIX + "set.unknown_feature", featureId);
 			return;
 		}
 		IChatComponent name = name(sender, feature.get());
 		Optional<GameVersion> version = GameVersion.byId(versionId);
 		if (!version.isPresent() || !feature.get().supports(version.get())) {
-			fail(sender, KEY_PREFIX + "set.unsupported", name, versionId);
+			Replies.fail(sender, KEY_PREFIX + "set.unsupported", name, versionId);
 		} else if (!rules.get().set(feature.get(), version.get())) {
-			fail(sender, KEY_PREFIX + "set.unchanged", name, versionId);
+			Replies.fail(sender, KEY_PREFIX + "set.unchanged", name, versionId);
 		} else {
-			this.announce(sender, KEY_PREFIX + "set.success", name, versionId);
+			Replies.announce(sender, KEY_PREFIX + "set.success", name, versionId);
 		}
 	}
 
@@ -147,18 +143,18 @@ public final class VersionCommand extends CommandBase {
 		}
 		Optional<GameVersion> version = GameVersion.byId(versionId);
 		if (!version.isPresent()) {
-			fail(sender, KEY_PREFIX + "preset.unknown", versionId);
+			Replies.fail(sender, KEY_PREFIX + "preset.unknown", versionId);
 		} else if (!rules.get().preset(version.get())) {
-			fail(sender, KEY_PREFIX + "preset.unchanged", versionId);
+			Replies.fail(sender, KEY_PREFIX + "preset.unchanged", versionId);
 		} else {
-			this.announce(sender, KEY_PREFIX + "preset.success", versionId);
+			Replies.announce(sender, KEY_PREFIX + "preset.success", versionId);
 		}
 	}
 
 	private void reload(final ICommandSender sender) {
 		Optional<ServerRules> rules = dedicated(sender);
 		if (rules.isPresent()) {
-			this.announce(sender, KEY_PREFIX + (rules.get().reload() ? "reload.changed" : "reload.unchanged"));
+			Replies.announce(sender, KEY_PREFIX + (rules.get().reload() ? "reload.changed" : "reload.unchanged"));
 		}
 	}
 
@@ -169,7 +165,7 @@ public final class VersionCommand extends CommandBase {
 	private static Optional<ServerRules> dedicated(final ICommandSender sender) {
 		Optional<ServerRules> rules = ServerRules.current();
 		if (rules.isPresent() && rules.get().isHosted()) {
-			fail(sender, KEY_PREFIX + "hosted");
+			Replies.fail(sender, KEY_PREFIX + "hosted");
 			return Optional.empty();
 		}
 		return rules;
@@ -177,43 +173,5 @@ public final class VersionCommand extends CommandBase {
 
 	private static IChatComponent name(final ICommandSender receiver, final Feature feature) {
 		return ServerTexts.translatable(receiver, feature.nameKey());
-	}
-
-	private static void fail(final ICommandSender sender, final String key, final Object... args) {
-		sender.addChatMessage(colored(ServerTexts.translatable(sender, key, args), EnumChatFormatting.RED));
-	}
-
-	/**
-	 * Tells the sender that a change succeeded and, as vanilla does, the other operators and the server's log. Vanilla's
-	 * own method is not used because it sends the same translation to clients with and without the mod.
-	 */
-	private void announce(final ICommandSender sender, final String key, final Object... args) {
-		sender.addChatMessage(ServerTexts.translatable(sender, key, args));
-		if (!sender.sendCommandFeedback()) {
-			return;
-		}
-		MinecraftServer server = MinecraftServer.getServer();
-		for (EntityPlayerMP player : server.getConfigurationManager().getPlayerList()) {
-			if (player != sender && server.getConfigurationManager().canSendCommands(player.getGameProfile())) {
-				player.addChatMessage(adminMessage(sender, player, key, args));
-			}
-		}
-		if (sender != server) {
-			server.addChatMessage(adminMessage(sender, server, key, args));
-		}
-	}
-
-	/** The grey "[Player: ...]" that vanilla shows operators for each other's commands. */
-	private static IChatComponent adminMessage(final ICommandSender sender, final ICommandSender receiver, final String key,
-			final Object... args) {
-		IChatComponent message = ServerTexts.translatable(receiver, "chat.type.admin", sender.getName(),
-				ServerTexts.translatable(receiver, key, args));
-		message.getChatStyle().setItalic(true);
-		return colored(message, EnumChatFormatting.GRAY);
-	}
-
-	private static IChatComponent colored(final IChatComponent message, final EnumChatFormatting color) {
-		message.getChatStyle().setColor(color);
-		return message;
 	}
 }

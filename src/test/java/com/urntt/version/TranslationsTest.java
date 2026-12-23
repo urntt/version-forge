@@ -47,7 +47,13 @@ class TranslationsTest {
 	/** The command writes its keys out where it uses them. */
 	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
 			"rules.entry", "set.success", "set.unchanged", "set.unknown_feature", "set.unsupported", "preset.success",
-			"preset.unchanged", "preset.unknown", "reload.changed", "reload.unchanged", "hosted");
+			"preset.unchanged", "preset.unknown", "reload.changed", "reload.unchanged", "hosted",
+			"locate.usage", "locate.invalid", "locate.not_found", "locate.success", "locate.teleport", "tick.usage",
+			"tick.invalid_unit", "tick.query.percentiles", "tick.query.rate", "tick.query.rate.reference",
+			"tick.query.time", "tick.query.time.sprinting", "tick.rate.success", "tick.sprint.report",
+			"tick.sprint.stop.fail", "tick.sprint.stop.success", "tick.status.frozen", "tick.status.lagging",
+			"tick.status.running", "tick.status.sprinting", "tick.step.fail", "tick.step.stop.fail",
+			"tick.step.stop.success", "tick.step.success");
 	/** The screen about the newer sounds and textures does the same. */
 	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("title", "question", "otherwise", "download", "retry",
 			"decline", "progress", "failed", "complete");

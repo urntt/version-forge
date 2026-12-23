@@ -30,6 +30,7 @@
     "combat.SwingPacketMixin",
     "combat.SwordMixin",
     "combat.SwordUseMixin",
+    "command.UnknownCommandMixin",
     "entity.BouncingMixin",
     "entity.EntityTrackerEntryMixin",
     "entity.SlimeBlockMixin",
@@ -84,7 +85,16 @@
     "survival.SignAccessor",
     "survival.SignMixin",
     "survival.SoftBlocksMixin",
-    "survival.WrittenSignMixin"
+    "survival.WrittenSignMixin",
+    "tick.FrozenPushMixin",
+    "tick.FrozenServerWorldMixin",
+    "tick.FrozenWorldMixin",
+    "tick.ServerLoopMixin",
+    "world.FlatStructuresAccessor",
+    "world.MapGenAccessor",
+    "world.NetherStructuresAccessor",
+    "world.StructureAccessor",
+    "world.SurfaceStructuresAccessor"
   ],
   "client": [
     "client.animation.ArmSwingInvoker",
@@ -184,7 +194,12 @@
     "client.option.ViewEffectsMixin",
     "client.sound.EquipmentSoundMixin",
     "client.sound.PlayerAttackSoundMixin",
-    "client.sound.SubtitleMixin"
+    "client.sound.SubtitleMixin",
+    "client.tick.DrawnBlockEntitiesMixin",
+    "client.tick.DrawnEntitiesMixin",
+    "client.tick.DrawnParticlesMixin",
+    "client.tick.FrozenClientWorldMixin",
+    "client.tick.FrozenParticlesMixin"
   ],
   "injectors": {
     "defaultRequire": 1

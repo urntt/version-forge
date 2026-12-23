@@ -305,13 +305,18 @@ final class ClientGameTestContext {
 
 	/** Creates a new superflat survival world where nothing happens by itself, and waits until the player stands in it. */
 	void createWorld() {
-		String name = "version-test-" + ++this.worldCount;
-		this.runOnClient(client -> client.launchIntegratedServer(name, name,
-				new WorldSettings(0L, WorldSettings.GameType.SURVIVAL, false, false, WorldType.FLAT)));
-		this.waitForPlayer(name);
+		this.createWorld(new WorldSettings(0L, WorldSettings.GameType.SURVIVAL, false, false, WorldType.FLAT));
+		this.waitFor("the player on the ground", client -> client.thePlayer.onGround);
 		this.runCommand("gamerule doMobSpawning false");
 		this.runCommand("gamerule doDaylightCycle false");
 		this.runCommand("weather clear 1000000");
+	}
+
+	/** Creates a new world and waits until the player is in it. */
+	void createWorld(final WorldSettings settings) {
+		String name = "version-test-" + ++this.worldCount;
+		this.runOnClient(client -> client.launchIntegratedServer(name, name, settings));
+		this.waitForPlayer(name);
 	}
 
 	/**
@@ -330,11 +335,12 @@ final class ClientGameTestContext {
 			sleep(PACKETS_MILLIS);
 		});
 		this.waitForPlayer(name);
+		this.waitFor("the player on the ground", client -> client.thePlayer.onGround);
 	}
 
 	private void waitForPlayer(final String world) {
-		this.waitFor("the player to stand in world " + world, client -> client.thePlayer != null && client.theWorld != null
-				&& client.currentScreen == null && client.thePlayer.onGround);
+		this.waitFor("the player to be in world " + world, client -> client.thePlayer != null && client.theWorld != null
+				&& client.currentScreen == null);
 	}
 
 	private static void sleep(final long millis) {
