@@ -17,6 +17,8 @@ final class GlState {
 	final int destination = GL11.glGetInteger(GL11.GL_BLEND_DST);
 	final int depth = GL11.glGetInteger(GL11.GL_DEPTH_FUNC);
 	final int filter = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER);
+	final boolean hasDepth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+	final float lineWidth = GL11.glGetFloat(GL11.GL_LINE_WIDTH);
 	/** Red, green, and blue. */
 	final float[] color = new float[3];
 	final float alpha;

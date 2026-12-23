@@ -50,6 +50,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Sprinting in Water | Client feel | The water slows you as much as when walking, so sprinting does not make you faster in water. | The water slows you less while sprinting, which almost doubles your speed in water. | As 1.8.9. |
 | Water Currents | Client feel | Flowing water always pushes you with its full strength along the flow. | It pushes you less where it is shallower than 0.4 blocks or where the flows you touch disagree, for example at the edge of a current. | As 1.8.9. |
 | Ladders in Water | Client feel | Walking into a ladder in water does not climb it. | It climbs as on land. | As 1.8.9. |
+| Trapdoors on Ladders | Client feel | You stop climbing below the trapdoor. | An open trapdoor that is on the same side as the ladder below can be climbed like it. | As 1.8.9. |
 | Fluid Box | Client feel | Water counts only where its block reaches the middle of your body, more than 0.4 blocks from your feet and head, at any depth, even below your feet; lava also only more than 0.1 blocks in from your sides. | Any water or lava that reaches above your feet touches you. | As 1.8.9. |
 | Jumping in Fluids | Client feel | Holding jump in water or lava always swims up, also where it is shallow. | You jump from the ground where the water or lava reaches 0.4 blocks above your feet or less. | As 1.8.9. |
 | Leaving Fluids | Client feel | At a wall with room above, you are lifted out of water or lava without jumping. | Only while you jump or swim. | As 1.8.9. |
@@ -92,6 +93,14 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Arrows in Water | Server rule | Arrows keep 60% of their speed each tick in water. | As 1.8.9. | 80%, so they go twice as far. |
 | Food in Peaceful | Server rule | Peaceful difficulty restores health and food. | As 1.8.9. | Only health. |
 | Position Precision | Server rule | The server tells you where others are to 1/32 of a block, once they moved by 1/8 along an axis, so you see them up to 1/8 of a block off. | To 1/4096 of a block, at almost every move. Players without this mod get 1/32. | As 1.8.9. |
+| Ender Pearl Cooldown | Server rule | At once. In creative mode you cannot throw any. | After one second, which a bar on the item shows. Creative mode can throw them too. | As 1.8.9. |
+| Soft Landing | Server rule | No, landing on them hurts like any block. | Hay bales take away 80% of the damage, and beds halve the height you fell. | As 1.8.9. |
+| Bouncy Beds | Server rule | No. | Yes, lower than slime blocks do, unless you sneak. | As 1.8.9. |
+| Bed Respawn Point | Server rule | Once you have slept in it. | As soon as you click it, by day too. | As 1.8.9. |
+| Monster Spawn Light | Server rule | At most light level 7, so torches protect a small area. | No light from blocks at all, except in the Nether. A torch protects everything it lights. | As 1.8.9. |
+| Experience Orb Merging | Server rule | No, each stays an entity of its own, and many of them slow the game down. | Orbs of the same value merge. You still collect them one by one. | As 1.8.9. |
+| Editing Signs | Server rule | No. | Yes, with a right click. Signs that run commands stay as they are. | As 1.8.9. |
+| Chat Length | Server rule | 100 characters. | 256 characters. Works where the server is known to accept it. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
 | Ladder Shape | Server rule | Ladders are 2/16 of a block thick. | 3/16 thick. | As 1.8.9. |
 | Lily Pad Shape | Server rule | Lily pads are the whole block wide and 0.25/16 high. | 14/16 wide and 1.5/16 high. | As 1.8.9. |
@@ -104,6 +113,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Anvil Shape | Server rule | An anvil is one box, 12/16 wide. | It has a base, a waist, and a top 10/16 wide. | As 1.8.9. |
 | Carpets and Cakes | Server rule | Carpets are 1/16 high, and cakes 8/16. | As 1.8.9. | Carpets have no height to stand on, and cakes are 7/16 high. |
 | Boxes of Blocks | Server rule | All blocks of a type share one box. The client, the server of a singleplayer world, and the drawing of chunks change it at the same time, so you can fall into slabs and stairs, and chests and anvils can have the box of another one. | Each has its own. | As 1.8.9. |
+| Free Trapdoors | Server rule | Only at the side of a block. They fall when that block is gone. | Anywhere, also on the floor, below a ceiling, and in the air next to other blocks. | As 1.8.9. |
 | Aiming at Crops | Client feel | Your crosshair only hits the lowest 4/16 of a crop's block, at any age. | It hits crops as high as they look. | As 1.8.9. |
 | Aiming at Fences and Walls | Client feel | One box around every connection, so your crosshair also hits the empty corners between them. | Only the post and the parts it connects with. | As 1.8.9. |
 | Aiming at Redstone Wire | Client feel | Your crosshair hits redstone wire anywhere on the floor of its block. | Only in the middle and on the sides it connects to. | As 1.8.9. |
@@ -143,6 +153,13 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Crosshair in Third Person | Display | The crosshair is drawn in third person too. | Only in first person. | As 1.8.9. |
 | Chat Position | Display | The chat ends 28 pixels above the bottom of the screen, next to the hearts. | 40 pixels, above the hearts and the armor. | As 1.8.9. |
 | Player List | Display | The list you see while you hold its key (Tab) shows only the players who are there, with their heads, and the server's header and footer. | As 1.8.9. | A grid with a slot for every player the server has room for, without heads, a header, or a footer. |
+| Boss Bars | Display | One bar for all bosses, the health of the one drawn last. | One bar for each boss nearby, one below the other, purple for withers. | As 1.8.9. |
+| GUI Scales | Display | Small, normal, large, and auto. Languages like Chinese only have even sizes. | Auto and every size that fits on the screen, as a number, in every language. | As 1.8.9. |
+| Debug Keys | Display | No chunk borders and nothing to copy. F3 shows the debug screen when pressed. | F3+G shows chunk borders, F3+C copies your location as a command, F3+I the block or entity you look at. F3 alone works when released. | As 1.8.9. |
+| Game Mode Switcher | Display | There is only the command /gamemode. | Hold F3 and press F4 to go through the modes, or use the mouse. Release F3 to get the mode. | As 1.8.9. |
+| Saved Hotbars | Display | Hotbars cannot be saved. | Hold C and press a number to save the hotbar, hold X and press it to load it. The keys can be changed in the controls. | As 1.8.9. |
+| Pick Block From Inventory | Client feel | It only selects a block that is in your hotbar. | If the block is in the rest of your inventory, it swaps it into your hand. | As 1.8.9. |
+| Armor Swapping | Client feel | Nothing. You have to take off the other piece first. | It swaps the two. | As 1.8.9. |
 
 The kinds decide where a feature works:
 
@@ -161,16 +178,18 @@ The menus of 26.4.1 have options that 1.8.9 lacks. They are in a section of thei
 | Glint Speed, Glint Strength | How fast and how bright the enchantment glint is, while Enchantment Glint is 26.4.1's. |
 | Biome Blend | How many blocks around the colors of grass, leaves, and water are mixed from. 1.8.9: 3x3, up to 15x15. |
 | Bold Outline | A bright line with a black border around the block you aim at. |
+| Subtitles | The names of the sounds around you in the bottom right corner, with an arrow to those that are not in front of you. Works with the volume at zero. Sounds of other mods have no names. |
 | Chat Drafts | A message you did not send is there again when you open the chat, in gray. Backspace deletes it at once. |
 | Toggle Sneak | You sneak until you press the key again. |
 | Toggle Attack, Toggle Use | The keys for attacking and using stay down until you press them again. Client feel: on servers without the mod only where the multiplayer mode allows it. |
 
 ## Usage
 
-The mod adds two key bindings in **Options → Controls**, both unbound by default:
+The mod adds these key bindings in **Options → Controls**; the first two are unbound by default:
 
 - **Toggle version** turns the mod on or off and shows the new state above the hotbar. While it is off, everything behaves like 1.8.9.
 - **Open version Settings** opens the configuration screen. **Mods → version → Config** opens it too.
+- **Save Hotbar** (C) and **Load Hotbar** (X) work together with a number key in creative mode while Saved Hotbars is 26.4.1's. They do not take the key away from another binding that uses it too.
 
 The configuration screen, from top to bottom:
 
@@ -188,7 +207,7 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, and the option Distortion Effects use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, and the option Distortion Effects use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
 2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
@@ -340,6 +359,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 水中疾跑 | 客户端手感 | 水的阻力和走路时一样，所以在水里疾跑不会更快。 | 疾跑时水的阻力更小，在水里的速度几乎翻倍。 | 和 1.8.9 一样。 |
 | 水流推力 | 客户端手感 | 流动的水总是沿水流方向用全力推你。 | 水浅于 0.4 格，或者碰到的几股水流方向不一致（比如在水流边缘）时，推得更弱。 | 和 1.8.9 一样。 |
 | 水中爬梯子 | 客户端手感 | 在水里走向梯子不会往上爬。 | 和在陆地上一样能爬。 | 和 1.8.9 一样。 |
+| 梯子上的活板门 | 客户端手感 | 爬到活板门下面就停住。 | 和下面的梯子在同一侧的打开的活板门，可以像梯子一样爬。 | 和 1.8.9 一样。 |
 | 液体判定范围 | 客户端手感 | 水所在的方块要伸进你身体中间、离脚底和头顶都超过 0.4 格的部分才算，不管多深，比脚底低也算；岩浆还要离身体两侧超过 0.1 格。 | 高过你脚底的水和岩浆都算碰到你。 | 和 1.8.9 一样。 |
 | 液体中跳跃 | 客户端手感 | 在水或岩浆里按住跳跃总是往上游，浅的地方也一样。 | 水或岩浆高出脚底不超过 0.4 格时，会从地上正常起跳。 | 和 1.8.9 一样。 |
 | 液体中上岸 | 客户端手感 | 贴着上方有空间的墙时，不按跳跃也会被抬出水或岩浆。 | 只在按住跳跃或游泳时。 | 和 1.8.9 一样。 |
@@ -382,6 +402,14 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 水中的箭 | 服务端规则 | 箭在水里每刻保留 60% 的速度。 | 和 1.8.9 一样。 | 80%，所以能射远一倍。 |
 | 和平难度的饥饿值 | 服务端规则 | 和平难度会恢复生命值和饥饿值。 | 和 1.8.9 一样。 | 只恢复生命值。 |
 | 位置的精度 | 服务端规则 | 服务器告诉你其他人的位置时精确到 1/32 格，某个方向移动满 1/8 格才发送，所以看到的位置最多差 1/8 格。 | 精确到 1/4096 格，几乎一动就发送。没装本模组的玩家只能精确到 1/32 格。 | 和 1.8.9 一样。 |
+| 末影珍珠冷却 | 服务端规则 | 马上可以。创造模式扔不出去。 | 一秒后，物品上有遮罩显示还剩多久。创造模式也能扔。 | 和 1.8.9 一样。 |
+| 缓冲落地 | 服务端规则 | 不能，和落在别的方块上一样疼。 | 干草块减少 80% 的伤害，床让摔落高度减半。 | 和 1.8.9 一样。 |
+| 床的弹跳 | 服务端规则 | 不会。 | 会，比黏液块弹得低。潜行时不会弹。 | 和 1.8.9 一样。 |
+| 床的重生点 | 服务端规则 | 在床上睡过之后。 | 右键点一下床就会设好，白天也可以。 | 和 1.8.9 一样。 |
+| 怪物生成亮度 | 服务端规则 | 亮度不超过 7，所以一根火把只能保护一小片。 | 完全没有方块的光(下界除外)，火把照到的地方都不会生成。 | 和 1.8.9 一样。 |
+| 经验球合并 | 服务端规则 | 不会，每个球都是单独的实体，太多时游戏会变卡。 | 数值相同的球会合并，捡的时候仍然一个一个地算。 | 和 1.8.9 一样。 |
+| 编辑告示牌 | 服务端规则 | 不能。 | 右键点击就可以改。会执行命令的告示牌不受影响。 | 和 1.8.9 一样。 |
+| 聊天长度 | 服务端规则 | 100 个字。 | 256 个字。只在确定服务器能接收时有效。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
 | 梯子的形状 | 服务端规则 | 梯子厚 2/16 格。 | 厚 3/16 格。 | 和 1.8.9 一样。 |
 | 睡莲的形状 | 服务端规则 | 睡莲占满整格宽，高 0.25/16。 | 宽 14/16，高 1.5/16。 | 和 1.8.9 一样。 |
@@ -394,6 +422,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 铁砧的形状 | 服务端规则 | 铁砧是一个宽 12/16 的长方体。 | 分成底座、腰和宽 10/16 的顶面。 | 和 1.8.9 一样。 |
 | 地毯和蛋糕 | 服务端规则 | 地毯高 1/16 格，蛋糕高 8/16 格。 | 和 1.8.9 一样。 | 地毯没有高度，蛋糕高 7/16 格。 |
 | 方块碰撞箱互不影响 | 服务端规则 | 同一种方块共用一个碰撞箱。客户端、单人世界的服务端和区块渲染会同时改它，所以偶尔会掉进台阶和楼梯，箱子和铁砧可能用到另一个的碰撞箱。 | 每个方块各用各的。 | 和 1.8.9 一样。 |
+| 活板门的放置 | 服务端规则 | 只能贴着方块的侧面，那个方块没了就会掉。 | 哪里都可以，也能放在地面上和天花板下，不需要支撑。 | 和 1.8.9 一样。 |
 | 作物的选取范围 | 客户端手感 | 准星只能点到作物最下面 4/16 格，不管长到多大。 | 和看起来一样高。 | 和 1.8.9 一样。 |
 | 栅栏和墙的选取范围 | 客户端手感 | 一个长方体罩住所有连接，拐角处的空当也会被点到。 | 只有柱子和连出去的部分。 | 和 1.8.9 一样。 |
 | 红石线的选取范围 | 客户端手感 | 整格地面都能点到红石线。 | 只有中间和连出去的方向。 | 和 1.8.9 一样。 |
@@ -433,6 +462,13 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 第三人称的准星 | 显示 | 第三人称下也显示准星。 | 只在第一人称显示。 | 和 1.8.9 一样。 |
 | 聊天栏位置 | 显示 | 聊天栏在屏幕底部往上 28 像素处，和血条一样高。 | 40 像素处，在血条和护甲上方。 | 和 1.8.9 一样。 |
 | 玩家列表 | 显示 | 按住 Tab 时，只列出在线的玩家，带头像，以及服务器的页眉和页脚。 | 和 1.8.9 一样。 | 按服务器的最大人数画满格子，没有头像、页眉和页脚。 |
+| Boss 血条 | 显示 | 所有 Boss 共用一条，显示最后画出的那个的生命。 | 附近每个 Boss 各一条，从上往下排，凋灵的是紫色。 | 和 1.8.9 一样。 |
+| 界面尺寸 | 显示 | 小、普通、大和自动。中文只有双数的大小。 | 自动，以及屏幕放得下的每一种大小，用数字表示，中文也有单数的。 | 和 1.8.9 一样。 |
+| F3 快捷键 | 显示 | 没有区块边界，也不能复制。按下 F3 就打开调试界面。 | F3+G 显示区块边界，F3+C 把坐标复制成命令，F3+I 复制所看的方块或生物。单按 F3 时松开才生效。 | 和 1.8.9 一样。 |
+| 游戏模式切换器 | 显示 | 只有 /gamemode 命令。 | 按住 F3，按 F4 依次选择，也可以用鼠标选，松开 F3 后切换。 | 和 1.8.9 一样。 |
+| 保存快捷栏 | 显示 | 不能保存。 | 按住 C 再按数字保存快捷栏，按住 X 再按数字取出。按键可以在“控制”里改。 | 和 1.8.9 一样。 |
+| 从背包选取方块 | 客户端手感 | 只能选中快捷栏里已有的方块。 | 方块在背包里时，会把它换到手上。 | 和 1.8.9 一样。 |
+| 盔甲交换 | 客户端手感 | 没有反应，要先脱下身上那件。 | 直接和身上那件交换。 | 和 1.8.9 一样。 |
 
 功能的类别决定它在哪里生效：
 
@@ -451,16 +487,18 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 附魔光效速度、附魔光效强度 | 附魔光效移动的快慢和亮度，在“附魔光效”选 26.4.1 时有效。 |
 | 生物群系过渡 | 草、树叶和水的颜色按周围多少格混合。1.8.9：3×3，最大 15×15。 |
 | 醒目线框 | 瞄准的方块用带黑边的亮色线框。 |
+| 声音字幕 | 在右下角用文字显示周围的声音，不在前方的用箭头指出方向。音量为零时也有效。别的模组的声音没有名字。 |
 | 保存聊天草稿 | 没发出的消息在下次打开聊天栏时还在，显示为灰色。按一次退格键就会全部删除。 |
 | 潜行：切换 | 按一下开始潜行，再按一下停止。 |
 | 攻击：切换、使用：切换 | 攻击键和使用键按一下就一直按着，直到再按一下。属于客户端手感：在没装本模组的服务器上，只有多人游戏模式允许时才有效。 |
 
 ## 使用
 
-模组在**选项 → 控制**中添加了两个按键，默认都没有绑定：
+模组在**选项 → 控制**中添加了这些按键，前两个默认没有绑定：
 
 - **切换 version** 会开启或关闭模组，并在快捷栏上方显示新的状态。关闭时，一切都和 1.8.9 一样。
 - **打开 version 设置**会打开设置界面。也可以从 **Mods → version → Config** 打开。
+- **保存快捷栏**(C)和**加载快捷栏**(X)在创造模式里和数字键一起按，“保存快捷栏”选 26.4.1 时有效。别的功能也用这两个键时不会受影响。
 
 设置界面从上到下依次是：
 
@@ -478,7 +516,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标和物品栏里的效果列表会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器，以及“屏幕扭曲效果”选项会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
 2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。

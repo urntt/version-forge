@@ -30,7 +30,8 @@ public final class VersionGameTestMod {
 			new VersionBlockEntitiesGameTest(), new VersionCombatGameTest(),
 			new VersionDamageGameTest(), new VersionKnockbackGameTest(), new VersionCooldownGameTest(), new VersionSurvivalGameTest(),
 			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionInterfaceGameTest(), new VersionHeldItemsGameTest(), new VersionItemUsesGameTest(),
-			new VersionItemLooksGameTest(), new VersionOptionsGameTest(), new VersionWorldRulesGameTest(),
+			new VersionItemLooksGameTest(), new VersionOptionsGameTest(), new VersionToolsGameTest(), new VersionNewerRulesGameTest(),
+			new VersionWorldRulesGameTest(),
 			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),
 			new VersionViaForgeGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */

@@ -26,6 +26,7 @@ public final class ServerTexts {
 	public static final String PLAYERS_SLEEPING = "gamerule.version.players_sleeping";
 	public static final String SKIPPING_NIGHT = "gamerule.version.skipping_night";
 	public static final String SLEEP_NOT_POSSIBLE = "gamerule.version.sleep_not_possible";
+	public static final String SPAWN_SET = "bed.version.spawn_set";
 	public static final String DEATH_BY_CRAMMING = "death.attack.cramming";
 	public static final String DEATH_BY_CRAMMING_AND_KILLER = "death.attack.cramming.player";
 

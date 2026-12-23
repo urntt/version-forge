@@ -14,8 +14,13 @@ import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.compat.oneconfig.OneConfigIntegration;
 import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
+import com.urntt.version.client.debug.DebugKeys;
+import com.urntt.version.client.hud.BossBars;
+import com.urntt.version.client.hud.GuiScales;
+import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.option.BiomeBlend;
 import com.urntt.version.client.sound.ArmorSounds;
+import com.urntt.version.client.sound.Subtitles;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
@@ -46,6 +51,10 @@ public final class ClientProxy extends CommonProxy {
 	private static final HurtTilt HURT_TILT = new HurtTilt();
 	private static final CinematicCamera CINEMATIC_CAMERA = new CinematicCamera();
 	private static final RawMouse RAW_MOUSE = RawMouse.create();
+	private static final BossBars BOSS_BARS = new BossBars();
+	private static final Subtitles SUBTITLES = new Subtitles();
+
+	private static SavedHotbars savedHotbars;
 
 	private static ClientEventHandler events;
 
@@ -67,6 +76,9 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(events);
 		MinecraftForge.EVENT_BUS.register(ARMOR_SOUNDS);
 		MinecraftForge.EVENT_BUS.register(new BiomeBlend());
+		MinecraftForge.EVENT_BUS.register(new DebugKeys());
+		MinecraftForge.EVENT_BUS.register(SUBTITLES);
+		savedHotbars = new SavedHotbars(configDirectory, KEY_CATEGORY);
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.
@@ -129,6 +141,18 @@ public final class ClientProxy extends CommonProxy {
 		return RAW_MOUSE;
 	}
 
+	public static BossBars bossBars() {
+		return BOSS_BARS;
+	}
+
+	public static Subtitles subtitles() {
+		return SUBTITLES;
+	}
+
+	public static SavedHotbars savedHotbars() {
+		return savedHotbars;
+	}
+
 	/**
 	 * Refreshes the host's versions after a settings change, and lets an integrated server send them to the players of
 	 * a LAN world.
@@ -136,5 +160,6 @@ public final class ClientProxy extends CommonProxy {
 	private static void settingsChanged() {
 		hostChoices = controller.hostChoices();
 		ServerRules.hostChanged();
+		GuiScales.refresh();
 	}
 }

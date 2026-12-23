@@ -424,6 +424,36 @@
 			"sha1": "08706ea135117fcc5b3385e817c3ad27765f03d7",
 			"size": 8133
 		},
+		"textures/gui/container/gamemode_switcher.png": {
+			"sha1": "fe052bdeadf42dc1ebf0664706ea7221aa5fb749",
+			"size": 208,
+			"offset": 13387840,
+			"compressed": 195
+		},
+		"textures/gui/sprites/boss_bar/pink_background.png": {
+			"sha1": "1b0a04eb0ee057c924e28d2c75ba28011883d76a",
+			"size": 137,
+			"offset": 14094917,
+			"compressed": 131
+		},
+		"textures/gui/sprites/boss_bar/pink_progress.png": {
+			"sha1": "c2b2befecfbd6b635f39e0ae216255755b9d5720",
+			"size": 162,
+			"offset": 14095158,
+			"compressed": 157
+		},
+		"textures/gui/sprites/boss_bar/purple_background.png": {
+			"sha1": "c194e987908daf426abdd2a4f44519eba04561de",
+			"size": 137,
+			"offset": 14095429,
+			"compressed": 130
+		},
+		"textures/gui/sprites/boss_bar/purple_progress.png": {
+			"sha1": "a7e028ef501ac4410945b4967eaaeb313a2ccf32",
+			"size": 162,
+			"offset": 14095671,
+			"compressed": 156
+		},
 		"textures/gui/sprites/container/inventory/effect_background.png": {
 			"sha1": "ff53ade46c4c19d91f07f3497ef2030b8c88a2a7",
 			"size": 119,
@@ -435,6 +465,18 @@
 			"size": 140,
 			"offset": 14119930,
 			"compressed": 132
+		},
+		"textures/gui/sprites/gamemode_switcher/selection.png": {
+			"sha1": "00ee0e86fce42f1c66b1a994e325d4e930c82ab0",
+			"size": 342,
+			"offset": 14145591,
+			"compressed": 343
+		},
+		"textures/gui/sprites/gamemode_switcher/slot.png": {
+			"sha1": "06f2d8a143e0944f21bac6f9cd60eb62f0b0b384",
+			"size": 1058,
+			"offset": 14146044,
+			"compressed": 1063
 		},
 		"textures/gui/sprites/hud/air_empty.png": {
 			"sha1": "64f0875941ec791f1adcc09f03c948267c397920",

@@ -10,8 +10,11 @@ import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.client.config.SettingKeys;
+import com.urntt.version.client.debug.DebugTexts;
+import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.hud.TooltipTexts;
 import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.sound.Subtitles;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -97,11 +100,17 @@ class TranslationsTest {
 	private static TreeSet<String> usedKeys() {
 		TreeSet<String> keys = new TreeSet<>(Arrays.asList(ClientProxy.KEY_CATEGORY, ClientProxy.TOGGLE_KEY_NAME,
 				ClientProxy.OPEN_SETTINGS_KEY_NAME, ClientEventHandler.LIMITED_MESSAGE_KEY,
-				ClientEventHandler.UNAVAILABLE_MESSAGE_KEY));
+				ClientEventHandler.UNAVAILABLE_MESSAGE_KEY, SavedHotbars.SAVE_KEY_NAME, SavedHotbars.LOAD_KEY_NAME,
+				SavedHotbars.SAVED_MESSAGE_KEY));
 		keys.addAll(constants(SettingKeys.class));
 		keys.remove(SettingKeys.DESCRIPTION);
 		keys.addAll(constants(ServerTexts.class));
 		keys.addAll(constants(TooltipTexts.class));
+		keys.addAll(constants(DebugTexts.class));
+		for (String sound : Subtitles.names().values()) {
+			keys.add(Subtitles.KEY_PREFIX + sound);
+		}
+		keys.add(Subtitles.KEY_PREFIX + Subtitles.HIT);
 		// Settings whose tooltip is their own description.
 		for (String key : Arrays.asList(SettingKeys.PRESET, SettingKeys.ENABLED, SettingKeys.FOLLOW_SERVER,
 				SettingKeys.SINGLEPLAYER_DEFAULT, SettingKeys.MULTIPLAYER_DEFAULT, SettingKeys.RESET_ON_WORLD_EXIT,

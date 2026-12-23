@@ -39,6 +39,21 @@
 			"gui/sprites/container/inventory/effect_background_ambient"
 		]
 	},
+	"boss_bars": {
+		"textures": [
+			"gui/sprites/boss_bar/pink_background",
+			"gui/sprites/boss_bar/pink_progress",
+			"gui/sprites/boss_bar/purple_background",
+			"gui/sprites/boss_bar/purple_progress"
+		]
+	},
+	"mode_switcher": {
+		"textures": [
+			"gui/container/gamemode_switcher",
+			"gui/sprites/gamemode_switcher/selection",
+			"gui/sprites/gamemode_switcher/slot"
+		]
+	},
 	"distortion": {
 		"textures": ["misc/nausea"]
 	},

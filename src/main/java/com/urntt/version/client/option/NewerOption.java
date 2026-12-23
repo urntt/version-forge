@@ -25,6 +25,8 @@ public enum NewerOption {
 	BIOME_BLEND("biome_blend", 0, 7, 1, false),
 	/** Whether the outline of a block has a black border and a bright line in it. */
 	CONTRAST_OUTLINE("contrast_outline", Kind.DISPLAY),
+	/** Whether the names of the sounds around the player are shown. */
+	SUBTITLES("subtitles", Kind.DISPLAY),
 	/** Whether a message that was not sent is there again when the chat opens. */
 	CHAT_DRAFTS("chat_drafts", Kind.DISPLAY),
 	/** Whether the sneak key toggles sneaking instead of having to be held. */

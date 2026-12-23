@@ -112,6 +112,9 @@ public final class Features {
 	/** Whether ladders climb in water: not in 1.8.9, where climbing only happened out of water. */
 	public static final Feature WATER_LADDER = Feature.of("water_ladder", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_14);
 
+	/** Whether an open trapdoor above a ladder can be climbed like the ladder: not in 1.8.9, where players stopped below it. */
+	public static final Feature TRAPDOOR_LADDER = Feature.of("trapdoor_ladder", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_9);
+
 	/**
 	 * Which fluid blocks a player counts as being in. In 1.8.9, any water block that the box shrunk by 0.4 at the top and
 	 * bottom touches, whatever the water's height, and any lava block that the box shrunk by 0.4 at the top and bottom
@@ -310,6 +313,33 @@ public final class Features {
 	 */
 	public static final Feature ENTITY_PRECISION = Feature.of("entity_precision", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
+	/**
+	 * How soon a player can throw another ender pearl: at once in 1.8.9; now after a second. Now creative players can throw
+	 * them too.
+	 */
+	public static final Feature PEARL_COOLDOWN = Feature.of("pearl_cooldown", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** How far you fall onto beds and hay: as onto any block in 1.8.9; now beds halve the fall, and hay takes 80 percent of the damage. */
+	public static final Feature SOFT_LANDING = Feature.of("soft_landing", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
+
+	/** Whether beds throw players and mobs back up: not in 1.8.9; now they do, unless one sneaks. */
+	public static final Feature BED_BOUNCE = Feature.of("bed_bounce", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
+
+	/** When a bed becomes the place to respawn: after sleeping in it in 1.8.9; now with a click at any time. */
+	public static final Feature BED_SPAWN = Feature.of("bed_spawn", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_15);
+
+	/** In which light monsters spawn: in 1.8.9 up to 7 from blocks and the sky; now light from blocks keeps them away entirely. */
+	public static final Feature SPAWN_DARK = Feature.of("spawn_dark", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_18);
+
+	/** Whether experience orbs of the same value become one: not in 1.8.9; now they do, and are still collected one by one. */
+	public static final Feature ORB_MERGE = Feature.of("orb_merge", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_17);
+
+	/** Whether a sign's text can be changed later: not in 1.8.9; now with a click. */
+	public static final Feature SIGN_EDIT = Feature.of("sign_edit", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_20);
+
+	/** How long a chat message or command can be: 100 characters in 1.8.9, 256 now. */
+	public static final Feature CHAT_LENGTH = Feature.of("chat_length", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_11);
+
 	/** A ladder's thickness: 2/16 of a block in 1.8.9; now 3/16. */
 	public static final Feature LADDER_SHAPE = Feature.of("ladder_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
 
@@ -365,6 +395,9 @@ public final class Features {
 	 * set (MC-73302), or each state of a block has its own.
 	 */
 	public static final Feature BLOCK_BOXES = Feature.of("block_boxes", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** Where trapdoors hold: only at the side of a block in 1.8.9, without which they fall; now anywhere. */
+	public static final Feature FREE_TRAPDOOR = Feature.of("free_trapdoor", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
 
 	/**
 	 * How much of a crop the player aims at: in 1.8.9 the lowest 4/16 of the block at any age, and stems 4/16 wide; now as
@@ -586,23 +619,46 @@ public final class Features {
 	 */
 	public static final Feature TAB_LIST = Feature.ofOldest("tab_list", Category.HUD, Kind.DISPLAY);
 
+	/** Picking a block that is not in the hotbar: does nothing in survival mode in 1.8.9; now it comes from the inventory. */
+	public static final Feature PICK_INVENTORY = Feature.of("pick_inventory", Category.HUD, Kind.CLIENT_FEEL, Protocol.V1_9);
+
+	/** Using armor while wearing another piece: does nothing in 1.8.9; now they swap. */
+	public static final Feature ARMOR_SWAP = Feature.of("armor_swap", Category.HUD, Kind.CLIENT_FEEL, Protocol.V1_19_4);
+
+	/** The health of bosses at the top of the screen: 1.8.9 has one bar for all of them; now each has its own. */
+	public static final Feature BOSS_BARS = Feature.display("boss_bars", Category.HUD);
+
+	/** The sizes of the interface: three and "auto" in 1.8.9; now every one that fits on the screen, also odd ones in Chinese. */
+	public static final Feature GUI_SCALE = Feature.display("gui_scale", Category.HUD);
+
+	/** What F3 does with other keys: since 1.10 it also shows chunk borders, since 1.13 it copies locations, blocks, and entities. */
+	public static final Feature DEBUG_KEYS = Feature.display("debug_keys", Category.HUD);
+
+	/** The screen that F3 and F4 open to select a game mode, which came with 1.16. */
+	public static final Feature MODE_SWITCHER = Feature.display("mode_switcher", Category.HUD);
+
+	/** The nine hotbars that creative players can save and load with two keys and a number, which came with 1.12. */
+	public static final Feature SAVED_HOTBARS = Feature.display("saved_hotbars", Category.HUD);
+
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
 			VELOCITY_CUTOFF, COLLISION_ORDER, STEP_UP, SNEAK_EDGE, MOVEMENT_BLOCK, LADDER_JUMP, POSITION_PACKETS,
 			SPRINT_WALLS, SPRINT_SLOW_INPUT, SPRINT_BLIND_WATER, SPRINT_START, SPRINT_LIMIT, SNEAK_SLOWDOWN, SNEAK_EYE,
-			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, FLUID_BOX,
-			FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SNEAK_CAMERA,
-			BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, TARGET_MARGIN, CREATIVE_REACH,
-			MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS, KNOCKBACK,
-			ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK, ROD_HIT,
-			WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, LADDER_SHAPE, LILY_PAD_SHAPE,
+			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, TRAPDOOR_LADDER,
+			FLUID_BOX, FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH,
+			SNEAK_CAMERA, BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, TARGET_MARGIN,
+			CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
+			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
+			ROD_HIT, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, PEARL_COOLDOWN,
+			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
-			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE, SMALL_OUTLINE,
-			STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS, ARMOR_SOUNDS,
-			FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING, DROP_SWING,
-			HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS, FIREBALLS,
-			DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
-			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST));
+			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
+			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
+			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
+			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
+			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
+			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
+			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS));
 
 	private static final Map<String, Feature> BY_ID = byId();
 
