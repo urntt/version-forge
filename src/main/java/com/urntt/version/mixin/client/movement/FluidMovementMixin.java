@@ -6,8 +6,10 @@ import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.FluidContact;
+import com.urntt.version.movement.PosedPlayer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.BlockPos;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -30,8 +32,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *   <li>{@link Features#WATER_SPRINT_DRAG}: water slows a sprinting player less.</li>
  *   <li>{@link Features#WATER_LADDER}: walking into a ladder climbs in water too.</li>
  *   <li>{@link Features#FLUID_JUMP}: a player who stands in shallow fluid jumps.</li>
- *   <li>{@link Features#FLUID_LEDGE}: a wall only lifts a player who holds jump.</li>
+ *   <li>{@link Features#FLUID_LEDGE}: a wall only lifts a player who holds jump or swims.</li>
  *   <li>{@link Features#LAVA_MOVEMENT}: shallow lava slows a player's way up and down less.</li>
+ *   <li>{@link Features#POSES}: a swimming player moves up and down with the way they look.</li>
  * </ul>
  */
 @Mixin(EntityLivingBase.class)
@@ -42,6 +45,12 @@ public abstract class FluidMovementMixin {
 	private static final double SINKING = 0.005;
 	private static final double CLIMBING = 0.2;
 	private static final double SHALLOW_LAVA_DRAG = 0.8F;
+	/** How much of the way to the look's vertical part the speed goes in each tick, when that points steeply down and otherwise. */
+	private static final double DIVING = 0.085;
+	private static final double SWIMMING = 0.06;
+	private static final double STEEP_LOOK = -0.2;
+	/** Where above the feet there has to be fluid for a swimming player to rise. */
+	private static final double SURFACE_HEIGHT = 0.9;
 
 	@Shadow
 	protected boolean isJumping;
@@ -49,6 +58,20 @@ public abstract class FluidMovementMixin {
 	/** Whether the lava was shallow before the movement of this tick. */
 	@Unique
 	private boolean version$inShallowLava;
+
+	/** {@code Player.travel}: a swimming player rises and sinks with the way they look, but not out of the water without jumping. */
+	@Inject(method = "moveEntityWithHeading", at = @At("HEAD"))
+	private void version$swim(final float strafe, final float forward, final CallbackInfo ci) {
+		EntityLivingBase self = this.version$self();
+		if (!(this instanceof MovedPlayer) || self.isRiding() || !version$swims(self)) {
+			return;
+		}
+		double look = self.getLookVec().yCoord;
+		BlockPos above = new BlockPos(self.posX, self.posY + SURFACE_HEIGHT, self.posZ);
+		if (look <= 0.0 || this.isJumping || self.worldObj.getBlockState(above).getBlock().getMaterial().isLiquid()) {
+			self.motionY += (look - self.motionY) * (look < STEEP_LOOK ? DIVING : SWIMMING);
+		}
+	}
 
 	@ModifyConstant(method = "moveEntityWithHeading", constant = @Constant(floatValue = 0.8F))
 	private float version$waterDrag(final float drag) {
@@ -73,7 +96,8 @@ public abstract class FluidMovementMixin {
 			target = "Lnet/minecraft/entity/EntityLivingBase;isCollidedHorizontally:Z", opcode = Opcodes.GETFIELD),
 			slice = @Slice(from = @At(value = "INVOKE", target = MOVE, ordinal = 1)))
 	private boolean version$leaveFluid(final EntityLivingBase self) {
-		return self.isCollidedHorizontally && (this.isJumping || !this.version$isNewer(Features.FLUID_LEDGE));
+		return self.isCollidedHorizontally
+				&& (this.isJumping || version$swims(self) || !this.version$isNewer(Features.FLUID_LEDGE));
 	}
 
 	@Inject(method = "moveEntityWithHeading", at = @At(value = "INVOKE", target = MOVE, ordinal = 1))
@@ -112,6 +136,11 @@ public abstract class FluidMovementMixin {
 	@Unique
 	private double version$sinking() {
 		return this.version$self().isSprinting() ? 0.0 : SINKING;
+	}
+
+	@Unique
+	private static boolean version$swims(final EntityLivingBase self) {
+		return self instanceof PosedPlayer && ((PosedPlayer) self).version$isSwimming();
 	}
 
 	@Unique

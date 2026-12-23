@@ -101,6 +101,36 @@ How each feature behaves in each version, where that behavior lives in the game'
 - **Here.** `SneakSlowdownMixin`.
 - **Measured.** The forward input in the two ticks after the key goes down and in the two after it comes up, and while flying.
 
+### Sneak Eye Height (`sneak_eye`, server rule)
+
+- **1.8.9** (`EntityPlayer.getEyeHeight`): the eyes of a sneaking player are 0.08 blocks lower, at 1.54.
+- **1.7.10** (`ClientPlayerEntity`, `ServerPlayerEntity.getEyeHeight`): the client moves its own player down by 0.08 blocks instead, and the server does not know: there the eyes stay at 1.62, so arrows and thrown items start a little higher than the crosshair shows.
+- **26.4.1** (`Avatar.getDefaultDimensions`): 1.27.
+- **Here.** `PlayerPoseMixin`, with the pose instead of the sneak key: a player whom blocks keep from standing has the eyes of one who sneaks. A sneaking player who flies has the eyes of a standing one in 26.4.1.
+- **Measured.** The eyes on both sides, on the ground, under slabs without the sneak key, and while flying.
+
+### Sneak Hitbox (`sneak_box`, server rule)
+
+- **1.8.9** (`EntityPlayer`): sneaking does not change the box, 0.6 x 1.8. 1.7.10 does the same.
+- **26.4.1** (`Avatar.POSES`, `Player.updatePlayerPose`): 0.6 x 1.5. A player who lets go of the key where only that fits stays crouched, and as slow as while sneaking.
+- **Here.** `PlayerPoseMixin` sets the box after each tick, on both sides. Vanilla pushes the local player out of blocks as if they were 1.8 blocks tall, so while they are smaller, `ClosestSpace` does it the way of 26.4.1, with their own height.
+- **Measured.** The box on both sides, how far a sneaking player gets under slabs 1.5 blocks above the ground (1.8 blocks in two seconds, or up to their edge), that they stay slow and crouched there without the key, and that nothing pushes them out of such a gap.
+
+### Swimming and Crawling (`poses`, server rule)
+
+- **1.8.9**: a player always stands. 1.7.10 does the same.
+- **26.4.1** (`Entity.updateSwimming`, `Player.updatePlayerPose`): a player who sprints with the eyes under water swims until they stop sprinting or leave the water. Their box is 0.6 x 0.6 with the eyes at 0.4, and so is that of a player who fits neither standing nor sneaking, who then crawls as slowly as others sneak.
+    - `Player.travel`: a swimming player moves up and down with their look, by 0.06 (0.085 when looking down steeply) of the difference to it per tick, but upwards only while the block 0.9 above their feet is water or they hold jump.
+    - `LocalPlayer.shouldStopSwimSprinting`: neither walls nor sneaking stop a swimming sprint, only hunger, leaving the water, or having no forward key while neither on the ground nor sneaking. It can start while sneaking under water.
+    - `LocalPlayer.aiStep`: pressing jump twice does not start to fly.
+    - `LivingEntity.jumpOutOfFluid`: a wall lifts a swimming player without the jump key.
+    - `AvatarRenderer.setupRotations`, `HumanoidModel.setupSwimAnimation`: the body lies down over eleven ticks, along the look while in water, and the arms and legs swim.
+- **Here.** `PlayerPoseMixin` holds the pose and whether the player swims, on both sides; `FluidContactMixin` updates the latter after the fluids. `LocalPlayerSprintMixin`, `FluidMovementMixin`, `SneakSlowdownMixin`, and `PosedLocalPlayerMixin` hold the local player's rules, and `RenderPlayerMixin`, `SwimmingModelMixin`, and `RenderedPlayer` draw it. With the box of 1.8.9 for sneaking, a player crawls in every gap lower than 1.8 blocks. Items, armor, and other layers on the body follow the model.
+- **Limits.** While a player swims, Sprint: Slow Input and Sprint: Walls do not matter, but before that they do: with 1.8.9's Slow Input, a sneaking player cannot start to sprint under water. Other players are drawn in the pose that follows from whether they sprint and sneak, and from the blocks around them, as the server does not send it.
+- **Measured.** The pose, box, and eyes on both sides, in a pool and in a tunnel one block high; the distance crawled in a second (1.28 blocks); the vertical speed while looking up, ahead, and down; how close to the surface looking up gets, with and without jump; the sprint against a wall, while sneaking, without any key, and its start while sneaking; pressing jump twice in creative mode; and where the neck and the soles of the player and of another one are drawn, and the angles of the limbs.
+
+A server without the mod still moves every player as a standing one: it puts back those who get where only a smaller box fits.
+
 ### Sprint-Flying (`fly_sprint`, client feel)
 
 - **1.8.9** (`EntityPlayer.moveEntityWithHeading`): sprinting doubles the flying speed. 26.4.1 does the same.

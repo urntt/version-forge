@@ -42,6 +42,9 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Sprint: Double Tap | Client feel | Double-tapping forward only starts sprinting on the ground, and only using an item cancels the first tap. | It also works in the air, and walking backward or sneaking also cancels the first tap. | As in 1.8.9, and letting go of sneak twice while walking works too. |
 | Sprint: Time Limit | Client feel | Sprinting ends after 30 seconds, and you walk on unless you hold the sprint key. | You can sprint for as long as you like. | As 1.8.9. |
 | Sneak Slowdown | Client feel | You are slow exactly while you hold the sneak key, also while flying. | You slow down a tick after you press the key and speed up again a tick after you let go, and sneaking does not slow you while flying. | As 1.8.9. |
+| Sneak Eye Height | Server rule | Your eyes are 1.54 blocks high while sneaking, only 0.08 lower than standing. | 1.27 blocks. | 1.54 blocks for you, but 1.62 on the server, so your arrows start a little higher than you aim. |
+| Sneak Hitbox | Server rule | Sneaking keeps you 1.8 blocks tall, so you do not fit under 1.5 blocks. | You are 1.5 blocks tall while sneaking. | As 1.8.9. |
+| Swimming and Crawling | Server rule | You never swim or crawl: you stay standing when you sprint under water or end up in a gap one block high. | Sprinting under water makes you swim, and you crawl where you fit neither standing nor sneaking. | As 1.8.9. |
 | Sprint-Flying | Client feel | Sprinting makes you fly twice as fast. | As 1.8.9. | Sprinting does not make you fly faster. |
 | Water Sinking | Client feel | You sink four times as fast, up to 0.1 blocks per tick. | You sink up to 0.025 blocks per tick, and not at all while sprinting. | As 1.8.9. |
 | Sprinting in Water | Client feel | The water slows you as much as when walking, so sprinting does not make you faster in water. | The water slows you less while sprinting, which almost doubles your speed in water. | As 1.8.9. |
@@ -224,6 +227,9 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 疾跑：双击前进 | 客户端手感 | 双击前进只在地面上才会开始疾跑，只有使用物品会让第一下作废。 | 空中也可以，往后走或潜行也会让第一下作废。 | 和 1.8.9 一样，而且前进时连续松开两次潜行键也可以。 |
 | 疾跑：限时 | 客户端手感 | 疾跑 30 秒后会自己停下，没按住疾跑键的话就变回走路。 | 可以一直疾跑。 | 和 1.8.9 一样。 |
 | 潜行减速 | 客户端手感 | 按住潜行键时变慢，一松开就恢复，飞行时也一样。 | 按下后晚一刻才变慢，松开后晚一刻才恢复；飞行时潜行不会让你变慢。 | 和 1.8.9 一样。 |
+| 潜行视线高度 | 服务端规则 | 潜行时眼睛高 1.54 格，只比站立时低 0.08 格。 | 1.27 格。 | 你自己是 1.54 格，服务器上仍是 1.62 格，所以射出的箭比瞄准的位置稍高。 |
+| 潜行碰撞箱 | 服务端规则 | 潜行时仍然高 1.8 格，所以钻不进 1.5 格高的空隙。 | 潜行时高 1.5 格。 | 和 1.8.9 一样。 |
+| 游泳和爬行 | 服务端规则 | 不会游泳也不会爬行：在水下疾跑，或者被卡在一格高的空隙里时，你仍然站着。 | 在水下疾跑会游泳，站着和潜行都容不下时会爬行。 | 和 1.8.9 一样。 |
 | 疾跑飞行 | 客户端手感 | 飞行时疾跑快一倍。 | 和 1.8.9 一样。 | 飞行时疾跑不会更快。 |
 | 水中下沉 | 客户端手感 | 下沉快 4 倍，最快每刻 0.1 格。 | 最快每刻下沉 0.025 格，疾跑时不下沉。 | 和 1.8.9 一样。 |
 | 水中疾跑 | 客户端手感 | 水的阻力和走路时一样，所以在水里疾跑不会更快。 | 疾跑时水的阻力更小，在水里的速度几乎翻倍。 | 和 1.8.9 一样。 |

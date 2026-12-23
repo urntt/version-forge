@@ -82,6 +82,18 @@ public final class Features {
 	 */
 	public static final Feature SNEAK_SLOWDOWN = Feature.of("sneak_slowdown", Category.MOVEMENT, Kind.CLIENT_FEEL);
 
+	/**
+	 * The eye height while sneaking: 1.54 in 1.8.9 (1.62 minus 0.08), 1.27 in 26.4.1. In 1.7.10 only the client lowered the
+	 * eyes to 1.54; on the server they stayed at 1.62, so arrows started above the crosshair.
+	 */
+	public static final Feature SNEAK_EYE = Feature.ofAll("sneak_eye", Category.MOVEMENT, Kind.SERVER_RULE);
+
+	/** The player's box while sneaking: 0.6 x 1.8 in 1.8.9, where sneaking does not change it, 0.6 x 1.5 in 26.4.1. */
+	public static final Feature SNEAK_BOX = Feature.of("sneak_box", Category.MOVEMENT, Kind.SERVER_RULE);
+
+	/** Whether players swim when they sprint under water, and crawl in gaps one block high, as in 26.4.1. */
+	public static final Feature POSES = Feature.of("poses", Category.MOVEMENT, Kind.SERVER_RULE);
+
 	/** Whether sprinting doubles the speed of flying: not in 1.7.10; since 1.8 it does. */
 	public static final Feature FLY_SPRINT = Feature.ofOldest("fly_sprint", Category.MOVEMENT, Kind.CLIENT_FEEL);
 
@@ -166,10 +178,10 @@ public final class Features {
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
 			VELOCITY_CUTOFF, COLLISION_ORDER, STEP_UP, SNEAK_EDGE, MOVEMENT_BLOCK, LADDER_JUMP, POSITION_PACKETS,
-			SPRINT_WALLS, SPRINT_SLOW_INPUT, SPRINT_BLIND_WATER, SPRINT_START, SPRINT_LIMIT, SNEAK_SLOWDOWN, FLY_SPRINT,
-			WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, FLUID_BOX, FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT,
-			LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SWEEP, AIR_REFILL, MINING_FATIGUE, ATTACK_SOUNDS, ARMOR_SOUNDS,
-			AIR_BUBBLES));
+			SPRINT_WALLS, SPRINT_SLOW_INPUT, SPRINT_BLIND_WATER, SPRINT_START, SPRINT_LIMIT, SNEAK_SLOWDOWN, SNEAK_EYE,
+			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, FLUID_BOX,
+			FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SWEEP, AIR_REFILL,
+			MINING_FATIGUE, ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

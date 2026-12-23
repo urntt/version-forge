@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Ground Block and Ladder Jump: which block decides how slippery the ground is, and whether holding jump climbs ladders.
 - Position Updates: how far you move before your game tells the server.
 - Sprint: Walls, Slow Input, Blindness and Water, Double Tap, and Time Limit: what starts and stops sprinting, the double tap also as in 1.7.10.
+- Sneak Eye Height and Sneak Hitbox: how low your eyes and your head are while sneaking, and so which gaps you fit into.
+- Swimming and Crawling: whether you swim when you sprint under water and crawl in gaps one block high.
 - Sprint-Flying: whether sprinting makes you fly faster, which it did not in 1.7.10.
 - Water Sinking, Sprinting in Water, Water Currents, and Ladders in Water: how you move in water.
 - Shallow Lava and Lava Currents: how you move in lava.

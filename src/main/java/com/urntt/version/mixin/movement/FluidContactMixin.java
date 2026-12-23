@@ -5,6 +5,7 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.FluidContact;
 import com.urntt.version.movement.FluidCurrents;
+import com.urntt.version.movement.PosedPlayer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -47,6 +48,7 @@ public abstract class FluidContactMixin {
 	private void version$push(final CallbackInfo ci) {
 		if ((Object) this instanceof EntityPlayer) {
 			FluidCurrents.push((EntityPlayer) (Object) this);
+			((PosedPlayer) this).version$updateSwimming();
 		}
 	}
 
