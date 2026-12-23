@@ -93,6 +93,25 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Food in Peaceful | Server rule | Peaceful difficulty restores health and food. | As 1.8.9. | Only health. |
 | Position Precision | Server rule | The server tells you where others are to 1/32 of a block, once they moved by 1/8 along an axis, so you see them up to 1/8 of a block off. | To 1/4096 of a block, at almost every move. Players without this mod get 1/32. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
+| Ladder Shape | Server rule | Ladders are 2/16 of a block thick. | 3/16 thick. | As 1.8.9. |
+| Lily Pad Shape | Server rule | Lily pads are the whole block wide and 0.25/16 high. | 14/16 wide and 1.5/16 high. | As 1.8.9. |
+| Farmland Shape | Server rule | Farmland collides as a whole block, so you stand 1/16 above it. | You stand on its top, 15/16 high. | As 1.8.9. |
+| Pane and Bars Shape | Server rule | A glass pane or iron bars that connect to nothing are a cross the whole block wide. | They are a thin post. | As 1.8.9. |
+| End Portal Frame Shape | Server rule | The eye on an end portal frame is 6/16 wide, and the outline leaves it out. | It is 8/16 wide. | As 1.8.9. |
+| Brewing Stand Shape | Server rule | A brewing stand's base is the whole block wide, and its outline is only the base. | The base is 14/16 wide. | As 1.8.9. |
+| Cauldron Shape | Server rule | A cauldron's floor is 5/16 high, with no gaps under it. | The floor is 4/16 high, on legs. | As 1.8.9. |
+| Hopper Shape | Server rule | A hopper has a solid base 10/16 high, with the bowl's floor on it. | It has a narrow funnel below a bowl whose floor is 11/16 up. | As 1.8.9. |
+| Anvil Shape | Server rule | An anvil is one box, 12/16 wide. | It has a base, a waist, and a top 10/16 wide. | As 1.8.9. |
+| Carpets and Cakes | Server rule | Carpets are 1/16 high, and cakes 8/16. | As 1.8.9. | Carpets have no height to stand on, and cakes are 7/16 high. |
+| Aiming at Crops | Client feel | Your crosshair only hits the lowest 4/16 of a crop's block, at any age. | It hits crops as high as they look. | As 1.8.9. |
+| Aiming at Fences and Walls | Client feel | One box around every connection, so your crosshair also hits the empty corners between them. | Only the post and the parts it connects with. | As 1.8.9. |
+| Aiming at Redstone Wire | Client feel | Your crosshair hits redstone wire anywhere on the floor of its block. | Only in the middle and on the sides it connects to. | As 1.8.9. |
+| Aiming at Small Blocks | Client feel | Flowers are hit in the middle of the block, even if they are drawn beside it; torches, saplings, levers, tripwire hooks, vines on several sides, and rails on slopes in a bigger box. | Closer to how they look. | As 1.8.9. |
+| Outline of Stairs | Display | The outline goes around the whole block, although you aim at the steps. | It follows the steps. | As 1.8.9. |
+| Mining While Using Items | Client feel | Mining stops while you use an item, and you cannot use one while mining. | As 1.8.9. | Holding attack keeps breaking blocks while you block, eat, or draw a bow, swinging your arm, and you can start to use an item while mining. |
+| Spawner Mob | Display | A spawner draws every mob at the same size, lower in the cage. | Large mobs are shrunk to fit. | As 1.8.9. |
+| Beacon Beam | Display | A beacon's glow is wider, the beam turns a little slower, keeps its width from afar, and ends at the top of the world. | It widens from afar and reaches far into the sky. | As 1.8.9. |
+| End Portal Surface | Display | Sixteen layers on the portal's top only, whose texture shifts as you move, as if they lay deep below. | A pattern fixed on the screen, on the top and the bottom. | As 1.8.9. |
 | Attack Sounds | Display | None. | Strong, sweeping, critical, and knockback hits and hits without damage sound different. On servers without the mod, you only hear your own hits. | As 1.8.9. |
 | Armor Sounds | Display | None. | Putting on armor sounds like its material, for you and for others. | As 1.8.9. |
 | Air Bubbles | Display | Shown only underwater, and only those that are left. | Also shown while your air comes back, with empty bubbles for the air that is gone, and a sound when one pops. | As 1.8.9. |
@@ -320,6 +339,25 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 和平难度的饥饿值 | 服务端规则 | 和平难度会恢复生命值和饥饿值。 | 和 1.8.9 一样。 | 只恢复生命值。 |
 | 位置的精度 | 服务端规则 | 服务器告诉你其他人的位置时精确到 1/32 格，某个方向移动满 1/8 格才发送，所以看到的位置最多差 1/8 格。 | 精确到 1/4096 格，几乎一动就发送。没装本模组的玩家只能精确到 1/32 格。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
+| 梯子的形状 | 服务端规则 | 梯子厚 2/16 格。 | 厚 3/16 格。 | 和 1.8.9 一样。 |
+| 睡莲的形状 | 服务端规则 | 睡莲占满整格宽，高 0.25/16。 | 宽 14/16，高 1.5/16。 | 和 1.8.9 一样。 |
+| 耕地的形状 | 服务端规则 | 耕地的碰撞箱是一整格，所以你站得比它高 1/16。 | 站在它 15/16 高的表面上。 | 和 1.8.9 一样。 |
+| 玻璃板和铁栏杆的形状 | 服务端规则 | 不连接任何方块的玻璃板或铁栏杆是满格宽的十字。 | 是一根细柱。 | 和 1.8.9 一样。 |
+| 末地传送门框架的形状 | 服务端规则 | 末地传送门框架上的眼睛宽 6/16，选中框不包括它。 | 宽 8/16。 | 和 1.8.9 一样。 |
+| 酿造台的形状 | 服务端规则 | 酿造台的底座占满整格宽，选中框只有底座。 | 底座宽 14/16。 | 和 1.8.9 一样。 |
+| 炼药锅的形状 | 服务端规则 | 炼药锅锅底高 5/16，下面没有空隙。 | 锅底高 4/16，下面是支脚。 | 和 1.8.9 一样。 |
+| 漏斗的形状 | 服务端规则 | 漏斗下半是 10/16 高的整块，碗底就在它上面。 | 下面是窄漏斗口，碗底在 11/16。 | 和 1.8.9 一样。 |
+| 铁砧的形状 | 服务端规则 | 铁砧是一个宽 12/16 的长方体。 | 分成底座、腰和宽 10/16 的顶面。 | 和 1.8.9 一样。 |
+| 地毯和蛋糕 | 服务端规则 | 地毯高 1/16 格，蛋糕高 8/16 格。 | 和 1.8.9 一样。 | 地毯没有高度，蛋糕高 7/16 格。 |
+| 作物的选取范围 | 客户端手感 | 准星只能点到作物最下面 4/16 格，不管长到多大。 | 和看起来一样高。 | 和 1.8.9 一样。 |
+| 栅栏和墙的选取范围 | 客户端手感 | 一个长方体罩住所有连接，拐角处的空当也会被点到。 | 只有柱子和连出去的部分。 | 和 1.8.9 一样。 |
+| 红石线的选取范围 | 客户端手感 | 整格地面都能点到红石线。 | 只有中间和连出去的方向。 | 和 1.8.9 一样。 |
+| 小方块的选取范围 | 客户端手感 | 花的范围固定在格子中间，和画出来的位置对不上；火把、树苗、拉杆、绊线钩、连着几面的藤蔓和上坡铁轨大一圈。 | 更贴近看起来的样子。 | 和 1.8.9 一样。 |
+| 楼梯的选中框 | 显示 | 线框画成一整格，但能点到的范围仍是台阶的形状。 | 沿着台阶的形状画。 | 和 1.8.9 一样。 |
+| 使用物品时挖掘 | 客户端手感 | 使用物品时挖掘会停下，挖掘时也不能使用物品。 | 和 1.8.9 一样。 | 格挡、吃喝或拉弓时按住攻击键会继续挖掘，同时挥手；挖掘时也能开始使用物品。 |
+| 刷怪笼里的生物 | 显示 | 刷怪笼里所有生物一样大，位置更低。 | 大生物会缩小到放得下。 | 和 1.8.9 一样。 |
+| 信标光柱 | 显示 | 信标的外层光晕更宽，光柱转得稍慢，远看不变宽，到世界顶部为止。 | 远处会变宽，一直延伸到很高的天上。 | 和 1.8.9 一样。 |
+| 末地传送门表面 | 显示 | 只在顶面画 16 层，图案随视角移动，像在很深的下面。 | 图案固定在屏幕上，顶面和底面都画。 | 和 1.8.9 一样。 |
 | 攻击音效 | 显示 | 没有。 | 重击、横扫、暴击、击退和没有造成伤害的攻击各有音效。在没装本模组的服务器上，只能听到自己攻击的音效。 | 和 1.8.9 一样。 |
 | 盔甲穿戴音效 | 显示 | 没有。 | 你和别人穿上盔甲时，按材料播放音效。 | 和 1.8.9 一样。 |
 | 氧气泡 | 显示 | 只在水下显示，并且只显示剩下的。 | 氧气恢复时也显示，用空泡表示用掉的氧气，气泡破裂时有音效。 | 和 1.8.9 一样。 |

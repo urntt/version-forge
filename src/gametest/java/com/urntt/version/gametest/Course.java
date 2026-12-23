@@ -54,6 +54,8 @@ final class Course {
 			World world = GameRuleValues.world(server);
 			// To the client, but without telling the neighbors, so that nothing falls off or flows.
 			blocks.forEach((pos, state) -> world.setBlockState(pos, state, 2));
+			// A new rail turns to its neighbors, one that only changes does not.
+			blocks.forEach((pos, state) -> world.setBlockState(pos, state, 2));
 		});
 		// By their ids: the client gets stairs of any shape, which it works out itself.
 		this.context.waitFor("the course", client -> blocks.entrySet().stream()

@@ -310,11 +310,105 @@ public final class Features {
 	 */
 	public static final Feature ENTITY_PRECISION = Feature.of("entity_precision", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
+	/** A ladder's thickness: 2/16 of a block in 1.8.9; now 3/16. */
+	public static final Feature LADDER_SHAPE = Feature.of("ladder_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/**
+	 * A lily pad's shape: in 1.8.9 the whole block wide and 0.25/16 high, and boats passed through it; now 14/16 wide and
+	 * 1.5/16 high.
+	 */
+	public static final Feature LILY_PAD_SHAPE = Feature.of("lily_pad_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** Farmland's collision: a whole block in 1.8.9, although it looks 15/16 high as now. */
+	public static final Feature FARMLAND_SHAPE = Feature.of("farmland_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_10);
+
+	/**
+	 * The shape of glass panes and iron bars: in 1.8.9 a pane that connects to nothing was a cross the whole block wide, and
+	 * a pane with one arm ended at the center; now a lone pane is a post, and every pane has one.
+	 */
+	public static final Feature PANE_SHAPE = Feature.of("pane_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** The eye on an end portal frame: 6/16 of a block wide in 1.8.9, and not part of the outline; now 8/16. */
+	public static final Feature END_PORTAL_FRAME_SHAPE =
+			Feature.of("end_portal_frame_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/** A brewing stand's shape: in 1.8.9 its base was the whole block wide, and its outline only the base; now 14/16 wide. */
+	public static final Feature BREWING_STAND_SHAPE =
+			Feature.of("brewing_stand_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/** A cauldron's shape: in 1.8.9 its floor was 5/16 high, without legs, and its outline the whole block; now 4/16. */
+	public static final Feature CAULDRON_SHAPE = Feature.of("cauldron_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/**
+	 * A hopper's shape: in 1.8.9 a base 10/16 high and the whole block wide, and its outline the whole block; now a bowl
+	 * with its floor at 11/16 on a narrow funnel.
+	 */
+	public static final Feature HOPPER_SHAPE = Feature.of("hopper_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/** An anvil's shape: one box 12/16 wide in 1.8.9; now a base, a waist, and a top 10/16 wide. */
+	public static final Feature ANVIL_SHAPE = Feature.of("anvil_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
 	/**
 	 * How much Mining Fatigue slows breaking: by 0.3 to the power of its level now; in 1.8.9 the levels III and IV took
 	 * 0.0027 and 0.00081, ten times as slow. In 1.7.10 each level took away 0.2 of the speed, all of it from level V on.
 	 */
 	public static final Feature MINING_FATIGUE = Feature.ofAll("mining_fatigue", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V26_3);
+
+	/**
+	 * What carpets and cakes collide as: in 1.7.10 carpets had no height, so that players stood in them, and cakes were
+	 * 7/16 high; since 1.8 as they look, 1/16 and 8/16.
+	 */
+	public static final Feature CARPET_SHAPE = Feature.ofOldest("carpet_shape", Category.BLOCKS, Kind.SERVER_RULE);
+
+	/**
+	 * How much of a crop the player aims at: in 1.8.9 the lowest 4/16 of the block at any age, and stems 4/16 wide; now as
+	 * high as the crop looks, and stems 2/16 wide.
+	 */
+	public static final Feature CROP_OUTLINE = Feature.of("crop_outline", Category.BLOCKS, Kind.CLIENT_FEEL, Protocol.V1_9);
+
+	/**
+	 * What of fences and walls the player aims at: in 1.8.9 one box around the post and everything it connects to, with
+	 * the empty corners between them; now only the post and the parts it connects with.
+	 */
+	public static final Feature FENCE_OUTLINE = Feature.of("fence_outline", Category.BLOCKS, Kind.CLIENT_FEEL, Protocol.V1_13);
+
+	/** What of redstone wire the player aims at: in 1.8.9 the whole block's floor; now the middle and the connections. */
+	public static final Feature WIRE_OUTLINE = Feature.of("wire_outline", Category.BLOCKS, Kind.CLIENT_FEEL, Protocol.V1_13);
+
+	/**
+	 * Where the player aims at small blocks: in 1.8.9 flowers in the middle of the block although they are drawn beside it,
+	 * and bigger torches, levers, tripwire hooks, vines on several sides, and rails on slopes, but lower tripwire on the
+	 * ground; now closer to how they look.
+	 */
+	public static final Feature SMALL_OUTLINE = Feature.of("small_outline", Category.BLOCKS, Kind.CLIENT_FEEL, Protocol.V1_13);
+
+	/** The outline drawn around stairs: in 1.8.9 the whole block, although the player aimed at their shape; now that shape. */
+	public static final Feature STAIR_OUTLINE = Feature.display("stair_outline", Category.BLOCKS);
+
+	/**
+	 * Whether a player can mine and use an item at the same time: in 1.7.10 holding attack kept breaking a block during an
+	 * item's use, swinging the arm, and an item could be used while a block was being broken, so blocking with a sword
+	 * and mining went together; 1.8 stopped both, as now.
+	 */
+	public static final Feature MINING_WHILE_USING = Feature.ofOldest("mining_while_using", Category.BLOCKS, Kind.CLIENT_FEEL);
+
+	/**
+	 * How a spawner draws its spinning mob: in 1.8.9 every mob at a scale of 0.4375, tilted around a point 0.4 above the
+	 * spawner's bottom, so lower in the cage; now at 0.53125 divided by the mob's largest size.
+	 */
+	public static final Feature SPAWNER_MOB = Feature.display("spawner_mob", Category.BLOCKS);
+
+	/**
+	 * How a beacon draws its beam: in 1.8.9 a glow 0.6 wide turning at 2.149 degrees a tick, the same width from any
+	 * distance, up to the top of the world; now a glow 0.5 wide at 2.25 degrees a tick, wider from afar, 2048 blocks up.
+	 */
+	public static final Feature BEACON_BEAM = Feature.display("beacon_beam", Category.BLOCKS);
+
+	/**
+	 * How an end portal draws its surface: in 1.8.9 sixteen layers on its top, whose texture moves with the camera's
+	 * height and position as if they lay deeper below; now a pattern fixed on the screen, on its top and its bottom.
+	 */
+	public static final Feature END_PORTAL = Feature.display("end_portal", Category.BLOCKS);
 
 	/** The sounds of attacking: none in 1.8.9; now strong, sweeping, critical, knockback, and no damage. */
 	public static final Feature ATTACK_SOUNDS = Feature.display("attack_sounds", Category.BLOCKS);
@@ -337,8 +431,10 @@ public final class Features {
 			BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, TARGET_MARGIN, CREATIVE_REACH,
 			MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS, KNOCKBACK,
 			ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK, ROD_HIT,
-			WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, MINING_FATIGUE, ATTACK_SOUNDS,
-			ARMOR_SOUNDS, AIR_BUBBLES));
+			WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, LADDER_SHAPE, LILY_PAD_SHAPE,
+			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
+			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE, SMALL_OUTLINE,
+			STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

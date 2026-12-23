@@ -469,6 +469,125 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** `MiningFatigueMixin` replaces the four factors on both sides: the client breaks blocks with this speed, and the server checks how far a block was broken with it (`ItemInWorldManager.blockRemoving`).
 - **Measured.** The share of the speed left with the levels I to V, on the client and on the server.
 
+### Block shapes
+
+- **Here.** `BlockShapes` has the newer shapes, each with where it counts: for collisions on both sides (`WorldShapesMixin`), for what lines through the world hit (`World.rayTraceBlocks`: looks, projectiles, and the sight of mobs), and for the outline drawn (`BlockOutlineMixin`, `BlockOutline`, which draws the edges of a shape and not of the boxes it consists of). The particles of a block that is hit come from the bounds of its newer shape. An arrow that sticks in a block finds it again by the shape it hit (`ArrowMixin`). Vanilla's `getCollisionBoundingBox` and block bounds stay as they are, because both sides share them and some blocks set theirs only once. So path finding, and whether a block may be placed where an entity stands, keep 1.8.9's shapes.
+- **Measured.** For 96 states of the blocks of all features about shapes and aiming, against the shapes 26.4.1 itself has for them (`version-gametest/shapes.txt`, from its own code): the space that collisions fill, what 32 by 32 lines from each of the six sides hit and on which side, on the client and on the server, and the edges of the outline. With the features on 1.8.9, everything is as without the mod.
+
+### Ladder Shape (`ladder_shape`, server rule)
+
+- **1.8.9** (`BlockLadder.setBlockBoundsBasedOnState`): 2/16 of a block thick. 1.7.10 does the same.
+- **26.4.1** (`LadderBlock.SHAPES`), since 1.9: 3/16.
+
+### Lily Pad Shape (`lily_pad_shape`, server rule)
+
+- **1.8.9** (`BlockLilyPad`): the whole block wide and 0.25/16 high. 1.7.10 does the same.
+- **26.4.1** (`LilyPadBlock.SHAPE`), since 1.9: 14/16 wide and 1.5/16 high.
+- **Here.** Boats pass through lily pads and break them with either version, as 1.8.9's do. 26.4.1's boats collide with them, but also float higher; 1.8.9's would crash.
+- **Measured.** The height of the feet of a player who stands on one: 0.25/16 and 1.5/16.
+
+### Farmland Shape (`farmland_shape`, server rule)
+
+- **1.8.9** (`BlockFarmland.getCollisionBoundingBox`): collides as a whole block, although it is drawn and aimed at 15/16 high. 1.7.10 does the same.
+- **26.4.1** (`FarmlandBlock.SHAPE`), since 1.10: 15/16 high for everything.
+- **Measured.** The height of the feet: 16/16 and 15/16.
+
+### Pane and Bars Shape (`pane_shape`, server rule)
+
+- **1.8.9** (`BlockPane.addCollisionBoxesToList`): along each axis, the half towards the one side a pane connects to, or the whole width if it connects to both sides or to nothing, 2/16 thick. So a pane that connects to nothing is a cross. It is aimed at as one box around that. 1.7.10 does the same.
+- **26.4.1** (`CrossCollisionBlock`), since 1.9: a post 2/16 wide with an arm to each side it connects to.
+- **Here.** The connections are 1.8.9's.
+
+### End Portal Frame Shape (`end_portal_frame_shape`, server rule)
+
+- **1.8.9** (`BlockEndPortalFrame.addCollisionBoxesToList`): the eye is 6/16 wide, and not part of what is aimed at. 1.7.10 does the same.
+- **26.4.1** (`EndPortalFrameBlock.SHAPE_FULL`), since 1.13: 8/16 wide, for everything.
+
+### Brewing Stand Shape (`brewing_stand_shape`, server rule)
+
+- **1.8.9** (`BlockBrewingStand.addCollisionBoxesToList`): a rod 2/16 wide and 14/16 high on a base the whole block wide and 2/16 high, which alone is aimed at. 1.7.10 does the same.
+- **26.4.1** (`BrewingStandBlock.SHAPE`), since 1.13: the base is 14/16 wide, and the rod is aimed at too.
+
+### Cauldron Shape (`cauldron_shape`, server rule)
+
+- **1.8.9** (`BlockCauldron.addCollisionBoxesToList`): a floor 5/16 high without legs and walls 2/16 thick; it is aimed at as the whole block. 1.7.10 does the same.
+- **26.4.1** (`AbstractCauldronBlock.SHAPE`), since 1.13: a floor at 4/16 on four legs, for everything. A look into the opening meets the inner walls and the floor, but the top counts as the side that is hit (`getInteractionShape`).
+- **Measured.** The height of the feet inside: 5/16 and 4/16.
+
+### Hopper Shape (`hopper_shape`, server rule)
+
+- **1.8.9** (`BlockHopper.addCollisionBoxesToList`): a base the whole block wide and 10/16 high with walls 2/16 thick on it; it is aimed at as the whole block. 1.7.10 does the same.
+- **26.4.1** (`HopperBlock.makeShapes`), since 1.13: a bowl with its floor at 11/16 on a funnel 8/16 wide and a spout, for everything.
+- **Measured.** The height of the feet inside: 10/16 and 11/16. An arrow shot down into the bowl stops 16/16 high with 1.8.9, whose whole block it hits, and 11/16 with 26.4.1.
+
+### Anvil Shape (`anvil_shape`, server rule)
+
+- **1.8.9** (`BlockAnvil.setBlockBoundsBasedOnState`): one box 12/16 wide. 1.7.10 does the same.
+- **26.4.1** (`AnvilBlock.SHAPES`), since 1.13: a base 12/16 wide, a waist, and a top 10/16 wide.
+
+### Carpets and Cakes (`carpet_shape`, server rule)
+
+- **1.8.9**: carpets collide 1/16 high and cakes 8/16, as they look. 26.4.1 does the same.
+- **1.7.10** (`CarpetBlock.getCollisionShape`, `CakeBlock.getCollisionShape`): a carpet collides without any height, a cake 7/16 high. Both are aimed at as they look.
+- **Measured.** The height of the feet: 0 and 7/16 in 1.7.10, 1/16 and 8/16 in 1.8.9. Also beside a cake with bites taken.
+
+### Aiming at Crops (`crop_outline`, client feel)
+
+- **1.8.9** (`BlockCrops`, `BlockNetherWart`, `BlockStem`): crops are aimed at in the lowest 4/16 of the block at any age, stems in a box 4/16 wide that grows with them. 1.7.10 does the same.
+- **26.4.1** (`SHAPES` of each), since 1.9: wheat 2/16 to a whole block high by its age, carrots and potatoes 2/16 to 9/16, nether wart 5/16 to 14/16; stems 2/16 wide, and next to a fruit 10/16 high and reaching it.
+- **Here.** This and the next three features only change what the look of a player meets (`Aim`), on both sides, since the server looks again for buckets, bottles, spawn eggs, lily pads, and boats. 1.8.9 uses the same lines for projectiles and for the sight of mobs, which keep its shapes.
+- **Measured.** Looking at a point 10/16 up fully grown wheat: the crosshair is on what is behind it with 1.8.9, and on the wheat with 26.4.1, for the server too. A mob sees through it with both.
+
+### Aiming at Fences and Walls (`fence_outline`, client feel)
+
+- **1.8.9** (`BlockFence`, `BlockWall`): one box around the post and every side it connects to, so the corners between two connections count. 1.7.10 does the same.
+- **26.4.1** (`CrossCollisionBlock`, `WallBlock.shapes`), since 1.13: the post and the arms on their own.
+- **Here.** The arms of walls are 13/16 high, as 1.8.9 draws them; 26.4.1's walls are drawn and aimed at 14/16 high. Walls that rise higher below other blocks do not exist in 1.8.9.
+
+### Aiming at Redstone Wire (`wire_outline`, client feel)
+
+- **1.8.9** (`BlockRedstoneWire`): the whole floor of the block, 1/16 high. 1.7.10 does the same.
+- **26.4.1** (`RedstoneWireBlock.makeShapes`), since 1.13: from 3/16 to 13/16, and to the sides it connects to, also up the blocks it climbs.
+- **Here.** 1.8.9 draws wire that connects to one side through to the other side, so it is aimed at there too, as 26.4.1's wire connects to both sides then.
+
+### Aiming at Small Blocks (`small_outline`, client feel)
+
+- **1.8.9**: flowers are aimed at in the middle of the block, although they are drawn up to a quarter of a block beside it; mushrooms, saplings, grass, ferns, dead bushes, torches, levers, tripwire hooks, and tripwire in boxes that are mostly bigger than they look; rails on slopes 10/16 high; and vines on more than one side as the whole block. 1.7.10 does the same.
+- **26.4.1** (the shapes of each block), since 1.13: flowers where they are drawn, and all of them closer to how they look; rails on slopes 8/16 high.
+- **Measured.** The middle of a poppy's outline is where the poppy is drawn, at four places.
+
+### Outline of Stairs (`stair_outline`, display)
+
+- **1.8.9** (`RenderGlobal.drawSelectionBox`): the outline goes around the whole block, although looks and collisions meet the steps. 1.7.10 does the same.
+- **26.4.1** (`StairBlock.getShape`): around the steps, also at corners.
+
+### Mining While Using Items (`mining_while_using`, client feel)
+
+- **1.8.9** (`Minecraft.sendClickBlockToController`, `rightClickMouse`): mining stops while an item is in use, and no item can be used while a block is being broken. 26.4.1 does the same.
+- **1.7.10** (`Minecraft.handleMouseDown`, `doUse`): both go on at the same time, and the arm swings. Clicks do not attack while an item is in use in any version.
+- **Measured.** Blocking with a sword and then mining, and mining and then blocking.
+
+### Spawner Mob (`spawner_mob`, display)
+
+- **1.8.9** (`TileEntityMobSpawnerRenderer.renderMob`): the mob turns around a point 0.4 above the spawner's bottom, tilted by 30 degrees, moved 0.4 down along its tilted axis, and scaled by 0.4375, whatever its size. 1.7.10 does the same.
+- **26.4.1** (`SpawnerRenderer.submitEntityInSpawner`): it turns around the same point, is moved 0.2 down and then tilted, and scaled by 0.53125 divided by its largest size when that is over a block: 0.272 for a zombie.
+- **Here.** Minecarts with spawners keep 1.8.9's; 26.4.1 draws no mob in them.
+- **Measured.** The matrices a zombie and a pig are drawn with, against those of 26.4.1's own code.
+
+### Beacon Beam (`beacon_beam`, display)
+
+- **1.8.9** (`TileEntityBeaconRenderer`): the inner beam turns by 0.0375 radians (2.149 degrees) per tick; the glow around it is 0.6 wide; both keep their width at any distance and end at the top of the world. 1.7.10 does the same.
+- **26.4.1** (`BeaconRenderer`): it turns by 2.25 degrees per tick; the glow is 0.5 wide; both widen by the distance over 96 blocks; and the last segment is 2048 blocks high. The texture is not stretched while the beam appears.
+- **Here.** 26.4.1 also draws the beam as far as the render distance, 1.8.9 within 256 blocks, which stays.
+- **Measured.** Every side of a beam of two colors nearby and of one 240 blocks away, against those of 26.4.1's own code.
+
+### End Portal Surface (`end_portal`, display)
+
+- **1.8.9** (`TileEntityEndPortalRenderer`): sixteen layers on the top only, whose texture moves with the camera as if they lay far below. 1.7.10 does the same.
+- **26.4.1** (`TheEndPortalRenderer`, `rendertype_end_portal.fsh`): a shader adds up the end's sky and 15 layers of the portal's texture, each placed on the screen and scrolled with the time of day, on the top, 0.75 up, and on the bottom, 0.375 up.
+- **Here.** `EndPortalSurface` draws the layers one after another and adds them to the picture, with the same colors and places. Fog covers their sum, as in the shader.
+- **Measured.** The color of each of 128 by 128 pixels at three times, from above and from below, against the shader's calculation.
+
 ### Attack Sounds (`attack_sounds`, display)
 
 - **1.8.9**: hitting makes no sound of its own, only the target does. 1.7.10 does the same.
@@ -498,9 +617,10 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Aiming at Crops |
+| 1.10 | Farmland Shape |
 | 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water |
 | 1.14.2 | Sprint: Slow Input |
 | 1.15 | Ground Block, Sneak Slowdown, Soul Sand |

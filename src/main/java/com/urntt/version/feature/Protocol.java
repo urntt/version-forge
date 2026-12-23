@@ -8,6 +8,7 @@ public final class Protocol {
 	/** The version this mod runs on. */
 	public static final int V1_8 = 47;
 	static final int V1_9 = 107;
+	static final int V1_10 = 210;
 	static final int V1_11 = 315;
 	static final int V1_13 = 393;
 	static final int V1_14 = 477;

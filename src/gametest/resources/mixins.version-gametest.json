@@ -5,10 +5,14 @@
   "compatibilityLevel": "JAVA_${java_version}",
   "refmap": "mixins.version-gametest.refmap.json",
   "client": [
+    "BlockOutlineMixin",
     "EntityRendererInvoker",
     "MinecraftMixin",
     "RemoteMovementMixin",
+    "RenderManagerMixin",
+    "RenderGlobalMixin",
     "SoundHandlerMixin",
+    "TessellatorMixin",
     "WindowFocusMixin"
   ],
   "injectors": {

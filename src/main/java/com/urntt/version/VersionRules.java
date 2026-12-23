@@ -6,6 +6,7 @@ import com.urntt.version.server.ServerRules;
 import java.util.Objects;
 import java.util.function.Function;
 import net.minecraft.entity.Entity;
+import net.minecraft.world.World;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 
 /**
@@ -43,6 +44,11 @@ public final class VersionRules {
 
 	/** The version {@code feature} follows for {@code entity}, on the side the entity lives on. */
 	public static GameVersion version(final Feature feature, final Entity entity) {
-		return entity.worldObj.isRemote ? client(feature) : server(feature);
+		return version(feature, entity.worldObj);
+	}
+
+	/** The version {@code feature} follows in {@code world}. */
+	public static GameVersion version(final Feature feature, final World world) {
+		return world.isRemote ? client(feature) : server(feature);
 	}
 }

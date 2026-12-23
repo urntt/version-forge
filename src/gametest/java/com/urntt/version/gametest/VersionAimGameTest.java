@@ -214,7 +214,8 @@ final class VersionAimGameTest implements ClientGameTest {
 		return ticks;
 	}
 
-	private static boolean isMining(final Minecraft client) {
+	/** The controller only calls it hitting a block after a click, but also goes on with the block it knows. */
+	static boolean isMining(final Minecraft client) {
 		try {
 			return client.playerController.getIsHittingBlock() || MINED.getFloat(client.playerController) > 0.0F;
 		} catch (IllegalAccessException e) {

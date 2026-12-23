@@ -25,6 +25,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Fluid Box, Jumping in Fluids, and Leaving Fluids: which water and lava touch you, whether you jump in shallow ones, and when a wall lifts you out.
 - Soul Sand and Blocks Along a Move: which soul sand slows you, and whether a fast move passes cobwebs and ladders by.
 - Mining Fatigue: how much each level slows breaking blocks.
+- Mining While Using Items: whether you can mine and block, eat, or draw a bow at once, as in 1.7.10.
+- The shapes of ladders, lily pads, farmland, glass panes and iron bars, end portal frames, brewing stands, cauldrons, hoppers, and anvils, which you stand on, bump into, and aim at, and of carpets and cakes, as in 1.7.10.
+- Aiming at Crops, Fences and Walls, Redstone Wire, and Small Blocks, and Outline of Stairs: whether your crosshair and the outline follow how these blocks look.
+- Spawner Mob, Beacon Beam, and End Portal Surface: how these blocks are drawn.
 - Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
 - Sneak Camera, Bobbing Pitch, Bobbing Timing, and Hurt Tilt: how the camera moves when you sneak, walk, fall, and are hurt.
 - Targeting Delay: whether your clicks aim where the camera looks or where you looked at the last tick.
