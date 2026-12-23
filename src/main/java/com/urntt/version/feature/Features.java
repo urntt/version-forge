@@ -151,11 +151,45 @@ public final class Features {
 	 */
 	public static final Feature ENTITY_PUSH = Feature.of("entity_push", Category.MOVEMENT, Kind.SERVER_RULE, Protocol.V1_9);
 
-	/** How air comes back above the water: all of it at once in 1.8.9, within 75 ticks now. */
-	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/**
+	 * How the camera follows the player's eye height: at once in 1.8.9; over a few ticks now. In 1.7.10 it moved down within a
+	 * tick and back up over a few.
+	 */
+	public static final Feature SNEAK_CAMERA = Feature.displayAll("sneak_camera", Category.CAMERA);
+
+	/** Whether view bobbing also tilts the camera with the vertical speed in the air: it does in 1.8.9, not now. */
+	public static final Feature BOB_PITCH = Feature.display("bob_pitch", Category.CAMERA);
+
+	/**
+	 * Which way the camera tilts when the player is hurt: always the same way in 1.8.9, whose client is not told where the hit
+	 * came from; now it depends on that.
+	 */
+	public static final Feature HURT_TILT = Feature.display("hurt_tilt", Category.CAMERA);
+
+	/**
+	 * Where the game looks for the block and the entity the player aims at: in 1.8.9 along the head's yaw, which is up to a tick
+	 * behind the camera's; along the camera's now, as in 1.7.10.
+	 */
+	public static final Feature TARGET_LAG = Feature.of("target_lag", Category.CAMERA, Kind.CLIENT_FEEL, Protocol.V1_11)
+			.likeNewestIn(GameVersion.V1_7_10);
+
+	/**
+	 * How the game reads the mouse: in 1.8.9 through the system's cursor, so the pointer speed and acceleration apply; now the
+	 * mouse's own movement.
+	 */
+	public static final Feature MOUSE_INPUT = Feature.display("mouse_input", Category.CAMERA);
+
+	/** When the cinematic camera follows the mouse: once per tick in 1.8.9, every frame now. */
+	public static final Feature CINEMATIC_CAMERA = Feature.display("cinematic_camera", Category.CAMERA);
+
+	/** When view bobbing follows the player's speed: right after the movement in 1.8.9, a tick later now. */
+	public static final Feature BOB_TIMING = Feature.display("bob_timing", Category.CAMERA);
 
 	/** Whether a sword's hit also hurts those next to the target: not in 1.8.9; now it does, on the ground. */
 	public static final Feature SWEEP = Feature.of("sweep", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** How air comes back above the water: all of it at once in 1.8.9, within 75 ticks now. */
+	public static final Feature AIR_REFILL = Feature.of("air_refill", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
 
 	/**
 	 * How much Mining Fatigue slows breaking: by 0.3 to the power of its level now; in 1.8.9 the levels III and IV took
@@ -180,8 +214,9 @@ public final class Features {
 			VELOCITY_CUTOFF, COLLISION_ORDER, STEP_UP, SNEAK_EDGE, MOVEMENT_BLOCK, LADDER_JUMP, POSITION_PACKETS,
 			SPRINT_WALLS, SPRINT_SLOW_INPUT, SPRINT_BLIND_WATER, SPRINT_START, SPRINT_LIMIT, SNEAK_SLOWDOWN, SNEAK_EYE,
 			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, FLUID_BOX,
-			FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SWEEP, AIR_REFILL,
-			MINING_FATIGUE, ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
+			FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SNEAK_CAMERA,
+			BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, SWEEP, AIR_REFILL, MINING_FATIGUE,
+			ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

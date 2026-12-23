@@ -6,6 +6,7 @@ import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.AttackPayload;
+import com.urntt.version.network.HurtPayload;
 import com.urntt.version.network.SuggestionsPayload;
 import java.util.OptionalInt;
 import java.util.Queue;
@@ -64,6 +65,7 @@ public final class ClientEventHandler {
 			}
 			return;
 		}
+		ClientProxy.sneakCamera().afterTick(this.minecraft);
 		while (this.toggleKey.isPressed()) {
 			this.toggle();
 		}
@@ -79,7 +81,7 @@ public final class ClientEventHandler {
 		final boolean local = event.isLocal;
 		this.connectionChanges.add(() -> {
 			this.connection = joined;
-			ClientProxy.attackEffects().reset();
+			forgetServer();
 			this.controller.onJoin(local ? Scene.SINGLEPLAYER : this.serverScene(joined));
 		});
 	}
@@ -102,9 +104,15 @@ public final class ClientEventHandler {
 	/** Called on a network thread when a server names itself, which every server does while a player joins it. */
 	public void onServerNamed() {
 		this.connectionChanges.add(() -> {
-			ClientProxy.attackEffects().reset();
+			forgetServer();
 			this.controller.onServerNamed();
 		});
+	}
+
+	/** Forgets what the last server told about hits. */
+	private static void forgetServer() {
+		ClientProxy.attackEffects().reset();
+		ClientProxy.hurtTilt().reset();
 	}
 
 	/** Fired on a network thread when a server with the mod sends its versions, or tells of a hit. */
@@ -112,12 +120,21 @@ public final class ClientEventHandler {
 	public void onPayload(final FMLNetworkEvent.ClientCustomPacketEvent event) {
 		PacketBuffer payload = new PacketBuffer(event.packet.payload());
 		try {
-			if (event.packet.channel().equals(AttackPayload.CHANNEL)) {
-				final AttackPayload attack = AttackPayload.read(payload);
-				this.connectionChanges.add(() -> ClientProxy.attackEffects().onReported(attack));
-			} else {
-				final Choices suggestions = Choices.fromIds(SuggestionsPayload.read(payload));
-				this.connectionChanges.add(() -> this.controller.setSuggestions(suggestions));
+			switch (event.packet.channel()) {
+				case AttackPayload.CHANNEL:
+					final AttackPayload attack = AttackPayload.read(payload);
+					this.connectionChanges.add(() -> ClientProxy.attackEffects().onReported(attack));
+					break;
+				case HurtPayload.CHANNEL:
+					// At once, because the client may draw the hit before its next tick.
+					ClientProxy.hurtTilt().onHurt(HurtPayload.read(payload));
+					break;
+				case SuggestionsPayload.CHANNEL:
+					final Choices suggestions = Choices.fromIds(SuggestionsPayload.read(payload));
+					this.connectionChanges.add(() -> this.controller.setSuggestions(suggestions));
+					break;
+				default:
+					break;
 			}
 		} catch (RuntimeException e) {
 			LOGGER.warn("Ignored a malformed payload from the server on {}", event.packet.channel(), e);

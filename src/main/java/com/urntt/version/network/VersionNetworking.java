@@ -3,7 +3,12 @@ package com.urntt.version.network;
 import com.urntt.version.server.ServerRules;
 import io.netty.buffer.Unpooled;
 import io.netty.util.AttributeKey;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.NetworkManager;
@@ -15,8 +20,8 @@ import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 
 /**
- * Sends the server's versions, and what players' hits are, to clients that have the mod. Clients without it never receive
- * anything.
+ * Sends the server's versions, what players' hits are, and where players are hit from to clients that have the mod. Clients
+ * without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -24,27 +29,24 @@ import net.minecraftforge.fml.common.network.FMLNetworkEvent;
  */
 public final class VersionNetworking {
 	private static final String REGISTER = "REGISTER";
-	/** Set on the connection of a client that registered the channel. */
-	private static final AttributeKey<Boolean> ACCEPTS_SUGGESTIONS = AttributeKey.valueOf("version:accepts_suggestions");
-	/** Set on the connection of a client that registered the channel for hits. */
-	private static final AttributeKey<Boolean> ACCEPTS_ATTACKS = AttributeKey.valueOf("version:accepts_attacks");
+	/** The channels to clients, and what is set on the connection of a client that registered one. */
+	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
+			HurtPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
 	/** Fired on a network thread when either side registers channels. */
 	@SubscribeEvent
 	public void onChannelsRegistered(final FMLNetworkEvent.CustomPacketRegistrationEvent<?> event) {
-		boolean suggestions = event.registrations.contains(SuggestionsPayload.CHANNEL);
-		boolean attacks = event.registrations.contains(AttackPayload.CHANNEL);
-		if (!(event.handler instanceof NetHandlerPlayServer) || !event.operation.equals(REGISTER) || !suggestions && !attacks) {
+		if (!(event.handler instanceof NetHandlerPlayServer) || !event.operation.equals(REGISTER)
+				|| Collections.disjoint(ACCEPTED.keySet(), event.registrations)) {
 			return;
 		}
-		if (suggestions) {
-			event.manager.channel().attr(ACCEPTS_SUGGESTIONS).set(true);
-		}
-		if (attacks) {
-			event.manager.channel().attr(ACCEPTS_ATTACKS).set(true);
-		}
+		ACCEPTED.forEach((channel, accepts) -> {
+			if (event.registrations.contains(channel)) {
+				event.manager.channel().attr(accepts).set(true);
+			}
+		});
 		EntityPlayerMP player = ((NetHandlerPlayServer) event.handler).playerEntity;
 		MinecraftServer server = player.mcServer;
 		server.addScheduledTask(() -> {
@@ -71,10 +73,8 @@ public final class VersionNetworking {
 	/** Sends the running server's suggestions to {@code player}, if the player's client has the mod. */
 	public static void sendSuggestions(final EntityPlayerMP player) {
 		Optional<ServerRules> rules = ServerRules.current();
-		if (rules.isPresent() && accepts(player, ACCEPTS_SUGGESTIONS)) {
-			PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
-			SuggestionsPayload.write(buffer, rules.get().suggestions());
-			player.playerNetServerHandler.sendPacket(new S3FPacketCustomPayload(SuggestionsPayload.CHANNEL, buffer));
+		if (rules.isPresent()) {
+			send(player, SuggestionsPayload.CHANNEL, buffer -> SuggestionsPayload.write(buffer, rules.get().suggestions()));
 		}
 	}
 
@@ -95,17 +95,36 @@ public final class VersionNetworking {
 	}
 
 	private static void send(final EntityPlayerMP player, final AttackPayload attack) {
-		if (accepts(player, ACCEPTS_ATTACKS)) {
+		send(player, AttackPayload.CHANNEL, attack::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, that they are hurt from {@code direction}, in degrees from their yaw. */
+	public static void sendHurt(final EntityPlayerMP player, final float direction) {
+		send(player, HurtPayload.CHANNEL, buffer -> HurtPayload.write(buffer, direction));
+	}
+
+	/** Sends a payload to {@code player}, if their client takes the channel. */
+	private static void send(final EntityPlayerMP player, final String channel, final Consumer<PacketBuffer> writer) {
+		// A mod's fake player has no connection.
+		NetworkManager connection = player.playerNetServerHandler == null ? null : player.playerNetServerHandler.netManager;
+		if (connection != null && connection.channel() != null
+				&& Boolean.TRUE.equals(connection.channel().attr(ACCEPTED.get(channel)).get())) {
 			PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
-			attack.write(buffer);
-			player.playerNetServerHandler.sendPacket(new S3FPacketCustomPayload(AttackPayload.CHANNEL, buffer));
+			writer.accept(buffer);
+			player.playerNetServerHandler.sendPacket(new S3FPacketCustomPayload(channel, buffer));
 		}
 	}
 
-	private static boolean accepts(final EntityPlayerMP player, final AttributeKey<Boolean> channel) {
-		// A mod's fake player has no connection.
-		NetworkManager connection = player.playerNetServerHandler == null ? null : player.playerNetServerHandler.netManager;
-		return connection != null && connection.channel() != null
-				&& Boolean.TRUE.equals(connection.channel().attr(channel).get());
+	private static Map<String, AttributeKey<Boolean>> accepted(final String... channels) {
+		Map<String, AttributeKey<Boolean>> accepted = new LinkedHashMap<>();
+		for (String channel : channels) {
+			accepted.put(channel, AttributeKey.valueOf("version:accepts:" + channel));
+		}
+		return Collections.unmodifiableMap(accepted);
+	}
+
+	/** The channels this side offers clients with the mod. */
+	public static Collection<String> channels() {
+		return ACCEPTED.keySet();
 	}
 }

@@ -3,6 +3,10 @@ package com.urntt.version.client;
 import com.urntt.version.CommonProxy;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.assets.NewerAssetEvents;
+import com.urntt.version.client.camera.CinematicCamera;
+import com.urntt.version.client.camera.HurtTilt;
+import com.urntt.version.client.camera.RawMouse;
+import com.urntt.version.client.camera.SneakCamera;
 import com.urntt.version.client.combat.AttackEffects;
 import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.client.compat.ViaForgeBridge;
@@ -11,8 +15,7 @@ import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.feature.Choices;
-import com.urntt.version.network.AttackPayload;
-import com.urntt.version.network.SuggestionsPayload;
+import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
 import java.io.File;
 import net.minecraft.client.Minecraft;
@@ -37,6 +40,10 @@ public final class ClientProxy extends CommonProxy {
 	private static NewerAssetEvents newerAssets;
 	private static final AttackEffects ATTACK_EFFECTS = new AttackEffects();
 	private static final ArmorSounds ARMOR_SOUNDS = new ArmorSounds();
+	private static final SneakCamera SNEAK_CAMERA = new SneakCamera();
+	private static final HurtTilt HURT_TILT = new HurtTilt();
+	private static final CinematicCamera CINEMATIC_CAMERA = new CinematicCamera();
+	private static final RawMouse RAW_MOUSE = RawMouse.create();
 
 	private static ClientEventHandler events;
 
@@ -59,8 +66,9 @@ public final class ClientProxy extends CommonProxy {
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.
-		NetworkRegistry.INSTANCE.newEventDrivenChannel(SuggestionsPayload.CHANNEL).register(events);
-		NetworkRegistry.INSTANCE.newEventDrivenChannel(AttackPayload.CHANNEL).register(events);
+		for (String channel : VersionNetworking.channels()) {
+			NetworkRegistry.INSTANCE.newEventDrivenChannel(channel).register(events);
+		}
 	}
 
 	@Override
@@ -99,6 +107,22 @@ public final class ClientProxy extends CommonProxy {
 
 	public static ArmorSounds armorSounds() {
 		return ARMOR_SOUNDS;
+	}
+
+	public static SneakCamera sneakCamera() {
+		return SNEAK_CAMERA;
+	}
+
+	public static HurtTilt hurtTilt() {
+		return HURT_TILT;
+	}
+
+	public static CinematicCamera cinematicCamera() {
+		return CINEMATIC_CAMERA;
+	}
+
+	public static RawMouse rawMouse() {
+		return RAW_MOUSE;
 	}
 
 	/**

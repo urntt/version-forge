@@ -224,6 +224,58 @@ A server without the mod still moves every player as a standing one: it puts bac
 - **Not the damage.** That a crowd harms whoever is in it is the game rule `maxEntityCramming`.
 - **Measured.** The speeds two pigs get while they touch (0.027), while they are 0.1 blocks apart (0.05 in 1.8.9, 0 in 26.4.1), and with one of them on a ladder, asleep, or riding. How far a pig, another player, and a bat, which pushes nobody, move the player.
 
+## Camera and mouse
+
+### Sneak Camera (`sneak_camera`, display)
+
+- **1.8.9** (`EntityRenderer.orientCamera`): the camera is at the eye height of the entity it looks through (`Entity.getEyeHeight`), so it jumps when that changes.
+- **1.7.10** (`Entity.move`, `eyeHeightSneakOffset`): the player's eyes themselves moved. Sneaking lowered them within the tick, and afterwards 0.4 of the way back was left after each tick. Between two ticks, the camera was between their heights.
+- **26.4.1** (`Camera.tick`, called by `GameRenderer.tick` before the world's tick): the camera goes half of what is left of the way to the eye height each tick. It follows the height of the tick before, so it starts a tick after the eyes.
+- **Here.** `SneakCamera` keeps both heights up to date, `EntityRendererMixin` asks it. With 1.8.9's Sneak Eye Height, the way is only 0.08 blocks; with 26.4.1's it is 0.35.
+- **Measured.** The camera's height in the middle and at the end of three ticks while a player starts and stops sneaking, with 26.4.1's Sneak Eye Height.
+
+### Bobbing Pitch (`bob_pitch`, display)
+
+- **1.8.9** (`EntityPlayer.onLivingUpdate`, `EntityRenderer.setupViewBobbing`): a player in the air has a camera pitch that follows atan(-0.2 * the vertical speed) * 15 degrees, by 0.8 of what is left each tick, and view bobbing turns the camera by it. 1.7.10 does the same.
+- **26.4.1** (`GameRenderer.bobView`): only the walk turns the camera; the rest of the bobbing is the same.
+- **Measured.** How far view bobbing turns the camera up for a player who falls at 0.45 blocks per tick: 1.29 degrees in 1.8.9.
+
+### Hurt Tilt (`hurt_tilt`, display)
+
+- **1.8.9** (`EntityLivingBase.attackEntityFrom`, `EntityRenderer.hurtCameraEffect`): the server works out where a hit came from (`attackedAtYaw`) and never tells the client, whose own value stays 0. So the camera always tilts the same way. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.dealDefaultKnockback`, `ServerPlayer.indicateDamage`, `ClientboundHurtAnimationPacket`): the server tells the player's client the direction: from the entity that touched the player, or for a projectile, from where it flies. Damage without such an entity, as from falling, and explosions tell nothing, so the last direction stays.
+- **Here.** `HurtPlayerMixin` sends the direction (`HurtPayload`) to clients with the mod, right after the packet that starts the tilt, whichever version anyone chose, and `HurtTilt` keeps it. Servers without the mod, and vanilla's, never tell it, so there the camera tilts as in 1.8.9. A falling block or anvil gives no direction, because 1.8.9's damage does not know it.
+- **Measured.** Where the top of the view leans after hits by a pig on the player's right, by an arrow that has already passed the player, by falling, and by an explosion, and that a new connection forgets it.
+
+### Targeting Delay (`target_lag`, client feel)
+
+- **1.8.9** (`EntityRenderer.getMouseOver`, `EntityLivingBase.getLook`): the block and the entity the player aims at are looked for along the yaw of the head, which follows the player's in each tick. The camera turns with the player's own yaw, which the mouse changes in every frame. So for the rest of the tick after a quick turn, a click still hits what the player turned away from. Only turns to the sides lag: the pitch is the same for both.
+- **26.4.1** (`Entity.getViewVector`, `LocalPlayer.getViewYRot`), since 1.11: along the camera. 1.7.10 does the same, because it did not have a yaw of the head there.
+- **Here.** `EntityRendererMixin` changes where entities are looked for and `TargetedBlockMixin` where blocks are, both only for the local player's target. The server does not check it in any version.
+- **Measured.** What the player aims at right after turning by 90 degrees away from a block and from another player, and that all versions agree a tick later.
+
+### Raw Mouse Input (`mouse_input`, display)
+
+- **1.8.9** (`MouseHelper.mouseXYChange`, LWJGL 2's `org.lwjgl.input.Mouse`): while the game has the mouse, LWJGL measures how far the system's cursor moved and puts it back into the middle of the window. On Windows, the pointer speed and "Enhance pointer precision" therefore apply. 1.7.10 does the same.
+- **26.4.1** (`MouseHandler`, SDL3's relative mode with the option "Raw Input", which is on by default): the mouse's own movement, whatever the pointer settings are.
+- **Here.** `RawMouse` reads the mice with JInput, which comes with 1.8.9 but which the game does not use: through Windows' raw input there, and through JInput's default elsewhere. The movements of all mice are added up. `MouseHelperMixin` still lets vanilla put the cursor back and then replaces the distance. Where no mouse can be read, or the cursor moves 50 pixels without a word from the known ones, the cursor counts as in 1.8.9, and the mod looks for mice again every 5 seconds at most.
+- **Not on Windows yet.** The tests run on Linux with mice of their own. That the raw input of Windows arrives as described follows from the code of JInput 2.0.5 and has not been tried.
+- **Measured.** How far movements of a made-up mouse turn the player while the cursor stands still: 0.15 degrees for each step at the default sensitivity, as for a pixel of the cursor.
+
+### Cinematic Camera Timing (`cinematic_camera`, display)
+
+- **1.8.9** (`EntityRenderer.updateRenderer`, `EntityRenderer.updateCameraAndRender`, `MouseFilter`): the mouse's movement is added up and smoothed once per tick, and the frames of the next tick turn the player by their share of the result. So the view starts to turn up to a tick after the mouse. 1.7.10 does the same.
+- **26.4.1** (`MouseHandler.turnPlayer`, `SmoothDouble`): each frame smooths the movement by the time it took, times the sensitivity factor, so the view starts to turn in the frame of the movement.
+- **Here.** `CinematicCamera` does this with its own `SmoothTurn`.
+- **Measured.** How far the view turned after the frame of a movement, and that it goes on turning afterwards.
+
+### Bobbing Timing (`bob_timing`, display)
+
+- **1.8.9** (`EntityPlayer.onLivingUpdate`): at the end of each tick, after the movement, the strength of view bobbing (`cameraYaw`) goes 0.4 of the way to the player's speed, at most 0.1. 1.7.10 does the same.
+- **26.4.1** (`AbstractClientPlayer.aiStep`, `updateBob`): it does so before the movement, so it follows the speed of the tick before.
+- **Swimming.** 26.4.1 does not bob the view while the player swims, although a swimming player can touch the ground. A player who swims with Swimming and Crawling keeps a still view too, whatever this feature follows (`PlayerPoseMixin`, `ViewBobMixin`).
+- **Measured.** The strength in each of the first five ticks of walking, and while swimming along the bottom of a pool.
+
 ## Combat
 
 What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knocking back while the player sprints; critical by the rule of 1.8.9 (`EntityPlayer.attackTargetEntityWithCurrentItem`), under which a sprinting player's hit can be critical too; and without damage when `attackEntityFrom` refuses it, for example because the target was hurt within the last 10 ticks. Hits always have full strength, because 1.8.9 has no attack cooldown. `PlayerAttackMixin` works it out on the server right before the target is hurt and acts on it right after.
@@ -285,7 +337,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 | From | Newer behavior |
 | --- | --- |
 | 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Sweeping |
-| 1.11 | Sneak Edge |
+| 1.11 | Sneak Edge, Targeting Delay |
 | 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water |
 | 1.14.2 | Sprint: Slow Input |

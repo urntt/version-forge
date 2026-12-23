@@ -6,6 +6,7 @@
   "refmap": "mixins.version.refmap.json",
   "mixins": [
     "block.MiningFatigueMixin",
+    "combat.HurtPlayerMixin",
     "combat.PlayerAttackMixin",
     "combat.PlayerConnectionAccessor",
     "gamerule.CommandBlockMixin",
@@ -47,6 +48,11 @@
   ],
   "client": [
     "client.assets.MinecraftAccessor",
+    "client.camera.EntityRendererMixin",
+    "client.camera.LookAccessor",
+    "client.camera.MouseHelperMixin",
+    "client.camera.TargetedBlockMixin",
+    "client.camera.ViewBobMixin",
     "client.hud.AirBubblesMixin",
     "client.movement.FluidMovementMixin",
     "client.movement.FlySprintMixin",

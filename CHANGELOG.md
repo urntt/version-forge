@@ -26,6 +26,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Soul Sand and Blocks Along a Move: which soul sand slows you, and whether a fast move passes cobwebs and ladders by.
 - Mining Fatigue: how much each level slows breaking blocks.
 - Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
+- Sneak Camera, Bobbing Pitch, Bobbing Timing, and Hurt Tilt: how the camera moves when you sneak, walk, fall, and are hurt.
+- Targeting Delay: whether your clicks aim where the camera looks or where you looked at the last tick.
+- Raw Mouse Input: whether your system's pointer speed and acceleration apply in the game.
+- Cinematic Camera Timing: whether the cinematic camera follows the mouse every frame or every tick.
 - Air Refill: whether your air comes back at once or bit by bit above the water.
 - Sweeping: whether sword hits also hurt mobs next to the target, with the newer particle.
 - Attack Sounds and Armor Sounds: the newer sounds of hitting and of putting on armor.

@@ -24,7 +24,7 @@ public final class VersionGameTestMod {
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionOneConfigGameTest(),
 			new VersionClientGameTest(), new VersionAssetsGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
 			new VersionSprintGameTest(), new VersionFluidGameTest(), new VersionTouchedBlocksGameTest(),
-			new VersionPoseGameTest(), new VersionPoseLooksGameTest(),
+			new VersionPoseGameTest(), new VersionPoseLooksGameTest(), new VersionCameraGameTest(),
 			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionCombatGameTest(),
 			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionWorldRulesGameTest(),
 			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),

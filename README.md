@@ -58,6 +58,13 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Soul Sand | Client feel | Every soul sand block you touch slows you, so walking on the seam between two slows you twice. | Only the block you stand on slows you, once. | As 1.8.9. |
 | Blocks Along a Move | Client feel | Only the blocks you are in after a move act on you, so a fast move through a cobweb, a ladder, or a vine passes them by. | Every block along the move acts on you: a cobweb you pass through stops you, and it or a climbable block takes away your fall. | As 1.8.9. |
 | Entity Pushing | Server rule | Mobs push each other apart from 0.2 blocks away. Nothing pushes you. | Mobs push each other apart when they touch, except on ladders. Mobs and other players also push you. | As 1.8.9. |
+| Sneak Camera | Display | The camera moves to your eye height at once, for example when you start sneaking. | It glides there over a few ticks. | It moves down within a tick when you sneak, and back up over a few ticks. |
+| Bobbing Pitch | Display | View bobbing also tilts the camera up or down while you are in the air, more the faster you rise or fall. | It does not. | As 1.8.9. |
+| Hurt Tilt | Display | The camera always tilts the same way when you are hurt. | The tilt depends on where the hit came from. In singleplayer and on servers with this mod only, because other servers do not tell. | As 1.8.9. |
+| Targeting Delay | Client feel | Your clicks aim where you looked at the last tick, so right after a quick turn you can still hit what you turned away from. | Your clicks aim where the camera looks. | As 26.4.1. |
+| Raw Mouse Input | Display | The game reads how far the cursor moved, so your system's pointer speed and "Enhance pointer precision" apply. | The game reads how far the mouse itself moved, whatever the pointer settings are. | As 1.8.9. |
+| Cinematic Camera Timing | Display | The cinematic camera follows the mouse once per tick, so the view starts turning up to a tick after you move the mouse. | It follows every frame, from the frame you move the mouse in. | As 1.8.9. |
+| Bobbing Timing | Display | View bobbing follows your speed right after you move. | It follows a tick later. | As 1.8.9. |
 | Sweeping | Server rule | A sword's hit only hurts its target. | On the ground, unless you sprint, a sword's hit also hurts those within a block of the target by 1 and knocks them back. | As 1.8.9. |
 | Air Refill | Server rule | Above the water, you get all of your air back at once. | You get it back bit by bit, all of it within 3.75 seconds, and under water too with Water Breathing. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
@@ -253,6 +260,13 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 灵魂沙 | 客户端手感 | 碰到的每一块灵魂沙都让你减速，所以走在两块的接缝上减速两次。 | 只有脚下那一块让你减速一次。 | 和 1.8.9 一样。 |
 | 移动途中的方块 | 客户端手感 | 只有移动结束时身处的方块才对你起作用，所以高速穿过蜘蛛网、梯子或藤蔓时不受影响。 | 移动路径上的每一个方块都起作用：穿过的蜘蛛网会让你停下，它和可攀爬的方块会抵消摔落。 | 和 1.8.9 一样。 |
 | 实体推挤 | 服务端规则 | 生物之间相距 0.2 格就会互相推开。没有东西会推动你。 | 生物碰到时才互相推开，在梯子上时不会。生物和其他玩家也会推动你。 | 和 1.8.9 一样。 |
+| 潜行镜头 | 显示 | 镜头立刻移动到视线高度，比如刚开始潜行时。 | 用几刻的时间平滑移动过去。 | 潜行时镜头一刻内降下去，再用几刻的时间升回来。 |
+| 视角摇晃俯仰 | 显示 | 在空中时，视角摇晃还会让镜头上下倾斜，上升或下落越快倾斜越多。 | 不会。 | 和 1.8.9 一样。 |
+| 受伤倾斜 | 显示 | 受伤时镜头总是往同一个方向倾斜。 | 倾斜方向取决于攻击来自哪边。只在单人游戏和装了本模组的服务器上有效，因为别的服务器不会告诉客户端。 | 和 1.8.9 一样。 |
+| 选目标延迟 | 客户端手感 | 点击瞄准的是你上一刻看着的方向，所以快速转身后还能打到刚转开的东西。 | 点击瞄准的是镜头看着的方向。 | 和 26.4.1 一样。 |
+| 鼠标原始输入 | 显示 | 游戏读取光标移动了多远，所以会套用系统的指针速度和“提高指针精确度”。 | 游戏读取鼠标本身移动了多远，不受指针设置影响。 | 和 1.8.9 一样。 |
+| 电影视角的时机 | 显示 | 电影视角每刻跟随一次鼠标，所以移动鼠标后最多晚一刻视角才开始转。 | 每帧都跟随，移动鼠标的那一帧就开始转。 | 和 1.8.9 一样。 |
+| 视角摇晃的时机 | 显示 | 视角摇晃在你移动之后马上跟上速度。 | 晚一刻才跟上。 | 和 1.8.9 一样。 |
 | 横扫 | 服务端规则 | 剑只伤到目标。 | 在地面上且没有疾跑时，剑还会对目标旁边一格内的生物造成 1 点伤害并把它们击退。 | 和 1.8.9 一样。 |
 | 氧气恢复 | 服务端规则 | 离开水后，氧气立刻全部恢复。 | 氧气逐渐恢复，全部恢复最多需要 3.75 秒；有水下呼吸效果时，在水里也会恢复。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |

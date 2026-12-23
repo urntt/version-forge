@@ -8,7 +8,6 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.PlayerPose;
 import com.urntt.version.movement.PosedPlayer;
-import java.nio.FloatBuffer;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -18,7 +17,6 @@ import net.minecraft.client.entity.EntityOtherPlayerMP;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelPlayer;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.renderer.GLAllocation;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.client.renderer.entity.layers.LayerRenderer;
 import net.minecraft.entity.Entity;
@@ -28,10 +26,8 @@ import net.minecraft.util.Vec3;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Matrix4f;
 import org.lwjgl.util.vector.Vector3f;
-import org.lwjgl.util.vector.Vector4f;
 
 /** Measures how sneaking, swimming, and crawling players are drawn: where their bodies are, and how the limbs move. */
 final class VersionPoseLooksGameTest implements ClientGameTest {
@@ -270,8 +266,7 @@ final class VersionPoseLooksGameTest implements ClientGameTest {
 
 		/** The point {@code down} blocks below the model's neck. */
 		private static Vec3 point(final Matrix4f transform, final float down) {
-			Vector4f point = Matrix4f.transform(transform, new Vector4f(0.0F, down, 0.0F, 1.0F), null);
-			return new Vec3(point.x, point.y, point.z);
+			return ModelView.transform(transform, 0.0, down, 0.0);
 		}
 
 		@Override
@@ -306,7 +301,7 @@ final class VersionPoseLooksGameTest implements ClientGameTest {
 
 		@SubscribeEvent
 		public void onRenderPlayer(final RenderPlayerEvent.Pre event) {
-			this.before = modelView();
+			this.before = ModelView.current();
 			this.before.translate(new Vector3f((float) event.x, (float) event.y, (float) event.z));
 		}
 
@@ -316,7 +311,7 @@ final class VersionPoseLooksGameTest implements ClientGameTest {
 			if (this.before == null) {
 				return;
 			}
-			Matrix4f transform = Matrix4f.mul(Matrix4f.invert(this.before, null), modelView(), null);
+			Matrix4f transform = Matrix4f.mul(Matrix4f.invert(this.before, null), ModelView.current(), null);
 			ModelBiped model = ((RenderPlayer) Minecraft.getMinecraft().getRenderManager().<AbstractClientPlayer>getEntityRenderObject(player)).getMainModel();
 			// Sneaking lowers the parts of the model before drawing them, as the layers do for themselves.
 			if (player.isSneaking()) {
@@ -328,14 +323,6 @@ final class VersionPoseLooksGameTest implements ClientGameTest {
 		@Override
 		public boolean shouldCombineTextures() {
 			return false;
-		}
-
-		private static Matrix4f modelView() {
-			FloatBuffer buffer = GLAllocation.createDirectFloatBuffer(16);
-			GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, buffer);
-			Matrix4f matrix = new Matrix4f();
-			matrix.load(buffer);
-			return matrix;
 		}
 	}
 }

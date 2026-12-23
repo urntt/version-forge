@@ -7,6 +7,7 @@ import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.Scene;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.feature.Choices;
+import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.gamerule.NewerGameRule;
@@ -18,6 +19,8 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
@@ -105,7 +108,7 @@ final class VersionServerGameTest implements ClientGameTest {
 			String player = context.computeOnClient(client -> client.thePlayer.getName());
 			server.run("op " + player, "Opped " + player);
 			context.sendChat("/version preset 1.7.10");
-			waitForSuggestions(context, Choices.preset(GameVersion.V1_7_10));
+			waitForSuggestions(context, suggested(Choices.preset(GameVersion.V1_7_10)));
 			context.waitFor("the reply in the chat",
 					client -> chat.contains(I18n.format("commands.version.preset.success", "1.7.10")));
 
@@ -258,6 +261,17 @@ final class VersionServerGameTest implements ClientGameTest {
 	private static void waitForSuggestions(final ClientGameTestContext context, final Choices expected) {
 		context.waitFor("the suggestions " + expected, client -> ClientProxy.controller().suggestions().equals(Optional.of(expected)));
 		LOGGER.info("The server suggests {}", expected);
+	}
+
+	/** What of {@code choices} a server suggests: it leaves what only clients show to them. */
+	private static Choices suggested(final Choices choices) {
+		Map<Feature, GameVersion> versions = new HashMap<>();
+		for (Feature feature : Features.ALL) {
+			if (feature.kind().isSuggested()) {
+				versions.put(feature, choices.get(feature));
+			}
+		}
+		return Choices.of(versions);
 	}
 
 	private static Optional<Choices> suggestions(final ClientGameTestContext context) {

@@ -44,6 +44,14 @@ class FeaturesTest {
 	}
 
 	@Test
+	void anOldVersionCanBehaveLikeTheNewest() {
+		assertEquals(GameVersion.V26_4_1, TestFeatures.LIKE_NEWEST.behaviorOf(GameVersion.V1_7_10));
+		assertEquals(GameVersion.VANILLA, TestFeatures.LIKE_NEWEST.behaviorOf(GameVersion.V1_8_9));
+		assertEquals(GameVersion.V26_4_1, TestFeatures.LIKE_NEWEST.behaviorAt(Protocol.V1_8 - 1));
+		assertEquals(GameVersion.VANILLA, TestFeatures.LIKE_NEWEST.behaviorAt(Protocol.V1_8));
+	}
+
+	@Test
 	void aServerExpectsWhatItsOwnVersionBroughtOrStillHad() {
 		int older = Protocol.V1_8 - 1;
 		int newer = TestFeatures.NEWER_SINCE;

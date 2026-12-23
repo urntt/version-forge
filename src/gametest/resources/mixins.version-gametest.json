@@ -5,8 +5,10 @@
   "compatibilityLevel": "JAVA_${java_version}",
   "refmap": "mixins.version-gametest.refmap.json",
   "client": [
+    "EntityRendererInvoker",
     "MinecraftMixin",
-    "SoundHandlerMixin"
+    "SoundHandlerMixin",
+    "WindowFocusMixin"
   ],
   "injectors": {
     "defaultRequire": 1

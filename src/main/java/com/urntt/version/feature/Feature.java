@@ -17,6 +17,8 @@ public final class Feature {
 	private final Kind kind;
 	private final List<GameVersion> versions;
 	private final int newerSince;
+	/** The version without a behavior of its own that behaved like the newest one, or {@code null}. */
+	private final GameVersion likeNewest;
 
 	/**
 	 * @param id       the id used in configuration files, network payloads, commands, and translation keys
@@ -27,11 +29,17 @@ public final class Feature {
 	 * @param newerSince the protocol version of the first release that behaves like the newest one, or {@link #NEVER}
 	 */
 	private Feature(final String id, final Category category, final Kind kind, final int newerSince, final GameVersion... versions) {
+		this(id, category, kind, newerSince, null, Collections.unmodifiableList(new ArrayList<>(Arrays.asList(versions))));
+	}
+
+	private Feature(final String id, final Category category, final Kind kind, final int newerSince, final GameVersion likeNewest,
+			final List<GameVersion> versions) {
 		this.id = id;
 		this.category = category;
 		this.kind = kind;
-		this.versions = Collections.unmodifiableList(new ArrayList<>(Arrays.asList(versions)));
+		this.versions = versions;
 		this.newerSince = newerSince;
+		this.likeNewest = likeNewest;
 	}
 
 	/** A feature with the behavior of 1.8.9 and of the newest release; 1.7.10 behaved like 1.8.9. */
@@ -39,7 +47,7 @@ public final class Feature {
 		return new Feature(id, category, kind, newerSince, GameVersion.V1_8_9, GameVersion.V26_4_1);
 	}
 
-	/** A feature that differed in each of the three versions, or in 1.7.10 and the newest release alike. */
+	/** A feature that differed in each of the three versions. */
 	static Feature ofAll(final String id, final Category category, final Kind kind, final int newerSince) {
 		return new Feature(id, category, kind, newerSince, GameVersion.V1_7_10, GameVersion.V1_8_9, GameVersion.V26_4_1);
 	}
@@ -52,6 +60,16 @@ public final class Feature {
 	/** A display feature with the behavior of 1.8.9 and of the newest release, which no server expects. */
 	static Feature display(final String id, final Category category) {
 		return new Feature(id, category, Kind.DISPLAY, NEVER, GameVersion.V1_8_9, GameVersion.V26_4_1);
+	}
+
+	/** A display feature that differed in each of the three versions. */
+	static Feature displayAll(final String id, final Category category) {
+		return ofAll(id, category, Kind.DISPLAY, NEVER);
+	}
+
+	/** This feature, which {@code version} does not have a behavior of its own for, because it behaved like the newest release. */
+	Feature likeNewestIn(final GameVersion version) {
+		return new Feature(this.id, this.category, this.kind, this.newerSince, version, this.versions);
 	}
 
 	public String id() {
@@ -76,10 +94,14 @@ public final class Feature {
 	}
 
 	/**
-	 * The version to choose to get how {@code version} behaved: the version itself if the feature offers it, and
-	 * {@link GameVersion#VANILLA} otherwise, because a feature offers every version that behaved differently from it.
+	 * The version to choose to get how {@code version} behaved: the version itself if the feature offers it, the newest one if
+	 * it behaved like that, and {@link GameVersion#VANILLA} otherwise, because a feature offers every other version that
+	 * behaved differently from it.
 	 */
 	public GameVersion behaviorOf(final GameVersion version) {
+		if (version == this.likeNewest) {
+			return GameVersion.V26_4_1;
+		}
 		return this.supports(version) ? version : GameVersion.VANILLA;
 	}
 
