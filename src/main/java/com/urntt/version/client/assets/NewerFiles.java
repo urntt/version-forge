@@ -4,7 +4,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.urntt.version.feature.Feature;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -30,7 +29,7 @@ public final class NewerFiles {
 
 	private final JsonObject source;
 	private final Map<String, NewerFile> files = new LinkedHashMap<>();
-	private final Map<String, Set<NewerFile>> filesByFeature = new HashMap<>();
+	private final Map<String, Set<NewerFile>> filesByUser = new HashMap<>();
 
 	NewerFiles(final JsonObject features, final JsonObject source) {
 		this.source = source;
@@ -40,7 +39,7 @@ public final class NewerFiles {
 					file.has("offset") ? file.get("offset").getAsInt() : 0, file.has("compressed") ? file.get("compressed").getAsInt() : 0));
 		}
 		for (Map.Entry<String, JsonElement> feature : features.entrySet()) {
-			this.filesByFeature.put(feature.getKey(), this.filesOf(feature.getValue().getAsJsonObject()));
+			this.filesByUser.put(feature.getKey(), this.filesOf(feature.getValue().getAsJsonObject()));
 		}
 	}
 
@@ -77,9 +76,14 @@ public final class NewerFiles {
 		return Collections.unmodifiableCollection(this.files.values());
 	}
 
-	/** The files {@code feature} uses in its newer version; none for most features. */
-	public Set<NewerFile> neededBy(final Feature feature) {
-		Set<NewerFile> needed = this.filesByFeature.get(feature.id());
+	/** The ids of the features and options that use files. */
+	public Set<String> users() {
+		return Collections.unmodifiableSet(this.filesByUser.keySet());
+	}
+
+	/** The files that the feature or the option with the id {@code user} uses; none for most. */
+	public Set<NewerFile> neededBy(final String user) {
+		Set<NewerFile> needed = this.filesByUser.get(user);
 		return needed == null ? Collections.<NewerFile>emptySet() : needed;
 	}
 

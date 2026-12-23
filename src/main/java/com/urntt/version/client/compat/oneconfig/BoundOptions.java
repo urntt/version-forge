@@ -2,6 +2,7 @@ package com.urntt.version.client.compat.oneconfig;
 
 import cc.polyfrost.oneconfig.gui.elements.config.ConfigCheckbox;
 import cc.polyfrost.oneconfig.gui.elements.config.ConfigDropdown;
+import cc.polyfrost.oneconfig.gui.elements.config.ConfigSlider;
 import cc.polyfrost.oneconfig.gui.elements.config.ConfigSwitch;
 import java.util.List;
 import java.util.function.Consumer;
@@ -73,6 +74,28 @@ final class BoundOptions {
 		@Override
 		protected void set(final Object value) {
 			this.setter.accept((Boolean) value);
+		}
+	}
+
+	/** A whole number, in a row of its own. */
+	static final class Slider extends ConfigSlider {
+		private final Supplier<Integer> getter;
+		private final Consumer<Integer> setter;
+
+		Slider(final Place place, final int minimum, final int maximum, final Supplier<Integer> getter, final Consumer<Integer> setter) {
+			super(null, null, place.name, place.description, place.category, place.subcategory, minimum, maximum, 0);
+			this.getter = getter;
+			this.setter = setter;
+		}
+
+		@Override
+		public Object get() {
+			return this.getter.get();
+		}
+
+		@Override
+		protected void set(final Object value) {
+			this.setter.accept(((Number) value).intValue());
 		}
 	}
 

@@ -39,6 +39,9 @@
 			"gui/sprites/container/inventory/effect_background_ambient"
 		]
 	},
+	"distortion": {
+		"textures": ["misc/nausea"]
+	},
 	"glint": {
 		"textures": ["misc/enchanted_glint_armor", "misc/enchanted_glint_item"]
 	},

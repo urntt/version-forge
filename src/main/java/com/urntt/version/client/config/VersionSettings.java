@@ -1,5 +1,6 @@
 package com.urntt.version.client.config;
 
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 
@@ -19,6 +20,9 @@ public interface VersionSettings {
 
 	/** The player's own version for each feature. Every frame asks for it many times, so it must be cheap to return. */
 	Choices choices();
+
+	/** The player's own value of each option that 1.8.9 lacks. It must be as cheap to return. */
+	OptionValues options();
 
 	/** Whether {@code feature} follows the version a server with the mod suggests, instead of the player's own. */
 	boolean followsServer(Feature feature);

@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -51,6 +53,8 @@ class VersionConfigTest {
 		config.setEnabled(false);
 		config.setVersion(Features.VELOCITY_CUTOFF, GameVersion.V26_4_1);
 		config.setFollowServer(Features.MINING_FATIGUE, false);
+		config.setOption(NewerOption.BIOME_BLEND, 9);
+		config.setOption(NewerOption.SNEAK_TOGGLE, 1);
 		config.setSingleplayerDefault(false);
 		config.setMultiplayerDefault(false);
 		config.setResetOnWorldExit(true);
@@ -63,6 +67,7 @@ class VersionConfigTest {
 		assertEquals(new VersionValues(false, new SceneRules(false, false, true, true, MultiplayerMode.BLACKLIST,
 				Arrays.asList("mc.example.com", "192.168.1.5")),
 				Choices.VANILLA.with(Features.VELOCITY_CUTOFF, GameVersion.V26_4_1),
+				OptionValues.DEFAULTS.with(NewerOption.BIOME_BLEND, 7).with(NewerOption.SNEAK_TOGGLE, 1),
 				Collections.singleton(Features.MINING_FATIGUE)), VersionValues.copyOf(reloaded));
 		assertTrue(this.content().contains("\"blacklist\""), "modes should be saved by their lowercase names");
 	}
@@ -81,7 +86,8 @@ class VersionConfigTest {
 	void unknownNamesFallBackAndUnknownFeaturesAreKept() throws IOException {
 		this.write("{\"mode\": \"bogus\", \"multiplayerMode\": \"bogus\", \"servers\": [\" a.example.com \", \"\", null],"
 				+ " \"features\": {\"velocity_cutoff\": {\"version\": \"1.12.2\", \"followServer\": false},"
-				+ " \"from_a_newer_release\": {\"version\": \"26.4.1\"}, \"mining_fatigue\": null}}");
+				+ " \"from_a_newer_release\": {\"version\": \"26.4.1\"}, \"mining_fatigue\": null},"
+				+ " \"options\": {\"fov_effects\": -5, \"distortion\": null, \"another_new_one\": 3}}");
 		VersionConfig config = VersionConfig.load(this.path);
 		assertEquals(ConfigMode.CUSTOM, config.mode());
 		assertEquals(MultiplayerMode.DISABLED, config.multiplayerMode());
@@ -90,6 +96,8 @@ class VersionConfigTest {
 		assertFalse(config.followsServer(Features.VELOCITY_CUTOFF));
 		assertTrue(config.followsServer(Features.MINING_FATIGUE), "a missing setting should have its default");
 		assertTrue(this.content().contains("from_a_newer_release"), "an unknown feature's setting should stay in the file");
+		assertEquals(OptionValues.DEFAULTS.with(NewerOption.FOV_EFFECTS, 0), config.options(), "values out of range should count as the nearest");
+		assertTrue(this.content().contains("another_new_one"), "an unknown option's value should stay in the file");
 	}
 
 	@Test

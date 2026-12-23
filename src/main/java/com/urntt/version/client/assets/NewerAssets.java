@@ -1,15 +1,12 @@
 package com.urntt.version.client.assets;
 
 import com.urntt.version.VersionMod;
-import com.urntt.version.feature.Feature;
-import com.urntt.version.feature.Features;
-import com.urntt.version.feature.GameVersion;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Function;
+import java.util.function.Predicate;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -25,8 +22,8 @@ public final class NewerAssets {
 	private final NewerFileStore store;
 	private final LocalMinecraft local;
 	private final MojangServer server;
-	/** The version each feature follows right now. */
-	private final Function<Feature, GameVersion> versions;
+	/** Whether the feature or the option with an id follows the newer release right now. */
+	private final Predicate<String> isUsed;
 	/** Whether a feature followed its newer version in a world, as a server may choose it, while a file for it was missing. */
 	private boolean wanted;
 	/** Whether the player was asked since the game started, so that one who puts it off is not asked all the time. */
@@ -34,12 +31,12 @@ public final class NewerAssets {
 	private Download download;
 
 	NewerAssets(final NewerFiles files, final NewerFileStore store, final LocalMinecraft local, final MojangServer server,
-			final Function<Feature, GameVersion> versions) {
+			final Predicate<String> isUsed) {
 		this.files = files;
 		this.store = store;
 		this.local = local;
 		this.server = server;
-		this.versions = versions;
+		this.isUsed = isUsed;
 	}
 
 	/** Reads the files from the folder, and copies those it lacks from the player's own copy of the newer release. */
@@ -86,19 +83,18 @@ public final class NewerAssets {
 		return missing;
 	}
 
-	/** Remembers if a feature follows its newer version and lacks a file for it. Called every tick in a world. */
+	/** Remembers if a feature or an option follows the newer release and lacks a file for it. Called every tick in a world. */
 	void tickInWorld() {
 		this.wanted = this.wanted || this.lacksFiles();
 	}
 
 	private boolean lacksFiles() {
-		for (Feature feature : Features.ALL) {
-			if (this.versions.apply(feature) != GameVersion.V26_4_1) {
-				continue;
-			}
-			for (NewerFile file : this.files.neededBy(feature)) {
-				if (!this.store.has(file)) {
-					return true;
+		for (String user : this.files.users()) {
+			if (this.isUsed.test(user)) {
+				for (NewerFile file : this.files.neededBy(user)) {
+					if (!this.store.has(file)) {
+						return true;
+					}
 				}
 			}
 		}

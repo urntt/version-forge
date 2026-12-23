@@ -8,7 +8,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.urntt.version.client.sound.NewerSounds;
-import com.urntt.version.feature.Feature;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.io.IOException;
@@ -33,11 +33,12 @@ class NewerFilesTest {
 
 	/** {@code updateNewerAssets} has to run again after a change to {@code features.json}. */
 	@Test
-	void theFilesAreExactlyThoseTheFeaturesUse() {
+	void theFilesAreExactlyThoseTheFeaturesAndOptionsUse() {
 		Set<NewerFile> needed = new HashSet<>();
-		for (Feature feature : Features.ALL) {
-			for (NewerFile file : this.files.neededBy(feature)) {
-				assertNotNull(file, feature + " uses a file that files.json lacks");
+		for (String user : this.files.users()) {
+			assertTrue(Features.byId(user).isPresent() || NewerOption.byId(user) != null, "nothing is called " + user);
+			for (NewerFile file : this.files.neededBy(user)) {
+				assertNotNull(file, user + " uses a file that files.json lacks");
 				needed.add(file);
 			}
 		}

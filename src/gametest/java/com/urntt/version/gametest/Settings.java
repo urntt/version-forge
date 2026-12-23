@@ -16,6 +16,11 @@ final class Settings {
 		context.runOnClient(client -> change.accept(ClientProxy.config()));
 	}
 
+	/** The same for tasks that already run on the client thread. */
+	static void configureNow(final Consumer<VersionConfig> change) {
+		change.accept(ClientProxy.config());
+	}
+
 	/** Chooses the player's own version of {@code feature}. */
 	static void choose(final ClientGameTestContext context, final Feature feature, final GameVersion version) {
 		configure(context, config -> config.setVersion(feature, version));

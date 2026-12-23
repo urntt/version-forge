@@ -63,4 +63,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.
 - With ViaForge, servers of other versions get what they expect: each feature follows the version of the server you join, unless you decline it.
+- Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Biome Blend, Bold Outline, Chat Drafts, and keys for sneaking, attacking, and using that switch instead of being held.
 - 28 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, and `doImmediateRespawn`. They start on 1.8.9's behavior.

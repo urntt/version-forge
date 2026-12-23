@@ -4,6 +4,8 @@ import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.Texts;
 import com.urntt.version.client.assets.NewerAssetEvents;
 import com.urntt.version.client.compat.OneConfigBridge;
+import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -19,6 +21,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiListExtended;
 import net.minecraft.client.gui.GuiScreen;
@@ -29,10 +32,10 @@ import org.lwjgl.input.Keyboard;
 /**
  * The configuration screen, built from vanilla widgets and laid out like vanilla's video settings: a scrolling list
  * of rows of buttons under section headers. The mode button comes first, then the presets and the main toggle, then the
- * features by category, each with its version and, if servers suggest one, whether it follows the server. The settings
- * below the mode button can only be edited in custom mode; in the other modes they are greyed out and show what applies.
- * OneConfig mode has no defaults, reset rules, or multiplayer rules, so their sections are left out there, and a button
- * opens the mod's page in OneConfig. Every change is saved immediately.
+ * features by category, each with its version and, if servers suggest one, whether it follows the server, and the options
+ * 1.8.9 lacks. The settings below the mode button can only be edited in custom mode; in the other modes they are greyed
+ * out and show what applies. OneConfig mode has no defaults, reset rules, or multiplayer rules, so their sections are left
+ * out there, and a button opens the mod's page in OneConfig. Every change is saved immediately.
  */
 public final class VersionConfigScreen extends GuiScreen {
 	private static final int DONE_BUTTON_ID = 200;
@@ -103,6 +106,7 @@ public final class VersionConfigScreen extends GuiScreen {
 		for (Category category : Category.values()) {
 			this.addFeatures(entries, category, shown, editable);
 		}
+		this.addNewerOptions(entries, shown.options(), editable);
 		this.addNewerAssets(entries);
 		SceneRules rules = shown.sceneRules();
 		if (rules != null) {
@@ -147,6 +151,22 @@ public final class VersionConfigScreen extends GuiScreen {
 					? this.row(version, new BooleanOption(followKey(feature), SettingKeys.FOLLOW_SERVER, FOLLOW_WIDTH,
 							shown.followsServer(feature), editable, value -> this.config.setFollowServer(feature, value)))
 					: this.row(version));
+		}
+	}
+
+	/** Adds the options 1.8.9 lacks: switches two to a row, and sliders, which are as wide as vanilla's. */
+	private void addNewerOptions(final List<Entry> entries, final OptionValues values, final boolean editable) {
+		entries.add(new HeaderEntry(SettingKeys.SECTION_OPTIONS));
+		List<Option> options = new ArrayList<>();
+		for (NewerOption option : NewerOption.values()) {
+			int value = values.get(option);
+			options.add(option.isSwitch()
+					? new BooleanOption(option.nameKey(), option.nameKey(), HALF_WIDTH, value == option.maximum(), editable,
+							isOn -> this.config.setOption(option, isOn ? option.maximum() : option.minimum()))
+					: new SliderOption(option, HALF_WIDTH, value, editable, chosen -> this.config.setOption(option, chosen)));
+		}
+		for (int first = 0; first < options.size(); first += 2) {
+			entries.add(this.row(options.subList(first, Math.min(first + 2, options.size())).toArray(new Option[0])));
 		}
 	}
 
@@ -462,8 +482,12 @@ public final class VersionConfigScreen extends GuiScreen {
 		final GuiButton button;
 
 		Option(final String name, final int width, final boolean enabled) {
+			this(name, new GuiButton(0, 0, 0, width, BUTTON_HEIGHT, ""), enabled);
+		}
+
+		Option(final String name, final GuiButton button, final boolean enabled) {
 			this.name = name;
-			this.button = new GuiButton(0, 0, 0, width, BUTTON_HEIGHT, "");
+			this.button = button;
 			this.button.enabled = enabled;
 		}
 
@@ -504,6 +528,95 @@ public final class VersionConfigScreen extends GuiScreen {
 		void press() {
 			this.value = !this.value;
 			this.setter.accept(this.value);
+		}
+	}
+
+	/** A number that the player drags. It is saved once they let go. */
+	private static final class SliderOption extends Option {
+		/** The width of the part that moves, half of which is left of the value's place. */
+		private static final int HANDLE_WIDTH = 8;
+
+		private final NewerOption option;
+		private final Consumer<Integer> setter;
+		private int value;
+
+		SliderOption(final NewerOption option, final int width, final int value, final boolean enabled, final Consumer<Integer> setter) {
+			super(option.nameKey(), new Slider(width), enabled);
+			this.option = option;
+			this.value = value;
+			this.setter = setter;
+			((Slider) this.button).owner = this;
+		}
+
+		@Override
+		String label() {
+			return Texts.labelled(this.name, Texts.optionValue(this.option, this.value));
+		}
+
+		@Override
+		List<String> tooltip() {
+			return Collections.singletonList(I18n.format(this.option.descriptionKey()));
+		}
+
+		@Override
+		void press() {
+		}
+
+		private void drag(final int mouseX) {
+			float place = (mouseX - this.button.xPosition - HANDLE_WIDTH / 2) / (float) (this.button.width - HANDLE_WIDTH);
+			this.value = this.option.limit(Math.round(this.option.minimum() + place * (this.option.maximum() - this.option.minimum())));
+		}
+
+		private int handleX() {
+			float place = (this.value - this.option.minimum()) / (float) (this.option.maximum() - this.option.minimum());
+			return this.button.xPosition + Math.round(place * (this.button.width - HANDLE_WIDTH));
+		}
+	}
+
+	/** Vanilla draws a slider like a button that is off, with a part that looks like one that is on. */
+	private static final class Slider extends GuiButton {
+		private static final int HANDLE_TOP = 66;
+		private static final int HANDLE_RIGHT = 196;
+
+		private SliderOption owner;
+		private boolean isDragged;
+
+		Slider(final int width) {
+			super(0, 0, 0, width, BUTTON_HEIGHT, "");
+		}
+
+		@Override
+		protected int getHoverState(final boolean isHovered) {
+			return 0;
+		}
+
+		/** Called while the button is drawn, with its texture bound. */
+		@Override
+		protected void mouseDragged(final Minecraft minecraft, final int mouseX, final int mouseY) {
+			if (this.isDragged) {
+				this.owner.drag(mouseX);
+				this.displayString = this.owner.label();
+			}
+			int halfHandle = SliderOption.HANDLE_WIDTH / 2;
+			this.drawTexturedModalRect(this.owner.handleX(), this.yPosition, 0, HANDLE_TOP, halfHandle, BUTTON_HEIGHT);
+			this.drawTexturedModalRect(this.owner.handleX() + halfHandle, this.yPosition, HANDLE_RIGHT, HANDLE_TOP, halfHandle, BUTTON_HEIGHT);
+		}
+
+		@Override
+		public boolean mousePressed(final Minecraft minecraft, final int mouseX, final int mouseY) {
+			this.isDragged = super.mousePressed(minecraft, mouseX, mouseY);
+			if (this.isDragged) {
+				this.owner.drag(mouseX);
+			}
+			return this.isDragged;
+		}
+
+		@Override
+		public void mouseReleased(final int mouseX, final int mouseY) {
+			if (this.isDragged) {
+				this.isDragged = false;
+				this.owner.setter.accept(this.owner.value);
+			}
 		}
 	}
 

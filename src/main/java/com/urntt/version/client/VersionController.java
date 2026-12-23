@@ -3,6 +3,7 @@ package com.urntt.version.client;
 import com.urntt.version.client.config.EditableSettings;
 import com.urntt.version.client.config.SceneRules;
 import com.urntt.version.client.config.VersionSettings;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.GameVersion;
@@ -141,6 +142,13 @@ public final class VersionController {
 			return settings.followsServer(feature) ? suggestions.get(feature) : own;
 		}
 		return this.allowsServerWithoutMod(settings) ? own : GameVersion.VANILLA;
+	}
+
+	/** The value of {@code option} that applies right now. Servers suggest none, so one that has the mod rules nothing out. */
+	public int option(final NewerOption option) {
+		VersionSettings settings = this.settings.get();
+		boolean applies = settings.enabled() && (option.kind() == Kind.DISPLAY || !this.isLimited());
+		return applies ? settings.options().get(option) : option.defaultValue();
 	}
 
 	/**

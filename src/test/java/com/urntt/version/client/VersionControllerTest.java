@@ -11,6 +11,8 @@ import com.urntt.version.client.config.EditableSettings;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.client.config.SceneRules;
 import com.urntt.version.client.config.VersionValues;
+import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -194,6 +196,31 @@ class VersionControllerTest {
 		assertFalse(this.settings.enabled, "later worlds should keep the last state");
 	}
 
+	@Test
+	void optionsApplyWhereTheirKindMay() {
+		this.settings.options = OptionValues.DEFAULTS.with(NewerOption.DISTORTION, 40).with(NewerOption.SNEAK_TOGGLE, 1)
+				.with(NewerOption.ATTACK_TOGGLE, 1);
+		this.expectOptions(40, 1, 1, "in a world of one's own");
+
+		this.controller.onJoin(SERVER_A);
+		this.expectOptions(40, 1, 0, "on a server without the mod");
+		this.controller.setSuggestions(Choices.VANILLA);
+		this.expectOptions(40, 1, 1, "on a server with the mod, which suggests nothing about options");
+
+		this.controller.onJoin(SERVER_A);
+		this.settings.multiplayer(MultiplayerMode.WHITELIST, "a.example.com");
+		this.expectOptions(40, 1, 1, "on a server the multiplayer mode allows");
+
+		this.settings.enabled = false;
+		this.expectOptions(NewerOption.DISTORTION.defaultValue(), 0, 0, "with the mod off");
+	}
+
+	private void expectOptions(final int distortion, final int sneakToggle, final int attackToggle, final String situation) {
+		assertEquals(distortion, this.controller.option(NewerOption.DISTORTION), "distortion " + situation);
+		assertEquals(sneakToggle, this.controller.option(NewerOption.SNEAK_TOGGLE), "sneak toggle " + situation);
+		assertEquals(attackToggle, this.controller.option(NewerOption.ATTACK_TOGGLE), "attack toggle " + situation);
+	}
+
 	private void expect(final GameVersion display, final GameVersion clientFeel, final GameVersion serverRule,
 			final String situation) {
 		assertEquals(display, this.controller.version(DISPLAY), "display feature " + situation);
@@ -205,6 +232,7 @@ class VersionControllerTest {
 	private static final class Settings implements EditableSettings {
 		private boolean enabled = true;
 		private SceneRules rules = SceneRules.DEFAULTS;
+		private OptionValues options = OptionValues.DEFAULTS;
 		private Set<Feature> declined = Collections.emptySet();
 
 		private void multiplayer(final MultiplayerMode mode, final String server) {
@@ -230,6 +258,11 @@ class VersionControllerTest {
 		@Override
 		public Choices choices() {
 			return ALL_NEW;
+		}
+
+		@Override
+		public OptionValues options() {
+			return this.options;
 		}
 
 		@Override

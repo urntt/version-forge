@@ -16,6 +16,8 @@ import com.urntt.version.client.config.SceneRules;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.client.config.VersionValues;
+import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -41,10 +43,14 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 	private Map<String, String> versions = new LinkedHashMap<>();
 	/** Whether each feature that servers suggest a version for follows them, by the feature's id. */
 	private Map<String, Boolean> followServer = new LinkedHashMap<>();
+	/** The value of each option 1.8.9 lacks, by its id. */
+	private Map<String, Integer> options = new LinkedHashMap<>();
 
 	private final transient Runnable changeListener;
 	/** The chosen versions, rebuilt on every change: every frame asks for them many times. */
 	private transient volatile Choices choices = VersionValues.ONECONFIG_DEFAULTS.choices();
+	/** The options' values, rebuilt like {@link #choices}. */
+	private transient volatile OptionValues optionValues = VersionValues.ONECONFIG_DEFAULTS.options();
 
 	VersionOneConfig(final Runnable changeListener) {
 		// The card's switch is OneConfig's own "enabled" field, so the mod's main toggle is that field.
@@ -73,10 +79,11 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 
 	private void changed() {
 		this.choices = Choices.fromIds(this.versions);
+		this.optionValues = OptionValues.fromIds(this.options);
 		this.changeListener.run();
 	}
 
-	/** Lists every feature. Features the mod no longer has are kept, so that their settings survive a downgrade. */
+	/** Lists every feature and option. Those the mod no longer has are kept, so that their settings survive a downgrade. */
 	private void normalize() {
 		Map<String, String> versions = new LinkedHashMap<>();
 		Map<String, Boolean> followServer = new LinkedHashMap<>();
@@ -86,10 +93,13 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 				followServer.put(feature.id(), VersionValues.ONECONFIG_DEFAULTS.followsServer(feature));
 			}
 		}
+		Map<String, Integer> options = new LinkedHashMap<>(VersionValues.ONECONFIG_DEFAULTS.options().toIds());
 		putPresent(versions, this.versions);
+		putPresent(options, this.options);
 		putPresent(followServer, this.followServer);
 		this.versions = versions;
 		this.followServer = followServer;
+		this.options = options;
 	}
 
 	private static <T> void putPresent(final Map<String, T> target, final Map<String, T> source) {
@@ -140,6 +150,16 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 		this.save();
 	}
 
+	@Override
+	public OptionValues options() {
+		return this.optionValues;
+	}
+
+	private void setOption(final NewerOption option, final int value) {
+		this.options.put(option.id(), option.limit(value));
+		this.save();
+	}
+
 	/** OneConfig has no scene rules; its profiles take their place. */
 	@Override
 	public SceneRules sceneRules() {
@@ -148,7 +168,7 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 
 	/**
 	 * Adds the options to the page: a tab with the main toggle, the presets, and buttons for the mod's screens, and a tab
-	 * for each category. The features servers suggest versions for come first there, because each shares its row with its
+	 * for each category and for the options 1.8.9 lacks. The features servers suggest versions for come first there, because each shares its row with its
 	 * "follow server" setting, which only works out while options of half a row come in pairs.
 	 */
 	private final class PageBuilder {
@@ -172,6 +192,7 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 				this.addFeatures(category, SettingKeys.ONECONFIG_SUGGESTED, true);
 				this.addFeatures(category, SettingKeys.ONECONFIG_OTHERS, false);
 			}
+			this.addNewerOptions();
 		}
 
 		/** Adds the features of {@code category} that servers do or do not suggest versions for, if there are any. */
@@ -184,6 +205,18 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 					}
 					section.addFeature(feature);
 				}
+			}
+		}
+
+		private void addNewerOptions() {
+			Section section = new Section(SettingKeys.SECTION_OPTIONS, null);
+			for (NewerOption option : NewerOption.values()) {
+				BoundOptions.Place place = section.place(option.nameKey(), option.descriptionKey());
+				section.add(option.isSwitch()
+						? new BoundOptions.Switch(place, () -> VersionOneConfig.this.options().get(option) == option.maximum(),
+								isOn -> VersionOneConfig.this.setOption(option, isOn ? option.maximum() : option.minimum()))
+						: new BoundOptions.Slider(place, option.minimum(), option.maximum(), () -> VersionOneConfig.this.options().get(option),
+								value -> VersionOneConfig.this.setOption(option, value)));
 			}
 		}
 

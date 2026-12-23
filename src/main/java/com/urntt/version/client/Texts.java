@@ -1,5 +1,7 @@
 package com.urntt.version.client;
 
+import com.urntt.version.client.config.SettingKeys;
+import com.urntt.version.client.option.NewerOption;
 import net.minecraft.client.resources.I18n;
 
 /**
@@ -12,6 +14,15 @@ public final class Texts {
 	/** Returns for example "version: ON", using vanilla's translated ON and OFF. */
 	public static String optionStatus(final String captionKey, final boolean value) {
 		return labelled(captionKey, I18n.format(value ? "options.on" : "options.off"));
+	}
+
+	/** Returns how a number of {@code option} is written: a percentage or "Off", or the blocks from one side to the other. */
+	public static String optionValue(final NewerOption option, final int value) {
+		if (option.isPercentage()) {
+			return value == 0 ? I18n.format("options.off") : I18n.format(SettingKeys.PERCENT, value);
+		}
+		int width = 2 * value + 1;
+		return I18n.format(SettingKeys.SQUARE, width, width);
 	}
 
 	/** Returns the translated caption followed by {@code value}, for example "Mode: Custom". */

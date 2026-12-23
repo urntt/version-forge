@@ -5,6 +5,8 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.urntt.version.VersionMod;
 import com.urntt.version.client.compat.OneConfigBridge;
+import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -35,6 +37,8 @@ public final class VersionConfig implements EditableSettings {
 	private final Settings settings;
 	/** The chosen versions, rebuilt on every change: every frame asks for them many times. */
 	private Choices choices;
+	/** The options' values, rebuilt like {@link #choices}. */
+	private OptionValues options;
 	/** The scene rules, rebuilt like {@link #choices}. */
 	private SceneRules sceneRules;
 	private Runnable changeListener = () -> {
@@ -44,6 +48,7 @@ public final class VersionConfig implements EditableSettings {
 		this.path = path;
 		this.settings = settings;
 		this.choices = readChoices(settings);
+		this.options = OptionValues.fromIds(settings.options);
 		this.sceneRules = readSceneRules(settings);
 	}
 
@@ -158,6 +163,16 @@ public final class VersionConfig implements EditableSettings {
 	}
 
 	@Override
+	public OptionValues options() {
+		return this.options;
+	}
+
+	public void setOption(final NewerOption option, final int value) {
+		this.settings.options.put(option.id(), option.limit(value));
+		this.save();
+	}
+
+	@Override
 	public boolean followsServer(final Feature feature) {
 		Boolean followServer = this.settings.features.get(feature.id()).followServer;
 		return followServer == null || followServer;
@@ -234,6 +249,7 @@ public final class VersionConfig implements EditableSettings {
 
 	private void save() {
 		this.choices = readChoices(this.settings);
+		this.options = OptionValues.fromIds(this.settings.options);
 		this.sceneRules = readSceneRules(this.settings);
 		this.write();
 		this.changeListener.run();
@@ -260,6 +276,8 @@ public final class VersionConfig implements EditableSettings {
 		 * downgrade.
 		 */
 		private Map<String, FeatureSetting> features = new LinkedHashMap<>();
+		/** Each option's value by id, of which those the mod no longer has are kept, too. */
+		private Map<String, Integer> options = new LinkedHashMap<>();
 		private boolean singleplayerDefault = SceneRules.DEFAULTS.singleplayerDefault();
 		private boolean multiplayerDefault = SceneRules.DEFAULTS.multiplayerDefault();
 		private boolean resetOnWorldExit = SceneRules.DEFAULTS.resetOnWorldExit();
@@ -275,8 +293,8 @@ public final class VersionConfig implements EditableSettings {
 		}
 
 		/**
-		 * Replaces values Gson could not map (unknown multiplayer modes, missing maps and lists), lists every feature, and
-		 * tidies the server list. An unknown version stays in the file and counts as vanilla, and an unknown mode counts as
+		 * Replaces values Gson could not map (unknown multiplayer modes, missing maps and lists), lists every feature and
+		 * option, and tidies the server list. An unknown version stays in the file and counts as vanilla, and an unknown mode counts as
 		 * not chosen.
 		 */
 		private void normalize() {
@@ -297,6 +315,15 @@ public final class VersionConfig implements EditableSettings {
 				}
 			}
 			this.features = features;
+			Map<String, Integer> options = new LinkedHashMap<>(VersionValues.DEFAULTS.options().toIds());
+			if (this.options != null) {
+				for (Map.Entry<String, Integer> entry : this.options.entrySet()) {
+					if (entry.getKey() != null && entry.getValue() != null) {
+						options.put(entry.getKey(), entry.getValue());
+					}
+				}
+			}
+			this.options = options;
 			List<String> entries = new ArrayList<>();
 			if (this.servers != null) {
 				for (String entry : this.servers) {

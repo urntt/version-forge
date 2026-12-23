@@ -1,5 +1,6 @@
 package com.urntt.version.client.config;
 
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -14,22 +15,23 @@ import java.util.Set;
 public final class VersionValues implements VersionSettings {
 	/** The defaults of the mod's own settings: everything behaves like vanilla, following the server. */
 	public static final VersionValues DEFAULTS = new VersionValues(true, SceneRules.DEFAULTS, Choices.VANILLA,
-			Collections.<Feature>emptySet());
+			OptionValues.DEFAULTS, Collections.<Feature>emptySet());
 
 	/** Applied in disabled mode: the main toggle is off, so every feature behaves like vanilla. */
 	public static final VersionValues DISABLED = new VersionValues(false, SceneRules.DEFAULTS, Choices.VANILLA,
-			Collections.<Feature>emptySet());
+			OptionValues.DEFAULTS, Collections.<Feature>emptySet());
 
 	/**
 	 * The defaults of the settings registered with OneConfig: the main toggle is off, and there are no scene rules,
 	 * because OneConfig's profiles take their place.
 	 */
 	public static final VersionValues ONECONFIG_DEFAULTS = new VersionValues(false, null, Choices.VANILLA,
-			Collections.<Feature>emptySet());
+			OptionValues.DEFAULTS, Collections.<Feature>emptySet());
 
 	private final boolean enabled;
 	private final SceneRules sceneRules;
 	private final Choices choices;
+	private final OptionValues options;
 	private final Set<Feature> declined;
 
 	/**
@@ -37,13 +39,15 @@ public final class VersionValues implements VersionSettings {
 	 * @param sceneRules where the movement, timing, and server-rule features may be active and what a reset restores, or
 	 *                   {@code null} for everywhere and nothing
 	 * @param choices    the player's own version for each feature
+	 * @param options    the player's own value of each option that 1.8.9 lacks
 	 * @param declined   the features that keep the player's own version on servers with the mod
 	 */
 	public VersionValues(final boolean enabled, final SceneRules sceneRules, final Choices choices,
-			final Set<Feature> declined) {
+			final OptionValues options, final Set<Feature> declined) {
 		this.enabled = enabled;
 		this.sceneRules = sceneRules;
 		this.choices = choices;
+		this.options = options;
 		this.declined = Collections.unmodifiableSet(new HashSet<>(declined));
 	}
 
@@ -55,7 +59,7 @@ public final class VersionValues implements VersionSettings {
 				declined.add(feature);
 			}
 		}
-		return new VersionValues(settings.enabled(), settings.sceneRules(), settings.choices(), declined);
+		return new VersionValues(settings.enabled(), settings.sceneRules(), settings.choices(), settings.options(), declined);
 	}
 
 	@Override
@@ -74,6 +78,11 @@ public final class VersionValues implements VersionSettings {
 	}
 
 	@Override
+	public OptionValues options() {
+		return this.options;
+	}
+
+	@Override
 	public boolean followsServer(final Feature feature) {
 		return !this.declined.contains(feature);
 	}
@@ -88,17 +97,17 @@ public final class VersionValues implements VersionSettings {
 		}
 		VersionValues values = (VersionValues) other;
 		return this.enabled == values.enabled && Objects.equals(this.sceneRules, values.sceneRules)
-				&& this.choices.equals(values.choices) && this.declined.equals(values.declined);
+				&& this.choices.equals(values.choices) && this.options.equals(values.options) && this.declined.equals(values.declined);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.enabled, this.sceneRules, this.choices, this.declined);
+		return Objects.hash(this.enabled, this.sceneRules, this.choices, this.options, this.declined);
 	}
 
 	@Override
 	public String toString() {
 		return "VersionValues[enabled=" + this.enabled + ", sceneRules=" + this.sceneRules + ", choices=" + this.choices
-				+ ", declined=" + this.declined + "]";
+				+ ", options=" + this.options + ", declined=" + this.declined + "]";
 	}
 }

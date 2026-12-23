@@ -150,6 +150,21 @@ The kinds decide where a feature works:
 - **Client feel** features change how your player moves or when your input counts. On servers without the mod, the multiplayer mode decides whether they may work; servers with the mod suggest a version.
 - **Server rule** features are computed by the server. They work in singleplayer, in worlds you open to LAN, and on servers with the mod; there, the server decides, and your game follows it.
 
+## Options of 26.4.1
+
+The menus of 26.4.1 have options that 1.8.9 lacks. They are in a section of their own in the mod's settings, and start at the values at which 1.8.9 behaves. Presets leave them alone; they apply while the main toggle is on.
+
+| Option | What it does |
+| --- | --- |
+| FOV Effects | How much sprinting, flying, speed, drawing a bow, water, and dying change the field of view. 1.8.9: 100%. |
+| Distortion Effects | How much nausea and Nether portals distort the view. Below 100%, a green light at the edges of the screen shows nausea. 1.8.9: 100%. |
+| Glint Speed, Glint Strength | How fast and how bright the enchantment glint is, while Enchantment Glint is 26.4.1's. |
+| Biome Blend | How many blocks around the colors of grass, leaves, and water are mixed from. 1.8.9: 3x3, up to 15x15. |
+| Bold Outline | A bright line with a black border around the block you aim at. |
+| Chat Drafts | A message you did not send is there again when you open the chat, in gray. Backspace deletes it at once. |
+| Toggle Sneak | You sneak until you press the key again. |
+| Toggle Attack, Toggle Use | The keys for attacking and using stay down until you press them again. Client feel: on servers without the mod only where the multiplayer mode allows it. |
+
 ## Usage
 
 The mod adds two key bindings in **Options → Controls**, both unbound by default:
@@ -163,6 +178,7 @@ The configuration screen, from top to bottom:
 - **Presets.** **All 26.4.1**, **All 1.8.9**, and **All 1.7.10** set every feature at once. You can still change each one afterwards.
 - **version.** The main toggle, the same one the toggle key switches.
 - **One section per category**, with a button per feature that chooses its version. Its tooltip explains the feature, how the chosen version behaves, and its kind. Next to client feel and server rule features, **Follow Server** decides whether a server with the mod chooses the version for you (on by default). Turn it off to keep your own choice, even though your game and the server then disagree.
+- **Options of 26.4.1.** The [options](#options-of-2641) that 1.8.9 lacks, as switches and sliders.
 - **Newer Sounds and Textures.** How many of them are there; the button opens the screen described [below](#newer-sounds-and-textures).
 - **Defaults**, **Reset to Default**, and **Multiplayer**, as in the author's other mods: the state of the main toggle a reset restores in singleplayer and on servers, whether every world or the first world after restarting the game starts from it, and the **Multiplayer Mode** (**Disabled** by default, **Whitelist**, or **Blacklist**) with its **Server List**, which decides on which servers without the mod the client feel and server rule features may work.
 
@@ -172,7 +188,7 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, and Effect List in the Inventory use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, and the option Distortion Effects use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
 2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
@@ -424,6 +440,21 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **客户端手感**类功能改变玩家的移动方式或输入生效的时机。在没装本模组的服务器上，由多人游戏模式决定它们能否生效；装了本模组的服务器会建议一个版本。
 - **服务端规则**类功能由服务器计算。它们在单人游戏、你开放到局域网的世界和装了本模组的服务器上生效；在服务器上由服务器决定，你的游戏会跟随它。
 
+## 26.4.1 的选项
+
+26.4.1 的菜单里有一些 1.8.9 没有的选项。它们在本模组的设置里单独成一节，默认值和 1.8.9 的行为一样。预设不会改动它们；总开关开启时它们才生效。
+
+| 选项 | 作用 |
+| --- | --- |
+| 视场角效果 | 疾跑、飞行、速度、拉弓、水和死亡改变视野的程度。1.8.9：100%。 |
+| 屏幕扭曲效果 | 反胃和下界传送门扭曲画面的程度。低于 100% 时，屏幕边缘的绿光会表示反胃。1.8.9：100%。 |
+| 附魔光效速度、附魔光效强度 | 附魔光效移动的快慢和亮度，在“附魔光效”选 26.4.1 时有效。 |
+| 生物群系过渡 | 草、树叶和水的颜色按周围多少格混合。1.8.9：3×3，最大 15×15。 |
+| 醒目线框 | 瞄准的方块用带黑边的亮色线框。 |
+| 保存聊天草稿 | 没发出的消息在下次打开聊天栏时还在，显示为灰色。按一次退格键就会全部删除。 |
+| 潜行：切换 | 按一下开始潜行，再按一下停止。 |
+| 攻击：切换、使用：切换 | 攻击键和使用键按一下就一直按着，直到再按一下。属于客户端手感：在没装本模组的服务器上，只有多人游戏模式允许时才有效。 |
+
 ## 使用
 
 模组在**选项 → 控制**中添加了两个按键，默认都没有绑定：
@@ -437,6 +468,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **预设。** **全部 26.4.1**、**全部 1.8.9** 和**全部 1.7.10** 会一次设置所有功能，之后仍可以逐项修改。
 - **version。** 总开关，就是切换键切换的那个设置。
 - **每个类别一节**，每项功能一个按钮，用来选择它的版本。按钮的提示会说明这项功能、所选版本的行为以及它的类别。客户端手感和服务端规则类功能旁边的**跟随服务器**决定是否由装了本模组的服务器替你选择版本（默认开启）。关闭后使用你自己的选择，即使你的游戏会和服务器不一致。
+- **26.4.1 的选项。** 1.8.9 没有的[选项](#2641-的选项)，是开关和滑块。
 - **新版音效和材质。** 显示已经有多少个；按钮会打开[下面](#新版音效和材质)说明的界面。
 - **默认值**、**重置为默认**和**多人游戏**，和作者的其他模组一样：重置时在单人游戏和服务器上恢复的总开关状态；是否每个世界都从默认状态开始，或者重新启动游戏后的第一个世界从默认状态开始；以及**多人游戏模式**（默认**禁用**，可选**白名单**或**黑名单**）和**服务器列表**，决定在哪些没装本模组的服务器上，客户端手感和服务端规则类功能可以生效。
 

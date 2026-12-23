@@ -3,6 +3,7 @@ package com.urntt.version.client.compat;
 import com.urntt.version.client.config.EditableSettings;
 import com.urntt.version.client.config.SceneRules;
 import com.urntt.version.client.config.VersionValues;
+import com.urntt.version.client.option.OptionValues;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 
@@ -28,6 +29,11 @@ final class FakeOneConfig implements EditableSettings {
 	@Override
 	public Choices choices() {
 		return VersionValues.ONECONFIG_DEFAULTS.choices();
+	}
+
+	@Override
+	public OptionValues options() {
+		return VersionValues.ONECONFIG_DEFAULTS.options();
 	}
 
 	@Override

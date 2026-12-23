@@ -11,6 +11,7 @@ import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.hud.TooltipTexts;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -125,6 +126,9 @@ class TranslationsTest {
 			for (GameVersion version : feature.versions()) {
 				keys.add(feature.behaviorKey(version));
 			}
+		}
+		for (NewerOption option : NewerOption.values()) {
+			keys.addAll(Arrays.asList(option.nameKey(), option.descriptionKey()));
 		}
 		for (String key : COMMAND_KEYS) {
 			keys.add("commands.version." + key);

@@ -15,6 +15,7 @@ public final class SettingKeys {
 	public static final String SECTION_PRESETS = PREFIX + "section.presets";
 	public static final String PRESET = PREFIX + "preset";
 	public static final String SECTION_CURRENT = PREFIX + "section.current";
+	public static final String SECTION_OPTIONS = PREFIX + "section.options";
 	public static final String SECTION_NEWER_ASSETS = PREFIX + "section.newer_assets";
 	public static final String SECTION_DEFAULTS = PREFIX + "section.defaults";
 	public static final String SECTION_RESET = PREFIX + "section.reset";
@@ -23,6 +24,10 @@ public final class SettingKeys {
 	public static final String ENABLED = PREFIX + "enabled";
 	public static final String FOLLOW_SERVER = PREFIX + "follow_server";
 	public static final String SUGGESTED = PREFIX + "suggested";
+
+	/** How a percentage and a number of blocks, seen across, are written. */
+	public static final String PERCENT = PREFIX + "percent";
+	public static final String SQUARE = PREFIX + "square";
 
 	public static final String NEWER_ASSETS = PREFIX + "newer_assets";
 

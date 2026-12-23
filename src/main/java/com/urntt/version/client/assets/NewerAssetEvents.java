@@ -2,6 +2,9 @@ package com.urntt.version.client.assets;
 
 import com.urntt.version.client.VersionController;
 import com.urntt.version.mixin.client.assets.MinecraftAccessor;
+import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.feature.Features;
+import com.urntt.version.feature.GameVersion;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import net.minecraft.client.Minecraft;
@@ -31,11 +34,20 @@ public final class NewerAssetEvents {
 		LocalMinecraft local = new LocalMinecraft(files.minecraftVersion(), launcherAssets, LocalMinecraft.folders(game,
 				launcherAssets, Paths.get(System.getProperty("user.home")), System.getProperty("os.name"), System.getenv("APPDATA")));
 		NewerAssets assets = new NewerAssets(files, new NewerFileStore(game, files.minecraftVersion()), local,
-				new MojangServer(files.clientUrl(), files.objectsUrl(), minecraft.getProxy()), controller::version);
+				new MojangServer(files.clientUrl(), files.objectsUrl(), minecraft.getProxy()), user -> isUsed(controller, user));
 		assets.findLocally();
 		// After the mods' own packs, which it goes over, and before those the player chooses.
 		((MinecraftAccessor) minecraft).version$defaultResourcePacks().add(new NewerAssetPack(assets));
 		return new NewerAssetEvents(minecraft, assets);
+	}
+
+	/** Whether the feature with the id {@code user} follows its newer version, or the option with that id is not at 1.8.9's value. */
+	private static boolean isUsed(final VersionController controller, final String user) {
+		NewerOption option = NewerOption.byId(user);
+		if (option != null) {
+			return controller.option(option) != option.defaultValue();
+		}
+		return Features.byId(user).map(feature -> controller.version(feature) == GameVersion.V26_4_1).orElse(false);
 	}
 
 	/** The screen to show when the player leaves the settings for {@code next}: first the question, if there is one. */

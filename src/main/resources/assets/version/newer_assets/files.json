@@ -484,6 +484,12 @@
 			"offset": 14627969,
 			"compressed": 12045
 		},
+		"textures/misc/nausea.png": {
+			"sha1": "55c8de84df673e44fa2854672a5cb3dd61fa203f",
+			"size": 12935,
+			"offset": 14640438,
+			"compressed": 12927
+		},
 		"textures/particle/sweep_0.png": {
 			"sha1": "8c7d923d146cad394c8caaf1a4badf68ca29753e",
 			"size": 108,

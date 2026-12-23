@@ -14,6 +14,7 @@ import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.client.config.VersionValues;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -171,6 +172,7 @@ final class VersionOneConfigGameTest implements ClientGameTest {
 			check(!ClientProxy.config().effective().followsServer(Features.MINING_FATIGUE), "the setting should apply");
 			follow.set(true);
 		});
+		checkOptions(context);
 		for (GameVersion version : GameVersion.NEWEST_FIRST) {
 			context.runOnClient(client -> preset(version).click());
 			Choices choices = context.computeOnClient(client -> ClientProxy.config().effective().choices());
@@ -186,6 +188,28 @@ final class VersionOneConfigGameTest implements ClientGameTest {
 		context.runOnClient(client -> preset(GameVersion.VANILLA).click());
 		context.unbindKey(toggleKey);
 		context.leaveWorld();
+	}
+
+	/** Sliders give OneConfig fractions, switches truth values. */
+	private static void checkOptions(final ClientGameTestContext context) {
+		context.runOnClient(client -> {
+			for (NewerOption option : NewerOption.values()) {
+				Object expected = option.isSwitch() ? (Object) false : (Object) option.defaultValue();
+				Object shown = OneConfigAccess.optionFor(option).get();
+				check(shown.equals(expected), option + " should start with " + expected + ", but does with " + shown);
+			}
+			OneConfigAccess.optionFor(NewerOption.BIOME_BLEND).set(5.0F);
+			OneConfigAccess.optionFor(NewerOption.CONTRAST_OUTLINE).set(true);
+			check(NewerOption.BIOME_BLEND.value() == 5 && NewerOption.CONTRAST_OUTLINE.isOn(), "the page's options should apply, but the biomes"
+					+ " blend over " + NewerOption.BIOME_BLEND.value() + " blocks");
+			check(OneConfigAccess.optionFor(NewerOption.BIOME_BLEND).get().equals(5), "the page should show the option's new value");
+		});
+		JsonObject saved = json(context).getAsJsonObject("options");
+		check(saved.get(NewerOption.BIOME_BLEND.id()).getAsInt() == 5, "the option should be saved, but the file holds " + saved);
+		context.runOnClient(client -> {
+			OneConfigAccess.optionFor(NewerOption.BIOME_BLEND).set((float) NewerOption.BIOME_BLEND.defaultValue());
+			OneConfigAccess.optionFor(NewerOption.CONTRAST_OUTLINE).set(false);
+		});
 	}
 
 	private static void expectOnServer(final GameVersion expected) {

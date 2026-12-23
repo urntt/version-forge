@@ -8,6 +8,8 @@ import cc.polyfrost.oneconfig.gui.elements.BasicButton;
 import cc.polyfrost.oneconfig.gui.elements.config.ConfigButton;
 import cc.polyfrost.oneconfig.gui.pages.ModConfigPage;
 import com.urntt.version.client.compat.OneConfigBridge;
+import com.urntt.version.client.config.SettingKeys;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.GameVersion;
@@ -114,6 +116,18 @@ public final class OneConfigAccess {
 			}
 		}
 		return sections;
+	}
+
+	/** The switch or slider of an option that 1.8.9 lacks. */
+	public static Option optionFor(final NewerOption option) {
+		for (List<Option> section : sections(text(SettingKeys.SECTION_OPTIONS))) {
+			for (Option shown : section) {
+				if (shown.name().equals(text(option.nameKey()))) {
+					return shown;
+				}
+			}
+		}
+		throw new AssertionError("the page has no option " + option);
 	}
 
 	/** The list with the versions of {@code feature}. */

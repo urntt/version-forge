@@ -24,19 +24,22 @@ public final class DrawnTexts {
 
 	public static void record(final String text, final float x, final float y, final int color) {
 		if (recorded != null) {
-			recorded.add(new DrawnText(EnumChatFormatting.getTextWithoutFormattingCodes(text), x, y, color));
+			recorded.add(new DrawnText(text, x, y, color));
 		}
 	}
 
 	/** A text without its formatting, where it starts. */
 	static final class DrawnText {
 		final String text;
+		/** The same with its formatting. */
+		final String formatted;
 		final float x;
 		final float y;
 		final int color;
 
 		private DrawnText(final String text, final float x, final float y, final int color) {
-			this.text = text;
+			this.text = EnumChatFormatting.getTextWithoutFormattingCodes(text);
+			this.formatted = text;
 			this.x = x;
 			this.y = y;
 			this.color = color & 0xFFFFFF;

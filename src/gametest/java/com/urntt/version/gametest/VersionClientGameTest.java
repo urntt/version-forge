@@ -15,6 +15,7 @@ import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.client.config.VersionValues;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -160,7 +161,30 @@ final class VersionClientGameTest implements ClientGameTest {
 		check(saved().choices().equals(Choices.preset(GameVersion.V26_4_1)), "the preset should set every feature");
 		click(context, SettingKeys.PRESET + "." + GameVersion.VANILLA.id());
 		check(saved().choices().equals(Choices.VANILLA), "vanilla's preset should set every feature back");
+		checkOptions(context);
 		context.setScreen(() -> null);
+	}
+
+	/** The options 1.8.9 lacks: a switch, and a slider, whose middle a click finds. Presets leave them alone. */
+	private static void checkOptions(final ClientGameTestContext context) {
+		click(context, NewerOption.SNEAK_TOGGLE.nameKey());
+		check(saved().options().get(NewerOption.SNEAK_TOGGLE) == 1, "an option's switch should be saved");
+		click(context, NewerOption.BIOME_BLEND.nameKey());
+		int blend = saved().options().get(NewerOption.BIOME_BLEND);
+		check(blend == 4, "the middle of the slider from 0 to 7 should be 4, but was " + blend);
+		String label = context.computeOnClient(client -> buttons().get(NewerOption.BIOME_BLEND.nameKey()).displayString);
+		check(label.equals(I18n.format(NewerOption.BIOME_BLEND.nameKey()) + ": 9x9"), "the slider should show how many blocks it mixes, was " + label);
+		click(context, NewerOption.FOV_EFFECTS.nameKey());
+		label = context.computeOnClient(client -> buttons().get(NewerOption.FOV_EFFECTS.nameKey()).displayString);
+		check(label.equals(I18n.format(NewerOption.FOV_EFFECTS.nameKey()) + ": 50%"), "the slider should show its percentage, was " + label);
+		context.takeScreenshot("version-settings-options");
+		click(context, SettingKeys.PRESET + "." + GameVersion.VANILLA.id());
+		check(saved().options().get(NewerOption.BIOME_BLEND) == blend, "a preset should leave the options alone");
+		Settings.configure(context, config -> {
+			for (NewerOption option : NewerOption.values()) {
+				config.setOption(option, option.defaultValue());
+			}
+		});
 	}
 
 	/** Checks which of the open settings screen's buttons can be pressed. */
@@ -173,6 +197,9 @@ final class VersionClientGameTest implements ClientGameTest {
 			check(buttons.containsKey(feature.nameKey()), "the settings screen should have a button for " + feature);
 			check(buttons.containsKey(SettingKeys.FOLLOW_SERVER + "." + feature.id()) == feature.kind().isSuggested(),
 					"exactly the features servers suggest should have a follow server button, not so for " + feature);
+		}
+		for (NewerOption option : NewerOption.values()) {
+			check(buttons.containsKey(option.nameKey()), "the settings screen should have a button for " + option);
 		}
 		for (Map.Entry<String, GuiButton> button : buttons.entrySet()) {
 			boolean expected = editable || button.getKey().equals(SettingKeys.MODE) || button.getKey().equals(SettingKeys.NEWER_ASSETS);

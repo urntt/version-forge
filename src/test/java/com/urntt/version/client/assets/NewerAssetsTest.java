@@ -50,7 +50,7 @@ class NewerAssetsTest {
 		NewerFiles files = this.mojang.files();
 		NewerAssets assets = new NewerAssets(files, new NewerFileStore(this.directory, files.minecraftVersion()),
 				new LocalMinecraft(files.minecraftVersion(), installed.resolve("assets"), Collections.singletonList(installed)),
-				this.mojang.client(), feature -> this.choices.get(feature));
+				this.mojang.client(), user -> this.choices.get(Features.byId(user).get()) == GameVersion.V26_4_1);
 		assets.findLocally();
 		return assets;
 	}

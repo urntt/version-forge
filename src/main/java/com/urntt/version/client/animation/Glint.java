@@ -1,21 +1,22 @@
 package com.urntt.version.client.animation;
 
-import com.urntt.version.VersionMod;
-import com.urntt.version.VersionRules;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
-import java.util.List;
+import com.urntt.version.VersionMod;
+import com.urntt.version.VersionRules;
 import java.util.function.Predicate;
+import java.util.List;
 import javax.vecmath.Matrix4f;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.WorldRenderer;
-import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.client.resources.model.IBakedModel;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
@@ -35,9 +36,6 @@ public final class Glint {
 	private static final ResourceLocation NEWER_ITEM = new ResourceLocation(VersionMod.MOD_ID, "textures/misc/enchanted_glint_item.png");
 	private static final ResourceLocation NEWER_ARMOR = new ResourceLocation(VersionMod.MOD_ID, "textures/misc/enchanted_glint_armor.png");
 
-	/** The defaults of the newer game's options for how strong and how fast its glint is. */
-	private static final float STRENGTH = 0.75F;
-	private static final double SPEED = 0.5;
 	private static final double MILLIS_PER_STEP = 8.0;
 	private static final long SIDEWAYS_PERIOD = 110_000L;
 	private static final long UPWARDS_PERIOD = 30_000L;
@@ -88,7 +86,7 @@ public final class Glint {
 		if (version == GameVersion.V26_4_1) {
 			bindBlurred(textures, NEWER_ITEM);
 			Pose movement = model.isGui3d() ? newer(NEWER_BLOCK_SIZE, NEWER_BLOCK_SIZE) : newer(NEWER_ITEM_WIDTH, NEWER_ITEM_HEIGHT);
-			drawModel(model, movement.multiply(toSprite.matrix()), color(new float[] {1.0F, 1.0F, 1.0F}, STRENGTH), quad -> true);
+			drawModel(model, movement.multiply(toSprite.matrix()), color(new float[] {1.0F, 1.0F, 1.0F}, NewerOption.GLINT_STRENGTH.share()), quad -> true);
 		} else if (inScreen) {
 			textures.bindTexture(STRIPES);
 			GlStateManager.blendFunc(GL11.GL_DST_ALPHA, GL11.GL_ONE);
@@ -120,7 +118,8 @@ public final class Glint {
 		bindBlurred(Minecraft.getMinecraft().getTextureManager(), NEWER_ARMOR);
 		GlStateManager.enableBlend();
 		start();
-		GlStateManager.color(STRENGTH, STRENGTH, STRENGTH, 1.0F);
+		float strength = NewerOption.GLINT_STRENGTH.share();
+		GlStateManager.color(strength, strength, strength, 1.0F);
 		move(newer(NEWER_ARMOR_SCALE, NEWER_ARMOR_SCALE).matrix());
 		armor.run();
 		stopMoving();
@@ -197,7 +196,7 @@ public final class Glint {
 
 	/** The newer game's movement. The size is the part of the pattern that lies on a sprite. */
 	private static Pose newer(final float width, final float height) {
-		long time = (long) (Minecraft.getSystemTime() * SPEED * MILLIS_PER_STEP);
+		long time = (long) (Minecraft.getSystemTime() * (double) NewerOption.GLINT_SPEED.share() * MILLIS_PER_STEP);
 		return new Pose().translate(-part(time, SIDEWAYS_PERIOD), part(time, UPWARDS_PERIOD), 0.0F).rotateZ(NEWER_ANGLE)
 				.scale(width, height, 1.0F);
 	}

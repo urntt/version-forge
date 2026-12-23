@@ -5,6 +5,7 @@ import static com.urntt.version.gametest.ClientGameTestContext.check;
 
 import com.mojang.authlib.GameProfile;
 import com.urntt.version.VersionMod;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.gametest.DrawnItems.DrawnItem;
@@ -106,6 +107,8 @@ final class VersionItemLooksGameTest implements ClientGameTest {
 			only(glint(context, stone, inScreen)).check("a block in 26.4.1", texture(context, NEWER_ITEM_GLINT), 768, 1, gray,
 					turned(0.0625, 10.0), turned(0.0625, 100.0));
 
+			checkGlintOptions(context, sword, inScreen);
+
 			Settings.choose(context, Features.GLINT, GameVersion.V1_7_10);
 			List<Layer> older = glint(context, sword, inScreen);
 			check(older.size() == 2, "1.7.10's glint should have two layers, not " + older.size());
@@ -120,6 +123,27 @@ final class VersionItemLooksGameTest implements ClientGameTest {
 			}
 			Settings.choose(context, Features.GLINT, GameVersion.VANILLA);
 		}
+	}
+
+	/** The newer game's options for how fast and how strong its glint is. */
+	private static void checkGlintOptions(final ClientGameTestContext context, final ItemStack sword, final boolean inScreen) {
+		Settings.configure(context, config -> {
+			config.setOption(NewerOption.GLINT_SPEED, 100);
+			config.setOption(NewerOption.GLINT_STRENGTH, 40);
+		});
+		long before = context.computeOnClient(client -> Minecraft.getSystemTime());
+		Layer fast = only(glint(context, sword, inScreen));
+		long after = context.computeOnClient(client -> Minecraft.getSystemTime());
+		int[] weak = {102, 102, 102};
+		fast.check("a sword with a weak glint", texture(context, NEWER_ITEM_GLINT), 768, 1, weak, turned(0.125, 10.0), turned(0.25, 100.0));
+		// The periods are those of the default, which is half as fast.
+		check(isBetween(-fast.start.xCoord, 2 * before, 2 * after, SIDEWAYS_PERIOD)
+				&& isBetween(fast.start.yCoord, 2 * before, 2 * after, UPWARDS_PERIOD),
+				"a glint of twice the speed should have moved twice as far, but was at " + fast.start);
+		Settings.configure(context, config -> {
+			config.setOption(NewerOption.GLINT_SPEED, NewerOption.GLINT_SPEED.defaultValue());
+			config.setOption(NewerOption.GLINT_STRENGTH, NewerOption.GLINT_STRENGTH.defaultValue());
+		});
 	}
 
 	private static ItemStack enchanted(final ItemStack stack) {

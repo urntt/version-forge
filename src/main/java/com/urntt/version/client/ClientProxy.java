@@ -14,6 +14,7 @@ import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.compat.oneconfig.OneConfigIntegration;
 import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
+import com.urntt.version.client.option.BiomeBlend;
 import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.VersionNetworking;
@@ -65,6 +66,7 @@ public final class ClientProxy extends CommonProxy {
 		events = new ClientEventHandler(controller, toggleKey, openSettingsKey);
 		MinecraftForge.EVENT_BUS.register(events);
 		MinecraftForge.EVENT_BUS.register(ARMOR_SOUNDS);
+		MinecraftForge.EVENT_BUS.register(new BiomeBlend());
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.
