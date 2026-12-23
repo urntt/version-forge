@@ -10,6 +10,7 @@ public final class Protocol {
 	static final int V1_9 = 107;
 	static final int V1_10 = 210;
 	static final int V1_11 = 315;
+	static final int V1_11_1 = 316;
 	static final int V1_12 = 335;
 	static final int V1_13 = 393;
 	static final int V1_14 = 477;
@@ -19,6 +20,7 @@ public final class Protocol {
 	static final int V1_17 = 755;
 	static final int V1_18 = 757;
 	static final int V1_18_2 = 758;
+	static final int V1_19 = 759;
 	static final int V1_19_4 = 762;
 	static final int V1_20 = 763;
 	static final int V1_20_3 = 765;

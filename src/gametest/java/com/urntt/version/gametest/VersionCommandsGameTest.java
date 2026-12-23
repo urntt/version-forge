@@ -13,8 +13,10 @@ import com.urntt.version.mixin.client.item.TimerAccessor;
 import com.urntt.version.tick.Ticks;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.command.CommandResultStats;
@@ -203,17 +205,28 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		});
 		context.waitFor("the pig", client -> client.theWorld.getEntityByID(id) != null);
 		context.runOnClient(client -> client.theWorld.spawnParticle(EnumParticleTypes.HEART, 1.5, 30.0, 1.5, 0.0, 0.0, 0.0));
-		String before = state(context, id);
+		String before = state(context, id) + fallenOnClient(context, id);
 		context.holdKey(settings -> settings.keyBindForward);
 		waitForAnswer(context, 20);
 		context.releaseKey(settings -> settings.keyBindForward);
 		waitForAnswer(context, 5);
 		double walked = context.computeOnServer(server -> player(server).posZ) - 0.5;
-		String after = state(context, id);
+		String after = state(context, id) + fallenOnClient(context, id);
 		LOGGER.info("A frozen world: {}, and 25 ticks later: {}, while the player walked {} blocks", before, after, walked);
-		check(before.equals("pig 0.000 0.000, sand, cooked 0") && after.equals(before), "nothing should move in a frozen world, but it went from "
+		check(before.equals("pig 0.000, sand, cooked 0, on the client 0.000") && after.equals(before), "nothing should move in a frozen world, but it went from "
 				+ before + " to " + after);
 		check(walked > 2.0, "the player should walk in a frozen world, but moved by " + walked);
+		// Each of the server's messages about the time may set it right once.
+		Set<Long> times = new HashSet<>();
+		Set<Long> suns = new HashSet<>();
+		for (int tick = 0; tick < 10; tick++) {
+			context.waitTick();
+			context.runOnClient(client -> {
+				times.add(client.theWorld.getTotalWorldTime());
+				suns.add(client.theWorld.getWorldTime());
+			});
+		}
+		check(times.size() <= 2 && suns.size() <= 2, "the client's time should stand still in a frozen world, but it was " + times + " and " + suns);
 
 		long time = time(context);
 		long clientTime = clientTime(context);
@@ -221,8 +234,7 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		waitForAnswer(context, 15);
 		String stepped = state(context, id);
 		LOGGER.info("5 steps later: {}", stepped);
-		check(stepped.equals(String.format("pig %.3f %.3f, falling, cooked 5", FALL_IN_5_TICKS, FALL_IN_5_TICKS)), "a world should move 5 steps, but was "
-				+ stepped);
+		check(stepped.equals(String.format("pig %.3f, falling, cooked 5", FALL_IN_5_TICKS)), "a world should move 5 steps, but was " + stepped);
 		check(time(context) == time + 5, "5 steps should last 5 ticks, but lasted " + (time(context) - time));
 		check(clientTime(context) - clientTime <= 6 && clientTime(context) > clientTime, "the client's time should move 5 steps, but moved "
 				+ (clientTime(context) - clientTime));
@@ -232,6 +244,7 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		waitForAnswer(context, 10);
 		check(time(context) >= time + 14, "time should go on, but went on by " + (time(context) - time));
 		check(!state(context, id).equals(stepped), "everything should move again");
+		check(context.computeOnClient(client -> client.theWorld.getEntityByID(id).posY) < PIG_HEIGHT - 1.0, "the pig should also fall on the client");
 		context.runOnServer(server -> {
 			world(server).getEntityByID(id).setDead();
 			((TileEntityFurnace) world(server).getTileEntity(FURNACE)).clear();
@@ -239,13 +252,16 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		});
 	}
 
-	/** How far the pig fell on both sides, whether the sand fell, and how long the furnace has cooked. */
+	private static String fallenOnClient(final ClientGameTestContext context, final int pig) {
+		return context.computeOnClient(client -> String.format(", on the client %.3f", PIG_HEIGHT - client.theWorld.getEntityByID(pig).posY));
+	}
+
+	/** How far the pig fell, whether the sand fell, and how long the furnace has cooked. */
 	private static String state(final ClientGameTestContext context, final int pig) {
-		String fallen = context.computeOnClient(client -> String.format("%.3f", PIG_HEIGHT - client.theWorld.getEntityByID(pig).posY));
 		return context.computeOnServer(server -> {
 			WorldServer world = world(server);
 			boolean isFalling = !world.getEntities(EntityFallingBlock.class, entity -> true).isEmpty();
-			return String.format("pig %.3f ", PIG_HEIGHT - world.getEntityByID(pig).posY) + fallen + ", "
+			return String.format("pig %.3f, ", PIG_HEIGHT - world.getEntityByID(pig).posY)
 					+ (world.getBlockState(SAND).getBlock() == Blocks.sand ? "sand" : isFalling ? "falling" : "nothing")
 					+ ", cooked " + ((TileEntityFurnace) world.getTileEntity(FURNACE)).getField(2);
 		});
@@ -278,8 +294,8 @@ final class VersionCommandsGameTest implements ClientGameTest {
 			pig.lastTickPosY = pig.posY + 1.0;
 			RenderManager renderer = client.getRenderManager();
 			places.heights.clear();
-			renderer.renderEntityStatic(pig, 0.25F, false);
-			renderer.renderEntityStatic(pig, 1.0F, false);
+			renderer.renderEntitySimple(pig, 0.25F);
+			renderer.renderEntitySimple(pig, 1.0F);
 		});
 		MinecraftForge.EVENT_BUS.unregister(places);
 		check(places.heights.size() == 2 && places.heights.get(0).equals(places.heights.get(1)), "a frozen pig should not be drawn at the heights "

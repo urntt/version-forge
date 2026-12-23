@@ -1,6 +1,7 @@
 package com.urntt.version.client.movement;
 
 import com.urntt.version.feature.Features;
+import com.urntt.version.enchantment.SoulSpeed;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.entity.EntityPlayerSP;
@@ -19,7 +20,7 @@ public final class SoulSand {
 	}
 
 	public static void slow(final EntityPlayerSP player, final SupportingBlock supportingBlock) {
-		if (player.noClip || player.capabilities.isFlying) {
+		if (player.noClip || player.capabilities.isFlying || SoulSpeed.level(player) > 0) {
 			return;
 		}
 		Block feet = block(player, new BlockPos(player.posX, player.posY, player.posZ));

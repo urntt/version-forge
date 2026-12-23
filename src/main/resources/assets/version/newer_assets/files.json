@@ -175,11 +175,130 @@
 			"item/armor/equip_leather5",
 			"item/armor/equip_leather6"
 		],
+		"particle.soul_escape": [
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed1",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed2",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed3",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed4",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed5",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed6",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed7",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed8",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed9",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed10",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed11",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed12",
+				"volume": 0.25
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "enchant/soulspeed/soulspeed13",
+				"volume": 0.25
+			}
+		],
 		"ui.hud.bubble_pop": [
 			"ui/hud/hud_bubble"
 		]
 	},
 	"files": {
+		"sounds/enchant/soulspeed/soulspeed1.ogg": {
+			"sha1": "e6c779bd9afddd64386267151d5be140378e5c2a",
+			"size": 32448
+		},
+		"sounds/enchant/soulspeed/soulspeed10.ogg": {
+			"sha1": "134d89171222ab13b8f6a0c265c2e27feb08a45d",
+			"size": 28155
+		},
+		"sounds/enchant/soulspeed/soulspeed11.ogg": {
+			"sha1": "f168111f74c7b2b44dbee6b4e72d0300fa3a8b99",
+			"size": 25404
+		},
+		"sounds/enchant/soulspeed/soulspeed12.ogg": {
+			"sha1": "bf7ad9e27109632f03424ade68c3e4330e623c82",
+			"size": 25267
+		},
+		"sounds/enchant/soulspeed/soulspeed13.ogg": {
+			"sha1": "711ded3c88295be8e4fa5fe657ee9e459aacd033",
+			"size": 25955
+		},
+		"sounds/enchant/soulspeed/soulspeed2.ogg": {
+			"sha1": "e6b0a68a971f744318c220a3a8f6e0c63ca2e48c",
+			"size": 24026
+		},
+		"sounds/enchant/soulspeed/soulspeed3.ogg": {
+			"sha1": "0ccca22fee32f342be3f886e5202025800a742c0",
+			"size": 24875
+		},
+		"sounds/enchant/soulspeed/soulspeed4.ogg": {
+			"sha1": "db82fb7505c936e1b5a03c4464bd10963f3c64ce",
+			"size": 27590
+		},
+		"sounds/enchant/soulspeed/soulspeed5.ogg": {
+			"sha1": "bde5dc6ef9a98a6ba115d6841e57c9585fb73381",
+			"size": 24686
+		},
+		"sounds/enchant/soulspeed/soulspeed6.ogg": {
+			"sha1": "0ead26ea56117ce0715c4c9d8266a0e4ad92c275",
+			"size": 25266
+		},
+		"sounds/enchant/soulspeed/soulspeed7.ogg": {
+			"sha1": "d07596a3ffb5c61fba9e72813caab952dd32635d",
+			"size": 29332
+		},
+		"sounds/enchant/soulspeed/soulspeed8.ogg": {
+			"sha1": "824eadc9623fec95a1e1e330e48852e3dbbcbf77",
+			"size": 27708
+		},
+		"sounds/enchant/soulspeed/soulspeed9.ogg": {
+			"sha1": "0ea63ab9ae3849d51863299604e7fbbfed7cbfdb",
+			"size": 25763
+		},
 		"sounds/entity/player/attack/crit1.ogg": {
 			"sha1": "caa8f5d2de3c3fa53eca358967e930a45cafca18",
 			"size": 8946
@@ -531,6 +650,90 @@
 			"size": 12935,
 			"offset": 14640438,
 			"compressed": 12927
+		},
+		"textures/mob_effect/glowing.png": {
+			"sha1": "107179cc55694afaf1f1f2dbc75ba666f18c7399",
+			"size": 212,
+			"offset": 14692224,
+			"compressed": 210
+		},
+		"textures/mob_effect/levitation.png": {
+			"sha1": "be0097d52ef3f0f639a3e5d37a53d967eb7cb49d",
+			"size": 187,
+			"offset": 14695198,
+			"compressed": 184
+		},
+		"textures/mob_effect/slow_falling.png": {
+			"sha1": "a7ff86547a5512410107be20d2a3ff1da72d5c13",
+			"size": 177,
+			"offset": 14698481,
+			"compressed": 173
+		},
+		"textures/particle/soul_0.png": {
+			"sha1": "d6a458105c7cfd4cce473d44ae34bf67c1f2188f",
+			"size": 136,
+			"offset": 14921462,
+			"compressed": 134
+		},
+		"textures/particle/soul_1.png": {
+			"sha1": "44ab16cde11bf1e27ad18508dbad5e9d86b1425d",
+			"size": 154,
+			"offset": 14921687,
+			"compressed": 153
+		},
+		"textures/particle/soul_10.png": {
+			"sha1": "2b6fff8c3b437daf12f5173e4d81d71a14e6c268",
+			"size": 98,
+			"offset": 14921932,
+			"compressed": 94
+		},
+		"textures/particle/soul_2.png": {
+			"sha1": "b730a638e8537d2b78ba4ddd68fadb3cc5caa75a",
+			"size": 144,
+			"offset": 14922117,
+			"compressed": 142
+		},
+		"textures/particle/soul_3.png": {
+			"sha1": "a4443e050872308841db766f9532be9e3b4bec9b",
+			"size": 143,
+			"offset": 14922350,
+			"compressed": 141
+		},
+		"textures/particle/soul_4.png": {
+			"sha1": "911cc5cb50bf6e609ef1ca2c7e3a6294a7bcbb39",
+			"size": 153,
+			"offset": 14922582,
+			"compressed": 151
+		},
+		"textures/particle/soul_5.png": {
+			"sha1": "b1bac584e7c141d123e672c60c6120ad512d733a",
+			"size": 146,
+			"offset": 14922824,
+			"compressed": 144
+		},
+		"textures/particle/soul_6.png": {
+			"sha1": "3cac159efa163441fe18b90ebaa2c274f2bbdc59",
+			"size": 164,
+			"offset": 14923059,
+			"compressed": 158
+		},
+		"textures/particle/soul_7.png": {
+			"sha1": "04bf4ec859a0f25b2483a0fffefce1e2cc57aa88",
+			"size": 160,
+			"offset": 14923308,
+			"compressed": 153
+		},
+		"textures/particle/soul_8.png": {
+			"sha1": "5ea2eb91b12a1fc1075b709f9b1b77e3c2917f02",
+			"size": 135,
+			"offset": 14923552,
+			"compressed": 133
+		},
+		"textures/particle/soul_9.png": {
+			"sha1": "4eb04d182b59d541f3a43ce7db79c2cc71926fda",
+			"size": 123,
+			"offset": 14923776,
+			"compressed": 121
 		},
 		"textures/particle/sweep_0.png": {
 			"sha1": "8c7d923d146cad394c8caaf1a4badf68ca29753e",

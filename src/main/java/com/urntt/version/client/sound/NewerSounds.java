@@ -23,6 +23,7 @@ public final class NewerSounds {
 	public static final String ARMOR_IRON = "item.armor.equip_iron";
 	public static final String ARMOR_LEATHER = "item.armor.equip_leather";
 	public static final String BUBBLE_POP = "ui.hud.bubble_pop";
+	public static final String SOUL_ESCAPE = "particle.soul_escape";
 
 	private NewerSounds() {
 	}

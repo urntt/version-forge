@@ -16,6 +16,9 @@ import com.urntt.version.gametest.DrawnVertices.Batch;
 import com.urntt.version.mixin.client.item.TimerAccessor;
 import com.urntt.version.survival.MergedOrb;
 import com.urntt.version.survival.PearlCooldown;
+import io.netty.buffer.Unpooled;
+import io.netty.handler.codec.DecoderException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -48,6 +51,8 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.client.C01PacketChatMessage;
 import net.minecraft.network.play.client.C08PacketPlayerBlockPlacement;
 import net.minecraft.network.play.client.C12PacketUpdateSign;
 import net.minecraft.server.MinecraftServer;
@@ -739,6 +744,22 @@ final class VersionNewerRulesGameTest implements ClientGameTest {
 				return typed + " " + (arrived - inName);
 			}
 		}, "100 100", "256 256");
+		// In one's own world, messages are not written into packets.
+		compare(context, Features.CHAT_LENGTH, "whether a server reads messages of 100, 101, 256, and 257 letters", test -> test.computeOnServer(server -> {
+			List<String> read = new ArrayList<>();
+			for (int length : new int[] {100, 101, 256, 257}) {
+				PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
+				buffer.writeString(Strings.repeat("a", length));
+				C01PacketChatMessage message = new C01PacketChatMessage();
+				try {
+					message.readPacketData(buffer);
+					read.add(Boolean.toString(message.getMessage().length() == length));
+				} catch (IOException | DecoderException e) {
+					read.add("refused");
+				}
+			}
+			return String.join(" ", read);
+		}), "true refused refused refused", "true true true refused");
 	}
 
 	// Spawning

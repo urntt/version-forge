@@ -57,6 +57,10 @@ class TranslationsTest {
 	/** The screen about the newer sounds and textures does the same. */
 	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("title", "question", "otherwise", "download", "retry",
 			"decline", "progress", "failed", "complete");
+	/** The game builds the keys of enchantments and status effects from their names. */
+	private static final List<String> ENCHANTMENTS = Arrays.asList("mending", "sweeping_edge", "frost_walker", "soul_speed",
+			"swift_sneak");
+	private static final List<String> EFFECTS = Arrays.asList("glowing", "levitation", "slow_falling");
 
 	@Test
 	void bothLanguagesHoldExactlyTheUsedKeys() throws IOException {
@@ -150,6 +154,12 @@ class TranslationsTest {
 		}
 		for (String key : NEWER_ASSETS_KEYS) {
 			keys.add("screen.version.newer_assets." + key);
+		}
+		for (String name : ENCHANTMENTS) {
+			keys.add("enchantment.version." + name);
+		}
+		for (String name : EFFECTS) {
+			keys.add("effect.version." + name);
 		}
 		return keys;
 	}

@@ -4,9 +4,12 @@ import com.urntt.version.VersionMod;
 import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
+import com.urntt.version.client.effect.Outlines;
+import com.urntt.version.client.enchantment.SoulSpeedEffects;
 import com.urntt.version.client.entity.RemoteMovement;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.AttackPayload;
+import com.urntt.version.network.GlowPayload;
 import com.urntt.version.network.HurtPayload;
 import com.urntt.version.network.MovePayload;
 import com.urntt.version.network.SuggestionsPayload;
@@ -72,6 +75,9 @@ public final class ClientEventHandler {
 			return;
 		}
 		ClientProxy.sneakCamera().afterTick(this.minecraft);
+		if (this.minecraft.theWorld != null && !this.minecraft.isGamePaused()) {
+			SoulSpeedEffects.tick(this.minecraft.theWorld);
+		}
 		while (this.toggleKey.isPressed()) {
 			this.toggle();
 		}
@@ -141,6 +147,10 @@ public final class ClientEventHandler {
 					// In turn with the packets it belongs to.
 					final MovePayload move = MovePayload.read(payload);
 					this.minecraft.addScheduledTask(() -> RemoteMovement.onTold(move));
+					break;
+				case GlowPayload.CHANNEL:
+					final GlowPayload glow = GlowPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> Outlines.onTold(glow));
 					break;
 				case TickPayload.CHANNEL:
 					final TickPayload ticks = TickPayload.read(payload);

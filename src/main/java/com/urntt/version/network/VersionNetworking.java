@@ -1,9 +1,11 @@
 package com.urntt.version.network;
 
+import com.urntt.version.VersionMod;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.tick.ServerTicks;
 import com.urntt.version.tick.Ticks;
 import io.netty.buffer.Unpooled;
+import io.netty.channel.Channel;
 import io.netty.util.AttributeKey;
 import java.util.Collection;
 import java.util.Collections;
@@ -20,10 +22,12 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 
 /**
- * Sends the server's versions, what players' hits are, where players are hit from, how entities move, and how fast the
- * worlds do to clients that have the mod. Clients without it never receive anything.
+ * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, and how fast
+ * the worlds move to clients that have the mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -33,9 +37,25 @@ public final class VersionNetworking {
 	private static final String REGISTER = "REGISTER";
 	/** The channels to clients, and what is set on the connection of a client that registered one. */
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
-			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL);
+			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
+
+	/** Whether the player's client runs Forge with this mod. */
+	public static boolean hasMod(final EntityPlayerMP player) {
+		if (player.playerNetServerHandler == null) {
+			// A mod's fake player.
+			return false;
+		}
+		NetworkManager connection = player.playerNetServerHandler.netManager;
+		if (connection.isLocalChannel()) {
+			return true;
+		}
+		// Only a client with Forge has told the server its mods.
+		Channel channel = connection.channel();
+		return Boolean.TRUE.equals(channel.attr(NetworkRegistry.FML_MARKER).get())
+				&& channel.attr(NetworkDispatcher.FML_DISPATCHER).get().getModList().containsKey(VersionMod.MOD_ID);
+	}
 
 	/** Fired on a network thread when either side registers channels. */
 	@SubscribeEvent
@@ -122,6 +142,11 @@ public final class VersionNetworking {
 	/** Tells the client of {@code player}, if it has the mod, more about how an entity moves than vanilla does. */
 	public static void sendMove(final EntityPlayerMP player, final MovePayload move) {
 		send(player, MovePayload.CHANNEL, move::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, in which color an entity glows. */
+	public static void sendGlow(final EntityPlayerMP player, final GlowPayload glow) {
+		send(player, GlowPayload.CHANNEL, glow::write);
 	}
 
 	/** Sends a payload to {@code player}, if their client takes the channel. */

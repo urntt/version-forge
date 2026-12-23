@@ -44,13 +44,18 @@ public abstract class PlayerAttackMixin {
 	/** What the player's hit is, from before it hurts the target until the end of the attack; otherwise 0. */
 	@Unique
 	private int version$attack;
+	/** The damage of the player and their weapon in the last attack, without enchantments. */
+	@Unique
+	private float version$damage;
 
 	/** Vanilla asks once, for the damage of the player and their weapon, after it knows that there is an attack. */
 	@Redirect(method = "attackTargetEntityWithCurrentItem", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/entity/ai/attributes/IAttributeInstance;getAttributeValue()D"))
 	private double version$weakenDamage(final IAttributeInstance damage) {
 		EntityPlayer player = (EntityPlayer) (Object) this;
-		return damage.getAttributeValue() * AttackStrength.damageScale(AttackStrength.of(player).attack(player));
+		double weakened = damage.getAttributeValue() * AttackStrength.damageScale(AttackStrength.of(player).attack(player));
+		this.version$damage = (float) weakened;
+		return weakened;
 	}
 
 	@Redirect(method = "attackTargetEntityWithCurrentItem", at = @At(value = "INVOKE",
@@ -112,7 +117,7 @@ public abstract class PlayerAttackMixin {
 		int attack = this.version$attack;
 		this.version$attack = 0;
 		if ((attack & Attack.SWEEP) != 0) {
-			SweepAttack.sweep(player, target, this.version$strength());
+			SweepAttack.sweep(player, target, this.version$strength(), this.version$damage);
 		}
 		VersionNetworking.sendAttack((EntityPlayerMP) player, new AttackPayload(attack, player));
 	}

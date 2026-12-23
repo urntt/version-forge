@@ -31,6 +31,11 @@ public final class Ticks {
 		return !(world.isRemote ? CLIENT : server).runs();
 	}
 
+	/** Which part of the way since its last tick {@code entity} is drawn at. */
+	public static float drawnPart(final Entity entity, final float partialTicks) {
+		return isFrozen(entity) ? 1.0F : partialTicks;
+	}
+
 	/** Players always move, and so does what they ride. */
 	public static boolean isFrozen(final Entity entity) {
 		if (!isFrozen(entity.worldObj)) {

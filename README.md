@@ -103,6 +103,11 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Chat Length | Server rule | 100 characters. | 256 characters. Works where the server is known to accept it. | As 1.8.9. |
 | Locate Command | Server rule | There is no such command. | /locate structure tells where the nearest village, stronghold, or other structure is. | As 1.8.9. |
 | Tick Command | Server rule | There is no such command. | /tick freezes the world, moves it step by step, slows it down, or speeds it up. Players can still move. | As 1.8.9. |
+| Glowing Entities | Server rule | Nothing glows. | Entities glow by command, and those that glow on newer servers show it, too. | As 1.8.9. |
+| Levitation and Slow Falling | Server rule | They do not exist. | They do. On a server, only players who have the mod can get them. | As 1.8.9. |
+| Mending | Server rule | It does not exist. | Librarians sell it, and you can fish for it. | As 1.8.9. |
+| Sweeping Edge | Server rule | It does not exist. | Enchanting tables offer it. It only works while Sweeping is 26.4.1, too. | As 1.8.9. |
+| Walking Enchantments | Server rule | They do not exist. | They do. Librarians and fishing give Frost Walker, only commands and creative mode give the others. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
 | Ladder Shape | Server rule | Ladders are 2/16 of a block thick. | 3/16 thick. | As 1.8.9. |
 | Lily Pad Shape | Server rule | Lily pads are the whole block wide and 0.25/16 high. | 14/16 wide and 1.5/16 high. | As 1.8.9. |
@@ -414,6 +419,11 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 聊天长度 | 服务端规则 | 100 个字。 | 256 个字。只在确定服务器能接收时有效。 | 和 1.8.9 一样。 |
 | 定位命令 /locate | 服务端规则 | 没有这个命令。 | /locate structure 会告诉你最近的村庄、要塞等结构在哪里。 | 和 1.8.9 一样。 |
 | 游戏刻命令 /tick | 服务端规则 | 没有这个命令。 | /tick 可以冻结世界、逐刻前进、放慢或加速，玩家仍然可以活动。 | 和 1.8.9 一样。 |
+| 发光效果 | 服务端规则 | 没有东西会发光。 | 可以用命令让实体发光；新版服务器上发光的实体也会显示出来。 | 和 1.8.9 一样。 |
+| 飘浮和缓降 | 服务端规则 | 没有。 | 有。在服务器上，只有装了本模组的玩家会受到影响。 | 和 1.8.9 一样。 |
+| 经验修补 | 服务端规则 | 没有。 | 有。可以向图书管理员买，也可以钓到。 | 和 1.8.9 一样。 |
+| 横扫之刃 | 服务端规则 | 没有。 | 有，附魔台可以附上。横扫攻击也选 26.4.1 时才有用。 | 和 1.8.9 一样。 |
+| 行走类附魔 | 服务端规则 | 没有。 | 有。冰霜行者可以买到或钓到，另外两个只能用命令或在创造模式里获得。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
 | 梯子的形状 | 服务端规则 | 梯子厚 2/16 格。 | 厚 3/16 格。 | 和 1.8.9 一样。 |
 | 睡莲的形状 | 服务端规则 | 睡莲占满整格宽，高 0.25/16。 | 宽 14/16，高 1.5/16。 | 和 1.8.9 一样。 |

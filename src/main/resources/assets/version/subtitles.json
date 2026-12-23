@@ -190,6 +190,7 @@
 	"note.hat": "note_block",
 	"note.pling": "note_block",
 	"note.snare": "note_block",
+	"particle.soul_escape": "soul_escape",
 	"portal.portal": "portal",
 	"portal.travel": "portal.travel",
 	"portal.trigger": "portal.trigger",

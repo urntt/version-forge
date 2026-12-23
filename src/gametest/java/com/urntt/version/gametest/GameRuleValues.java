@@ -49,11 +49,12 @@ final class GameRuleValues {
 	}
 
 	/**
-	 * Lets the server run {@code ticks} ticks. The client is not a clock for that: it may be faster after a pause.
+	 * Lets the server run {@code ticks} ticks, or fewer if a screen opens that pauses the game. The client is not a clock for
+	 * that: it may be faster after a pause.
 	 */
 	static void waitForServer(final ClientGameTestContext context, final int ticks) {
 		int end = context.computeOnServer(server -> server.getTickCounter()) + ticks;
-		context.waitFor("the server's tick " + end, client -> client.getIntegratedServer().getTickCounter() >= end);
+		context.waitFor("the server's tick " + end, client -> client.getIntegratedServer().getTickCounter() >= end || client.isGamePaused());
 	}
 
 	/**

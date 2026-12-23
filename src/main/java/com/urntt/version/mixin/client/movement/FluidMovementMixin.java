@@ -2,10 +2,12 @@ package com.urntt.version.mixin.client.movement;
 
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.movement.MovedPlayer;
+import com.urntt.version.effect.NewerEffect;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.FluidContact;
+import com.urntt.version.movement.FluidSinker;
 import com.urntt.version.movement.PosedPlayer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
@@ -38,11 +40,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * </ul>
  */
 @Mixin(EntityLivingBase.class)
-public abstract class FluidMovementMixin {
+public abstract class FluidMovementMixin implements FluidSinker {
 	private static final String MOVE = "Lnet/minecraft/entity/EntityLivingBase;moveEntity(DDD)V";
 	private static final float SPRINT_DRAG = 0.9F;
-	/** What a sixteenth of the gravity takes from the vertical speed in each tick. */
-	private static final double SINKING = 0.005;
+	/** How much of the older sinking a sixteenth of the gravity is, 0.005 of 0.02 per tick. */
+	private static final double SINKING_PART = 0.25;
+	private static final double SLOWEST_SINKING = 0.003;
 	private static final double CLIMBING = 0.2;
 	private static final double SHALLOW_LAVA_DRAG = 0.8F;
 	/** How much of the way to the look's vertical part the speed goes in each tick, when that points steeply down and otherwise. */
@@ -78,9 +81,21 @@ public abstract class FluidMovementMixin {
 		return this.version$isNewer(Features.WATER_SPRINT_DRAG) && this.version$self().isSprinting() ? SPRINT_DRAG : drag;
 	}
 
-	@ModifyConstant(method = "moveEntityWithHeading", constant = @Constant(doubleValue = 0.02, ordinal = 1))
-	private double version$sinkInWater(final double sinking) {
-		return this.version$isNewer(Features.WATER_SINKING) ? this.version$sinking() : sinking;
+	@Override
+	public double version$sinkInWater(final double sinking) {
+		return this.version$isNewer(Features.WATER_SINKING) ? this.version$sink(sinking) : sinking;
+	}
+
+	/** Even a player who falls slowly never quite comes to rest ({@code LivingEntity.getFluidFallingAdjustedMovement}). */
+	@Inject(method = "moveEntityWithHeading", at = @At(value = "FIELD", ordinal = 0,
+			target = "Lnet/minecraft/entity/EntityLivingBase;isCollidedHorizontally:Z", opcode = Opcodes.GETFIELD),
+			slice = @Slice(from = @At(value = "INVOKE", target = MOVE, ordinal = 2)))
+	private void version$drift(final float strafe, final float forward, final CallbackInfo ci) {
+		EntityLivingBase self = this.version$self();
+		if (this.version$isNewer(Features.WATER_SINKING) && NewerEffect.fluidGravity(self) < 1.0 && !self.isSprinting()
+				&& self.motionY > -SLOWEST_SINKING) {
+			self.motionY = -SLOWEST_SINKING;
+		}
 	}
 
 	@Inject(method = "moveEntityWithHeading", at = @At(value = "INVOKE", target = MOVE, ordinal = 2, shift = At.Shift.AFTER))
@@ -112,9 +127,9 @@ public abstract class FluidMovementMixin {
 		return this.version$inShallowLava ? SHALLOW_LAVA_DRAG : drag;
 	}
 
-	@ModifyConstant(method = "moveEntityWithHeading", constant = @Constant(doubleValue = 0.02, ordinal = 0))
-	private double version$sinkInLava(final double sinking) {
-		return this.version$inShallowLava ? sinking + this.version$sinking() : sinking;
+	@Override
+	public double version$sinkInLava(final double sinking) {
+		return this.version$inShallowLava ? sinking + this.version$sink(sinking) : sinking;
 	}
 
 	@Redirect(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;isInWater()Z"))
@@ -134,8 +149,8 @@ public abstract class FluidMovementMixin {
 	}
 
 	@Unique
-	private double version$sinking() {
-		return this.version$self().isSprinting() ? 0.0 : SINKING;
+	private double version$sink(final double older) {
+		return this.version$self().isSprinting() ? 0.0 : older * SINKING_PART;
 	}
 
 	@Unique

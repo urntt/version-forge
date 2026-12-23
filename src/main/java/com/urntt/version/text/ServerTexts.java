@@ -1,18 +1,14 @@
 package com.urntt.version.text;
 
-import com.urntt.version.VersionMod;
-import io.netty.channel.Channel;
+import com.urntt.version.network.VersionNetworking;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.S02PacketChat;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
-import net.minecraftforge.fml.common.network.NetworkRegistry;
-import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 
 /**
  * Builds the text the server sends to players.
@@ -43,7 +39,7 @@ public final class ServerTexts {
 	 */
 	public static IChatComponent translatable(final ICommandSender receiver, final String key, final Object... args) {
 		IChatComponent translation = new ChatComponentTranslation(key, args);
-		return receiver instanceof EntityPlayerMP && !hasTranslations((EntityPlayerMP) receiver)
+		return receiver instanceof EntityPlayerMP && !VersionNetworking.hasMod((EntityPlayerMP) receiver)
 				? new ChatComponentText(translation.getUnformattedText())
 				: translation;
 	}
@@ -55,7 +51,7 @@ public final class ServerTexts {
 	public static IChatComponent forEveryone(final MinecraftServer server, final String key, final Object... args) {
 		IChatComponent translation = new ChatComponentTranslation(key, args);
 		for (EntityPlayerMP player : server.getConfigurationManager().getPlayerList()) {
-			if (!hasTranslations(player)) {
+			if (!VersionNetworking.hasMod(player)) {
 				return new ChatComponentText(translation.getUnformattedText());
 			}
 		}
@@ -68,21 +64,5 @@ public final class ServerTexts {
 			((EntityPlayerMP) player).playerNetServerHandler.sendPacket(
 					new S02PacketChat(translatable(player, key, args), ACTION_BAR));
 		}
-	}
-
-	/** Whether the player's client runs Forge with this mod. */
-	private static boolean hasTranslations(final EntityPlayerMP player) {
-		if (player.playerNetServerHandler == null) {
-			// A mod's fake player.
-			return false;
-		}
-		NetworkManager connection = player.playerNetServerHandler.netManager;
-		if (connection.isLocalChannel()) {
-			return true;
-		}
-		// Only a client with Forge has told the server its mods.
-		Channel channel = connection.channel();
-		return Boolean.TRUE.equals(channel.attr(NetworkRegistry.FML_MARKER).get())
-				&& channel.attr(NetworkDispatcher.FML_DISPATCHER).get().getModList().containsKey(VersionMod.MOD_ID);
 	}
 }

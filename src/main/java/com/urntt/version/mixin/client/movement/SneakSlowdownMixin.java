@@ -2,6 +2,7 @@ package com.urntt.version.mixin.client.movement;
 
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.movement.SneakingInput;
+import com.urntt.version.enchantment.SwiftSneak;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.PosedPlayer;
@@ -13,7 +14,9 @@ import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -54,5 +57,11 @@ public abstract class SneakSlowdownMixin extends MovementInput implements Sneaki
 		this.version$slowedBySneaking = (newer ? canCrouch && this.version$sneakedBefore : input.sneak)
 				|| canCrouch && posed.version$isKeptFromStanding() || posed.version$isCrawling();
 		return this.version$slowedBySneaking;
+	}
+
+	/** With {@link Features#WALKER_ENCHANTS}, leggings may let the player sneak faster. */
+	@ModifyConstant(method = "updatePlayerMoveState", constant = @Constant(doubleValue = 0.3))
+	private double version$sneakSwiftly(final double vanilla) {
+		return SwiftSneak.speed(Minecraft.getMinecraft().thePlayer, vanilla);
 	}
 }

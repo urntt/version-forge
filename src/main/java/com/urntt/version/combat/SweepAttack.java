@@ -1,6 +1,7 @@
 package com.urntt.version.combat;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.enchantment.SweepingEdge;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.mixin.combat.PlayerConnectionAccessor;
@@ -58,11 +59,17 @@ public final class SweepAttack {
 		return stack != null && stack.getItem() instanceof ItemSword;
 	}
 
-	/** Hurts those next to {@code target}, which {@code player} has just hurt with {@code strength}. */
-	public static void sweep(final EntityPlayer player, final Entity target, final float strength) {
+	/**
+	 * Hurts those next to {@code target}, which {@code player} has just hurt with {@code strength}.
+	 *
+	 * @param targetDamage what the target took without the sword's enchantments, of which {@link Features#SWEEPING_EDGE}
+	 *                     passes on a part
+	 */
+	public static void sweep(final EntityPlayer player, final Entity target, final float strength, final float targetDamage) {
 		ItemStack sword = player.getHeldItem();
 		double sin = MathHelper.sin(player.rotationYaw * (float) Math.PI / 180.0F);
 		double cos = MathHelper.cos(player.rotationYaw * (float) Math.PI / 180.0F);
+		float base = DAMAGE + SweepingEdge.ratio(sword, player.worldObj) * targetDamage;
 		int fireAspect = EnchantmentHelper.getFireAspectModifier(player);
 		for (EntityLivingBase nearby : player.worldObj.getEntitiesWithinAABB(EntityLivingBase.class,
 				target.getEntityBoundingBox().expand(REACH, HEIGHT, REACH))) {
@@ -71,7 +78,7 @@ public final class SweepAttack {
 					|| player.getDistanceSqToEntity(nearby) >= MAX_DISTANCE_SQUARED) {
 				continue;
 			}
-			float damage = (DAMAGE + EnchantmentHelper.getModifierForCreature(sword, nearby.getCreatureAttribute())) * strength;
+			float damage = (base + EnchantmentHelper.getModifierForCreature(sword, nearby.getCreatureAttribute())) * strength;
 			if (nearby.attackEntityFrom(DamageSource.causePlayerDamage(player), damage)) {
 				nearby.knockBack(player, KNOCKBACK, sin, -cos);
 				EnchantmentHelper.applyThornEnchantments(nearby, player);

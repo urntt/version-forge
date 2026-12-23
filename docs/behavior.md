@@ -166,6 +166,13 @@ A server without the mod still moves every player as a standing one: it puts bac
 - **Here.** `FluidMovementMixin`, for the local player.
 - **Measured.** Walking into a ladder beside water for 20 ticks, with the box reaching into the water: 0 blocks up in 1.8.9, more than 2 in 26.4.1.
 
+### Trapdoors on Ladders (`trapdoor_ladder`, client feel)
+
+- **1.8.9** (`EntityLivingBase.isOnLadder`): trapdoors cannot be climbed. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.trapdoorUsableAsLadder`, since 1.9): an open one can, if there is a ladder below it that faces the same way.
+- **Here.** `TrapdoorLadderMixin`, for players. An open trapdoor is 3/16 of a block thick and 1.8.9's ladder only 2/16, so with 1.8.9's Ladder Shape a player who walks into the ladder bumps into the trapdoor from below.
+- **Measured.** Whether a player gets past a trapdoor above a ladder of 3 blocks, and past one that faces another way.
+
 ### Fluid Box (`fluid_box`, client feel)
 
 - **1.8.9** (`Entity.handleWaterMovement`, `Entity.isInLava`): water touches a player whose box, 0.4 blocks shorter at the top and the bottom, reaches into its block, however low the water in it is. For lava, the box is also 0.1 blocks narrower on every side. 1.7.10 does the same.
@@ -459,6 +466,113 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** `EntityTrackerEntryMixin` makes vanilla's packets come from one 32nd and one step on, for everyone. `MovementReport` adds the exact position for clients with the mod (`MovePayload`), alone if the movement was too small for a packet. The client goes there as long as vanilla's packets name the same 32nd.
 - **Measured.** Where the client has a mob that the server put at 0.013 blocks beside a 32nd, and moved by 0.08, 1.02, and 0.005 blocks: at (0, 0, 1.094, 1.094) in 1.8.9 and within 1/4096 of a block in 26.4.1, and that vanilla's packet told of the 0.08, too. Also where the client has it after it left the player's sight and came back.
 
+### Ender Pearl Cooldown (`pearl_cooldown`, server rule)
+
+- **1.8.9** (`ItemEnderPearl.onItemRightClick`): there is none, and creative players cannot throw pearls. 1.7.10 does the same.
+- **26.4.1** (`ItemCooldowns`, `GuiGraphicsExtractor.itemCooldown`, since 1.9): 20 ticks after each throw, shown as a white bar over every pearl that gets lower. Creative players can throw them and keep their number.
+- **Here.** `PearlCooldown` counts for each player on both sides. The server takes a throw up to 2 ticks early, because packets can arrive closer together than they were sent. A client without the mod believes that it has thrown a pearl, so the server sends it the slot again.
+- **Measured.** The pearls that fly after 10 clicks within 45 ticks and the number left on both sides, the same in creative mode, the height of the bar, and a throw that the server refuses.
+
+### Soft Landing (`soft_landing`, server rule)
+
+- **1.8.9** (`Block.onFallenUpon`): every block but farmland and slime hurts the same. 1.7.10 does the same.
+- **26.4.1** (`HayBlock.fallOn`, `BedBlock.fallOn`, since 1.9 and 1.12): hay bales multiply the damage by 0.2, and beds halve the distance.
+- **Measured.** The damage after 13.5 blocks: 11 on stone, and on hay and a bed 11 and 11 in 1.8.9, 3 and 4 in 26.4.1.
+
+### Bouncy Beds (`bed_bounce`, server rule)
+
+- **1.8.9** (`Block.onLanded`): beds stop a fall. 1.7.10 does the same.
+- **26.4.1** (`Entity.restituteMovementAfterCollisions`, since 1.12): a bed gives back 0.75 of the speed of a landing, and gravity and drag only count for the part of the tick before it. Sneaking players do not bounce.
+- **Here.** `BedBounce`, for players and mobs. A player's client moves them, so the client needs the mod too. Dropped items do not bounce, as they do not from slime blocks in 1.8.9.
+- **Measured.** After 5 blocks, a player and a pig bounce 2.036 blocks high, and a sneaking player does not.
+
+### Bed Respawn Point (`bed_spawn`, server rule)
+
+- **1.8.9** (`EntityPlayer.wakeUpPlayer`): a bed becomes the place to respawn when a player wakes up in it. 1.7.10 does the same.
+- **26.4.1** (`ServerPlayer.startSleepInBed`, since 1.15): it does when the player clicks it, also by day, unless it is too far away or blocks above it are in the way. The chat tells of it.
+- **Here.** `BedSpawnMixin` at the start of `EntityPlayer.trySleep`.
+- **Measured.** The place after clicking a bed by day, from too far away, and with a block above it, and that the message comes once.
+
+### Monster Spawn Light (`spawn_dark`, server rule)
+
+- **1.8.9** (`EntityMob.isValidLightLevel`): the light has to be at most a random number from 0 to 7. 1.7.10 does the same.
+- **26.4.1** (`Monster.isDarkEnoughToSpawn`, since 1.18): the light of blocks has to be 0. The light of the sky still counts as before. The Nether has a limit of 15 for blocks, which is none.
+- **Here.** `MonsterLight`, also for the zombies that a hurt one calls. Monsters with a rule of their own, such as slimes and blazes, keep it.
+- **Measured.** The levels in which zombies can spawn: 0 to 7 in 1.8.9, 0 in 26.4.1. A hurt zombie calls another in both on a dark field, and in light 5 only in 1.8.9.
+
+### Experience Orb Merging (`orb_merge`, server rule)
+
+- **1.8.9** (`EntityXPOrb`): each orb is an entity. 1.7.10 does the same.
+- **26.4.1** (`ExperienceOrb`, since 1.17): an orb takes in others of the same value within half a block whose ids are a multiple of 40 apart, once per second, and a new orb joins one of a random such group. The orb counts how many it is, and players collect them one by one.
+- **Here.** `MergedOrb`. The count is saved under 26.4.1's name. 1.8.9's clients take an orb out of the world when a player collects it, so the server shows them the rest as a new one, and players do not need the mod. Without the mod, a saved orb counts as one.
+- **Measured.** 200 orbs in one place stay 200 in 1.8.9 and become 40 in 26.4.1, with the same experience. Three merged orbs give their experience one by one while the client goes on showing them.
+
+### Editing Signs (`sign_edit`, server rule)
+
+- **1.8.9** (`BlockSign.onBlockActivated`): a click only runs the commands of a sign. 1.7.10 does nothing.
+- **26.4.1** (`SignBlock.useWithoutItem`, since 1.20): a click opens the screen in which the sign was written, unless it runs commands, is waxed, or someone else is writing on it.
+- **Here.** `SignEditing` lets the server open 1.8.9's own screen, so players do not need the mod. A sign that shows names, scores, or translations stays as it is, because 1.8.9 sends the lines as plain text. There is no wax and no text on the back.
+- **Measured.** Which signs open, the text on both sides after editing it twice, and that the server takes no text without a click.
+
+### Chat Length (`chat_length`, server rule)
+
+- **1.8.9** (`GuiChat`, `C01PacketChatMessage`): 100 characters. The server disconnects a player who sends more. 1.7.10 does the same.
+- **26.4.1** (`ChatScreen`, `ServerboundChatPacket`, since 1.11): 256 characters.
+- **Here.** The client only allows more where the server has said that it follows 26.4.1, or where it is known to be of 1.11 or newer.
+- **Measured.** How many of 300 letters the field takes and how many arrive.
+
+### Locate Command (`locate_command`, server rule)
+
+- **1.8.9**: no such command. Only eyes of ender look for a structure, the nearest stronghold. 1.7.10 does the same.
+- **26.4.1** (`LocateCommand`, since 1.11): `/locate structure <structure>` for operators tells the first chunk of the nearest one, without its height, and how far it is away horizontally. A click on the place suggests the command that teleports there.
+- **Here.** `NewerCommand` makes the command unknown while the feature follows 1.8.9. `Structure` asks the world's own generators whether a structure starts in a chunk, ring by ring up to 2048 chunks away, with the same random numbers as when the chunk is made, so nothing is generated for it. It knows 1.8.9's structures by 26.4.1's names. There are no biomes and points of interest.
+- **Measured.** For every structure, that a new generator starts one exactly where the command says, and none nearer to a place close by.
+
+### Tick Command (`tick_command`, server rule)
+
+- **1.8.9**: no such command. The server's loop (`MinecraftServer.run`) runs a tick every 50 ms. 1.7.10 does the same.
+- **26.4.1** (`TickCommand`, `ServerTickRateManager`, since 1.20.3): `/tick` for administrators has `query`, `rate` (1 to 10000 ticks per second), `freeze`, `unfreeze`, `step` (some ticks of a frozen world), and `sprint` (some ticks without waiting). In a frozen world, only players, what they ride, and commands go on. The client gets slower with the server, but never faster.
+- **Here.** `ServerTicks` sets the pace of vanilla's loop, and `Ticks.isFrozen` stops the worlds on both sides. `TickPayload` tells clients with the mod. Clients without it go on moving items and arrows by themselves until the server corrects them. Nobody can sleep through the night while the world is frozen. When the feature goes back to 1.8.9, the world runs normally again.
+- **Measured.** That a falling pig, sand, a furnace, and the time stay as they are in a frozen world on both sides while the player walks, and move exactly 5 ticks in 5 steps; a sprint's number of ticks and duration; the server's ticks per second at four rates; the client's speed; and every answer.
+
+### Glowing Entities (`glowing`, server rule)
+
+- **1.8.9**: nothing glows. Its client has a shader that outlines other players for spectators who hold a key, with the bodies only. 1.7.10 does not have that either.
+- **26.4.1** (since 1.9): the server sets the entity flag 6 for an entity with the Glowing effect or the tag `Glowing`. The client draws the shape of such an entity, with what it wears and holds and even when it is invisible, into an image of its own in the color of its team, and a shader turns the shapes into outlines on top of the world.
+- **Here.** `NewerEffect.GLOWING` and the tag, which `/entitydata` and `/summon` set, mark entities with the same flag, which Via servers pass on from newer ones. `Outlines` draws the shapes for 1.8.9's shader, which is the same: a fourth texture unit gives every pixel the color of the team. 1.8.9's clients do not get to know the unique ids of mobs and items, by which teams know them, so the server tells the color (`GlowPayload`). Names, leashes, shadows, and fire are left out. Outlines on a newer server show without regard to the multiplayer mode, because that server decides who glows. In third person, the player's own outline shows as well.
+- **Measured.** The flag for the effect, the tag, and the feature; the color of the pixels around a mob behind a wall, with and without a team; that an invisible mob and an item have outlines.
+
+### Levitation and Slow Falling (`levitation`, server rule)
+
+- **1.8.9**: these effects do not exist. 1.7.10 does not have them either.
+- **26.4.1** (`LivingEntity.travelInAir`, since 1.9 and 1.13): Levitation changes the vertical speed in the air by a fifth of the way to 0.05 blocks per tick per level instead of gravity. With Slow Falling, gravity is 0.01 instead of 0.08 while the entity does not rise. With either, a fall never hurts. A server does not kick levitating players for flying.
+- **Here.** Only `/effect` gives the effects; 26.4.1's potions of Slow Falling and shulkers belong to version-extra. A player moves on their own client, and one that does not know an effect crashes, so the server does not tell clients without the mod about them.
+- **Measured.** How far a player and a pig rise and fall in 20 ticks and how fast they get; the damage after a deep fall; that clients without the mod are not told.
+
+### Mending (`mending`, server rule)
+
+- **1.8.9**: the enchantment does not exist. 1.7.10 does not have it either.
+- **26.4.1** (`ExperienceOrb.repairPlayerItems`, since 1.9): a collected orb repairs a random damaged item with Mending that the player holds or wears by 2 per point, then the next one, and only the rest counts as experience. Weight 2, costs 25 to 75 levels, one level, not together with Infinity. It is a treasure: not on enchanting tables, but from librarians for twice the price, by fishing, and in chests.
+- **Here.** `NewerEnchantment` adds it with the number 70, which 1.9 to 1.12 used. 1.8.9 skips enchantments it does not know, so clients without the mod can join and only miss the line in the tooltip. Chests keep 1.8.9's books, because the mod does not change what the world is made with. While the feature follows 1.8.9, items keep the enchantment, but it does nothing, and commands, trades, and the creative inventory do not know it.
+- **Measured.** The durability and experience after orbs of several values with one and two items; what tables, fishing, and librarians offer in many tries with either version; the anvil with Infinity.
+
+### Sweeping Edge (`sweeping_edge`, server rule)
+
+- **1.8.9**: neither the enchantment nor sweeping exists. 1.7.10 does not have them either.
+- **26.4.1** (`Attributes.SWEEPING_DAMAGE_RATIO`, since 1.11.1): those next to the target of a sweeping hit take 1 plus a half, two thirds, or three quarters of its damage without enchantments, for the levels 1 to 3. Weight 2, costs from 5 levels, 9 more per level, for swords.
+- **Here.** As above, with the number 22. `SweepAttack` adds the part.
+- **Measured.** The damage next to the target with a diamond sword of every level.
+
+### Walking Enchantments (`walker_enchants`, server rule)
+
+- **1.8.9**: none of the three exists. 1.7.10 does not have them either.
+- **26.4.1**:
+  - Frost Walker (since 1.9, boots, 2 levels, a treasure, not together with Depth Strider): whenever the wearer is in another block on the ground or lands, still water within 2 blocks plus one per level around the block below their feet becomes frosted ice, which melts in 4 steps in the light (`FrostedIceBlock`).
+  - Soul Speed (since 1.16, boots, 3 levels, only from piglins and bastions): on soul sand, which does not slow the wearer, and during jumps from it, the walking speed is 0.0405 higher, and 0.0105 more for each further level. In one of 25 blocks, the boots wear out by 1. Souls rise from the ground.
+  - Swift Sneak (since 1.19, leggings, 3 levels, only from ancient cities): 15 % more of the walking speed per level is left while sneaking.
+- **Here.** The numbers are 9, 11, and 12. A new block would keep players without the mod out, so `FrostWalker` makes normal ice, and `FrostedIce` remembers in the world's data which ice it is and how far it has melted. It shows no cracks, and Silk Touch does not collect it. Clients without the mod get the higher speed on soul sand from the server, but still slow down by themselves. The last two enchantments come from structures that 1.8.9 does not have, so only commands and creative mode give them.
+- **Measured.** The shape of the ice for both levels; how long it takes to melt at noon, that it does not in the dark, and that it is remembered; the distances over soul sand and while sneaking for every level; the wear; the souls.
+
 ## Blocks and sounds
 
 ### Mining Fatigue (`mining_fatigue`, server rule)
@@ -537,6 +651,13 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1**, since 1.9 (15w38a): each state of a block has a shape of its own.
 - **Here.** `BlockBoxes` gives every other thread than the client's main one a box of its own for each type. `BlockBoxTransformer` sends every use of the six fields there, also in other mods. Where 1.8.9 forgets to set the box, the mod sets it (`BlockBoxMixin`, `MovedBlockBoxMixin`, `PlacedBlockBoxMixin`). A dedicated server has no other thread that uses the boxes, so only the latter applies there. A moved block still collides with a single box, a pair of stairs with a whole block.
 - **Measured.** A slab on the server while the client looks at another one, the other way around, and on a thread that draws chunks; a block of another mod that uses the fields; and the boxes of a chest, an anvil, a moved slab, and an anvil to be placed after another block of the type was aimed at.
+
+### Free Trapdoors (`free_trapdoor`, server rule)
+
+- **1.8.9** (`BlockTrapDoor`): only at the side of a solid block, and they fall without it. 1.7.10 does the same.
+- **26.4.1** (`TrapDoorBlock.getStateForPlacement`, since 1.9): anywhere. On the floor or below a ceiling they open towards the player, and next to a redstone signal they are placed open.
+- **Here.** `TrapdoorMixin`, on both sides, because 1.8.9's client checks the place itself before it tells the server.
+- **Measured.** The state of trapdoors at a wall, once that is gone, on the floor, below a ceiling, and next to a redstone block, on both sides.
 
 ### Aiming at Crops (`crop_outline`, client feel)
 
@@ -691,7 +812,7 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **1.8.9** (`RenderItem.renderEffect`): two layers of upright stripes, turned by -50 and 10 degrees, which move by a texture in 3 and in 4.9 seconds. Armor has two more at a third of the size (`LayerArmorBase.renderGlint`).
 - **26.4.1** (`TextureTransform.setupGlintTexturing`): one texture of crossed stripes, turned by 10 degrees, which moves by one texture in 27.5 seconds sideways and in 7.5 seconds upwards, at three quarters of its brightness, on items as on armor.
 - **1.7.10** (`ItemInHandRenderer.render`, `ItemRenderer.renderGuiItem`): 1.8.9's layers, but twice as wide and only 0.76 as bright on held items; in screens a pixel of the item is a pixel of the stripes, sheared instead of turned, and brighter. Its blocks had no glint in the hand, which is left out here, and its armor was as in 1.8.9.
-- **Here.** `Glint` uses 26.4.1's texture, see [Newer sounds and textures](#newer-sounds-and-textures), and stripes that the mod draws until it has it. In 26.4.1 the pattern lies on the texture atlas, so its size on an item depends on the size of the atlas; the mod uses that of the plain game. Its options for the speed and strength of the glint are fixed at their defaults.
+- **Here.** `Glint` uses 26.4.1's texture, see [Newer sounds and textures](#newer-sounds-and-textures), and stripes that the mod draws until it has it. In 26.4.1 the pattern lies on the texture atlas, so its size on an item depends on the size of the atlas; the mod uses that of the plain game. Its speed and strength are [options](#options).
 - **Measured.** How much of the texture lies on a sword, a block, and armor, where it moves over time, and the color it is drawn with.
 
 ### Swing While Using Items (`swing_while_using`, display)
@@ -806,22 +927,78 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **Here.** `OlderPlayerList`. `PlayerOrderMixin` keeps the players in the order in which they were announced, which 1.8.9 does not.
 - **Measured.** The slots, names, scores, and ends of the pings with six players on servers with room for 8 and for 45.
 
+### Boss Bars (`boss_bars`, display)
+
+- **1.8.9** (`BossStatus`, `GuiIngame.renderBossHealth`): the renderers of withers and dragons note the boss they draw, so there is one bar, of the boss drawn last, which stays for 100 frames. 1.7.10 does the same.
+- **26.4.1** (`BossHealthOverlay`, `LerpingBossEvent`): the server tells of its bosses. The first bar is 12 pixels below the top, each other 19 below the one before, and none starts below a third of the screen. Withers have purple bars, the dragon a pink one. A bar takes 0.1 seconds to follow the health.
+- **Here.** `BossBars` draws a bar for every `IBossDisplayData` in the client's world, in the order in which they arrived. That includes the hidden withers that servers and ViaRewind use as bars. Without any, a bar that another mod has set in `BossStatus` is drawn as before.
+- **Measured.** The bars and names of two withers and a dragon, how a bar follows a loss of health, and a bar without a boss.
+
+### GUI Scales (`gui_scale`, display)
+
+- **1.8.9** (`GameSettings.setOptionValue`, `ScaledResolution`): small, normal, large, and auto, that is 1 to 3 and as large as fits. Languages that need the Unicode font, such as Chinese, only have even scales. 1.7.10 does the same.
+- **26.4.1** (`Options.guiScale`, `Window.calculateScale`): 0 to the largest scale that fits, shown as numbers. Only the option to use the Unicode font everywhere asks for even scales.
+- **Here.** `GuiScaleMixin` changes what the button does and says, and `ScreenSizeMixin` allows odd scales. In 26.4.1 an odd scale is rounded up with the Unicode font everywhere, and here down as in 1.8.9, because a larger one might not fit.
+- **Measured.** The labels and scales for a window of 1600x1000, and the scale 3 in Chinese.
+
+### Debug Keys (`debug_keys`, display)
+
+- **1.8.9** (`Minecraft.runTick`): F3 shows the debug screen when it is pressed. Held F3 and C crash the game after 6 seconds, at the next key.
+- **26.4.1** (`KeyboardHandler`, `ChunkBorderRenderer`): F3 shows the debug screen when it is released, unless a combination was used. F3+G shows chunk borders. F3+C copies `/execute in … run tp @s …`, and held for 10 seconds it crashes the game, with a countdown in the chat. F3+I copies a `/setblock` or `/summon` command for what the player looks at, with the server's data, or with shift the client's. A combination's key does nothing else.
+- **Here.** `DebugKeys` hears of a key after the game has handled it, and takes back what F3 did until it is released. The commands are written the way 1.8.9 reads them, so the location comes without its dimension. Only the integrated server is asked for its data, because 1.8.9 has no packet for that; elsewhere the client's data is used. 26.4.1's other combinations are not part of the feature.
+- **Measured.** The debug screen after F3 alone and with other keys, the lines that are drawn, the commands, which the game then runs, and the chat while F3 and C are held for 6.5 seconds.
+
+### Game Mode Switcher (`mode_switcher`, display)
+
+- **1.8.9**: there is none.
+- **26.4.1** (`GameModeSwitcherScreen`): F3+F4 opens it. It starts with the mode the player had before, F4 goes on, the mouse selects a mode once it moves, and releasing F3 changes the mode.
+- **Here.** `ModeSwitcherScreen` sends `/gamemode`. 1.8.9's client does not know whether it may, except in its own world, where the screen does not open without permission. With this feature, too, F3 alone works when it is released.
+- **Measured.** The panel, slots, and names, the order of the modes, the mouse, and the mode on both sides afterwards.
+
+### Saved Hotbars (`saved_hotbars`, display)
+
+- **1.8.9**: there are none.
+- **26.4.1** (`Minecraft.handleKeybinds`, `CreativeModeInventoryScreen.handleHotbarLoadOrSave`, `HotbarManager`): in creative mode and without a screen, a number key saves the hotbar while the key C is held and loads it while X is held.
+- **Here.** `SavedHotbars` keeps them in `config/version-hotbars.nbt`, because the newer game could not read 1.8.9's items in its own `hotbar.nbt`. 1.8.9 gives a key to the last key binding that uses it, so the mod's two come first in the list and look at the keys themselves.
+- **Measured.** The items on both sides after loading a hotbar in another world, and that survival players get nothing.
+
+### Pick Block From Inventory (`pick_inventory`, client feel)
+
+- **1.8.9** (`ForgeHooks.onPickBlock`, vanilla's `InventoryPlayer.setCurrentItem`): in survival mode, only an item in the hotbar is selected. 1.7.10 does the same.
+- **26.4.1** (`Inventory.pickSlot`, since 1.9): an item from the rest of the inventory changes places with the next empty slot of the hotbar, else with the next one that is not enchanted.
+- **Here.** `InventorySwaps` clicks into the player's inventory as the number keys do, which every server knows. It only works for blocks, as 1.8.9's survival mode has no items for entities.
+- **Measured.** The selected slot, and the items on both sides, with an empty slot, an enchanted item, and without the block.
+
+### Armor Swapping (`armor_swap`, client feel)
+
+- **1.8.9** (`ItemArmor.onItemRightClick`): only puts armor on where there is none. 1.7.10 does the same.
+- **26.4.1** (`Equippable.swapWithEquipmentSlot`, since 1.19.4): it changes places with what the player wears, unless both are the same.
+- **Here.** `InventorySwaps`, in the same way.
+- **Measured.** The held and the worn armor on both sides.
+
 ## Servers of other versions
 
 With ViaForge, a server takes this client for one of its own version. `Choices.expectedAt` then says what it expects of a player, and that acts as its suggestion: the newer behavior of each client feel and server rule feature from the release on that brought it, 1.7.10's before 1.8, and 1.8.9's otherwise. The releases were found in the changes ViaFabricPlus undoes for older servers, and in the clients around them:
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory |
 | 1.10 | Farmland Shape |
-| 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks |
+| 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command |
+| 1.11.1 | Sweeping Edge |
+| 1.12 | Soft Landing, Bouncy Beds |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water |
 | 1.14.2 | Sprint: Slow Input |
-| 1.15 | Ground Block, Sneak Slowdown, Soul Sand |
+| 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point |
 | 1.16 | Shallow Lava, Lava Currents, Knockback |
-| 1.18 | Sprint: Walls |
+| 1.17 | Experience Orb Merging |
+| 1.18 | Sprint: Walls, Monster Spawn Light |
 | 1.18.2 | Position Updates |
+| 1.19 | Walking Enchantments |
+| 1.19.4 | Armor Swapping |
+| 1.20 | Editing Signs |
+| 1.20.3 | Tick Command |
 | 1.20.5 | Creative Reach |
 | 1.21 | Step-Up |
 | 1.21.5 | Sprint: Blindness and Water, Sprint: Double Tap, Blocks Along a Move, Fall Damage |
@@ -833,9 +1010,22 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 - **Behind a proxy**, a player gets to another server on the same connection. Every server names itself (`MC|Brand`) while a player joins it, before the mod can suggest anything, so the earlier server's suggestions end there (`ServerBrandMixin`).
 - **Measured.** On Mojang's 1.16.5 server, joined through ViaForge with the default settings: the highest jump is 1.25220 blocks, and a sneaking player gets under a ceiling of 1.5 blocks, where the server sees them too. Without following the server for Sneak Hitbox, the ceiling stops them.
 
+## Options
+
+26.4.1 has options that 1.8.9 lacks. `NewerOption` lists them with the values at which the game behaves like 1.8.9 as defaults.
+
+- **FOV Effects** (`fovEffectScale`). 26.4.1 (`AbstractClientPlayer.getFieldOfViewModifier`, `Camera.modifyFovBasedOnDeathOrFluid`) moves the modifier of the player's speed, flying, and bow from 1 towards its full value by the option's share, and the narrowing of water (60/70) and of dying the same way. 1.8.9 has them in full (`AbstractClientPlayer.getFovModifier`, `EntityRenderer.getFOVModifier`). `PlayerFovMixin` changes the modifier before Forge's event, so other mods still have the last word. 26.4.1's slider is quadratic, so its value at the same place of the slider differs; the percentages mean the same.
+- **Distortion Effects** (`screenEffectScale`). 26.4.1 (`GameRenderer`) multiplies the effect by the square of the option and then distorts the view as 1.8.9 does (`EntityRenderer.setupCameraTransform`). While the option is below 100 %, `Hud.extractConfusionOverlay` draws a green texture over the screen for nausea, not for portals: its strength is the effect times what the option lacks to 1, and it shrinks from twice the screen to the screen as it gets stronger. 1.8.9 counts nausea and portals with one number (`timeInPortal`), so `NauseaOverlay` appears whenever the player has the effect.
+- **Glint Speed and Glint Strength** (`glintSpeed`, `glintStrength`). `Glint` applies them to 26.4.1's glint, whose defaults are 50 % and 75 %. The glint of 1.8.9 and 1.7.10 has no options.
+- **Biome Blend** (`biomeBlendRadius`). 1.8.9 (`BiomeColorHelper.getColorAtPos`) mixes the colors of 3x3 blocks, which is 26.4.1's radius of 1; 26.4.1 allows 0 to 7 with a default of 2. `BiomeBlend` hands the radius to the threads that draw chunks and draws all chunks again when it changes. A new chunk also changes colors in its neighbors as far as the radius reaches, so `NewChunkMixin` draws those blocks again.
+- **Bold Outline** (`highContrastBlockOutline`). 26.4.1 (`LevelRenderer`) draws the outline twice: black and 7 pixels wide, then in the color 57ffe1 and as wide as usual there (2.5 pixels, more in windows wider than 1920). 1.8.9 draws one line of 2 pixels in black with an opacity of 0.4.
+- **Subtitles** (`showSubtitles`). 26.4.1 (`SubtitleOverlay`) lists the sounds of the last 3 seconds that the player is near enough to hear, one line for each name, and fades them. An arrow points to the last one unless it is within 60 degrees of the view. 1.8.9 has no names for sounds, so `assets/version/subtitles.json` gives each of them one of the mod's own. 1.8.9 plays the same sound for placing and breaking a block, which have one name here, and the sound of steps at half the pitch for hitting one.
+- **Chat Drafts** (`saveChatDrafts`). 26.4.1 (`ChatScreen`, `ChatComponent.Draft`) shows the last unsent message in gray and italics when the chat opens, deletes all of it with one press of Backspace, and forgets it once a message is sent or the field is empty. The key for commands only restores commands. 26.4.1 also keeps the message without the option when something else closes the chat, such as dying; 1.8.9 does not, and neither does this mod.
+- **Toggle Sneak, Attack, and Use** (`toggleCrouch`, `toggleAttack`, `toggleUse`). In 26.4.1 (`ToggleKeyMapping`) each press flips the state and releasing the key does nothing. A screen releases the keys; when it closes, sneaking and attacking go on if they are bound to the keyboard and were on, using does not. Respawning turns them off. `ToggledKeys` does the same.
+
 ## Newer sounds and textures
 
-Eight features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, the 3 parts of the attack indicator, the 2 textures of the enchantment glint, and the 4 frames of effects. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
+Ten features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, the 3 parts of the attack indicator, the 2 textures of the enchantment glint, the 4 frames of effects, the 4 parts of the boss bars, and the 3 of the game mode switcher. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
 
 - **From an installed copy**, the sounds are found by their hash in the launcher's `assets/objects`, which all versions share, and the textures in the version's jar.
 - **From Mojang's servers**, sounds are single files. Of the client's jar, only the bytes of the wanted entries are requested (`Range`), and the mod unpacks them.

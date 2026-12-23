@@ -344,6 +344,17 @@ public final class Features {
 	/** Whether {@code /tick} freezes the world, moves it step by step, and changes its speed. */
 	public static final Feature TICK_COMMAND = Feature.of("tick_command", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_20_3);
 
+	/** Whether the Glowing effect exists and clients outline glowing entities through walls. */
+	public static final Feature GLOWING = Feature.of("glowing", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+	/** Whether the effects Levitation and Slow Falling exist. */
+	public static final Feature LEVITATION = Feature.of("levitation", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Whether the enchantment Mending exists, which repairs items with experience. */
+	public static final Feature MENDING = Feature.of("mending", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+	/** Whether the enchantment Sweeping Edge exists, for {@link #SWEEP}. */
+	public static final Feature SWEEPING_EDGE = Feature.of("sweeping_edge", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_11_1);
+	/** Whether the enchantments Frost Walker, Soul Speed, and Swift Sneak exist, the last of which came with 1.19. */
+	public static final Feature WALKER_ENCHANTS = Feature.of("walker_enchants", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_19);
+
 	/** A ladder's thickness: 2/16 of a block in 1.8.9; now 3/16. */
 	public static final Feature LADDER_SHAPE = Feature.of("ladder_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
 
@@ -654,7 +665,8 @@ public final class Features {
 			CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
 			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
 			ROD_HIT, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, PEARL_COOLDOWN,
-			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, LADDER_SHAPE, LILY_PAD_SHAPE,
+			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, GLOWING, LEVITATION,
+			MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,

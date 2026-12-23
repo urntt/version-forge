@@ -123,6 +123,17 @@ public final class VersionController {
 		return suggestions != null && suggestions.get(feature) == version;
 	}
 
+	/**
+	 * Whether the client draws what a server marks for {@code feature}. A server that does so without the mod is a newer one,
+	 * which decides itself what its players see, so that the rules for such servers do not count.
+	 */
+	public boolean draws(final Feature feature) {
+		VersionSettings settings = this.settings.get();
+		Choices suggestions = this.scene.kind() == Scene.Kind.MULTIPLAYER ? this.effectiveSuggestions() : null;
+		Choices choices = suggestions != null && settings.followsServer(feature) ? suggestions : settings.choices();
+		return settings.enabled() && choices.get(feature) == GameVersion.V26_4_1;
+	}
+
 	private Choices effectiveSuggestions() {
 		return this.suggestions != null ? this.suggestions : this.scene.expected();
 	}

@@ -1,7 +1,10 @@
 package com.urntt.version.mixin.survival;
 
+import com.urntt.version.enchantment.Mending;
+import com.urntt.version.feature.Features;
 import com.urntt.version.survival.MergedOrb;
 import net.minecraft.entity.item.EntityXPOrb;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.S11PacketSpawnExperienceOrb;
 import net.minecraft.world.WorldServer;
@@ -40,6 +43,15 @@ public abstract class OrbMixin implements MergedOrb {
 		EntityXPOrb self = (EntityXPOrb) (Object) this;
 		if (!self.worldObj.isRemote && self.ticksExisted % version$PERIOD == 1 && MergedOrb.applies()) {
 			MergedOrb.takeInOthers(self);
+		}
+	}
+
+	/** {@link Features#MENDING} takes its part first. */
+	@Redirect(method = "onCollideWithPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayer;addExperience(I)V"))
+	private void version$repairFirst(final EntityPlayer player, final int experience) {
+		int left = Mending.repair(player, experience);
+		if (left > 0) {
+			player.addExperience(left);
 		}
 	}
 

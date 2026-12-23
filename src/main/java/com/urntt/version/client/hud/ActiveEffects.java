@@ -2,6 +2,7 @@ package com.urntt.version.client.hud;
 
 import com.google.common.collect.ComparisonChain;
 import com.google.common.collect.Ordering;
+import com.urntt.version.effect.NewerEffect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
@@ -10,7 +11,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
 
 /** What the HUD and the inventory of 26.4.1 share about the player's status effects. */
-final class ActiveEffects {
+public final class ActiveEffects {
 	/** Holds the icons of the effects, which follow the player's resource pack. */
 	private static final ResourceLocation INVENTORY = new ResourceLocation("textures/gui/container/inventory.png");
 	private static final int INVENTORY_SIZE = 256;
@@ -37,7 +38,15 @@ final class ActiveEffects {
 		return Potion.potionTypes[effect.getPotionID()];
 	}
 
-	static void drawIcon(final Potion potion, final int x, final int y, final float alpha) {
+	/** Draws the picture of {@code potion}, if it has one. */
+	public static void drawIcon(final Potion potion, final int x, final int y, final float alpha) {
+		if (potion instanceof NewerEffect) {
+			GlStateManager.color(1.0F, 1.0F, 1.0F, alpha);
+			Minecraft.getMinecraft().getTextureManager().bindTexture(((NewerEffect) potion).icon());
+			Gui.drawModalRectWithCustomSizedTexture(x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+			return;
+		}
 		if (potion.hasStatusIcon()) {
 			int icon = potion.getStatusIconIndex();
 			GlStateManager.color(1.0F, 1.0F, 1.0F, alpha);

@@ -4,6 +4,10 @@ import com.urntt.version.block.BlockBoxEvents;
 import com.urntt.version.command.LocateCommand;
 import com.urntt.version.command.TickCommand;
 import com.urntt.version.command.VersionCommand;
+import com.urntt.version.effect.EffectEvents;
+import com.urntt.version.effect.NewerEffect;
+import com.urntt.version.enchantment.EnchantmentEvents;
+import com.urntt.version.enchantment.NewerEnchantment;
 import com.urntt.version.gamerule.GameRuleEvents;
 import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
@@ -14,6 +18,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
@@ -45,12 +50,21 @@ public final class VersionMod {
 		MinecraftForge.EVENT_BUS.register(new BlockBoxEvents());
 		MinecraftForge.EVENT_BUS.register(new WorldRuleEvents());
 		MinecraftForge.EVENT_BUS.register(new TickEvents());
+		MinecraftForge.EVENT_BUS.register(new EnchantmentEvents());
+		MinecraftForge.EVENT_BUS.register(new EffectEvents());
+		NewerEffect.register();
 		proxy.preInit(event.getModConfigurationDirectory());
 	}
 
 	@Mod.EventHandler
 	public void init(final FMLInitializationEvent event) {
 		proxy.init();
+	}
+
+	/** Other mods have registered their enchantments. */
+	@Mod.EventHandler
+	public void postInit(final FMLPostInitializationEvent event) {
+		NewerEnchantment.register();
 	}
 
 	/**

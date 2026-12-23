@@ -71,5 +71,27 @@
 			"particle/sweep_6",
 			"particle/sweep_7"
 		]
+	},
+	"glowing": {
+		"textures": ["mob_effect/glowing"]
+	},
+	"levitation": {
+		"textures": ["mob_effect/levitation", "mob_effect/slow_falling"]
+	},
+	"walker_enchants": {
+		"sounds": ["particle.soul_escape"],
+		"textures": [
+			"particle/soul_0",
+			"particle/soul_1",
+			"particle/soul_2",
+			"particle/soul_3",
+			"particle/soul_4",
+			"particle/soul_5",
+			"particle/soul_6",
+			"particle/soul_7",
+			"particle/soul_8",
+			"particle/soul_9",
+			"particle/soul_10"
+		]
 	}
 }
