@@ -65,7 +65,6 @@ The user has not decided these yet. Ask before building on either answer, and mo
 
 - Which features to port. The list is being prepared from urntt/version's features.
 - Whether the mod also runs on dedicated servers. Until then it is client-only: `@Mod(clientSideOnly = true, acceptableRemoteVersions = "*")`, with no networking. Rules the server computes would then only apply in worlds the player hosts.
-- Whether to bundle anything besides Mixin that makes mixins for 1.8.9 easier to write.
 
 ### Localization
 
@@ -77,6 +76,7 @@ The user has not decided these yet. Ask before building on either answer, and mo
 
 - Required: Minecraft Forge only.
 - Bundled: [Mixin](https://github.com/SpongePowered/Mixin) `0.7.11-SNAPSHOT`, the version Forge 1.8.9 mods bundle, as in urntt/invisibility-forge. Forge 1.8.9 does not ship Mixin, so the jar contains its runtime classes (without its annotation processor), and its manifest names Mixin's tweaker (`TweakClass`) and the mod's mixin config (`MixinConfigs`), with `FMLCorePluginContainsFMLMod` and `ForceLoadAsMod` so Forge still loads the jar as a mod. Mixin's own license travels with it as `META-INF/LICENSE_mixin.txt`. The refmap is written at build time by the annotation processor of the Mixin `0.8.5` release (`mixin_processor_version`, its `processor` jar), with Loom's legacy mixin annotation processor integration.
+- [MixinExtras](https://github.com/LlamaLad7/MixinExtras) cannot be bundled: it needs Mixin 0.8, and versions 0.1.1 and 0.5.5 both fail to start with Mixin 0.7.11 (`NoSuchMethodError`). Mixins use only what Mixin 0.7.11 offers.
 - Code must work with the libraries bundled with Minecraft 1.8.9 (for example Guava 17 and Gson 2.2.4) and with the Java 8 language level.
 - Do not add other dependencies without the user's explicit approval.
 
@@ -84,6 +84,7 @@ The user has not decided these yet. Ask before building on either answer, and mo
 
 - Language: Java only.
 - Source sets: `src/main` holds the mod, and `src/gametest` a development-only test mod with its own mixins that only the `runClientGameTest` task loads. Forge finds a development mod's assets next to its classes, so the build puts resources into the classes directory.
+- Read the code that a mixin targets as Forge patches it, not only vanilla's: Forge changes many methods of 1.8.9 and replaces some classes, for example the HUD (`GuiIngameForge`) and when the held item is raised again (`Item.shouldCauseReequipAnimation`).
 - Mixins: name handler methods `version$<what>`. Avoid `@Overwrite`. Never add an override of an inherited method to a vanilla class in a mixin; inject into the class that declares the method instead. Read the whole method before injecting into it, and pick the injection point that depends on the least of its structure.
 - The icon is the same as urntt/version's. Its source is `art/icon.svg`. `src/main/resources/assets/version/icon.png` is rendered from it at 512 x 512 pixels with a transparent background; render it again whenever the SVG changes, and keep both identical to urntt/version's.
 
