@@ -8,7 +8,7 @@ A Forge mod for Minecraft: Java Edition 1.8.9 that lets you choose, for each par
 
 This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/urntt/version), which brings the feel of 1.8.9 and 1.7.10 to the latest Minecraft release on Fabric. This mod goes the other way: it brings newer behavior to 1.8.9.
 
-**This mod is in early development.** It has its first eight features and the newer game rules, and there is no release to download yet.
+**This mod is in early development.** It has its first features and the newer game rules, and there is no release to download yet.
 
 - Every feature can be set on its own to the behavior of 1.8.9 or of 26.4.1, some also to that of 1.7.10, and presets set all of them at once. [docs/behavior.md](docs/behavior.md) describes each one.
 - Everything starts on 1.8.9's own behavior, so installing the mod changes nothing until you choose.
@@ -30,6 +30,30 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Feature | Kind | 1.8.9 | 26.4.1 | 1.7.10 |
 | --- | --- | --- | --- | --- |
 | Velocity Cutoff | Client feel | Each axis of your speed is set to 0 on its own below 0.005 blocks per tick, so your highest jump is 1.24919 blocks. | Your horizontal speed is set to 0 below 0.003, and your vertical speed below 0.003, so your highest jump is 1.25220 blocks. | As 1.8.9. |
+| Collision Order | Client feel | Blocks stop your movement up and down first, then east and west, then north and south. | Up and down first, then along the axis you move farther along. Moving diagonally into a corner leaves you in a different place. | As 1.8.9. |
+| Step-Up | Client feel | You are lifted 0.6 blocks from where you were before the move, so landing right next to a full block steps you onto it. | The tops of nearby blocks are tried from where you land, so you stay in front of a full block. | As in 1.8.9, but only onto blocks up to 0.5 high. |
+| Sneak Edge | Client feel | Sneaking only holds you on edges while you are on the ground, and lets you walk down onto anything up to one block below. | You may only walk down 0.6 blocks while sneaking, also just after leaving the ground. | As 1.8.9. |
+| Ground Block | Client feel | The block under your center decides how slippery the ground is, even if you stand on another one. On the edge of ice with your center over air, you slide no farther than on other blocks. | The block that actually holds you up decides it. | As 1.8.9. |
+| Ladder Jump | Client feel | Only walking into a ladder climbs it. | Holding jump climbs it too. | As 1.8.9. |
+| Position Updates | Client feel | Your game tells the server where you are after you move 0.03 blocks, or once a second. | After 0.0002 blocks, or once a second. | As 1.8.9. |
+| Sprint: Walls | Client feel | Touching any wall stops sprinting. | Only running into a wall stops it; brushing along one at a small angle does not. | As 1.8.9. |
+| Sprint: Slow Input | Client feel | Sneaking or using an item, for example drawing a bow, stops sprinting. | They only keep you from starting to sprint. | As 1.8.9. |
+| Sprint: Blindness and Water | Client feel | Neither blindness nor shallow water stops sprinting, and you can start sprinting in shallow water. Blindness only keeps you from starting. | Both stop sprinting and keep you from starting. | As 1.8.9. |
+| Sprint: Double Tap | Client feel | Double-tapping forward only starts sprinting on the ground, and only using an item cancels the first tap. | It also works in the air, and walking backward or sneaking also cancels the first tap. | As in 1.8.9, and letting go of sneak twice while walking works too. |
+| Sprint: Time Limit | Client feel | Sprinting ends after 30 seconds, and you walk on unless you hold the sprint key. | You can sprint for as long as you like. | As 1.8.9. |
+| Sneak Slowdown | Client feel | You are slow exactly while you hold the sneak key, also while flying. | You slow down a tick after you press the key and speed up again a tick after you let go, and sneaking does not slow you while flying. | As 1.8.9. |
+| Sprint-Flying | Client feel | Sprinting makes you fly twice as fast. | As 1.8.9. | Sprinting does not make you fly faster. |
+| Water Sinking | Client feel | You sink four times as fast, up to 0.1 blocks per tick. | You sink up to 0.025 blocks per tick, and not at all while sprinting. | As 1.8.9. |
+| Sprinting in Water | Client feel | The water slows you as much as when walking, so sprinting does not make you faster in water. | The water slows you less while sprinting, which almost doubles your speed in water. | As 1.8.9. |
+| Water Currents | Client feel | Flowing water always pushes you with its full strength along the flow. | It pushes you less where it is shallower than 0.4 blocks or where the flows you touch disagree, for example at the edge of a current. | As 1.8.9. |
+| Ladders in Water | Client feel | Walking into a ladder in water does not climb it. | It climbs as on land. | As 1.8.9. |
+| Fluid Box | Client feel | Water counts only where its block reaches the middle of your body, more than 0.4 blocks from your feet and head, at any depth, even below your feet; lava also only more than 0.1 blocks in from your sides. | Any water or lava that reaches above your feet touches you. | As 1.8.9. |
+| Jumping in Fluids | Client feel | Holding jump in water or lava always swims up, also where it is shallow. | You jump from the ground where the water or lava reaches 0.4 blocks above your feet or less. | As 1.8.9. |
+| Leaving Fluids | Client feel | At a wall with room above, you are lifted out of water or lava without jumping. | Only while you jump or swim. | As 1.8.9. |
+| Shallow Lava | Client feel | Shallow lava slows your falling and rising as much as deep lava. | Lava 0.4 blocks deep or less slows them less, and you sink a little faster. | As 1.8.9. |
+| Lava Currents | Client feel | Flowing lava does not push you. | It pushes you slowly along the flow. | As 1.8.9. |
+| Soul Sand | Client feel | Every soul sand block you touch slows you, so walking on the seam between two slows you twice. | Only the block you stand on slows you, once. | As 1.8.9. |
+| Blocks Along a Move | Client feel | Only the blocks you are in after a move act on you, so a fast move through a cobweb, a ladder, or a vine passes them by. | Every block along the move acts on you: a cobweb you pass through stops you, and it or a climbable block takes away your fall. | As 1.8.9. |
 | Entity Pushing | Server rule | Mobs push each other apart from 0.2 blocks away. Nothing pushes you. | Mobs push each other apart when they touch, except on ladders. Mobs and other players also push you. | As 1.8.9. |
 | Sweeping | Server rule | A sword's hit only hurts its target. | On the ground, unless you sprint, a sword's hit also hurts those within a block of the target by 1 and knocks them back. | As 1.8.9. |
 | Air Refill | Server rule | Above the water, you get all of your air back at once. | You get it back bit by bit, all of it within 3.75 seconds, and under water too with Water Breathing. | As 1.8.9. |
@@ -166,7 +190,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 这是 [version](https://github.com/urntt/version) 的 Minecraft 1.8.9 Forge 版。原模组把 1.8.9 和 1.7.10 的手感带到最新版 Minecraft（Fabric），这个模组则反过来，把更新版本的行为带到 1.8.9。
 
-**这个模组还在开发初期。** 目前有最初的八项功能和新版的游戏规则，还没有可以下载的版本。
+**这个模组还在开发初期。** 目前有最初的一批功能和新版的游戏规则，还没有可以下载的版本。
 
 - 每项功能都可以单独设成 1.8.9 或 26.4.1 的行为，有些还可以设成 1.7.10 的，也可以用预设一次设置所有功能。[docs/behavior.md](docs/behavior.md)（英文）说明了每一项。
 - 一切默认都是 1.8.9 原本的行为，所以在你选择之前，安装本模组不会改变任何东西。
@@ -188,6 +212,30 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 功能 | 类别 | 1.8.9 | 26.4.1 | 1.7.10 |
 | --- | --- | --- | --- | --- |
 | 小速度归零 | 客户端手感 | 每个方向的速度低于每刻 0.005 格时各自归零，所以最高能跳 1.24919 格。 | 水平速度低于 0.003 时归零，竖直速度低于 0.003 时归零，所以最高能跳 1.25220 格。 | 和 1.8.9 一样。 |
+| 碰撞顺序 | 客户端手感 | 方块先挡住上下方向的移动，再挡东西方向，再挡南北方向。 | 先上下，再先处理移动得更多的那个方向。斜着走进墙角时，停下的位置不同。 | 和 1.8.9 一样。 |
+| 上台阶 | 客户端手感 | 从移动前的位置把你抬高 0.6 格，所以紧贴着一整格方块落地时会走上去。 | 从落地后的位置依次尝试附近方块的顶面，所以会停在整格方块前面。 | 和 1.8.9 一样，但只能走上不高于 0.5 格的方块。 |
+| 潜行边缘 | 客户端手感 | 潜行只在站在地面上时防止掉落，并且可以走下到下方一格以内的任何东西上。 | 潜行时只能往下走 0.6 格，刚离开地面时也生效。 | 和 1.8.9 一样。 |
+| 脚下方块 | 客户端手感 | 地面有多滑，由身体中心正下方的方块决定，即使你其实站在别的方块上。中心悬空站在冰的边上时，滑得和在普通方块上一样远。 | 由实际托住你的方块决定。 | 和 1.8.9 一样。 |
+| 跳跃爬梯子 | 客户端手感 | 只有贴着梯子往前走才会往上爬。 | 按住跳跃也会往上爬。 | 和 1.8.9 一样。 |
+| 位置更新 | 客户端手感 | 你移动 0.03 格后，或者每秒一次，游戏才把你的位置告诉服务器。 | 移动 0.0002 格后，或者每秒一次。 | 和 1.8.9 一样。 |
+| 疾跑：撞墙 | 客户端手感 | 碰到任何墙都会停止疾跑。 | 只有迎面撞墙才会停止；以很小的角度贴着墙擦过不会。 | 和 1.8.9 一样。 |
+| 疾跑：减速输入 | 客户端手感 | 潜行或使用物品（比如拉弓）会停止疾跑。 | 它们只是让你不能开始疾跑。 | 和 1.8.9 一样。 |
+| 疾跑：失明和浅水 | 客户端手感 | 失明和浅水都不会停止疾跑，在浅水里也能开始疾跑。失明只是让你不能开始疾跑。 | 两者都会停止疾跑，也让你不能开始疾跑。 | 和 1.8.9 一样。 |
+| 疾跑：双击前进 | 客户端手感 | 双击前进只在地面上才会开始疾跑，只有使用物品会让第一下作废。 | 空中也可以，往后走或潜行也会让第一下作废。 | 和 1.8.9 一样，而且前进时连续松开两次潜行键也可以。 |
+| 疾跑：限时 | 客户端手感 | 疾跑 30 秒后会自己停下，没按住疾跑键的话就变回走路。 | 可以一直疾跑。 | 和 1.8.9 一样。 |
+| 潜行减速 | 客户端手感 | 按住潜行键时变慢，一松开就恢复，飞行时也一样。 | 按下后晚一刻才变慢，松开后晚一刻才恢复；飞行时潜行不会让你变慢。 | 和 1.8.9 一样。 |
+| 疾跑飞行 | 客户端手感 | 飞行时疾跑快一倍。 | 和 1.8.9 一样。 | 飞行时疾跑不会更快。 |
+| 水中下沉 | 客户端手感 | 下沉快 4 倍，最快每刻 0.1 格。 | 最快每刻下沉 0.025 格，疾跑时不下沉。 | 和 1.8.9 一样。 |
+| 水中疾跑 | 客户端手感 | 水的阻力和走路时一样，所以在水里疾跑不会更快。 | 疾跑时水的阻力更小，在水里的速度几乎翻倍。 | 和 1.8.9 一样。 |
+| 水流推力 | 客户端手感 | 流动的水总是沿水流方向用全力推你。 | 水浅于 0.4 格，或者碰到的几股水流方向不一致（比如在水流边缘）时，推得更弱。 | 和 1.8.9 一样。 |
+| 水中爬梯子 | 客户端手感 | 在水里走向梯子不会往上爬。 | 和在陆地上一样能爬。 | 和 1.8.9 一样。 |
+| 液体判定范围 | 客户端手感 | 水所在的方块要伸进你身体中间、离脚底和头顶都超过 0.4 格的部分才算，不管多深，比脚底低也算；岩浆还要离身体两侧超过 0.1 格。 | 高过你脚底的水和岩浆都算碰到你。 | 和 1.8.9 一样。 |
+| 液体中跳跃 | 客户端手感 | 在水或岩浆里按住跳跃总是往上游，浅的地方也一样。 | 水或岩浆高出脚底不超过 0.4 格时，会从地上正常起跳。 | 和 1.8.9 一样。 |
+| 液体中上岸 | 客户端手感 | 贴着上方有空间的墙时，不按跳跃也会被抬出水或岩浆。 | 只在按住跳跃或游泳时。 | 和 1.8.9 一样。 |
+| 浅岩浆中的移动 | 客户端手感 | 浅岩浆让你下落和上升慢得和深岩浆一样。 | 深度不超过 0.4 格的岩浆慢得少一些，下沉也稍快。 | 和 1.8.9 一样。 |
+| 岩浆流推力 | 客户端手感 | 流动的岩浆不会推你。 | 会沿着流向慢慢推你。 | 和 1.8.9 一样。 |
+| 灵魂沙 | 客户端手感 | 碰到的每一块灵魂沙都让你减速，所以走在两块的接缝上减速两次。 | 只有脚下那一块让你减速一次。 | 和 1.8.9 一样。 |
+| 移动途中的方块 | 客户端手感 | 只有移动结束时身处的方块才对你起作用，所以高速穿过蜘蛛网、梯子或藤蔓时不受影响。 | 移动路径上的每一个方块都起作用：穿过的蜘蛛网会让你停下，它和可攀爬的方块会抵消摔落。 | 和 1.8.9 一样。 |
 | 实体推挤 | 服务端规则 | 生物之间相距 0.2 格就会互相推开。没有东西会推动你。 | 生物碰到时才互相推开，在梯子上时不会。生物和其他玩家也会推动你。 | 和 1.8.9 一样。 |
 | 横扫 | 服务端规则 | 剑只伤到目标。 | 在地面上且没有疾跑时，剑还会对目标旁边一格内的生物造成 1 点伤害并把它们击退。 | 和 1.8.9 一样。 |
 | 氧气恢复 | 服务端规则 | 离开水后，氧气立刻全部恢复。 | 氧气逐渐恢复，全部恢复最多需要 3.75 秒；有水下呼吸效果时，在水里也会恢复。 | 和 1.8.9 一样。 |

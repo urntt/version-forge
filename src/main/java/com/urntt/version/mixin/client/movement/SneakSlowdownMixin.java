@@ -1,0 +1,52 @@
+package com.urntt.version.mixin.client.movement;
+
+import com.urntt.version.VersionRules;
+import com.urntt.version.client.movement.SneakingInput;
+import com.urntt.version.feature.Features;
+import com.urntt.version.feature.GameVersion;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.util.MovementInput;
+import net.minecraft.util.MovementInputFromOptions;
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * {@link Features#SNEAK_SLOWDOWN}: vanilla slows the input exactly while the sneak key is held. 26.4.1 slows that of a player
+ * who crouches, which it decides before it reads the keys ({@code LocalPlayer.aiStep}), so by the key of the tick before,
+ * and nobody crouches while flying or riding.
+ */
+@Mixin(MovementInputFromOptions.class)
+public abstract class SneakSlowdownMixin extends MovementInput implements SneakingInput {
+	@Unique
+	private boolean version$sneakedBefore;
+	@Unique
+	private boolean version$slowedBySneaking;
+
+	@Override
+	public boolean version$isSlowedBySneaking() {
+		return this.version$slowedBySneaking;
+	}
+
+	@Inject(method = "updatePlayerMoveState", at = @At("HEAD"))
+	private void version$rememberSneaking(final CallbackInfo ci) {
+		this.version$sneakedBefore = this.sneak;
+	}
+
+	@Redirect(method = "updatePlayerMoveState", at = @At(value = "FIELD",
+			target = "Lnet/minecraft/util/MovementInputFromOptions;sneak:Z", opcode = Opcodes.GETFIELD))
+	private boolean version$isSlow(final MovementInputFromOptions input) {
+		EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
+		if (player == null || VersionRules.client(Features.SNEAK_SLOWDOWN) != GameVersion.V26_4_1) {
+			this.version$slowedBySneaking = input.sneak;
+		} else {
+			this.version$slowedBySneaking = this.version$sneakedBefore && !player.capabilities.isFlying && !player.isRiding();
+		}
+		return this.version$slowedBySneaking;
+	}
+}

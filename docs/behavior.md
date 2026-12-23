@@ -14,6 +14,177 @@ How each feature behaves in each version, where that behavior lives in the game'
 - **Here.** `VelocityCutoffMixin` replaces the three constants, for the local player only: other players and mobs keep 1.8.9's cutoff, because the client only shows where the server moves them.
 - **Measured.** Highest jump: 1.24919 blocks in 1.8.9, 1.25220 in 26.4.1. A speed of 0.0031 along one axis, or of 0.0022 along both, moves the player in 26.4.1 only.
 
+### Collision Order (`collision_order`, client feel)
+
+- **1.8.9** (`Entity.moveEntity`): blocks stop the movement along y, then x, then z, each from where the one before ended. 1.7.10 does the same.
+- **26.4.1** (`Entity.collideWithShapes`, `Direction.axisStepOrder`): along y first, then z before x if the movement along x is shorter than along z.
+- **Here.** `PlayerCollision` works out the movement, together with Step-Up, for players on both sides: the server moves a player again to check the position they report. `PlayerCollisionMixin` hands the result to vanilla's `moveEntity` as the only box in the way (`ResolvedMovement`), so vanilla still does everything after the collision itself, and other mods' changes around it keep working. While both features are on 1.8.9, vanilla's own code runs.
+- **Not reproduced.** 26.4.1 ignores overlaps below 1.0E-7 blocks; the boxes here follow 1.8.9, which does not.
+- **Measured.** A movement by (0.3, 0.5) towards the corner of a pillar 0.1 blocks away on both axes gets the player (0.3, 0.1) in 1.8.9 and (0.1, 0.5) in 26.4.1.
+
+### Step-Up (`step_up`, client feel)
+
+- **1.8.9** (`Entity.moveEntity`): when a wall stops a player who is on the ground, or lands in the same movement, the whole box rises by up to 0.6 blocks from where it was before the movement, moves sideways, and comes down again. It tries this with the box stretched along the movement and with the box itself, and takes the one that gets farther, if it gets farther than without a step.
+- **26.4.1** (`Entity.collide`, `Entity.collectCandidateStepUpHeights`): from where the player lands, it tries the bottoms and tops of the boxes around, up to 0.6 blocks, the lowest first, and takes the first that gets farther than without a step.
+- **1.7.10** (`Entity.move`): as in 1.8.9, but by only 0.5 blocks, because a player's feet were 0.1 blocks below the origin of their eye height's step, only with the box itself, and coming down by the whole height.
+- **Here.** `PlayerCollision`, see Collision Order. In 1.7.10, a sneaking player whose view was still coming up again could not step; that is not reproduced.
+- **Measured.** Falling by 0.5 from 0.45 blocks above the ground next to a whole block puts the player on top of it in 1.8.9 only; from 0.52 blocks in 1.7.10 too. A bed, 9/16 high, can be stepped onto in 1.8.9 and 26.4.1, a slab in all three. 20000 random movements between slabs, stairs, snow, fences, and blocks give the same with this mod's version of 1.8.9's step, which only runs together with 26.4.1's order, as with vanilla's own.
+
+### Sneak Edge (`sneak_edge`, client feel)
+
+- **1.8.9** (`Entity.moveEntity`): only on the ground, a sneaking player's movement gets shorter in steps of 0.05 blocks until the whole box, one block lower, touches something. 1.7.10 does the same.
+- **26.4.1** (`Player.maybeBackOffFromEdge`, `Player.canFallAtLeast`): in the same steps, but until something is within 0.6 blocks below the feet; also in the air while the player has fallen less than that and there is ground within the rest of it; never while flying or moving up.
+- **Here.** `PlayerCollisionMixin` replaces when vanilla's rule applies and which boxes it asks for (`SneakEdge`), on both sides.
+- **Measured.** Sneaking down from a block over snow, which is 0.625 blocks lower, works in 1.8.9 only. Over an edge from 0.1 blocks above the block, 26.4.1 holds the player and 1.8.9 does not; from 0.7 blocks, while moving up, and while flying, 26.4.1 does not.
+
+### Ground Block (`movement_block`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): the slipperiness of the block below the center of the player, one block under the feet, sets how fast the player gets and how far they slide. 1.7.10 does the same.
+- **26.4.1** (`Entity.getBlockPosBelowThatAffectsMyMovement`, `Entity.checkSupportingBlock`): that of the block which holds the player up, the one whose center is closest to the feet, at the height half a block below them. A player who has just moved off the edge of a block still counts as held by it for one tick.
+- **Here.** `SupportingBlock` finds the block at the end of each movement of the local player (`LocalPlayerMoveMixin`), and `GroundMovementMixin` hands it to vanilla.
+- **Measured.** Pushed by 0.4 blocks per tick along the edge of ice with the center over air, the player slides 0.87 blocks in 1.8.9 and 3.65 in 26.4.1. In the tick after the end of the ice, the speed falls by the factor 0.546 of air in 1.8.9 and by the 0.892 of ice in 26.4.1.
+
+### Ladder Jump (`ladder_jump`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): a player on a ladder or a vine climbs while something stops them sideways. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.handleRelativeFrictionAndCalculateMovement`): also while they hold jump.
+- **Here.** `GroundMovementMixin`, for the local player.
+- **Measured.** How high holding jump for 40 ticks gets on a column of ladders: 1.249 blocks, which is a jump, and more than 4.5.
+
+### Position Updates (`position_packets`, client feel)
+
+- **1.8.9** (`EntityPlayerSP.onUpdateWalkingPlayer`): the client sends the position when it is more than 0.03 blocks from the last one it sent, and otherwise in every 21st tick. 1.7.10 does the same.
+- **26.4.1** (`LocalPlayer.sendPosition`): when it is more than 0.0002 blocks away, and otherwise in every 20th tick.
+- **Here.** `PositionPacketsMixin` replaces both constants.
+- **Measured.** Movements by 0.031 and 0.029 blocks are reported after 1 and 21 ticks in 1.8.9, movements by 0.00021 and 0.00019 blocks after 1 and 20 ticks in 26.4.1.
+
+### Sprint: Walls (`sprint_walls`, client feel)
+
+- **1.8.9** (`EntityPlayerSP.onLivingUpdate`): a player who touched a wall in the last tick stops sprinting. 1.7.10 does the same.
+- **26.4.1** (`LocalPlayer.isHorizontalCollisionMinor`): not if the angle between where the keys point and where the player moved is below 8 degrees.
+- **Here.** `LocalPlayerSprintMixin`, with `WallCollision`.
+- **Measured.** Sprinting along a wall 5 and 10 degrees towards it: 1.8.9 stops at both, 26.4.1 only at the second.
+
+### Sprint: Slow Input (`sprint_slow_input`, client feel)
+
+- **1.8.9** (`EntityPlayerSP.onLivingUpdate`): a sprint stops while the forward input is below 0.8, and sneaking (0.3) and using an item (0.2) make it so. 1.7.10 does the same.
+- **26.4.1** (`LocalPlayer.shouldStopRunSprinting`): it stops without any forward input. Sneaking and using an item only keep a sprint from starting.
+- **Here.** `LocalPlayerSprintMixin`.
+- **Measured.** For how many of 8 ticks a sprint goes on while sneaking and while drawing a bow: none and all.
+
+### Sprint: Blindness and Water (`sprint_blind_water`, client feel)
+
+- **1.8.9** (`EntityPlayerSP.onLivingUpdate`): blindness keeps a sprint from starting and does not stop one; water does neither. 1.7.10 does the same.
+- **26.4.1** (`LocalPlayer.canStartSprinting`, `LocalPlayer.isSprintingPossible`): both stop a sprint and keep it from starting, water only while the eyes are above it and the player does not fly.
+- **Here.** `LocalPlayerSprintMixin`.
+- **Measured.** Whether a sprint goes on and starts while blind, in water one block deep, and in water three blocks deep.
+
+### Sprint: Double Tap (`sprint_start`, client feel)
+
+- **1.8.9** (`EntityPlayerSP.onLivingUpdate`): a tap is a tick in which the forward input reaches 0.8, on the ground, unless the sneak key was held in the tick before. A second one within 7 ticks starts a sprint. Using an item forgets the first one, and letting go of the item with forward held counts as a tap, because the input rises again.
+- **1.7.10** (`InputClientPlayerEntity.tickMovement`): the sneak key does not matter, so letting go of it with forward held counts as a tap too.
+- **26.4.1** (`LocalPlayer.aiStep`): a tap is a press of the forward key, also in the air. Using an item, walking backward, and sneaking forget the first one.
+- **Here.** `LocalPlayerSprintMixin`.
+- **Measured.** Double taps on the ground, in the air, with backward or sneaking between them, by letting go of sneaking twice, and after a bow, each with both versions of Sneak Slowdown, whose timing a tap depends on.
+
+### Sprint: Time Limit (`sprint_limit`, client feel)
+
+- **1.8.9** (`EntityPlayerSP.setSprinting`): a sprint ends after 600 ticks. While the sprint key is held, the next one starts at once. 1.7.10 does the same.
+- **26.4.1**: no limit.
+- **Here.** `LocalPlayerSprintMixin` keeps the counter from running down.
+- **Measured.** How long a sprint lasts: 600 ticks, and more than 610.
+
+### Sneak Slowdown (`sneak_slowdown`, client feel)
+
+- **1.8.9** (`MovementInputFromOptions.updatePlayerMoveState`): the input is multiplied by 0.3 exactly while the sneak key is held, also while flying. 1.7.10 does the same.
+- **26.4.1** (`LocalPlayer.aiStep`, `LocalPlayer.modifyInput`): while the player crouches, which the game decides before it reads the keys, so from one tick after the key goes down to one tick after it comes up, and never while flying or riding.
+- **Here.** `SneakSlowdownMixin`.
+- **Measured.** The forward input in the two ticks after the key goes down and in the two after it comes up, and while flying.
+
+### Sprint-Flying (`fly_sprint`, client feel)
+
+- **1.8.9** (`EntityPlayer.moveEntityWithHeading`): sprinting doubles the flying speed. 26.4.1 does the same.
+- **1.7.10** (`PlayerEntity.moveEntityWithHeading`): it does not matter.
+- **Here.** `FlySprintMixin`, for the local player.
+- **Measured.** The speed after 40 ticks: 1.064 blocks per tick, and 0.532 in 1.7.10.
+
+### Water Sinking (`water_sinking`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): after the drag, 0.02 blocks per tick are taken from the vertical speed. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.getFluidFallingAdjustedMovement`): a sixteenth of the gravity, 0.005, and nothing while sprinting.
+- **Here.** `FluidMovementMixin` replaces the constant for the local player.
+- **Measured.** The vertical speed after 15 ticks from rest in deep water: -0.0965 and -0.0241, and 0 while sprinting in 26.4.1.
+
+### Sprinting in Water (`water_sprint_drag`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): water leaves 0.8 of the horizontal speed in each tick, before Depth Strider. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.travelInWater`): 0.9 while sprinting.
+- **Here.** `FluidMovementMixin`, for the local player.
+- **Measured.** The speed after sprinting for 15 ticks under water: 0.0756 and 0.1401 blocks per tick.
+
+### Water Currents (`water_current`, client feel)
+
+- **1.8.9** (`World.handleMaterialAcceleration`): the directions of the currents in all blocks the player touches are added up, and the player is pushed by 0.014 blocks per tick in the direction of the sum. It happens at the start of each tick, and once more in the movement that gets the player into water. 1.7.10 does the same.
+- **26.4.1** (`EntityFluidInteraction.update`, `CurrentAccumulator.getImpulse`, `EntityFluidInteraction.applyCurrentsTo`): the push is the average of the currents, in which one that reaches less than 0.4 blocks above the feet counts by that height. A push below 0.0045 is raised to it while the player rests, because the velocity cutoff would swallow it. Only at the start of each tick.
+- **Here.** `FluidContactMixin` leaves the push out of vanilla's search for water, and `FluidCurrents` pushes instead, on both sides. With 1.8.9's Velocity Cutoff, the least push is 0.0075, one and a half times that cutoff as well; 0.0045 would never move a resting player.
+- **Measured.** Resting for 20 ticks in a channel with water a third of a block deep: pushed by 1.12 and 0.37 blocks. With 1.8.9's Fluid Box, on a bed beside a current that is lower than the feet: pushed away in 1.8.9, not at all in 26.4.1.
+
+### Ladders in Water (`water_ladder`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): only the part for the air knows ladders, so walking into one in water does not climb it. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.travelInWater`): it climbs by 0.2 blocks per tick, before the drag.
+- **Here.** `FluidMovementMixin`, for the local player.
+- **Measured.** Walking into a ladder beside water for 20 ticks, with the box reaching into the water: 0 blocks up in 1.8.9, more than 2 in 26.4.1.
+
+### Fluid Box (`fluid_box`, client feel)
+
+- **1.8.9** (`Entity.handleWaterMovement`, `Entity.isInLava`): water touches a player whose box, 0.4 blocks shorter at the top and the bottom, reaches into its block, however low the water in it is. For lava, the box is also 0.1 blocks narrower on every side. 1.7.10 does the same.
+- **26.4.1** (`EntityFluidInteraction.update`): the whole box counts, and only fluids that reach above the feet. In a boat, only the part of the player above the boat does (`AbstractBoat.modifyPassengerFluidInteractionBox`).
+- **Here.** `FluidContactMixin` asks `FluidContact` for players, on both sides: the server decides with it when water ends a fall and lava burns. Fluids of other mods count with the height their blocks report.
+- **Measured.** On a chest beside a water source, which is 0.014 blocks higher, and on a slab with the box 0.05 blocks over a lava source: touched in 26.4.1 only. On a bed beside water 0.444 blocks deep: in 1.8.9 only. In a floating boat: not touched in 26.4.1. All on both sides.
+
+### Jumping in Fluids (`fluid_jump`, client feel)
+
+- **1.8.9** (`EntityLivingBase.onLivingUpdate`): holding jump in water or lava swims up. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.aiStep`): a player on the ground jumps where the fluid is at most 0.4 blocks deep.
+- **Here.** `FluidMovementMixin`, for the local player.
+- **Measured.** How high holding jump gets in water and lava a third of a block deep: 0.712 and 0.605 blocks in 1.8.9, 1.340 and 0.760 in 26.4.1. In deep ones, both versions swim up the same way.
+
+### Leaving Fluids (`fluid_ledge`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): a player in water or lava who runs into a wall with room 0.6 blocks higher rises by 0.3 blocks per tick. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.jumpOutOfFluid`): only while they hold jump or swim.
+- **Here.** `FluidMovementMixin`, for the local player.
+- **Measured.** Walking into a wall two blocks high from a slab, with the box reaching into the water or lava beside it: more than a block up in 1.8.9, nothing in 26.4.1, and more than a block in both while holding jump.
+
+### Shallow Lava (`lava_movement`, client feel)
+
+- **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): lava leaves half of the speed in each tick, and then takes 0.02 from the vertical speed. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.travelInLava`): in lava at most 0.4 blocks deep, 0.8 of the vertical speed is left, and another 0.005 is taken from it, unless the player sprints.
+- **Here.** `FluidMovementMixin`, for the local player. The depth is that before the movement.
+- **Measured.** What a tick makes of falling by 0.2 blocks per tick in lava 0.34 blocks above the feet: -0.12 and -0.185; -0.12 in both in deeper lava.
+
+### Lava Currents (`lava_current`, client feel)
+
+- **1.8.9**: lava does not push. 1.7.10 does the same.
+- **26.4.1** (`LavaFluid.getFlowScale`): it pushes like water, by up to 0.0023 blocks per tick, and by 0.007 in the Nether, with the least push of 0.0045 for a resting player.
+- **Here.** `FluidCurrents`. The faster push applies in every dimension in which water evaporates.
+- **Measured.** Resting for 20 ticks in flowing lava in the overworld: 0.093 blocks in 26.4.1, and 0.135 with 1.8.9's Velocity Cutoff.
+
+### Soul Sand (`soul_sand`, client feel)
+
+- **1.8.9** (`BlockSoulSand.onEntityCollidedWithBlock`): every block of it that the player's box reaches into takes 0.6 of the horizontal speed, so two of them leave 0.16. 1.7.10 does the same.
+- **26.4.1** (`Entity.getBlockSpeedFactor`): it does so once, if the feet are in it or, unless they are in water, it holds the player up, also up to half a block above it. Never while flying.
+- **Here.** `SoulSandMixin` leaves vanilla's slowdown out for the local player, and `SoulSand` applies the other one after each movement.
+- **Measured.** What a tick leaves of the speed in the middle of soul sand, on the seam between two rows, 0.3 and 0.7 blocks above it, in water above it, and while flying.
+
+### Blocks Along a Move (`block_path`, client feel)
+
+- **1.8.9** (`Entity.doBlockCollisions`): after a movement, the blocks the box is in then act on the entity. A cobweb, ladder, or portal that a fast movement passes does nothing. 1.7.10 does the same.
+- **26.4.1** (`Entity.applyEffectsFromBlocks`, `Entity.checkInsideBlocks`, `ServerPlayer.fallDamageResettingHack`): every block along the movement does, one axis after the other as the player moved. A climbable block that the feet pass through ends a fall, as a cobweb does.
+- **Here.** `BlockPathMixin` hands the movement of players to `BlockPath` on both sides, the server's for the positions it is told. Soul sand on the way does not slow the player: Soul Sand decides about it.
+- **Measured.** Moved by 3 blocks past a cobweb, the player stops in 26.4.1 only. Around a corner with a cobweb, it depends on which axis comes first. Falling the last 3 of 13 blocks in one movement through a cobweb or past a ladder: 10 health in 1.8.9, none in 26.4.1; 10 in both if only the player's side passes the ladder.
+
 ### Entity Pushing (`entity_push`, server rule)
 
 - **1.8.9** (`EntityLivingBase.collideWithNearbyEntities`, `Entity.applyEntityCollision`): in each tick on the server, a living entity pushes every entity that touches its box widened by 0.2 blocks on each side. The server does not tell a player that it pushed them, and the client leaves this step out, so nothing pushes a player. 1.7.10 does the same.

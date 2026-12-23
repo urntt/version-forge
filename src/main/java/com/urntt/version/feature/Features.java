@@ -21,6 +21,119 @@ public final class Features {
 	public static final Feature VELOCITY_CUTOFF = Feature.of("velocity_cutoff", Category.MOVEMENT, Kind.CLIENT_FEEL);
 
 	/**
+	 * The order in which a player's movement is resolved against blocks: always Y, X, Z in 1.8.9; Y and then the larger
+	 * horizontal axis first now. It decides where a player ends up after moving diagonally into a corner.
+	 */
+	public static final Feature COLLISION_ORDER = Feature.of("collision_order", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * How a player steps up: 1.8.9 raises the whole box from where it was before the move by the step height, which lets a
+	 * player who lands next to a full block step onto it; now the tops of nearby blocks are tried from where the player
+	 * lands. 1.7.10 raised the box too, but only by 0.5 blocks instead of 0.6.
+	 */
+	public static final Feature STEP_UP = Feature.ofAll("step_up", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * How sneaking keeps a player on an edge: 1.8.9 only checks on the ground, with the whole box lowered by one block; now
+	 * a thin layer below the feet is checked down to the step height, also just after leaving the ground.
+	 */
+	public static final Feature SNEAK_EDGE = Feature.of("sneak_edge", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * The block whose friction slows a player on the ground: in 1.8.9 the one under the player's center, now the one that
+	 * holds the player up.
+	 */
+	public static final Feature MOVEMENT_BLOCK = Feature.of("movement_block", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** Whether holding jump climbs a ladder: only walking into it climbs in 1.8.9; now jumping does too. */
+	public static final Feature LADDER_JUMP = Feature.of("ladder_jump", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** How far the player moves before the client tells the server: 0.03 blocks in 1.8.9, 0.0002 now. */
+	public static final Feature POSITION_PACKETS = Feature.of("position_packets", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** Whether brushing a wall stops sprinting: any wall does in 1.8.9; now only one that is run into. */
+	public static final Feature SPRINT_WALLS = Feature.of("sprint_walls", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * Whether sneaking or using an item stops sprinting: both slow the forward input below 0.8 in 1.8.9, which stops it; now
+	 * they only keep it from starting.
+	 */
+	public static final Feature SPRINT_SLOW_INPUT = Feature.of("sprint_slow_input", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * Whether blindness and shallow water stop sprinting: neither does in 1.8.9, where blindness only keeps it from
+	 * starting; now both stop it and keep it from starting.
+	 */
+	public static final Feature SPRINT_BLIND_WATER = Feature.of("sprint_blind_water", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * Starting to sprint by double-tapping forward: in 1.8.9 only on the ground, and only using an item cancels a first tap;
+	 * now also in the air, and walking backward or sneaking cancels it too. In 1.7.10, letting go of the sneak key while
+	 * forward was held counted as a tap.
+	 */
+	public static final Feature SPRINT_START = Feature.ofAll("sprint_start", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** How long a sprint lasts: 600 ticks in 1.8.9, after which only a held sprint key starts the next one; now forever. */
+	public static final Feature SPRINT_LIMIT = Feature.of("sprint_limit", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * When sneaking slows the player: in 1.8.9 exactly while the sneak key is held, also while flying; now while the player
+	 * crouches, which starts and ends a tick after the key, and never while flying.
+	 */
+	public static final Feature SNEAK_SLOWDOWN = Feature.of("sneak_slowdown", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** Whether sprinting doubles the speed of flying: not in 1.7.10; since 1.8 it does. */
+	public static final Feature FLY_SPRINT = Feature.ofOldest("fly_sprint", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** How fast a player sinks in water: in 1.8.9, 0.02 per tick after the drag; now a sixteenth of the gravity, 0.005. */
+	public static final Feature WATER_SINKING = Feature.of("water_sinking", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** The water's drag on a sprinting player: 0.8 as for walking in 1.8.9; now 0.9, so sprinting is faster in water. */
+	public static final Feature WATER_SPRINT_DRAG = Feature.of("water_sprint_drag", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * How water currents push a player: in 1.8.9 always with the full 0.014 along the sum of the currents; now with
+	 * their average, weaker where the water is shallow or the currents disagree.
+	 */
+	public static final Feature WATER_CURRENT = Feature.of("water_current", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** Whether ladders climb in water: not in 1.8.9, where climbing only happened out of water. */
+	public static final Feature WATER_LADDER = Feature.of("water_ladder", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * Which fluid blocks a player counts as being in. In 1.8.9, any water block that the box shrunk by 0.4 at the top and
+	 * bottom touches, whatever the water's height, and any lava block that the box shrunk by 0.4 at the top and bottom
+	 * and 0.1 at the sides touches; now any fluid that reaches above the bottom of the whole box. Both sides apply it:
+	 * the server decides falling into water and burning in lava with it.
+	 */
+	public static final Feature FLUID_BOX = Feature.of("fluid_box", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** Jumping in a fluid: in 1.8.9 always swimming up; now a jump from the ground where the fluid is 0.4 blocks deep or less. */
+	public static final Feature FLUID_JUMP = Feature.of("fluid_jump", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** The lift of 0.3 out of a fluid at a wall with room above: in 1.8.9 without jumping; now only while jumping or swimming. */
+	public static final Feature FLUID_LEDGE = Feature.of("fluid_ledge", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** The drag in lava: 0.5 in every direction in 1.8.9; now 0.8 up and down where the lava is 0.4 blocks deep or less. */
+	public static final Feature LAVA_MOVEMENT = Feature.of("lava_movement", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/** Whether flowing lava pushes a player: not in 1.8.9. */
+	public static final Feature LAVA_CURRENT = Feature.of("lava_current", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * How soul sand slows a player: in 1.8.9, every soul sand block the box touches multiplied the horizontal speed by
+	 * 0.4, so walking on a seam slowed twice; now only the block the player stands on counts, once.
+	 */
+	public static final Feature SOUL_SAND = Feature.of("soul_sand", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
+	 * Which blocks a move touches: in 1.8.9 only the blocks the box is in after the tick's movement, so a fast move
+	 * through a cobweb, a vine, or a ladder passes them by; now every block along the move. Both sides apply it: the
+	 * server clears the fall distance and deals block damage with it.
+	 */
+	public static final Feature BLOCK_PATH = Feature.of("block_path", Category.MOVEMENT, Kind.CLIENT_FEEL);
+
+	/**
 	 * How entities that touch push each other apart: in 1.8.9 mobs push each other from 0.2 blocks away, and nothing pushes
 	 * a player; now they have to touch, and mobs and other players push the player too.
 	 */
@@ -52,7 +165,11 @@ public final class Features {
 
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
-			VELOCITY_CUTOFF, ENTITY_PUSH, SWEEP, AIR_REFILL, MINING_FATIGUE, ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
+			VELOCITY_CUTOFF, COLLISION_ORDER, STEP_UP, SNEAK_EDGE, MOVEMENT_BLOCK, LADDER_JUMP, POSITION_PACKETS,
+			SPRINT_WALLS, SPRINT_SLOW_INPUT, SPRINT_BLIND_WATER, SPRINT_START, SPRINT_LIMIT, SNEAK_SLOWDOWN, FLY_SPRINT,
+			WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, FLUID_BOX, FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT,
+			LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH, SWEEP, AIR_REFILL, MINING_FATIGUE, ATTACK_SOUNDS, ARMOR_SOUNDS,
+			AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

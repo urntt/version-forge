@@ -37,6 +37,9 @@
     "gamerule.TrySleepMixin",
     "gamerule.VineSpreadMixin",
     "gamerule.WeatherCycleMixin",
+    "movement.BlockPathMixin",
+    "movement.FluidContactMixin",
+    "movement.PlayerCollisionMixin",
     "movement.PushForceMixin",
     "movement.PushedEntitiesMixin",
     "survival.AirRefillMixin"
@@ -44,8 +47,17 @@
   "client": [
     "client.assets.MinecraftAccessor",
     "client.hud.AirBubblesMixin",
+    "client.movement.FluidMovementMixin",
+    "client.movement.FlySprintMixin",
+    "client.movement.GroundMovementMixin",
+    "client.movement.LocalPlayerMoveMixin",
     "client.movement.LocalPlayerPushMixin",
+    "client.movement.LocalPlayerSprintMixin",
+    "client.movement.MovedPlayerMixin",
     "client.movement.OtherPlayerPushMixin",
+    "client.movement.PositionPacketsMixin",
+    "client.movement.SneakSlowdownMixin",
+    "client.movement.SoulSandMixin",
     "client.movement.VelocityCutoffMixin",
     "client.sound.EquipmentSoundMixin",
     "client.sound.PlayerAttackSoundMixin"

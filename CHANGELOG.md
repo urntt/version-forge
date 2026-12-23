@@ -12,6 +12,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Dedicated servers can install the mod: they apply the server rules to everyone, suggest their versions to players with the mod, and are configured with the `/version` command.
 - A multiplayer mode that keeps every feature that changes movement, timing, or rules off on servers without the mod until you allow them.
 - Velocity Cutoff: when a small speed counts as zero, which sets the highest jump.
+- Collision Order and Step-Up: how blocks stop you in corners and how you step onto them, the latter also as in 1.7.10.
+- Sneak Edge and Sneak Slowdown: when sneaking holds you on edges and when it slows you.
+- Ground Block and Ladder Jump: which block decides how slippery the ground is, and whether holding jump climbs ladders.
+- Position Updates: how far you move before your game tells the server.
+- Sprint: Walls, Slow Input, Blindness and Water, Double Tap, and Time Limit: what starts and stops sprinting, the double tap also as in 1.7.10.
+- Sprint-Flying: whether sprinting makes you fly faster, which it did not in 1.7.10.
+- Water Sinking, Sprinting in Water, Water Currents, and Ladders in Water: how you move in water.
+- Shallow Lava and Lava Currents: how you move in lava.
+- Fluid Box, Jumping in Fluids, and Leaving Fluids: which water and lava touch you, whether you jump in shallow ones, and when a wall lifts you out.
+- Soul Sand and Blocks Along a Move: which soul sand slows you, and whether a fast move passes cobwebs and ladders by.
 - Mining Fatigue: how much each level slows breaking blocks.
 - Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
 - Air Refill: whether your air comes back at once or bit by bit above the water.

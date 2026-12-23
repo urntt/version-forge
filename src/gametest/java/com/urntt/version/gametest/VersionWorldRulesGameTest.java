@@ -558,6 +558,8 @@ final class VersionWorldRulesGameTest implements ClientGameTest {
 		reset(context, NewerGameRule.DO_WEATHER_CYCLE);
 		context.runOnServer(server -> {
 			WorldInfo info = world(server).getWorldInfo();
+			// The world may have gone on, and changed its weather, since the rule was reset.
+			info.setRaining(false);
 			info.setRainTime(3);
 			for (int i = 0; i < 3; i++) {
 				world(server).updateWeatherBody();

@@ -38,6 +38,11 @@ public final class Feature {
 		return new Feature(id, category, kind, GameVersion.V1_7_10, GameVersion.V1_8_9, GameVersion.V26_4_1);
 	}
 
+	/** A feature that differed in 1.7.10 only: the newest release behaves like 1.8.9. */
+	static Feature ofOldest(final String id, final Category category, final Kind kind) {
+		return new Feature(id, category, kind, GameVersion.V1_7_10, GameVersion.V1_8_9);
+	}
+
 	public String id() {
 		return this.id;
 	}
