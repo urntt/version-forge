@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "version",
+    "name": "version",
+    "description": "Lets each part of the game feel like the Minecraft version you choose.",
+    "version": "${version}",
+    "mcversion": "${minecraft_version}",
+    "url": "https://github.com/urntt/version-forge",
+    "updateUrl": "",
+    "authorList": ["urntt"],
+    "credits": "",
+    "logoFile": "assets/version/icon.png",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

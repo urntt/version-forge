@@ -1,0 +1,134 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this repository. `CLAUDE.md` imports this file, so keep all agent guidance here.
+
+## Project
+
+`version` is a [Forge](https://files.minecraftforge.net/) mod for Minecraft: Java Edition 1.8.9 that lets the player choose, for each part of how the game feels and behaves, which Minecraft version it behaves like, and combine the choices freely.
+
+It is the 1.8.9 Forge counterpart of [urntt/version](https://github.com/urntt/version), the Fabric mod that brings the behavior of 1.8.9 and 1.7.10 to the latest release. This mod goes the other way: it brings newer behavior to 1.8.9.
+
+Related repositories, all by the same author:
+
+- [urntt/version](https://github.com/urntt/version) is the source of the features, their names, and their verified behavior (`docs/behavior.md` there names the methods of both versions), and the model for the feature registry, the presets, and the settings. Keep the two mods consistent where they overlap. Its code targets a different loader and Minecraft version, so port the logic rather than copying files.
+- [urntt/invisibility-forge](https://github.com/urntt/invisibility-forge) and [urntt/nojumpdelay-forge](https://github.com/urntt/nojumpdelay-forge) are the models for a 1.8.9 Forge mod: the build, Mixin in the jar, the configuration screen, the configuration modes, the OneConfig integration, the tests, and CI. [urntt/dglab-forge](https://github.com/urntt/dglab-forge) shows how to build a OneConfig page in code.
+- [urntt/hiteffect](https://github.com/urntt/hiteffect), [urntt/sprint](https://github.com/urntt/sprint), and [urntt/nojumpdelay-forge](https://github.com/urntt/nojumpdelay-forge) own their features. Do not reimplement them here.
+
+## Project decisions
+
+These decisions are settled. Do not deviate from them without the user's explicit approval.
+
+### Minecraft and toolchain
+
+- The only target is Minecraft 1.8.9 with Forge 11.15.1.2318, the final Forge build for 1.8.9. This repository is never ported to other Minecraft versions; newer versions are covered by urntt/version.
+- `gradle.properties` is the single source of truth for the mod, Minecraft, Forge, MCP mappings, Gradle plugin, Mixin, and Java versions. `settings.gradle.kts`, `build.gradle.kts`, `mcmod.info`, `version.properties` (where Forge reads the mod version), the mixin configs, and the CI workflows read them from there; do not restate them elsewhere. The one exception is `@Mod(acceptedMinecraftVersions = "[1.8.9]")`, which must be a compile-time constant and repeats the fixed target.
+- Java: the mod is compiled for and runs on Java 8 (`java_version`), which Gradle provisions as a toolchain. Gradle itself runs on a newer JDK (`gradle_jdk_version`), because Loom requires it.
+- Build setup, as in urntt/invisibility-forge: Essential's fork of Architectury Loom (the `gg.essential.loom` plugin) with MCP `stable_22` mappings and the Gradle Kotlin DSL, plus the Gradle Shadow plugin (`com.gradleup.shadow`), which bundles Mixin into the jar before Loom remaps it.
+- Pin every plugin version to a release; do not use dynamic versions such as `0.10.0.+`.
+
+### Identity
+
+| Item | Value |
+| --- | --- |
+| Mod ID | `version` |
+| Display name | `version` |
+| Maven group | `com.urntt` |
+| Base package | `com.urntt.version` |
+| Version format | `<SemVer>+1.8.9`, for example `1.0.0+1.8.9` |
+| License | MIT |
+
+The mod version itself follows [Semantic Versioning](https://semver.org/); the `+1.8.9` suffix is build metadata naming the Minecraft version. Version numbers start at `1.0.0`, independent of urntt/version's releases.
+
+### Distribution
+
+- Releases are published only as GitHub Releases. Do not publish to Modrinth, CurseForge, or any other mod platform, and do not add publishing tooling for them.
+- `README.md` must clearly state the risks, in both languages:
+  - Many features change player movement, attack timing, hit detection, or collisions. Servers with anti-cheat systems expect a 1.8.9 client to move like 1.8.9, so they may detect the difference and set the player back, kick them, or ban them, and some features give an advantage that breaks a server's rules. The mod does not try to hide itself from or bypass any anti-cheat.
+  - Those features are disabled on servers until the player allows the server.
+  - Choosing a different version than the server makes the client and the server disagree: rubber-banding, ghost blocks, hits that do not register, or getting stuck.
+  - The newer behavior is reproduced inside 1.8.9, not by running newer code, so some details cannot be identical.
+  - Other mods that change the same behavior may conflict.
+- The mod must never try to hide itself from or bypass server anti-cheat systems.
+
+### Scope and behavior
+
+- **Reference behavior.** The behavior of every version is taken from the real code of that version, not from memory, wikis, or other mods. It is reimplemented in this mod's own code; decompiled Minecraft code is never copied or committed.
+- **Low-level details first.** What the user means by the feel of a version is mostly a sum of small, low-level differences, each barely noticeable alone (for example the velocity cutoff that makes 1.8.9's highest jump 1.24919 blocks and the newer one 1.25220). Each such difference is its own feature, so players can combine them; do not merge them into broad features.
+- **Verification.** Every feature is verified in the decompiled code of the versions it offers before it is implemented, and proven in game by a measurement that differs between its variants. A difference that the code does not show is not a feature.
+- **Defaults.** Every feature defaults to 1.8.9's own behavior, so installing the mod changes nothing until the player picks something.
+- **Multiplayer.** As in the author's other mods, features that change movement, timing, hit detection, or collisions stay off on servers by default; the multiplayer mode (disabled, whitelist, blacklist) allows servers. Features that only change what the client draws or plays are not limited.
+- **Not in scope.** Content that 1.8.9 does not have (blocks, items, textures, world generation), protocol translation, behavior that no Minecraft version had, and the features of the author's other mods.
+
+### Open decisions
+
+The user has not decided these yet. Ask before building on either answer, and move them to the sections above once settled.
+
+- Which features to port. The list is being prepared from urntt/version's features.
+- Whether the mod also runs on dedicated servers. Until then it is client-only: `@Mod(clientSideOnly = true, acceptableRemoteVersions = "*")`, with no networking. Rules the server computes would then only apply in worlds the player hosts.
+- Whether to bundle anything besides Mixin that makes mixins for 1.8.9 easier to write.
+
+### Localization
+
+- All user-facing text uses translation keys. Never hard-code display strings.
+- Provide translations in `assets/version/lang/en_US.lang` and `zh_CN.lang` (the 1.8.9 `.lang` format), and keep both complete whenever a translation key is added or changed. Follow the names and wording of urntt/version.
+- The description in `mcmod.info` is English only, because Forge does not translate mod metadata.
+
+### Dependencies
+
+- Required: Minecraft Forge only.
+- Bundled: [Mixin](https://github.com/SpongePowered/Mixin) `0.7.11-SNAPSHOT`, the version Forge 1.8.9 mods bundle, as in urntt/invisibility-forge. Forge 1.8.9 does not ship Mixin, so the jar contains its runtime classes (without its annotation processor), and its manifest names Mixin's tweaker (`TweakClass`) and the mod's mixin config (`MixinConfigs`), with `FMLCorePluginContainsFMLMod` and `ForceLoadAsMod` so Forge still loads the jar as a mod. Mixin's own license travels with it as `META-INF/LICENSE_mixin.txt`. The refmap is written at build time by the annotation processor of the Mixin `0.8.5` release (`mixin_processor_version`, its `processor` jar), with Loom's legacy mixin annotation processor integration.
+- Code must work with the libraries bundled with Minecraft 1.8.9 (for example Guava 17 and Gson 2.2.4) and with the Java 8 language level.
+- Do not add other dependencies without the user's explicit approval.
+
+### Implementation
+
+- Language: Java only.
+- Source sets: `src/main` holds the mod, and `src/gametest` a development-only test mod with its own mixins that only the `runClientGameTest` task loads. Forge finds a development mod's assets next to its classes, so the build puts resources into the classes directory.
+- Mixins: name handler methods `version$<what>`. Avoid `@Overwrite`. Never add an override of an inherited method to a vanilla class in a mixin; inject into the class that declares the method instead. Read the whole method before injecting into it, and pick the injection point that depends on the least of its structure.
+- The icon is the same as urntt/version's. Its source is `art/icon.svg`. `src/main/resources/assets/version/icon.png` is rendered from it at 512 x 512 pixels with a transparent background; render it again whenever the SVG changes, and keep both identical to urntt/version's.
+
+### Testing
+
+- The client game tests in `src/gametest` start Minecraft, create superflat worlds, and measure the game. `VersionGameTestMod` lists them. Run them with `./gradlew runClientGameTest`, which starts from a fresh run directory and fails if the game exits with a non-zero code. `README.md` describes how to run them on a headless machine.
+- `ClientGameTestContext` makes the client and the test take turns: at the end of each tick the client waits until the test lets it run on, so a test that waits a tick and then reads a value sees every tick exactly once. Work for the client runs between two ticks (`runOnClient`, `computeOnClient`). The integrated server keeps its own pace.
+- `VersionClientGameTest` checks the mod's metadata and measures vanilla's highest jump, 1.24919 blocks, which proves that measurements are exact.
+- Every test must be shown to be able to fail: break what it checks, see it fail, and restore it.
+- A successful build does not prove that a mixin has the intended effect; only the client game tests do. Keep them passing and extend them when behavior changes.
+
+### CI, releases, and changelog
+
+- GitHub Actions (`.github/workflows/build.yml`) builds the project and runs the client game tests on every push and pull request, and uploads the jar and the screenshots.
+- Both workflows cache Gradle's dependencies through `actions/setup-java` and share that cache. The cache key covers the Gradle files and `gradle.properties` without `mod_version`, so a release build restores what the CI build of the same commit downloaded.
+- Maintain `CHANGELOG.md` following [Keep a Changelog](https://keepachangelog.com/). Record every user-visible change under `Unreleased` in the same change that introduces it.
+- `.github/workflows/release.yml` builds the mod and publishes a GitHub Release for the project version, with the jar attached and the matching `CHANGELOG.md` section as release notes. It runs when a tag `v<version>` (for example `v1.0.0+1.8.9`) is pushed, or when started manually on a branch, in which case it creates that tag on the branch's latest commit. It fails if a pushed tag does not match the project version, if the changelog has no section for the version, or if the release already exists.
+- Release only when the user asks. To release, set `mod_version` in `gradle.properties`, rename `Unreleased` in `CHANGELOG.md` to `[<version>] - <YYYY-MM-DD>` above a new empty `Unreleased` section, commit, and push. Then start the release workflow on `main`. Claude Code cloud sessions cannot push tags, so start the workflow through the GitHub Actions API instead.
+
+## Engineering principles
+
+- Fix root causes, not symptoms. Diagnose the underlying cause before implementing a permanent fix. If an immediate mitigation is necessary, treat it as temporary and follow through with a root-cause fix.
+- Prefer configuration-driven design for values that are expected to vary by environment, deployment, or product requirements. Avoid unexplained or duplicated magic values, but do not introduce configuration where a well-named constant is the clearer source of truth.
+- Preserve a single source of truth and clear ownership for data, state, configuration, business logic, and authoritative documentation. Avoid duplicating canonical information across multiple locations.
+- Do not maintain parallel legacy and replacement implementations without an explicit migration and removal plan.
+
+## Documentation
+
+- Keep documentation aligned with the code. When a code change affects documented behavior, APIs, architecture, configuration, workflows, or usage, update the relevant documentation in the same change.
+- Keep each document's responsibility clear. For example, use `README.md` for project overview and usage, and `VISION.md` for product direction, architectural principles, or long-term decisions.
+- Always specify a language identifier for fenced code blocks in Markdown.
+
+## Language
+
+- Communicate with the user in Chinese, including explanations, progress updates, and user-facing planning.
+- Use English for development artifacts, including source code, comments, docstrings, documentation, READMEs, Git branch names, commit messages, and other deliverables intended to live in the repository.
+- As an exception, `README.md` may include a Simplified Chinese translation alongside the English text.
+
+## Git
+
+- Do not change or override the Git author or committer identity. When an identity must be configured for commits created during the task, use:
+  - Name: `urntt`
+  - Email: `urntts@gmail.com`
+- Do all actions on the user's behalf. Do not rewrite existing commit authorship unless explicitly requested. Do not add `Co-Authored-By` trailers or session links to commit messages or pull request descriptions.
+- Develop on `main` and push directly to it. Branches and pull requests are not required.
+- Because changes land on `main` without review, make sure `./gradlew build` and the client game test pass locally before pushing.
+- If a branch is used, give it a category-based prefix that reflects the purpose of the change, such as `feat/`, `fix/`, `refactor/`, `docs/`, `test/`, or `chore/`.
+- Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification for commit messages.

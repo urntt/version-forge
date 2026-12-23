@@ -1,0 +1,60 @@
+# Build the project and run the client game tests for every push and submitted
+# pull request.
+
+name: build
+on: [pull_request, push]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      # Gradle runs on a newer JDK than the game; the Java 8 toolchain for
+      # compiling and running Minecraft is provisioned by Gradle itself.
+      - name: read gradle jdk version
+        id: java
+        run: echo "version=$(sed -n 's/^gradle_jdk_version=//p' gradle.properties)" >> "$GITHUB_OUTPUT"
+      # The dependency versions in gradle.properties, for the cache key below. mod_version changes
+      # with every release but downloads nothing, so it is left out: a release commit then restores
+      # the cache of the commit before it instead of downloading everything again.
+      - name: list dependency versions
+        run: |
+          mkdir -p build
+          grep -v '^mod_version=' gradle.properties > build/dependency-versions.properties
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: ${{ steps.java.outputs.version }}
+          distribution: 'temurin'
+          # Cache Gradle's dependencies, shared by the build and release workflows: Maven Central
+          # rate-limits GitHub's runners, so a build that downloads everything again can fail.
+          cache: 'gradle'
+          cache-dependency-path: |
+            **/*.gradle*
+            build/dependency-versions.properties
+            gradle/wrapper/gradle-wrapper.properties
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: Artifacts
+          path: build/libs/
+      # Minecraft 1.8.9 uses LWJGL 2, which needs an OpenGL-capable X display
+      # (Xvfb with Mesa's software renderer) and the xrandr tool.
+      - name: install headless rendering
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri x11-xserver-utils
+      - name: run client game tests
+        timeout-minutes: 15
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
+      - name: capture client game test screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Client game test screenshots
+          path: build/run/clientGameTest/screenshots/
