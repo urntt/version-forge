@@ -16,6 +16,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.event.world.WorldEvent;
 
 /** Checks when putting on armor is heard, for the player and for others, and which sound it has. */
 final class VersionSoundsGameTest implements ClientGameTest {
@@ -36,6 +37,7 @@ final class VersionSoundsGameTest implements ClientGameTest {
 		Settings.choose(context, Features.ARMOR_SOUNDS, GameVersion.V26_4_1);
 		checkOwnArmor(context);
 		checkRespawn(context);
+		checkLateInventory(context);
 		checkJoin(context);
 		checkArmorOfOthers(context);
 		Settings.choose(context, Features.ARMOR_SOUNDS, GameVersion.VANILLA);
@@ -94,11 +96,29 @@ final class VersionSoundsGameTest implements ClientGameTest {
 		wear(context, LEGS, new ItemStack(Items.golden_leggings), "gold");
 	}
 
-	/** What a player wears when they join a server was not put on, whatever they wore on the last one. */
-	private static void checkJoin(final ClientGameTestContext context) {
-		context.runOnClient(client -> ClientProxy.armorSounds().reset());
+	/** Until the server has sent the player's whole inventory after they joined, no change to it is putting something on. */
+	private static void checkLateInventory(final ClientGameTestContext context) {
+		context.runOnClient(client -> ClientProxy.armorSounds().onWorldUnload(new WorldEvent.Unload(client.theWorld)));
 		wear(context, CHEST, new ItemStack(Items.diamond_chestplate), "");
 		context.runOnServer(server -> player(server).sendContainerToPlayer(player(server).inventoryContainer));
+		waitForAnswer(context, ANSWER_TICKS);
+		String heard = PlayedSounds.takeNames(context, SOUND);
+		check(heard.isEmpty(), "the player's inventory should not sound like putting on armor, was \"" + heard + "\"");
+		wear(context, CHEST, new ItemStack(Items.golden_chestplate), "gold");
+	}
+
+	/** What a player wears when they join a server was not put on. */
+	private static void checkJoin(final ClientGameTestContext context) {
+		// The client does not hear of the last piece, so what it knows about the armor is outdated when it joins again.
+		context.runOnClient(client -> client.getNetHandler().getNetworkManager().disableAutoRead());
+		context.runOnServer(server -> player(server).inventory.armorInventory[CHEST] = new ItemStack(Items.diamond_chestplate));
+		context.leaveWorld();
+		PlayedSounds.take(context);
+		context.reopenWorld();
+		context.waitFor("the diamond chestplate", client -> {
+			ItemStack stack = client.thePlayer.getCurrentArmor(CHEST);
+			return stack != null && stack.getItem() == Items.diamond_chestplate;
+		});
 		waitForAnswer(context, ANSWER_TICKS);
 		String heard = PlayedSounds.takeNames(context, SOUND);
 		check(heard.isEmpty(), "joining should not sound like putting on armor, was \"" + heard + "\"");

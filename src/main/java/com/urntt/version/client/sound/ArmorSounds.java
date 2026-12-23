@@ -12,6 +12,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
@@ -32,9 +33,16 @@ public final class ArmorSounds {
 	private EntityPlayerSP player;
 	private final ItemStack[] worn = new ItemStack[PIECES];
 
-	/** Forgets the player, who left the server. */
-	public void reset() {
-		this.player = null;
+	/**
+	 * Forgets the player, who left the world. A disconnect is only reported on a network thread, so it could come after
+	 * the next server has sent the player's inventory.
+	 */
+	@SubscribeEvent
+	public void onWorldUnload(final WorldEvent.Unload event) {
+		// The integrated server unloads its worlds on its own thread.
+		if (event.world.isRemote) {
+			this.player = null;
+		}
 	}
 
 	/** The server sent all of the player's inventory, as it does when they join, respawn, or change the dimension. */

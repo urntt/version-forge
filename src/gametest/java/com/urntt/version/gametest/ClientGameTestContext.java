@@ -50,6 +50,10 @@ final class ClientGameTestContext {
 	private static final long TIMEOUT_MILLIS = TimeUnit.MINUTES.toMillis(2);
 	/** Frames to wait before a screenshot: the one being drawn may show an older state. */
 	private static final int SCREENSHOT_DELAY_FRAMES = 2;
+	/** How often to look whether the player has joined the server. */
+	private static final long SERVER_POLL_MILLIS = 20;
+	/** Enough for what the server sends right after the player has joined. */
+	private static final long PACKETS_MILLIS = 500;
 
 	private final Minecraft minecraft = Minecraft.getMinecraft();
 	private final Object lock = new Object();
@@ -304,11 +308,41 @@ final class ClientGameTestContext {
 		String name = "version-test-" + ++this.worldCount;
 		this.runOnClient(client -> client.launchIntegratedServer(name, name,
 				new WorldSettings(0L, WorldSettings.GameType.SURVIVAL, false, false, WorldType.FLAT)));
-		this.waitFor("the player to stand in world " + name, client -> client.thePlayer != null && client.theWorld != null
-				&& client.currentScreen == null && client.thePlayer.onGround);
+		this.waitForPlayer(name);
 		this.runCommand("gamerule doMobSpawning false");
 		this.runCommand("gamerule doDaylightCycle false");
 		this.runCommand("weather clear 1000000");
+	}
+
+	/**
+	 * Opens the last world again after {@link #leaveWorld}. The client only goes on once the server has sent the player's
+	 * world and inventory, as on a slow computer, so it handles these before anything the network threads reported.
+	 */
+	void reopenWorld() {
+		String name = "version-test-" + this.worldCount;
+		this.runOnClient(client -> {
+			client.launchIntegratedServer(name, name, null);
+			long deadline = System.currentTimeMillis() + TIMEOUT_MILLIS;
+			while (client.getIntegratedServer().getConfigurationManager().getCurrentPlayerCount() == 0) {
+				check(System.currentTimeMillis() < deadline, "the player should join world " + name);
+				sleep(SERVER_POLL_MILLIS);
+			}
+			sleep(PACKETS_MILLIS);
+		});
+		this.waitForPlayer(name);
+	}
+
+	private void waitForPlayer(final String world) {
+		this.waitFor("the player to stand in world " + world, client -> client.thePlayer != null && client.theWorld != null
+				&& client.currentScreen == null && client.thePlayer.onGround);
+	}
+
+	private static void sleep(final long millis) {
+		try {
+			Thread.sleep(millis);
+		} catch (InterruptedException e) {
+			throw new AssertionError(e);
+		}
 	}
 
 	/**

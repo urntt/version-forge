@@ -92,7 +92,6 @@ public final class ClientEventHandler {
 		this.connectionChanges.add(() -> {
 			if (this.connection == left) {
 				this.connection = null;
-				ClientProxy.armorSounds().reset();
 				this.controller.onDisconnect();
 			}
 		});
