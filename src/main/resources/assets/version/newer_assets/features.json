@@ -30,6 +30,9 @@
 		"sounds": ["ui.hud.bubble_pop"],
 		"textures": ["gui/sprites/hud/air_empty"]
 	},
+	"glint": {
+		"textures": ["misc/enchanted_glint_armor", "misc/enchanted_glint_item"]
+	},
 	"sweep": {
 		"textures": [
 			"particle/sweep_0",

@@ -14,6 +14,6 @@ public abstract class RenderManagerMixin {
 	@Inject(method = "renderEntityWithPosYaw", at = @At("HEAD"))
 	private void version$record(final Entity entity, final double x, final double y, final double z, final float yaw,
 			final float partialTicks, final CallbackInfoReturnable<Boolean> info) {
-		DrawnMob.record(entity);
+		DrawnMob.record(entity, x, y, z);
 	}
 }

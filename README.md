@@ -114,6 +114,24 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | End Portal Surface | Display | Sixteen layers on the portal's top only, whose texture shifts as you move, as if they lay deep below. | A pattern fixed on the screen, on the top and the bottom. | As 1.8.9. |
 | Attack Sounds | Display | None. | Strong, sweeping, critical, and knockback hits and hits without damage sound different. On servers without the mod, you only hear your own hits. | As 1.8.9. |
 | Armor Sounds | Display | None. | Putting on armor sounds like its material, for you and for others. | As 1.8.9. |
+| Held Items in First Person | Display | Fishing rods are held like other items, a little higher; trapdoors and daylight detectors sit a little lower, and pressure plates higher. Furnaces, chests, and other blocks with a front show a side, and fence gates are turned. | Fishing rods are held lower and further in, and blocks with a front show it. | Items sit further left, most of all fishing rods and swords in a block-hit; blocks are turned by 90 degrees, so furnaces, pumpkins, and chests show their backs. |
+| Held Items in Third Person | Display | Flat items in players' and mobs' hands face the other way than in 26.4.1, bows are larger, and fishing rods, fences, fence gates, buttons, anvils, carpets, and chests sit differently. Arms that block with a sword do not follow the head. | The positions since 1.9. | Every item sits differently, a fishing rod that is cast looks like a stick, and arms that block with a sword do not follow the head. |
+| Sneaking Held Item | Display | A sneaking player's item slides along the arm, about half a pixel out of the hand. | It stays in the hand. | As 26.4.1. |
+| Sneaking Bodies | Display | Your sneaking body is not drawn lower in third person and in the inventory; only other players are. | You are drawn 2/16 lower too. | As 1.8.9, but everyone is drawn 3/16 higher, so other players stand on the ground. |
+| Hand Dip on Use | Display | Your hand only dips when a use changes the item or uses it up, so not when you block, eat, draw a bow, or cast a rod. | It dips at every use. | As 1.8.9. |
+| Swing on Use | Display | Your arm only swings for clicks on blocks, fishing rods, and lighting creepers, so not when you throw an item, fill a bucket, or feed an animal. | It swings for most uses. Only you see these swings. | As 1.8.9. |
+| Swing on Drop | Display | Your arm does not swing when you drop an item. | It swings. Only you see it. | As 1.8.9. |
+| Hand on Item Changes | Display | Your hand goes down and up again whenever the item in it changes, such as after picking up more blocks. | As 1.8.9. | It stays up when only the count, name, or enchantments change. |
+| Hand on Wear | Display | Your hand can go down and up again when only the durability of the item in it changes: with tools that have Unbreaking, when your game and the server disagree about it. | It stays up. | As 1.8.9. |
+| Fishing Line | Display | In first person, the line starts at a fixed point near your eyes, whatever your field of view. | It starts at the tip of the rod on your screen. | In first person, the line starts further ahead of your eyes than in 1.8.9; in third person, slightly further from the body. |
+| Hurt Tint | Display | Hurt and dying mobs and players turn 30% red. | As 1.8.9. | They turn 40% red. |
+| Enchantment Glint | Display | Two layers of upright stripes move quickly against each other over enchanted items and armor. | One slow pattern of crossed stripes. | The stripes are wide and dim on held items, and bright in screens. |
+| Swing While Using Items | Display | The pose for blocking, eating, or drawing a bow stays still. | As 1.8.9. | The first-person swing turns the item in that pose. |
+| Item Pickup | Display | An item that is picked up flies to half a block above the feet. | It flies to the middle of the body, 0.81 blocks above your feet. | An item you pick up flies to 1.12 blocks above your feet, but one that others pick up to half a block below their feet. |
+| Thrown Items | Display | Snowballs, ender pearls, potions, and other thrown items are 1/8 of a block lower and mirrored. | They look as in your inventory. | As 26.4.1. |
+| Fireballs | Display | The fireballs of ghasts are 2 blocks wide and those of blazes half a block, and they look equally bright from every side. | They are a quarter smaller, and darker from some sides. | As 1.8.9. |
+| Dropped Items | Display | Dropped flat items touch the ground, and blocks stay 1/8 of a block above it. | All stay 1/16 above the ground, and flat copies in a stack are closer together. | Blocks touch the ground too, and stacks show other numbers of copies. |
+| Flat Dropped Items | Display | Dropped flat items spin and have depth. | As 1.8.9. | With fast graphics, they are sprites that always face you. Fast graphics were an option, so presets leave this alone. |
 | Air Bubbles | Display | Shown only underwater, and only those that are left. | Also shown while your air comes back, with empty bubbles for the air that is gone, and a sound when one pops. | As 1.8.9. |
 
 The kinds decide where a feature works:
@@ -144,7 +162,7 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, and Attack Cooldown use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, and Enchantment Glint use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
 2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is about 0.4 MB for 73 files; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
@@ -360,6 +378,24 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 末地传送门表面 | 显示 | 只在顶面画 16 层，图案随视角移动，像在很深的下面。 | 图案固定在屏幕上，顶面和底面都画。 | 和 1.8.9 一样。 |
 | 攻击音效 | 显示 | 没有。 | 重击、横扫、暴击、击退和没有造成伤害的攻击各有音效。在没装本模组的服务器上，只能听到自己攻击的音效。 | 和 1.8.9 一样。 |
 | 盔甲穿戴音效 | 显示 | 没有。 | 你和别人穿上盔甲时，按材料播放音效。 | 和 1.8.9 一样。 |
+| 第一人称手持物品 | 显示 | 钓竿和其他物品拿法一样，稍高一些；活板门和阳光探测器稍低，压力板更高。熔炉、箱子等有正面的方块露出侧面，栅栏门转了方向。 | 钓竿拿得更低、更靠里，有正面的方块露出正面。 | 物品更靠左，钓竿和格挡挥击时的剑最明显；方块转了 90 度，所以熔炉、南瓜和箱子露出的是背面。 |
+| 第三人称手持物品 | 显示 | 玩家和生物手里的平面物品和 26.4.1 朝向相反，弓更大，钓竿、栅栏、栅栏门、按钮、铁砧、地毯和箱子的拿法不同。用剑格挡的手臂不跟着头转。 | 1.9 以来的拿法。 | 所有物品的拿法都不同，抛出的钓竿画成木棍，用剑格挡的手臂不跟着头转。 |
+| 潜行时的手持物品 | 显示 | 潜行玩家手里的物品沿手臂滑开，偏离手约半个像素。 | 物品留在手里。 | 和 26.4.1 一样。 |
+| 潜行时的身体 | 显示 | 第三人称和物品栏里，自己潜行时的身体不会画得更低，只有别的玩家会。 | 你自己也往下画 2/16 格。 | 和 1.8.9 一样，但所有人都高 3/16 格，所以别的玩家正好站在地上。 |
+| 使用物品时手下沉 | 显示 | 只有物品用掉或变了，手才会往下沉一下；格挡、吃喝、拉弓和甩钓竿时不会。 | 每次使用都会。 | 和 1.8.9 一样。 |
+| 点右键时挥手 | 显示 | 只有点击方块、使用钓竿和点燃苦力怕时才会挥手，所以扔东西、用桶装水或喂动物时不会。 | 大多数使用都会挥手。这些挥手只有你自己看得到。 | 和 1.8.9 一样。 |
+| 丢物品时挥手 | 显示 | 丢出物品时不挥手。 | 会挥手，只有你自己看得到。 | 和 1.8.9 一样。 |
+| 物品变化时的手 | 显示 | 手里的物品一变，手就放下再举起，例如又捡到同种方块时。 | 和 1.8.9 一样。 | 只有数量、名字或附魔变了时，手不会放下。 |
+| 耐久变化时的手 | 显示 | 手里的物品只有耐久变了时，手也可能放下再举起：用带耐久附魔的工具时，你这边和服务器算的耐久会不同。 | 手不动。 | 和 1.8.9 一样。 |
+| 鱼线 | 显示 | 第一人称时，鱼线从眼睛附近的固定位置开始，不管视野多大。 | 从屏幕上钓竿的尖端开始。 | 第一人称时，鱼线的起点比 1.8.9 更靠前；第三人称时离身体稍远一点。 |
+| 受伤变红 | 显示 | 受伤和死亡的生物和玩家变得 30% 红。 | 和 1.8.9 一样。 | 变得 40% 红。 |
+| 附魔光效 | 显示 | 附魔物品和盔甲上有两层竖条纹，朝不同方向快速移动。 | 一层缓慢移动的交叉条纹。 | 条纹在手里又宽又暗，在界面里很亮。 |
+| 使用物品时挥手 | 显示 | 格挡、吃喝或拉弓时，姿势保持不动。 | 和 1.8.9 一样。 | 第一人称的挥手会让物品在这个姿势里转动。 |
+| 捡起物品 | 显示 | 捡起的物品飞向脚上方 0.5 格处。 | 飞向身体中间，你自己是脚上方 0.81 格。 | 自己捡起的物品飞向脚上方 1.12 格处，别人捡起的飞向对方脚下 0.5 格处。 |
+| 扔出的物品 | 显示 | 雪球、末影珍珠、药水等扔出的物品低 1/8 格，并且左右相反。 | 和物品栏里的样子一样。 | 和 26.4.1 一样。 |
+| 火球 | 显示 | 恶魂的火球宽 2 格，烈焰人的宽半格，从哪个方向看都一样亮。 | 小四分之一，从有些方向看会偏暗。 | 和 1.8.9 一样。 |
+| 掉落物 | 显示 | 平面的掉落物贴着地面，方块离地 1/8 格。 | 都离地 1/16 格，一叠平面物品靠得更近。 | 方块也贴着地面，一叠显示的个数也不同。 |
+| 平面掉落物 | 显示 | 平面的掉落物有厚度，会旋转。 | 和 1.8.9 一样。 | 用“快速”画质时，它们是始终朝向你的平面图。这在当时是一个选项，所以预设不会改这一项。 |
 | 氧气泡 | 显示 | 只在水下显示，并且只显示剩下的。 | 氧气恢复时也显示，用空泡表示用掉的氧气，气泡破裂时有音效。 | 和 1.8.9 一样。 |
 
 功能的类别决定它在哪里生效：
@@ -390,7 +426,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡、横扫和攻击冷却会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却和附魔光效会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
 2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共 73 个文件，约 0.4 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。

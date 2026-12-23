@@ -11,6 +11,7 @@
     "RemoteMovementMixin",
     "RenderManagerMixin",
     "RenderGlobalMixin",
+    "RenderItemMixin",
     "SoundHandlerMixin",
     "TessellatorMixin",
     "WindowFocusMixin"

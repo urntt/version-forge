@@ -29,6 +29,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The shapes of ladders, lily pads, farmland, glass panes and iron bars, end portal frames, brewing stands, cauldrons, hoppers, and anvils, which you stand on, bump into, and aim at, and of carpets and cakes, as in 1.7.10.
 - Aiming at Crops, Fences and Walls, Redstone Wire, and Small Blocks, and Outline of Stairs: whether your crosshair and the outline follow how these blocks look.
 - Spawner Mob, Beacon Beam, and End Portal Surface: how these blocks are drawn.
+- Held Items in First Person and in Third Person: where your hand and other players and mobs hold their items, and how an arm blocks with a sword, also as in 1.7.10.
+- Sneaking Held Item and Sneaking Bodies: whether the item stays in a sneaking player's hand, and how low sneaking players are drawn.
+- Hand Dip on Use, Swing on Use, and Swing on Drop: whether your hand moves when you use, throw, or drop something.
+- Hand on Item Changes and Hand on Wear: when your hand goes down and up because the item in it changed.
+- Swing While Using Items: 1.7.10's block-hitting, together with Mining While Using Items.
+- Fishing Line, Hurt Tint, and Enchantment Glint: where the line starts, how red hurt mobs turn, and how enchanted items shimmer.
+- Item Pickup, Thrown Items, Fireballs, Dropped Items, and Flat Dropped Items: how items look in the world.
 - Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
 - Sneak Camera, Bobbing Pitch, Bobbing Timing, and Hurt Tilt: how the camera moves when you sneak, walk, fall, and are hurt.
 - Targeting Delay: whether your clicks aim where the camera looks or where you looked at the last tick.

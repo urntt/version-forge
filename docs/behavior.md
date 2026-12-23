@@ -602,6 +602,131 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** The client notices the change (`ArmorSounds`), so it works on every server: for the player by comparing their armor in each tick, starting when the server has sent their inventory, and for others when the server tells about their equipment, except within 5 ticks after the entity appeared. A piece that only got more damaged is still the same piece. 26.4.1 has no sound for armor of a mod's own material; here it is the generic one.
 - **Measured.** The sound of each material, of a pumpkin, and of a head; of a piece that is worn out, repaired, enchanted, taken off, and in a slot where it does not belong; nothing after a respawn; and a zombie's armor when it appears, when it changes, and while the zombie is silent.
 
+## Animations
+
+The Forge mod converts every place, whether of a held or a flying item, into 1.8.9's frames. The numbers of 26.4.1 and 1.7.10 were compared with 1.8.9's by calculating the matrices of all three, and the game tests compare what OpenGL gets with a table of them.
+
+### Held Items in First Person (`first_person_items`, display)
+
+- **1.8.9** (`ItemRenderer.renderItemInFirstPerson`, `ItemCameraTransforms`): fishing rods and carrots on a stick have the place of other flat items, turned around; trapdoors and daylight detectors are raised by 5/16, carpets by 5.25/16; fence gates are turned by 90 degrees; other blocks have no transform, so furnaces, dispensers, pumpkins, and chests show a side. The models of pressure plates have their middle in that of the block's space.
+- **26.4.1** (`ItemTransform.apply`): fishing rods are held 0.1 blocks lower and 0.07 further in, fence gates are not turned, blocks with a front face the player, and trapdoors, daylight detectors, and pressure plates are raised by 4.2/16.
+- **1.7.10** (`ItemInHandRenderer.render`): its code placed every flat item a little further left, lower, and at another angle: a sword's handle is 0.15 blocks away. Blocks were turned by 90 degrees, except fences, anvils, cacti, beacons, and dragon eggs, so blocks with a front showed their backs, and carpets, daylight detectors, trapdoors, and pressure plates lay at the bottom or in the middle of their space. A drawn bow was stretched along its own depth instead of the arm's.
+- **Here.** `HeldItems` replaces a transform only where a model still has vanilla's, so resource packs keep their own. Forge gives flat items models that place themselves (`IPerspectiveAwareModel`), which `ModelPlace` asks. Skulls and banners, which code draws, keep 1.8.9's places, and the models stay 1.8.9's: its pressure plates are thicker in the hand than those of 26.4.1.
+- **Measured.** The place of 36 items, and of a drawn bow, against matrices calculated from the code of each version.
+
+### Held Items in Third Person (`third_person_items`, display)
+
+- **1.8.9** (`LayerHeldItem`): the models' third-person transforms, after the arm. Flat items show their front towards the hand. An arm that blocks with a sword is raised by 54 degrees and turned in by 30, whatever the head does. Slim arms hold items one pixel further out.
+- **26.4.1** (`ItemInHandLayer`, `HumanoidModel.poseBlockingArm`): flat items are turned around, bows are smaller (0.9), and fishing rods, blaze rods, fences, fence gates, anvils, buttons, chests, and thin blocks sit differently. A blocking arm follows the head, up to 80 degrees up, 25 down, and 30 to the sides. Slim arms hold items half a pixel further out.
+- **1.7.10** (`PlayerRenderer.renderMore`): the code placed blocks, tools, bows, and other items, each in its own way. A fishing rod whose bobber is out was a stick. A blocking arm was not turned in; the sword was turned instead.
+- **Measured.** The place of the same items, of a blocking sword, and of what a fishing player holds; the turns of a blocking arm while the head looks ahead, a little, and far to the side.
+
+### Sneaking Held Item (`sneak_held_item`, display)
+
+- **1.8.9** (`LayerHeldItem`): the model of a sneaking player is drawn 0.2 lower, which the item does not follow; it moves 0.203125 along the arm instead.
+- **26.4.1** (`HumanoidModel.setupAnim`): the arm itself moves down, and the item with it. 1.7.10's stayed in the hand, too.
+- **Measured.** Where a sneaking player's stone block is, from the arm.
+
+### Sneaking Bodies (`own_sneak_offset`, display)
+
+- **1.8.9** (`RenderPlayer.doRender`): sneaking players are drawn 0.125 lower, except the client's own player.
+- **26.4.1** (`AvatarRenderer.getRenderOffset`): the own player, too.
+- **1.7.10** (`PlayerRenderer.render`): as 1.8.9, but the model did not move down by 0.2 (0.1875 at the size of players) when it bent over, so everyone is that much higher.
+- **Measured.** How high the own and another player are drawn, standing and sneaking.
+
+### Hand Dip on Use (`use_dip`, display)
+
+- **1.8.9** (`Minecraft.rightClickMouse`, `PlayerControllerMP.sendUseItem`): using an item in the air lowers the hand if the use changed the stack or its count, so not for blocking, eating, drawing a bow, or casting a rod.
+- **26.4.1** (`Minecraft.startUseItem`, `LocalPlayer.itemUsed`): every use that succeeds does.
+- **Here.** 1.8.9 does not say whether a use succeeded. `ItemUses` takes it for successful if it changed the item, started a use that takes time, or was counted in the statistics, and looks at eyes of ender, spawn eggs, buckets, and fishing rods one by one.
+- **Measured.** What the hand does after 19 uses, with each of both features, for example a snowball, blocking, food while hungry and while full, and an emptied bucket in survival and in creative mode.
+
+### Swing on Use (`use_swing`, display)
+
+- **1.8.9**: the arm swings after a click on a block that did something, after casting a rod, and after lighting a creeper.
+- **26.4.1** (`InteractionResult.Success`): it swings after most uses, also in the air and on entities, but not when a use that takes time starts.
+- **Here.** The swing is only drawn on the player's own screen. The server is not told, because it would show others a swing that 1.8.9 does not have. Shearing, mounting a saddled pig, and telling a pet to sit are only known to 1.8.9's server, so the client looks whether they are possible. A carrot on a stick does not swing.
+- **Measured.** The same uses, and 11 entities, for example milking a cow, shearing a shorn sheep, and touching the wolf of someone else.
+
+### Swing on Drop (`drop_swing`, display)
+
+- **1.8.9**: dropping an item does not swing the arm.
+- **26.4.1** (`MultiPlayerGameMode.dropItem`, `LivingEntity.drop`): it does, with the drop key and out of a screen. As above, only the player themselves sees it here.
+- **Measured.** Both, and the drop key with an empty hand.
+
+### Hand on Item Changes (`held_count`, display)
+
+- **1.8.9** (`ItemRenderer.updateEquippedItem`): the hand goes down and up when the count, the damage, or the NBT of the held item changes. 26.4.1 does the same, except for the damage.
+- **1.7.10** (`ItemInHandRenderer.tick`): only for another item or another damage value.
+- **Measured.** The lowest height of the hand after the count and the name change.
+
+### Hand on Wear (`held_wear`, display)
+
+- **1.8.9**: the hand also goes down and up when only the damage changes. The client wears a tool down by itself, so this shows when the server disagrees, which Unbreaking decides at random on each side.
+- **26.4.1** (`ItemStack.matchesIgnoringComponents`): changes of the damage are ignored.
+- **Measured.** The lowest height of the hand after the damage changes.
+
+### Fishing Line (`rod_line`, display)
+
+- **1.8.9** (`RenderFish.doRender`): in first person, the line starts at (-0.36, 0.03, 0.35) from the eyes, turned with the head and swung with the arm. In third person it starts 0.35 to the side, 0.45 below the eyes, and 0.8 ahead, 0.1875 lower while sneaking.
+- **26.4.1** (`FishingHookRenderer.getPlayerHandPos`): in first person, it starts at a point of the screen, whatever the field of view, which lies at the tip of the rod. In third person as 1.8.9.
+- **1.7.10** (`FishingBobberRenderer.render`): (-0.5, 0.03, 0.8) in first person; in third person 0.85 ahead, and not lower while sneaking.
+- **Measured.** The start of the line in both views, for two directions, standing and sneaking.
+
+### Hurt Tint (`hurt_tint`, display)
+
+- **1.8.9** (`RendererLivingEntity.setBrightness`): hurt and dying mobs and players turn 30% red. 26.4.1 does the same.
+- **1.7.10** (`LivingEntityRenderer.render`): 40%.
+- **Measured.** The color that a hurt cow is mixed with.
+
+### Enchantment Glint (`glint`, display)
+
+- **1.8.9** (`RenderItem.renderEffect`): two layers of upright stripes, turned by -50 and 10 degrees, which move by a texture in 3 and in 4.9 seconds. Armor has two more at a third of the size (`LayerArmorBase.renderGlint`).
+- **26.4.1** (`TextureTransform.setupGlintTexturing`): one texture of crossed stripes, turned by 10 degrees, which moves by one texture in 27.5 seconds sideways and in 7.5 seconds upwards, at three quarters of its brightness, on items as on armor.
+- **1.7.10** (`ItemInHandRenderer.render`, `ItemRenderer.renderGuiItem`): 1.8.9's layers, but twice as wide and only 0.76 as bright on held items; in screens a pixel of the item is a pixel of the stripes, sheared instead of turned, and brighter. Its blocks had no glint in the hand, which is left out here, and its armor was as in 1.8.9.
+- **Here.** `Glint` uses 26.4.1's texture, see [Newer sounds and textures](#newer-sounds-and-textures), and stripes that the mod draws until it has it. In 26.4.1 the pattern lies on the texture atlas, so its size on an item depends on the size of the atlas; the mod uses that of the plain game. Its options for the speed and strength of the glint are fixed at their defaults.
+- **Measured.** How much of the texture lies on a sword, a block, and armor, where it moves over time, and the color it is drawn with.
+
+### Swing While Using Items (`swing_while_using`, display)
+
+- **1.8.9** (`ItemRenderer.renderItemInFirstPerson`): the swing does not show while an item is in use. 26.4.1 does the same.
+- **1.7.10** (`ItemInHandRenderer.renderHand`): the item is turned with the swing in its pose, the look of block-hitting. Clicks do not swing the arm while an item is in use in any version; what does is mining, see Mining While Using Items.
+- **Measured.** The place of a sword, a bow, and an apple in use, with and without a swing.
+
+### Item Pickup (`pickup_anim`, display)
+
+- **1.8.9** (`EntityPickupFX`): the item flies to half a block above the feet.
+- **26.4.1** (`ItemPickupParticle.updatePosition`): to halfway up to the eyes.
+- **1.7.10** (`EntityPickupParticle`): to half a block below the position, which was at the feet, but for the own player at the eyes.
+- **Measured.** Where an item ends that the player, another player, and a cow pick up: 0.81, 0.81, and 0.65 in 26.4.1, 1.12, -0.5, and -0.5 in 1.7.10.
+
+### Thrown Items (`thrown_items`, display)
+
+- **1.8.9** (`RenderSnowball`): the middle of the item is where the entity is, and its back faces the camera, so the picture is mirrored.
+- **26.4.1** (`ThrownItemRenderer`): the item is 1/8 higher, and its front faces the camera. 1.7.10 does the same, with a sprite.
+- **Here.** Seen from the front in third person, 1.8.9 tilts thrown items the wrong way (`RenderManager.playerViewX`), and that stays.
+- **Measured.** The place of a snowball.
+
+### Fireballs (`fireballs`, display)
+
+- **1.8.9** (`RenderFireball`): a sprite without depth, 2 blocks wide, those of blazes 0.5, whose light comes from the camera's top. 1.7.10 does the same.
+- **26.4.1** (`ThrownItemRenderer`): the item's model, three quarters as wide, lit from where it faces.
+- **Measured.** The place of both kinds.
+
+### Dropped Items (`dropped_items`, display)
+
+- **1.8.9** (`RenderEntityItem`): the middle of an item is 0.25 above the ground at its lowest, so flat items touch it and blocks stay 1/8 above it. Forge's version of the renderer shifts all copies of a stack, also the flat ones, by up to 0.15 along each axis, and so does this mod's 1.8.9.
+- **26.4.1** (`ItemEntityRenderer`): the lowest point of every model stays 1/16 above the ground. The copies of a flat item are 1.5 times its depth apart and shifted by up to 0.075, starting from other random numbers.
+- **1.7.10** (`ItemRenderer`): blocks touch the ground, too. Stacks of blocks show one more copy above 1, 5, 20, and 40 items, shifted by up to 0.2, those of flat items above 1, 15, and 31 items, lined up 0.042 apart. 1.8.9 and 26.4.1 show one more above 1, 16, 32, and 48.
+- **Here.** Items that a resource pack or a mod places on the ground in a way of its own are left alone.
+- **Measured.** The place of each copy of 9 counts of apples, stone, and carpets.
+
+### Flat Dropped Items (`flat_dropped_items`, display)
+
+- **1.8.9**: they spin and have depth. 26.4.1 does the same.
+- **1.7.10** (`ItemRenderer`), only with fast graphics: they are sprites that face the camera, lit from above, with as many copies as blocks. That option was off by default, so its preset leaves this alone.
+- **Measured.** The corners of six dropped apples: three squares, which face the camera from two sides.
+
 ## HUD and screens
 
 ### Air Bubbles (`air_bubbles`, display)
@@ -640,7 +765,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 ## Newer sounds and textures
 
-Five features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, and the 3 parts of the attack indicator. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
+Six features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, the 3 parts of the attack indicator, and the 2 textures of the enchantment glint. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
 
 - **From an installed copy**, the sounds are found by their hash in the launcher's `assets/objects`, which all versions share, and the textures in the version's jar.
 - **From Mojang's servers**, sounds are single files. Of the client's jar, only the bytes of the wanted entries are requested (`Range`), and the mod unpacks them.

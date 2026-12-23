@@ -417,6 +417,119 @@ public final class Features {
 	public static final Feature ARMOR_SOUNDS = Feature.display("armor_sounds", Category.BLOCKS);
 
 	/**
+	 * How items sit in the hand in first person: in 1.8.9, fishing rods are held like other items, 0.1 blocks higher than
+	 * in 26.4.1, trapdoors and daylight detectors 0.0125 blocks lower, pressure plates in the middle of their space, and
+	 * blocks with a front show a side; 26.4.1 turns those by 90 degrees and fence gates back. 1.7.10 held flat
+	 * items at a slightly different place, size, and angle, a sword's handle 0.15 blocks away, turned blocks by 90
+	 * degrees, so that furnaces, pumpkins, and chests showed their backs, and stretched a drawn bow another way.
+	 */
+	public static final Feature FIRST_PERSON_ITEMS = Feature.displayAll("first_person_items", Category.ANIMATIONS);
+
+	/**
+	 * How items sit in the hand in third person: in 1.8.9 flat items faced the other way, bows were larger, and fishing
+	 * rods, fences, fence gates, buttons, anvils, carpets, and blaze rods sat differently; slim arms held items half a
+	 * pixel further out. In 1.7.10 every item sat differently, for example swords up to 0.3 blocks away, and a fishing rod
+	 * that was cast looked like a stick. An arm that blocks with a sword did not follow the head in either version, and
+	 * 1.7.10 turned the sword instead of the arm.
+	 */
+	public static final Feature THIRD_PERSON_ITEMS = Feature.displayAll("third_person_items", Category.ANIMATIONS);
+
+	/**
+	 * Where a sneaking player's item sits in third person: in 1.8.9 it did not move down with the arm but 0.2 blocks
+	 * along it, about half a pixel from the hand; now it stays in the hand.
+	 */
+	public static final Feature SNEAK_HELD_ITEM =
+			Feature.display("sneak_held_item", Category.ANIMATIONS).likeNewestIn(GameVersion.V1_7_10);
+
+	/**
+	 * How low sneaking players are drawn: now 2/16 of a block lower; 1.8.9 did not lower the player's own body, in third
+	 * person and in the inventory. 1.7.10 did neither, and bent the body over without lowering it, 3/16 higher.
+	 */
+	public static final Feature OWN_SNEAK_OFFSET = Feature.displayAll("own_sneak_offset", Category.ANIMATIONS);
+
+	/**
+	 * When the first-person hand dips as an item is used: in 1.8.9 only when the use changed the item or its count, so not
+	 * for blocking, eating, drawing a bow, or casting a rod; now at every use.
+	 */
+	public static final Feature USE_DIP = Feature.display("use_dip", Category.ANIMATIONS);
+
+	/**
+	 * Whether the arm swings when the player uses an item in the air or interacts with an entity: in 1.8.9 only when
+	 * casting a fishing rod or lighting a creeper, besides clicks on blocks; now for most uses.
+	 */
+	public static final Feature USE_SWING = Feature.display("use_swing", Category.ANIMATIONS);
+
+	/** Whether the arm swings when the player drops an item: not in 1.8.9; now it does. */
+	public static final Feature DROP_SWING = Feature.display("drop_swing", Category.ANIMATIONS);
+
+	/**
+	 * Whether the first-person hand goes down and up again when the item in it changes but stays the same kind: in 1.7.10
+	 * not for a different count, name, or enchantment, for example after picking up more of a block; since 1.8 it does.
+	 */
+	public static final Feature HELD_COUNT = Feature.ofOldest("held_count", Category.ANIMATIONS, Kind.DISPLAY);
+
+	/**
+	 * Whether the first-person hand goes down and up again when only the wear of the item in it changes: in 1.8.9 it does,
+	 * which shows when the client and the server disagree about a tool with Unbreaking; in 26.4.1 not.
+	 */
+	public static final Feature HELD_WEAR = Feature.display("held_wear", Category.ANIMATIONS);
+
+	/**
+	 * Where a fishing line starts: in first person, 1.7.10 and 1.8.9 used a fixed point near the eyes that turned with the
+	 * head, 0.8 and 0.35 blocks ahead; now it follows the rod on the screen, at any field of view. In third person,
+	 * 1.7.10's started 0.05 blocks further ahead and did not move down with a sneaking player.
+	 */
+	public static final Feature ROD_LINE = Feature.displayAll("rod_line", Category.ANIMATIONS);
+
+	/** How red hurt and dying mobs and players turn: 40% in 1.7.10; 30% since 1.8. */
+	public static final Feature HURT_TINT = Feature.ofOldest("hurt_tint", Category.ANIMATIONS, Kind.DISPLAY);
+
+	/**
+	 * The shimmer of enchanted items and armor: upright stripes in two layers that move against each other in 1.8.9, which
+	 * 1.7.10 drew twice as wide and dimmer on held items, and brighter in screens; now one slow pattern of crossed stripes.
+	 */
+	public static final Feature GLINT = Feature.displayAll("glint", Category.ANIMATIONS);
+
+	/**
+	 * Whether the first-person swing shows while the player blocks, eats, drinks, or draws a bow: in 1.7.10 the item
+	 * turned with the swing in its pose, the look of block-hitting; 1.8 kept the pose still, as now.
+	 */
+	public static final Feature SWING_WHILE_USING = Feature.ofOldest("swing_while_using", Category.ANIMATIONS, Kind.DISPLAY);
+
+	/**
+	 * Where an item flies when it is picked up: in 1.7.10 1.12 blocks above the player's own feet, and half a block below
+	 * others'; in 1.8.9 half a block above the feet; now halfway up to the eyes.
+	 */
+	public static final Feature PICKUP_ANIM = Feature.displayAll("pickup_anim", Category.ANIMATIONS);
+
+	/**
+	 * How thrown items look: in 1.8.9 with their middle where they are, seen from the back; now, as in 1.7.10, an eighth of
+	 * a block higher and seen from the front.
+	 */
+	public static final Feature THROWN_ITEMS =
+			Feature.display("thrown_items", Category.ANIMATIONS).likeNewestIn(GameVersion.V1_7_10);
+
+	/**
+	 * How fireballs look: in 1.8.9 2 blocks wide, those of blazes half a block, without depth, and as bright from every
+	 * side; now three quarters of that, and darker from some sides.
+	 */
+	public static final Feature FIREBALLS = Feature.display("fireballs", Category.ANIMATIONS);
+
+	/**
+	 * How dropped items look: in 1.8.9, flat ones touch the ground and blocks hover an eighth of a block above it; in 1.7.10
+	 * both touched it, and stacks showed more or fewer copies; in 26.4.1 everything hovers a 16th above the ground, and
+	 * flat copies are closer together than Forge puts them.
+	 */
+	public static final Feature DROPPED_ITEMS = Feature.displayAll("dropped_items", Category.ANIMATIONS);
+
+	/**
+	 * Whether dropped flat items are sprites that face the player, as 1.7.10 drew them with fast graphics; otherwise they
+	 * spin and have depth. 1.7.10 only did so with that option, which was off by default, so its preset leaves this alone.
+	 */
+	public static final Feature FLAT_DROPPED_ITEMS =
+			Feature.ofOldest("flat_dropped_items", Category.ANIMATIONS, Kind.DISPLAY).likeNewestIn(GameVersion.V1_7_10);
+
+	/**
 	 * The air bubbles above the hunger bar: in 1.8.9 only underwater and only those that are left; now also while the air
 	 * comes back, with empty ones for the air that is gone and a sound when one pops.
 	 */
@@ -434,7 +547,10 @@ public final class Features {
 			WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE, SMALL_OUTLINE,
-			STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS, ARMOR_SOUNDS, AIR_BUBBLES));
+			STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS, ARMOR_SOUNDS,
+			FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING, DROP_SWING,
+			HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS, FIREBALLS,
+			DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

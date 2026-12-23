@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.vertex.VertexFormatElement;
 /** Remembers the vertices drawn during a task on the client thread, see {@code mixin.TessellatorMixin}. */
 public final class DrawnVertices {
 	private static List<Vertex> recorded;
+	private static List<Batch> batches;
 
 	private DrawnVertices() {
 	}
@@ -27,6 +28,17 @@ public final class DrawnVertices {
 		}
 	}
 
+	/** What {@code draw} draws, one element for each time it calls OpenGL. */
+	static List<Batch> batches(final Runnable draw) {
+		batches = new ArrayList<>();
+		try {
+			of(draw);
+			return batches;
+		} finally {
+			batches = null;
+		}
+	}
+
 	/** The game is about to draw what is in {@code buffer}. */
 	public static void record(final WorldRenderer buffer) {
 		if (recorded == null) {
@@ -34,8 +46,12 @@ public final class DrawnVertices {
 		}
 		ByteBuffer bytes = buffer.getByteBuffer();
 		VertexFormat format = buffer.getVertexFormat();
+		int first = recorded.size();
 		for (int i = 0; i < buffer.getVertexCount(); i++) {
 			recorded.add(new Vertex(bytes, i * format.getNextOffset(), format));
+		}
+		if (batches != null) {
+			batches.add(new Batch(new ArrayList<>(recorded.subList(first, recorded.size()))));
 		}
 	}
 
@@ -53,6 +69,16 @@ public final class DrawnVertices {
 		return quads;
 	}
 
+	/** Vertices that are drawn at once, and how OpenGL draws them. */
+	static final class Batch {
+		final List<Vertex> vertices;
+		final GlState state = new GlState();
+
+		private Batch(final List<Vertex> vertices) {
+			this.vertices = vertices;
+		}
+	}
+
 	/** One vertex, with zeros for what its format lacks. */
 	static final class Vertex {
 		private static final int ALPHA_BYTE = 3;
@@ -61,14 +87,21 @@ public final class DrawnVertices {
 		final float x;
 		final float y;
 		final float z;
+		/** Red, green, and blue, from the highest byte to the lowest. */
+		final int color;
 		final int alpha;
 		final float u;
 		final float v;
 
 		Vertex(final float x, final float y, final float z, final int alpha, final float u, final float v) {
+			this(x, y, z, 0, alpha, u, v);
+		}
+
+		private Vertex(final float x, final float y, final float z, final int color, final int alpha, final float u, final float v) {
 			this.x = x;
 			this.y = y;
 			this.z = z;
+			this.color = color;
 			this.alpha = alpha;
 			this.u = u;
 			this.v = v;
@@ -76,8 +109,13 @@ public final class DrawnVertices {
 
 		private Vertex(final ByteBuffer bytes, final int start, final VertexFormat format) {
 			this(bytes.getFloat(start), bytes.getFloat(start + 4), bytes.getFloat(start + 8),
-					format.hasColor() ? bytes.get(start + format.getColorOffset() + ALPHA_BYTE) & BYTE : 0,
+					color(bytes, start, format, 0) << 16 | color(bytes, start, format, 1) << 8 | color(bytes, start, format, 2),
+					color(bytes, start, format, ALPHA_BYTE),
 					texture(bytes, start, format, 0), texture(bytes, start, format, 4));
+		}
+
+		private static int color(final ByteBuffer bytes, final int start, final VertexFormat format, final int offset) {
+			return format.hasColor() ? bytes.get(start + format.getColorOffset() + offset) & BYTE : 0;
 		}
 
 		private static float texture(final ByteBuffer bytes, final int start, final VertexFormat format, final int offset) {

@@ -448,6 +448,18 @@
 			"offset": 14149214,
 			"compressed": 101
 		},
+		"textures/misc/enchanted_glint_armor.png": {
+			"sha1": "fb31ac130cc8a5c09bfe6fbb0ac3987c2805ebd6",
+			"size": 6984,
+			"offset": 14620833,
+			"compressed": 6889
+		},
+		"textures/misc/enchanted_glint_item.png": {
+			"sha1": "b41ddaee9ba0c8eaab3bd6c8d4c48050ab0a4cc9",
+			"size": 12310,
+			"offset": 14627969,
+			"compressed": 12045
+		},
 		"textures/particle/sweep_0.png": {
 			"sha1": "8c7d923d146cad394c8caaf1a4badf68ca29753e",
 			"size": 108,

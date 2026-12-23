@@ -20,4 +20,9 @@ final class Settings {
 	static void choose(final ClientGameTestContext context, final Feature feature, final GameVersion version) {
 		configure(context, config -> config.setVersion(feature, version));
 	}
+
+	/** The same for tasks that already run on the client thread. */
+	static void chooseNow(final Feature feature, final GameVersion version) {
+		ClientProxy.config().setVersion(feature, version);
+	}
 }

@@ -17,7 +17,7 @@ public final class Feature {
 	private final Kind kind;
 	private final List<GameVersion> versions;
 	private final int newerSince;
-	/** The version without a behavior of its own that behaved like the newest one, or {@code null}. */
+	/** The version that a preset must not choose, because it behaved like the newest one, or {@code null}. */
 	private final GameVersion likeNewest;
 
 	/**
@@ -67,7 +67,7 @@ public final class Feature {
 		return ofAll(id, category, Kind.DISPLAY, NEVER);
 	}
 
-	/** This feature, which {@code version} does not have a behavior of its own for, because it behaved like the newest release. */
+	/** This feature, which {@code version} has no behavior of its own for unless an option chose it, but the newest release's. */
 	Feature likeNewestIn(final GameVersion version) {
 		return new Feature(this.id, this.category, this.kind, this.newerSince, version, this.versions);
 	}
@@ -94,13 +94,13 @@ public final class Feature {
 	}
 
 	/**
-	 * The version to choose to get how {@code version} behaved: the version itself if the feature offers it, the newest one if
-	 * it behaved like that, and {@link GameVersion#VANILLA} otherwise, because a feature offers every other version that
-	 * behaved differently from it.
+	 * The version to choose to get how {@code version} behaved: what the newest one behaves like if it behaved like that, the
+	 * version itself if the feature offers it, and {@link GameVersion#VANILLA} otherwise, because a feature offers every
+	 * other version that behaved differently from it.
 	 */
 	public GameVersion behaviorOf(final GameVersion version) {
 		if (version == this.likeNewest) {
-			return GameVersion.V26_4_1;
+			return this.behaviorOf(GameVersion.V26_4_1);
 		}
 		return this.supports(version) ? version : GameVersion.VANILLA;
 	}
