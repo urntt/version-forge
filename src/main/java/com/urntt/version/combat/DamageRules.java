@@ -30,13 +30,17 @@ public final class DamageRules {
 		float armor = entity.getTotalArmorValue();
 		float toughness = 0.0F;
 		for (ItemStack stack : entity.getInventory()) {
-			if (stack != null && stack.getItem() instanceof ItemArmor
-					&& ((ItemArmor) stack.getItem()).getArmorMaterial() == ItemArmor.ArmorMaterial.DIAMOND) {
-				toughness += DIAMOND_TOUGHNESS;
+			if (stack != null && stack.getItem() instanceof ItemArmor) {
+				toughness += toughness((ItemArmor) stack.getItem());
 			}
 		}
 		float effective = MathHelper.clamp_float(armor - damage / (2.0F + toughness / 4.0F), armor * LEAST_ARMOR, MOST_ARMOR);
 		return damage * (1.0F - effective / ARMOR_POINTS);
+	}
+
+	/** The toughness that {@code armor} has in 26.4.1. */
+	public static float toughness(final ItemArmor armor) {
+		return armor.getArmorMaterial() == ItemArmor.ArmorMaterial.DIAMOND ? DIAMOND_TOUGHNESS : 0.0F;
 	}
 
 	/** Whether another mod's armor among {@code armor} decides itself how it protects. */

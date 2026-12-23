@@ -361,6 +361,12 @@ public final class Features {
 	public static final Feature CARPET_SHAPE = Feature.ofOldest("carpet_shape", Category.BLOCKS, Kind.SERVER_RULE);
 
 	/**
+	 * Whether all blocks of a type share one box, which parts of the game change at the same time and sometimes forget to
+	 * set (MC-73302), or each state of a block has its own.
+	 */
+	public static final Feature BLOCK_BOXES = Feature.of("block_boxes", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/**
 	 * How much of a crop the player aims at: in 1.8.9 the lowest 4/16 of the block at any age, and stems 4/16 wide; now as
 	 * high as the crop looks, and stems 2/16 wide.
 	 */
@@ -535,6 +541,51 @@ public final class Features {
 	 */
 	public static final Feature AIR_BUBBLES = Feature.display("air_bubbles", Category.HUD);
 
+	/**
+	 * The status effect icons in the top right corner of the HUD, which came with 1.9; 1.8.9 only lists effects in the
+	 * inventory.
+	 */
+	public static final Feature HUD_EFFECTS = Feature.display("hud_effects", Category.HUD);
+
+	/**
+	 * Where the inventory lists status effects: in 1.8.9 the inventory moves right and the list takes its left side; now the
+	 * inventory stays in the middle and the list takes the right side, shortened when narrow.
+	 */
+	public static final Feature INVENTORY_EFFECTS = Feature.display("inventory_effects", Category.HUD);
+
+	/**
+	 * The color of a damaged item's durability bar: in 1.8.9 mixed from red to green, olive halfway, over a dark track; now
+	 * by hue, yellow halfway.
+	 */
+	public static final Feature DURABILITY_BAR = Feature.display("durability_bar", Category.HUD);
+
+	/**
+	 * How tooltips list what an item does for its holder: in 1.8.9 as "+N" lines, the modifier's own amount with Sharpness;
+	 * now under a heading for the slot, with the player's own damage added, and also for armor.
+	 */
+	public static final Feature TOOLTIP_ATTRIBUTES = Feature.display("tooltip_attributes", Category.HUD);
+
+	/**
+	 * How the hearts flash: in 1.7.10 twice within 10 ticks after damage, never after healing, and without the hearts just
+	 * lost; since 1.8 for 20 ticks after damage and 10 after healing, with the lost hearts shown.
+	 */
+	public static final Feature HEART_FLASH = Feature.ofOldest("heart_flash", Category.HUD, Kind.DISPLAY);
+
+	/** The hunger bar in a vehicle: in 1.8.9 hidden in every one; now only where it gives way to a mount's health. */
+	public static final Feature BOAT_FOOD = Feature.display("boat_food", Category.HUD);
+
+	/** The crosshair in third person: 1.8.9 draws it; now it is only drawn in first person. */
+	public static final Feature CROSSHAIR_F5 = Feature.display("crosshair_f5", Category.HUD);
+
+	/** How far the chat ends above the bottom of the screen: 28 pixels in 1.8.9; now 40, above the armor bar. */
+	public static final Feature CHAT_POSITION = Feature.display("chat_position", Category.HUD);
+
+	/**
+	 * The player list: in 1.7.10 a grid with a slot for every player the server has room for, without heads, a header, or a
+	 * footer; since 1.8 only the players who are there, sorted, with all of these.
+	 */
+	public static final Feature TAB_LIST = Feature.ofOldest("tab_list", Category.HUD, Kind.DISPLAY);
+
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
 			VELOCITY_CUTOFF, COLLISION_ORDER, STEP_UP, SNEAK_EDGE, MOVEMENT_BLOCK, LADDER_JUMP, POSITION_PACKETS,
@@ -546,11 +597,12 @@ public final class Features {
 			ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK, ROD_HIT,
 			WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
-			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE, SMALL_OUTLINE,
+			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE, SMALL_OUTLINE,
 			STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS, ARMOR_SOUNDS,
 			FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING, DROP_SWING,
 			HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS, FIREBALLS,
-			DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES));
+			DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
+			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

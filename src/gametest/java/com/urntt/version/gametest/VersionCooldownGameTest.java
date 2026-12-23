@@ -282,8 +282,8 @@ final class VersionCooldownGameTest implements ClientGameTest {
 		check(Math.abs(damage - expected) < 0.001, "in " + version.id() + ", a click " + when + " with the strength " + onServer
 				+ " should deal " + expected + " damage, dealt " + damage);
 		check(Math.abs(onServer - onClient) < 0.4, "both sides should see about the same strength, was " + onServer + " and " + onClient);
-		// Both games play the weak sound up to a strength of 0.9.
-		String sound = onClient > 0.9F ? "strong" : "weak";
+		// The server tells what the hit was; both games play the weak sound up to a strength of 0.9.
+		String sound = onServer > 0.9F ? "strong" : "weak";
 		check(heard.equals(sound), "in " + version.id() + ", a click " + when + " should sound like \"" + sound + "\", but was \"" + heard + "\"");
 	}
 

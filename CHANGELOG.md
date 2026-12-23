@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Mining Fatigue: how much each level slows breaking blocks.
 - Mining While Using Items: whether you can mine and block, eat, or draw a bow at once, as in 1.7.10.
 - The shapes of ladders, lily pads, farmland, glass panes and iron bars, end portal frames, brewing stands, cauldrons, hoppers, and anvils, which you stand on, bump into, and aim at, and of carpets and cakes, as in 1.7.10.
+- Boxes of Blocks: whether blocks of the same type can mix up their collision boxes, so that you fall into slabs (MC-73302).
 - Aiming at Crops, Fences and Walls, Redstone Wire, and Small Blocks, and Outline of Stairs: whether your crosshair and the outline follow how these blocks look.
 - Spawner Mob, Beacon Beam, and End Portal Surface: how these blocks are drawn.
 - Held Items in First Person and in Third Person: where your hand and other players and mobs hold their items, and how an arm blocks with a sword, also as in 1.7.10.
@@ -55,6 +56,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Sweeping: whether sword hits also hurt mobs next to the target, with the newer particle.
 - Attack Sounds and Armor Sounds: the newer sounds of hitting and of putting on armor.
 - Air Bubbles: the newer air bubbles, which also show while your air comes back, with empty ones and a sound when one pops.
+- Effect Icons on the HUD and Effect List in the Inventory: whether icons in the corner show your effects, and where the inventory lists them.
+- Durability Bar and Tooltip Attributes: the color of the bar of a worn item, and how tooltips list damage, attack speed, and armor.
+- Hunger Bar in Vehicles, Crosshair in Third Person, and Chat Position: whether boats hide the hunger bar, whether the crosshair is drawn in third person, and how high the chat is.
+- Heart Flash and Player List: how your hearts flash when you are hurt and what the list of players looks like, also as in 1.7.10.
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.
 - With ViaForge, servers of other versions get what they expect: each feature follows the version of the server you join, unless you decline it.

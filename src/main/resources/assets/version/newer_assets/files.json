@@ -424,6 +424,18 @@
 			"sha1": "08706ea135117fcc5b3385e817c3ad27765f03d7",
 			"size": 8133
 		},
+		"textures/gui/sprites/container/inventory/effect_background.png": {
+			"sha1": "ff53ade46c4c19d91f07f3497ef2030b8c88a2a7",
+			"size": 119,
+			"offset": 14119465,
+			"compressed": 115
+		},
+		"textures/gui/sprites/container/inventory/effect_background_ambient.png": {
+			"sha1": "31a6e997a35688407cac5feea7a577457c2008b5",
+			"size": 140,
+			"offset": 14119930,
+			"compressed": 132
+		},
 		"textures/gui/sprites/hud/air_empty.png": {
 			"sha1": "64f0875941ec791f1adcc09f03c948267c397920",
 			"size": 96,
@@ -447,6 +459,18 @@
 			"size": 103,
 			"offset": 14149214,
 			"compressed": 101
+		},
+		"textures/gui/sprites/hud/effect_background.png": {
+			"sha1": "637eb00c0d723175eb967f5a4b26508ff525f06c",
+			"size": 106,
+			"offset": 14149424,
+			"compressed": 102
+		},
+		"textures/gui/sprites/hud/effect_background_ambient.png": {
+			"sha1": "7e3d3899f48b51a0d98c18e88de41fca61c93fd8",
+			"size": 123,
+			"offset": 14149643,
+			"compressed": 119
 		},
 		"textures/misc/enchanted_glint_armor.png": {
 			"sha1": "fb31ac130cc8a5c09bfe6fbb0ac3987c2805ebd6",

@@ -10,6 +10,7 @@ import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.client.config.SettingKeys;
+import com.urntt.version.client.hud.TooltipTexts;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -99,6 +100,7 @@ class TranslationsTest {
 		keys.addAll(constants(SettingKeys.class));
 		keys.remove(SettingKeys.DESCRIPTION);
 		keys.addAll(constants(ServerTexts.class));
+		keys.addAll(constants(TooltipTexts.class));
 		// Settings whose tooltip is their own description.
 		for (String key : Arrays.asList(SettingKeys.PRESET, SettingKeys.ENABLED, SettingKeys.FOLLOW_SERVER,
 				SettingKeys.SINGLEPLAYER_DEFAULT, SettingKeys.MULTIPLAYER_DEFAULT, SettingKeys.RESET_ON_WORLD_EXIT,

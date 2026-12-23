@@ -7,6 +7,7 @@
   "client": [
     "BlockOutlineMixin",
     "EntityRendererInvoker",
+    "FontRendererMixin",
     "MinecraftMixin",
     "RemoteMovementMixin",
     "RenderManagerMixin",

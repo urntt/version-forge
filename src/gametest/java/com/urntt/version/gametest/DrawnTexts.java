@@ -1,0 +1,50 @@
+package com.urntt.version.gametest;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.util.EnumChatFormatting;
+
+/** Records the texts that the game writes. */
+public final class DrawnTexts {
+	private static List<DrawnText> recorded;
+
+	private DrawnTexts() {
+	}
+
+	/** What {@code draw} writes, in its order. */
+	static List<DrawnText> of(final Runnable draw) {
+		recorded = new ArrayList<>();
+		try {
+			draw.run();
+			return recorded;
+		} finally {
+			recorded = null;
+		}
+	}
+
+	public static void record(final String text, final float x, final float y, final int color) {
+		if (recorded != null) {
+			recorded.add(new DrawnText(EnumChatFormatting.getTextWithoutFormattingCodes(text), x, y, color));
+		}
+	}
+
+	/** A text without its formatting, where it starts. */
+	static final class DrawnText {
+		final String text;
+		final float x;
+		final float y;
+		final int color;
+
+		private DrawnText(final String text, final float x, final float y, final int color) {
+			this.text = text;
+			this.x = x;
+			this.y = y;
+			this.color = color & 0xFFFFFF;
+		}
+
+		@Override
+		public String toString() {
+			return String.format("%s at %.0f, %.0f in %06x", this.text, this.x, this.y, this.color);
+		}
+	}
+}

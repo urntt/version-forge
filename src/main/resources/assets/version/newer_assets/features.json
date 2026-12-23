@@ -30,6 +30,15 @@
 		"sounds": ["ui.hud.bubble_pop"],
 		"textures": ["gui/sprites/hud/air_empty"]
 	},
+	"hud_effects": {
+		"textures": ["gui/sprites/hud/effect_background", "gui/sprites/hud/effect_background_ambient"]
+	},
+	"inventory_effects": {
+		"textures": [
+			"gui/sprites/container/inventory/effect_background",
+			"gui/sprites/container/inventory/effect_background_ambient"
+		]
+	},
 	"glint": {
 		"textures": ["misc/enchanted_glint_armor", "misc/enchanted_glint_item"]
 	},

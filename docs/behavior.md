@@ -531,6 +531,13 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **1.7.10** (`CarpetBlock.getCollisionShape`, `CakeBlock.getCollisionShape`): a carpet collides without any height, a cake 7/16 high. Both are aimed at as they look.
 - **Measured.** The height of the feet: 0 and 7/16 in 1.7.10, 1/16 and 8/16 in 1.8.9. Also beside a cake with bites taken.
 
+### Boxes of Blocks (`block_boxes`, server rule)
+
+- **1.8.9** (`Block.setBlockBounds`): all blocks of a type share one box, which code sets for a position and then reads ([MC-73302](https://bugs.mojang.com/browse/MC-73302)). The client's main thread, the server of a singleplayer world, and the threads that draw chunks do so at the same time, so a slab can have the height of another one for a moment, and players and mobs fall into it. Chests and anvils collide with the box set last for any of them, and so do blocks that a piston moves or that are about to be placed. 1.7.10 does the same, but its main thread draws the chunks.
+- **26.4.1**, since 1.9 (15w38a): each state of a block has a shape of its own.
+- **Here.** `BlockBoxes` gives every other thread than the client's main one a box of its own for each type. `BlockBoxTransformer` sends every use of the six fields there, also in other mods. Where 1.8.9 forgets to set the box, the mod sets it (`BlockBoxMixin`, `MovedBlockBoxMixin`, `PlacedBlockBoxMixin`). A dedicated server has no other thread that uses the boxes, so only the latter applies there. A moved block still collides with a single box, a pair of stairs with a whole block.
+- **Measured.** A slab on the server while the client looks at another one, the other way around, and on a thread that draws chunks; a block of another mod that uses the fields; and the boxes of a chest, an anvil, a moved slab, and an anvil to be placed after another block of the type was aimed at.
+
 ### Aiming at Crops (`crop_outline`, client feel)
 
 - **1.8.9** (`BlockCrops`, `BlockNetherWart`, `BlockStem`): crops are aimed at in the lowest 4/16 of the block at any age, stems in a box 4/16 wide that grows with them. 1.7.10 does the same.
@@ -736,13 +743,76 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **Here.** `AirBubblesMixin` draws them in Forge's place, on the row Forge reserves for them. The full and the popping bubble are those of 1.8.9's `icons.png`, so they follow the player's resource pack. Whether the air comes back at once or bit by bit is Air Refill.
 - **Measured.** The ten bubbles, read from the frame, with 300, 271, 150, 149, 121, 1, and 0 ticks of air, underwater and above; and the volume and pitch of each pop.
 
+### Effect Icons on the HUD (`hud_effects`, display)
+
+- **1.8.9**: the HUD shows no effects. 1.7.10 does the same.
+- **26.4.1** (`Hud.extractEffects`): an icon in a frame for each effect, in the top right corner. Beneficial effects are in the first row and harmful ones in the second, each from the right in the order of the effects: a beacon's last, and otherwise the one that lasts longest first. The icon blinks in the last 10 seconds. Effects without an icon are left out, and all of them are hidden while a screen lists the effects.
+- **Here.** `EffectIcons` draws 1.8.9's icons (`inventory.png`) in 26.4.1's frames, see [Newer sounds and textures](#newer-sounds-and-textures), before the screen darkens for sleep. 1.8.9 only knows whether an effect has particles, and a command that hides the particles in 26.4.1 hides the icon too, so an effect without particles has no icon.
+- **Measured.** The place of each frame and icon with four effects, one of them from a beacon, one about to end, and one without particles; and that they are hidden next to either version's list and shown where 26.4.1's list has no room.
+
+### Effect List in the Inventory (`inventory_effects`, display)
+
+- **1.8.9** (`InventoryEffectRenderer`): the inventory moves 60 pixels to the right while the player has effects, and boxes of 140 pixels are to its left. 1.7.10 does the same.
+- **26.4.1** (`EffectsInInventory`): the inventory stays in the middle, and the boxes are to its right: as wide as their text if there are at least 120 pixels, only the icon if there are at least 32, and none otherwise. With only the icon, or with a name that is cut off, the mouse shows the name and the time left.
+- **Here.** `InventoryEffects`. The boxes are 26.4.1's, and the icons and names 1.8.9's. As in 1.8.9, an effect at its longest duration shows `**:**`.
+- **Measured.** The boxes and texts of four effects on screens 427, 420, 320, and 240 pixels wide, and what the mouse shows.
+
+### Durability Bar (`durability_bar`, display)
+
+- **1.8.9** (`RenderItem.renderItemOverlayIntoGUI`): the bar mixes red and green by how worn the item is, so half of it is an olive (128, 127, 0), and the track behind it has a quarter of that color. 1.7.10 does the same.
+- **26.4.1** (`Item.getBarColor`): the color goes along the hue from red to green, so half of it is yellow, and the track is black.
+- **Here.** `DurabilityBarMixin`. The length is the same in both, and Forge asks the item for it.
+- **Measured.** The rectangles and colors of a half worn sword.
+
+### Tooltip Attributes (`tooltip_attributes`, display)
+
+- **1.8.9** (`ItemStack.getTooltip`): a blue line for each attribute modifier. An item's own damage includes Sharpness. Armor has no such line, because its points are no attribute. 1.7.10 does the same.
+- **26.4.1** (`ItemStack.addAttributeTooltips`): the lines are under a heading for the slot in which they apply. An item's own damage and attack speed are dark green totals with those of an empty hand, without enchantments.
+- **Here.** `AttributeLines`. It lists what this game does: the attack speed only if Attack Cooldown is 26.4.1's, the damage of Weapon Damage's version, and armor toughness only if Armor is 26.4.1's. Modifiers that a command gave an item are under "When equipped:", because 1.8.9 lets them apply in any slot. 26.4.1 also lists the attributes of some enchantments, such as Efficiency's; 1.8.9 has no such attributes, so they are left out.
+- **Measured.** Every line and color of the tooltips of weapons, a hoe, an apple, armor, a sword with hidden modifiers, and a chestplate with modifiers of its own, with the related features at both versions.
+
+### Heart Flash (`heart_flash`, display)
+
+- **1.8.9** (`GuiIngame.renderPlayerStats`, in Forge `GuiIngameForge.renderHealth`): the hearts flash for 20 ticks after damage, or for 10 after healing within that time, 3 ticks at a time, and those lost since the last second are shown lighter. 26.4.1 does the same.
+- **1.7.10** (`GuiIngame.renderPlayerStats`): they flash while the player cannot be hurt again, that is in two parts within the first 10 ticks after damage. It meant to show the lost hearts, but by the time it draws them it only knows the new health.
+- **Here.** `ForgeHudMixin` answers Forge's two fields as 1.7.10 would.
+- **Measured.** In which ticks the hearts flash, and whether with lost ones, after 4 points of damage and after healing 3 points a little later.
+
+### Hunger Bar in Vehicles (`boat_food`, display)
+
+- **1.8.9** (`GuiIngame.renderPlayerStats`, in Forge `GuiIngameForge.renderFood`): the hunger bar is hidden in every vehicle. 1.7.10 does the same.
+- **26.4.1** (`Hud.extractPlayerHealth`): it is only hidden if the health of the vehicle takes its place.
+- **Here.** `ForgeHudMixin` tells Forge's HUD that the player is in no vehicle unless it is alive.
+- **Measured.** The pieces of food on foot, in a boat, in a minecart, and on a horse.
+
+### Crosshair in Third Person (`crosshair_f5`, display)
+
+- **1.8.9** (`GuiIngame.showCrosshair`): the crosshair is drawn in every view. 1.7.10 does the same.
+- **26.4.1** (`Hud.extractCrosshair`): only in first person.
+- **Here.** `CrosshairMixin`. The attack indicator below it follows it.
+- **Measured.** The crosshairs that are drawn in the three views.
+
+### Chat Position (`chat_position`, display)
+
+- **1.8.9** (`GuiIngame.renderGameOverlay`, in Forge `GuiIngameForge.renderChat`): the last line of the chat ends 28 pixels above the bottom of the screen. 1.7.10 does the same.
+- **26.4.1** (`ChatComponent.BOTTOM_MARGIN`): 40 pixels.
+- **Here.** `ForgeHudMixin` moves the chat, and `ChatMixin` where the mouse finds its lines. Mods that move the chat through Forge's event move it from there. 1.8.9 starts the lines 2 pixels from the left edge and 26.4.1 fills those too; that is the look of the chat and stays.
+- **Measured.** Where two lines end, and which line the mouse finds below, on, and above them.
+
+### Player List (`tab_list`, display)
+
+- **1.8.9** (`GuiPlayerTabOverlay.renderPlayerlist`): the players who are there, sorted by team and name, with their heads if the connection is encrypted, and the server's header and footer. 26.4.1 does the same.
+- **1.7.10** (`GuiIngame.renderGameOverlay`): a slot for every player the server has room for, in columns of at most 20 rows and 150 pixels, filled row by row in the order in which the players were announced. There are no heads, and a server could not send a header or footer.
+- **Here.** `OlderPlayerList`. `PlayerOrderMixin` keeps the players in the order in which they were announced, which 1.8.9 does not.
+- **Measured.** The slots, names, scores, and ends of the pings with six players on servers with room for 8 and for 45.
+
 ## Servers of other versions
 
 With ViaForge, a server takes this client for one of its own version. `Choices.expectedAt` then says what it expects of a player, and that acts as its suggestion: the newer behavior of each client feel and server rule feature from the release on that brought it, 1.7.10's before 1.8, and 1.8.9's otherwise. The releases were found in the changes ViaFabricPlus undoes for older servers, and in the clients around them:
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Aiming at Crops |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops |
 | 1.10 | Farmland Shape |
 | 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration |
 | 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks |
@@ -765,7 +835,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 ## Newer sounds and textures
 
-Six features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, the 3 parts of the attack indicator, and the 2 textures of the enchantment glint. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
+Eight features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, the 3 parts of the attack indicator, the 2 textures of the enchantment glint, and the 4 frames of effects. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
 
 - **From an installed copy**, the sounds are found by their hash in the launcher's `assets/objects`, which all versions share, and the textures in the version's jar.
 - **From Mojang's servers**, sounds are single files. Of the client's jar, only the bytes of the wanted entries are requested (`Range`), and the mod unpacks them.

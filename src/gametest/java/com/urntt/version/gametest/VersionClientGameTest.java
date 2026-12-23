@@ -321,7 +321,7 @@ final class VersionClientGameTest implements ClientGameTest {
 			EntityPlayerMP host = server.getConfigurationManager().getPlayerList().get(0);
 			checkCompletions(server, host, "version ", "rules");
 			checkCompletions(server, server, "version ", "rules", "set", "preset", "reload");
-			checkCompletions(server, server, "version set mining", "mining_fatigue");
+			checkCompletions(server, server, "version set mining_f", "mining_fatigue");
 			checkCompletions(server, server, "version set velocity_cutoff ", "1.8.9", "26.4.1");
 			checkCompletions(server, server, "version preset 1.", "1.8.9", "1.7.10");
 		});

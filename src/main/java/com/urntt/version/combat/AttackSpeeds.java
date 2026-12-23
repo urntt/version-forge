@@ -13,7 +13,7 @@ import net.minecraft.potion.Potion;
 
 /** How many attacks a second an item allows in 26.4.1, an attribute that 1.8.9 did not have ({@code Items}). */
 public final class AttackSpeeds {
-	private static final double HAND = 4.0;
+	public static final double HAND = 4.0;
 	private static final double SWORD = -2.4;
 	private static final double PICKAXE = -2.8;
 	private static final double SHOVEL = -3.0;
@@ -40,9 +40,16 @@ public final class AttackSpeeds {
 		return speed <= 0.0 ? Double.POSITIVE_INFINITY : TICKS_PER_SECOND / speed;
 	}
 
-	/** What {@code stack} changes about the speed of an empty hand. Weapons and tools of other mods are as fast as vanilla's. */
-	private static double bonus(final ItemStack stack) {
-		Item item = stack == null ? null : stack.getItem();
+	public static boolean hasGivenAttributes(final ItemStack stack) {
+		return stack.hasTagCompound() && stack.getTagCompound().hasKey("AttributeModifiers");
+	}
+
+	/**
+	 * What {@code stack} changes about the speed of an empty hand. Weapons and tools of other mods are as fast as vanilla's.
+	 * Attributes that a command or a server gave an item replace all of its own, so its speed, too.
+	 */
+	public static double bonus(final ItemStack stack) {
+		Item item = stack == null || hasGivenAttributes(stack) ? null : stack.getItem();
 		if (item instanceof ItemSword) {
 			return SWORD;
 		}

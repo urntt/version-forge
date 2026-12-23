@@ -2,6 +2,7 @@ package com.urntt.version.client;
 
 import com.urntt.version.CommonProxy;
 import com.urntt.version.VersionRules;
+import com.urntt.version.block.BlockBoxes;
 import com.urntt.version.client.assets.NewerAssetEvents;
 import com.urntt.version.client.camera.CinematicCamera;
 import com.urntt.version.client.camera.HurtTilt;
@@ -49,6 +50,7 @@ public final class ClientProxy extends CommonProxy {
 
 	@Override
 	public void preInit(final File configDirectory) {
+		BlockBoxes.startClient();
 		config = VersionConfig.load(VersionConfig.pathIn(configDirectory));
 		controller = new VersionController(config::effective, config::editable);
 		VersionRules.setClient(controller::version);

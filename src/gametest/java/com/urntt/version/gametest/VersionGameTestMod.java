@@ -26,9 +26,10 @@ public final class VersionGameTestMod {
 			new VersionSprintGameTest(), new VersionFluidGameTest(), new VersionTouchedBlocksGameTest(),
 			new VersionPoseGameTest(), new VersionPoseLooksGameTest(), new VersionCameraGameTest(),
 			new VersionAimGameTest(), new VersionEntitiesGameTest(),
-			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionShapesGameTest(), new VersionBlockEntitiesGameTest(), new VersionCombatGameTest(),
+			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionShapesGameTest(), new VersionBlockBoxesGameTest(),
+			new VersionBlockEntitiesGameTest(), new VersionCombatGameTest(),
 			new VersionDamageGameTest(), new VersionKnockbackGameTest(), new VersionCooldownGameTest(), new VersionSurvivalGameTest(),
-			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionHeldItemsGameTest(), new VersionItemUsesGameTest(),
+			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionInterfaceGameTest(), new VersionHeldItemsGameTest(), new VersionItemUsesGameTest(),
 			new VersionItemLooksGameTest(), new VersionWorldRulesGameTest(),
 			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),
 			new VersionViaForgeGameTest());

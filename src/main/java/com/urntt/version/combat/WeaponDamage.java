@@ -42,18 +42,22 @@ public final class WeaponDamage {
 		}
 	}
 
+	/** Whether a modifier of {@code attribute} is the damage that a weapon has by itself. */
+	public static boolean isWeapons(final String attribute, final AttributeModifier modifier) {
+		return attribute.equals(DAMAGE) && modifier.getID().equals(WEAPON_MODIFIER);
+	}
+
 	/** The attributes of {@code stack} with the damage of 26.4.1. */
 	public static Multimap<String, AttributeModifier> newerAttributes(final ItemStack stack) {
 		Multimap<String, AttributeModifier> vanilla = stack.getAttributeModifiers();
 		Double damage = NEWER.get(stack.getItem());
-		if (damage == null || stack.hasTagCompound() && stack.getTagCompound().hasKey("AttributeModifiers")) {
+		if (damage == null || AttackSpeeds.hasGivenAttributes(stack)) {
 			return vanilla;
 		}
 		Multimap<String, AttributeModifier> newer = HashMultimap.create();
 		for (Map.Entry<String, AttributeModifier> entry : vanilla.entries()) {
 			AttributeModifier modifier = entry.getValue();
-			boolean isWeapons = entry.getKey().equals(DAMAGE) && modifier.getID().equals(WEAPON_MODIFIER);
-			newer.put(entry.getKey(), isWeapons
+			newer.put(entry.getKey(), isWeapons(entry.getKey(), modifier)
 					? new AttributeModifier(modifier.getID(), modifier.getName(), damage, modifier.getOperation()) : modifier);
 		}
 		return newer;

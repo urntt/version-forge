@@ -19,10 +19,12 @@ final class GlState {
 	final int filter = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER);
 	/** Red, green, and blue. */
 	final float[] color = new float[3];
+	final float alpha;
 
 	GlState() {
 		FloatBuffer buffer = GLAllocation.createDirectFloatBuffer(LARGEST_STATE);
 		GL11.glGetFloat(GL11.GL_CURRENT_COLOR, buffer);
 		buffer.get(this.color);
+		this.alpha = buffer.get();
 	}
 }

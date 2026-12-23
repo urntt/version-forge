@@ -3,8 +3,10 @@ package com.urntt.version.feature;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -24,6 +26,18 @@ class FeaturesTest {
 			assertEquals(sorted, feature.versions(), feature + " should list its versions in release order");
 		}
 		assertEquals(Optional.empty(), Features.byId("no_such_feature"));
+	}
+
+	@Test
+	void everyDeclaredFeatureIsListedOnce() throws IllegalAccessException {
+		List<Feature> declared = new ArrayList<>();
+		for (Field field : Features.class.getDeclaredFields()) {
+			if (field.getType() == Feature.class) {
+				declared.add((Feature) field.get(null));
+			}
+		}
+		assertEquals(new HashSet<>(declared), new HashSet<>(Features.ALL), "the registry should list every feature it declares");
+		assertEquals(declared.size(), Features.ALL.size(), "the registry should list every feature once");
 	}
 
 	@Test

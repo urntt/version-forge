@@ -37,6 +37,7 @@ val mixinTweaker = "org.spongepowered.asm.launch.MixinTweaker"
 
 val modId = rootProject.name
 val mixinConfig = "mixins.$modId.json"
+val corePlugin = "com.urntt.version.core.CorePlugin"
 val gameTestMixinConfig = "mixins.$modId-gametest.json"
 val gameTestRunDir = "build/run/clientGameTest"
 
@@ -71,6 +72,7 @@ loom {
                 vmArgs.remove("-XstartOnFirstThread")
             }
             programArgs("--tweakClass", mixinTweaker)
+            vmArg("-Dfml.coreMods.load=$corePlugin")
             if (oneConfigRuntime) {
                 programArgs("--tweakClass", oneConfigTweaker)
             }
@@ -82,6 +84,7 @@ loom {
             source(gametest)
             runDir(gameTestRunDir)
             programArgs("--tweakClass", mixinTweaker)
+            vmArg("-Dfml.coreMods.load=$corePlugin")
             // The game test's own mixins, for what tests cannot reach otherwise.
             programArgs("--mixin", gameTestMixinConfig)
             if (oneConfigRuntime) {
@@ -222,9 +225,10 @@ tasks.named<ProcessResources>("processGametestResources") {
 
 tasks.withType<Jar>().configureEach {
     manifest.attributes(
-        // Mixin's tweaker loads the mod's mixins; the mod still loads as a normal Forge mod.
+        // Mixin's tweaker loads the mod's mixins and its core plugin; the mod still loads as a normal Forge mod.
         "TweakClass" to mixinTweaker,
         "MixinConfigs" to mixinConfig,
+        "FMLCorePlugin" to corePlugin,
         "FMLCorePluginContainsFMLMod" to "true",
         "ForceLoadAsMod" to "true",
     )

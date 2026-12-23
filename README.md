@@ -103,6 +103,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Hopper Shape | Server rule | A hopper has a solid base 10/16 high, with the bowl's floor on it. | It has a narrow funnel below a bowl whose floor is 11/16 up. | As 1.8.9. |
 | Anvil Shape | Server rule | An anvil is one box, 12/16 wide. | It has a base, a waist, and a top 10/16 wide. | As 1.8.9. |
 | Carpets and Cakes | Server rule | Carpets are 1/16 high, and cakes 8/16. | As 1.8.9. | Carpets have no height to stand on, and cakes are 7/16 high. |
+| Boxes of Blocks | Server rule | All blocks of a type share one box. The client, the server of a singleplayer world, and the drawing of chunks change it at the same time, so you can fall into slabs and stairs, and chests and anvils can have the box of another one. | Each has its own. | As 1.8.9. |
 | Aiming at Crops | Client feel | Your crosshair only hits the lowest 4/16 of a crop's block, at any age. | It hits crops as high as they look. | As 1.8.9. |
 | Aiming at Fences and Walls | Client feel | One box around every connection, so your crosshair also hits the empty corners between them. | Only the post and the parts it connects with. | As 1.8.9. |
 | Aiming at Redstone Wire | Client feel | Your crosshair hits redstone wire anywhere on the floor of its block. | Only in the middle and on the sides it connects to. | As 1.8.9. |
@@ -133,6 +134,15 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Dropped Items | Display | Dropped flat items touch the ground, and blocks stay 1/8 of a block above it. | All stay 1/16 above the ground, and flat copies in a stack are closer together. | Blocks touch the ground too, and stacks show other numbers of copies. |
 | Flat Dropped Items | Display | Dropped flat items spin and have depth. | As 1.8.9. | With fast graphics, they are sprites that always face you. Fast graphics were an option, so presets leave this alone. |
 | Air Bubbles | Display | Shown only underwater, and only those that are left. | Also shown while your air comes back, with empty bubbles for the air that is gone, and a sound when one pops. | As 1.8.9. |
+| Effect Icons on the HUD | Display | The HUD shows no effects; they are only listed in the inventory. | Icons in the top right corner, beneficial ones above harmful ones. | As 1.8.9. |
+| Effect List in the Inventory | Display | The inventory moves right while you have effects, and the list fills its left side. | The inventory stays in the middle, and the list is on its right, shortened when there is little room. | As 1.8.9. |
+| Durability Bar | Display | A damaged item's bar goes from red to green through olive, over a dark track. | It goes from red to green through yellow. | As 1.8.9. |
+| Tooltip Attributes | Display | Tooltips list attributes as blue "+N" lines, the item's own amounts with Sharpness counted, and say nothing about armor. | Green lines under a heading for the slot, with your own damage added; the attack speed, if Attack Cooldown is 26.4.1's; and the points of armor. | As 1.8.9. |
+| Heart Flash | Display | Your hearts flash for a second after damage, and half a second if you heal in that time, with the lost hearts shown. | As 1.8.9. | They flash twice within half a second of damage, without the hearts you lost, and not when you heal. |
+| Hunger Bar in Vehicles | Display | The hunger bar is hidden in every vehicle, also in boats and minecarts. | Only the health of a mount takes its place. | As 1.8.9. |
+| Crosshair in Third Person | Display | The crosshair is drawn in third person too. | Only in first person. | As 1.8.9. |
+| Chat Position | Display | The chat ends 28 pixels above the bottom of the screen, next to the hearts. | 40 pixels, above the hearts and the armor. | As 1.8.9. |
+| Player List | Display | The list you see while you hold its key (Tab) shows only the players who are there, with their heads, and the server's header and footer. | As 1.8.9. | A grid with a slot for every player the server has room for, without heads, a header, or a footer. |
 
 The kinds decide where a feature works:
 
@@ -162,10 +172,10 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, and Enchantment Glint use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, and Effect List in the Inventory use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
-2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is about 0.4 MB for 73 files; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
+2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
 3. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod. Everything else works the same.
 
 The files are kept in `newer-assets` in the game's folder. Delete that folder to remove them and to be asked again. Servers do not need any of this.
@@ -367,6 +377,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 漏斗的形状 | 服务端规则 | 漏斗下半是 10/16 高的整块，碗底就在它上面。 | 下面是窄漏斗口，碗底在 11/16。 | 和 1.8.9 一样。 |
 | 铁砧的形状 | 服务端规则 | 铁砧是一个宽 12/16 的长方体。 | 分成底座、腰和宽 10/16 的顶面。 | 和 1.8.9 一样。 |
 | 地毯和蛋糕 | 服务端规则 | 地毯高 1/16 格，蛋糕高 8/16 格。 | 和 1.8.9 一样。 | 地毯没有高度，蛋糕高 7/16 格。 |
+| 方块碰撞箱互不影响 | 服务端规则 | 同一种方块共用一个碰撞箱。客户端、单人世界的服务端和区块渲染会同时改它，所以偶尔会掉进台阶和楼梯，箱子和铁砧可能用到另一个的碰撞箱。 | 每个方块各用各的。 | 和 1.8.9 一样。 |
 | 作物的选取范围 | 客户端手感 | 准星只能点到作物最下面 4/16 格，不管长到多大。 | 和看起来一样高。 | 和 1.8.9 一样。 |
 | 栅栏和墙的选取范围 | 客户端手感 | 一个长方体罩住所有连接，拐角处的空当也会被点到。 | 只有柱子和连出去的部分。 | 和 1.8.9 一样。 |
 | 红石线的选取范围 | 客户端手感 | 整格地面都能点到红石线。 | 只有中间和连出去的方向。 | 和 1.8.9 一样。 |
@@ -397,6 +408,15 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 掉落物 | 显示 | 平面的掉落物贴着地面，方块离地 1/8 格。 | 都离地 1/16 格，一叠平面物品靠得更近。 | 方块也贴着地面，一叠显示的个数也不同。 |
 | 平面掉落物 | 显示 | 平面的掉落物有厚度，会旋转。 | 和 1.8.9 一样。 | 用“快速”画质时，它们是始终朝向你的平面图。这在当时是一个选项，所以预设不会改这一项。 |
 | 氧气泡 | 显示 | 只在水下显示，并且只显示剩下的。 | 氧气恢复时也显示，用空泡表示用掉的氧气，气泡破裂时有音效。 | 和 1.8.9 一样。 |
+| HUD 上的效果图标 | 显示 | HUD 不显示效果，只在物品栏里列出。 | 在右上角显示图标，增益在上，减益在下。 | 和 1.8.9 一样。 |
+| 物品栏里的效果列表 | 显示 | 有效果时物品栏右移，效果列在它的左边。 | 物品栏留在中间，效果列在右边，空间不够时缩短。 | 和 1.8.9 一样。 |
+| 耐久条 | 显示 | 受损物品的耐久条从红到绿，中间是橄榄色，下面有暗色底条。 | 从红到绿，中间是黄色。 | 和 1.8.9 一样。 |
+| 物品提示的属性 | 显示 | 物品提示用蓝色的“+N”行列出属性，是物品本身的数值并算上锋利；护甲没有说明。 | 绿色的行放在对应栏位的标题下，加上你自己的伤害；攻击冷却选 26.4.1 时还列出攻击速度；护甲列出护甲值。 | 和 1.8.9 一样。 |
+| 血条闪烁 | 显示 | 受伤后闪一秒，这期间回血则再闪半秒，并显示刚失去的心。 | 和 1.8.9 一样。 | 受伤后半秒内闪两下，不显示刚失去的心，回血时不闪。 |
+| 乘坐时的饱食度 | 显示 | 坐在任何东西上都不显示饱食度，船和矿车也一样。 | 只有坐骑的血量会取代它。 | 和 1.8.9 一样。 |
+| 第三人称的准星 | 显示 | 第三人称下也显示准星。 | 只在第一人称显示。 | 和 1.8.9 一样。 |
+| 聊天栏位置 | 显示 | 聊天栏在屏幕底部往上 28 像素处，和血条一样高。 | 40 像素处，在血条和护甲上方。 | 和 1.8.9 一样。 |
+| 玩家列表 | 显示 | 按住 Tab 时，只列出在线的玩家，带头像，以及服务器的页眉和页脚。 | 和 1.8.9 一样。 | 按服务器的最大人数画满格子，没有头像、页眉和页脚。 |
 
 功能的类别决定它在哪里生效：
 
@@ -426,10 +446,10 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却和附魔光效会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标和物品栏里的效果列表会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
-2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共 73 个文件，约 0.4 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
+2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
 3. 没有这些文件时，会播放 1.8.9 里相近的音效，显示为本模组画的简单材质，其他一切不变。
 
 这些文件保存在游戏文件夹的 `newer-assets` 里。删除这个文件夹就会移除它们，并且会重新询问。服务器不需要这些文件。
