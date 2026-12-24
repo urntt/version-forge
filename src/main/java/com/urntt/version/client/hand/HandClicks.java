@@ -2,7 +2,6 @@ package com.urntt.version.client.hand;
 
 import com.urntt.version.hand.Offhand;
 import net.minecraft.client.entity.EntityPlayerSP;
-import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBed;
 import net.minecraft.item.ItemBlock;
@@ -14,6 +13,7 @@ import net.minecraft.item.ItemSeeds;
 import net.minecraft.item.ItemSign;
 import net.minecraft.item.ItemSkull;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemSword;
 
 /**
  * Right clicks with two hands ({@code Minecraft.startUseItem}): the main hand's comes first, and the offhand's only if that
@@ -64,7 +64,8 @@ public final class HandClicks {
 
 	/** Whether the main hand's {@code stack} is only used after the offhand's. */
 	public static boolean waits(final EntityPlayerSP player, final ItemStack stack) {
-		boolean waits = !Offhand.isActing(player) && Offhand.usable(player) != null && stack.getItemUseAction() == EnumAction.BLOCK;
+		// Something else that blocks, such as another mod's shield, has its use in the newer game.
+		boolean waits = !Offhand.isActing(player) && Offhand.usable(player) != null && stack.getItem() instanceof ItemSword;
 		isSwordWaiting |= waits;
 		return waits;
 	}

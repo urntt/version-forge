@@ -191,7 +191,7 @@ The menus of 26.4.1 have options that 1.8.9 lacks. They are in a section of thei
 | Glint Speed, Glint Strength | How fast and how bright the enchantment glint is, while Enchantment Glint is 26.4.1's. |
 | Biome Blend | How many blocks around the colors of grass, leaves, and water are mixed from. 1.8.9: 3x3, up to 15x15. |
 | Bold Outline | A bright line with a black border around the block you aim at. |
-| Subtitles | The names of the sounds around you in the bottom right corner, with an arrow to those that are not in front of you. Works with the volume at zero. Sounds of other mods have no names. |
+| Subtitles | The names of the sounds around you in the bottom right corner, with an arrow to those that are not in front of you. Works with the volume at zero. Sounds of other mods have no names unless those mods bring them. |
 | Chat Drafts | A message you did not send is there again when you open the chat, in gray. Backspace deletes it at once. |
 | Toggle Sneak | You sneak until you press the key again. |
 | Toggle Attack, Toggle Use | The keys for attacking and using stay down until you press them again. Client feel: on servers without the mod only where the multiplayer mode allows it. |
@@ -529,7 +529,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 附魔光效速度、附魔光效强度 | 附魔光效移动的快慢和亮度，在“附魔光效”选 26.4.1 时有效。 |
 | 生物群系过渡 | 草、树叶和水的颜色按周围多少格混合。1.8.9：3×3，最大 15×15。 |
 | 醒目线框 | 瞄准的方块用带黑边的亮色线框。 |
-| 声音字幕 | 在右下角用文字显示周围的声音，不在前方的用箭头指出方向。音量为零时也有效。别的模组的声音没有名字。 |
+| 声音字幕 | 在右下角用文字显示周围的声音，不在前方的用箭头指出方向。音量为零时也有效。别的模组的声音没有名字，除非那个模组自带。 |
 | 保存聊天草稿 | 没发出的消息在下次打开聊天栏时还在，显示为灰色。按一次退格键就会全部删除。 |
 | 潜行：切换 | 按一下开始潜行，再按一下停止。 |
 | 攻击：切换、使用：切换 | 攻击键和使用键按一下就一直按着，直到再按一下。属于客户端手感：在没装本模组的服务器上，只有多人游戏模式允许时才有效。 |

@@ -29,10 +29,10 @@ import net.minecraft.client.resources.model.IBakedModel;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
-import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemFishingRod;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemSword;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.client.ForgeHooksClient;
 
@@ -229,7 +229,7 @@ public final class HeldItems {
 	/** 1.7.10 turned a sword that its holder blocks with, seen from outside, and not the arm. */
 	public static void turnBlockingSword(final EntityLivingBase holder, final ItemStack stack) {
 		if (VersionRules.client(Features.THIRD_PERSON_ITEMS) == GameVersion.V1_7_10 && holder instanceof EntityPlayer
-				&& DrawnHand.useCount((EntityPlayer) holder) > 0 && stack.getItemUseAction() == EnumAction.BLOCK) {
+				&& DrawnHand.useCount((EntityPlayer) holder) > 0 && stack.getItem() instanceof ItemSword) {
 			ForgeHooksClient.multiplyCurrentGlMatrix(new Pose().translate(0.05F, 0.0F, -0.1F).rotateY(-50.0F).rotateX(-10.0F)
 					.rotateZ(-60.0F).matrix());
 		}

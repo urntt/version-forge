@@ -19,6 +19,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
@@ -32,6 +33,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.boss.BossStatus;
@@ -661,6 +663,10 @@ final class VersionToolsGameTest implements ClientGameTest {
 		check(isDown, "saving hotbars should not take C from another key binding");
 	}
 
+	private static void clearSubtitles() {
+		Internals.call(Internals.method(List.class, "clear"), Internals.get(ClientProxy.subtitles(), Subtitles.class, "subtitles"));
+	}
+
 	/** Holds one key while pressing another. */
 	private static void hold(final ClientGameTestContext context, final int held, final int key) {
 		FakeKeyboard.press(context, held);
@@ -712,14 +718,28 @@ final class VersionToolsGameTest implements ClientGameTest {
 				"the subtitles should not be " + heard);
 		context.takeScreenshot("version-subtitles");
 
-		// The volume does not matter, and the newest place counts.
+		List<String> foreign = subtitles(context, () -> {
+			clearSubtitles();
+			net.minecraft.client.resources.Locale locale = (net.minecraft.client.resources.Locale) Internals.get(null, I18n.class, "i18nLocale");
+			@SuppressWarnings("unchecked")
+			Map<String, String> texts = (Map<String, String>) Internals.get(locale, net.minecraft.client.resources.Locale.class,
+					"properties");
+			texts.put("subtitles.other_mod.thing.named", "Other thing");
+			play("other_mod:thing.named", 5.0, 0.0);
+			play("other_mod:thing.nameless", 5.0, 0.0);
+		});
+		check(foreign.equals(Collections.singletonList("< Other thing")), "only a named sound of another mod should be seen, not " + foreign);
+
+		// The volume does not matter.
 		context.runOnClient(client -> client.getSoundHandler().setSoundLevel(SoundCategory.MASTER, 0.0F));
-		List<String> silent = subtitles(context, () -> play("mob.cow.say", 5.0, 0.0));
+		List<String> silent = subtitles(context, () -> {
+			clearSubtitles();
+			play("mob.cow.say", 5.0, 0.0);
+		});
 		context.runOnClient(client -> client.getSoundHandler().setSoundLevel(SoundCategory.MASTER, 1.0F));
-		check(silent.get(0).equals("< Cow moos"), "without volume, the first subtitle should be the cow's, but they are " + silent);
+		check(silent.equals(Collections.singletonList("< Cow moos")), "without volume, the cow should still be seen, not " + silent);
 		String colors = context.computeOnClient(client -> {
-			Internals.call(Internals.method(List.class, "clear"), Internals.get(ClientProxy.subtitles(),
-					Subtitles.class, "subtitles"));
+			clearSubtitles();
 			play("mob.cow.say", 0.0, 5.0);
 			String fresh = color(client);
 			sleep(1_500L);

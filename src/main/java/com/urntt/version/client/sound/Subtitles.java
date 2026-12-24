@@ -31,10 +31,12 @@ import org.apache.logging.log4j.Logger;
 /**
  * {@link NewerOption#SUBTITLES}: the names of the sounds around the player in the bottom right corner, with an arrow to
  * those that are not in front, as in 26.4.1 ({@code SubtitleOverlay}). 1.8.9's sounds have no names, so the mod brings its
- * own; sounds of other mods have none.
+ * own. Other mods can name theirs with a translation, for example {@code subtitles.mod_id.item.shield.block} for the sound
+ * {@code mod_id:item.shield.block}.
  */
 public final class Subtitles {
 	public static final String KEY_PREFIX = "subtitles.version.";
+	private static final String OTHER_KEY_PREFIX = "subtitles.";
 	/** What hitting a block is called, which 1.8.9 has no sound of its own for. */
 	public static final String HIT = "block.hit";
 	private static final Logger LOGGER = LogManager.getLogger(VersionMod.MOD_ID);
@@ -71,27 +73,40 @@ public final class Subtitles {
 		}
 	}
 
+	/** The translation key of the name of {@code sound}, or {@code null} if it has none. */
+	private String key(final ISound sound) {
+		String event = sound.getSoundLocation().getResourcePath();
+		if (event.startsWith(STEP_PREFIX) && sound.getPitch() < HIGHEST_HIT_PITCH) {
+			return KEY_PREFIX + HIT;
+		}
+		String name = this.names.get(event);
+		if (name != null) {
+			return KEY_PREFIX + name;
+		}
+		String key = OTHER_KEY_PREFIX + sound.getSoundLocation().getResourceDomain() + '.' + event;
+		return I18n.format(key).equals(key) ? null : key;
+	}
+
 	/** The game is about to play {@code sound}, however loud. */
 	public void onSound(final ISound sound) {
 		if (!NewerOption.SUBTITLES.isOn()) {
 			this.subtitles.clear();
 			return;
 		}
-		String event = sound.getSoundLocation().getResourcePath();
-		String name = event.startsWith(STEP_PREFIX) && sound.getPitch() < HIGHEST_HIT_PITCH ? HIT : this.names.get(event);
-		if (name == null) {
+		String key = this.key(sound);
+		if (key == null) {
 			return;
 		}
 		Vec3 position = new Vec3(sound.getXPosF(), sound.getYPosF(), sound.getZPosF());
 		for (Subtitle subtitle : this.subtitles) {
-			if (subtitle.name.equals(name)) {
+			if (subtitle.key.equals(key)) {
 				subtitle.refresh(position);
 				return;
 			}
 		}
 		float range = sound.getAttenuationType() == ISound.AttenuationType.NONE
 				? Float.POSITIVE_INFINITY : Math.max(sound.getVolume(), 1.0F) * RANGE;
-		this.subtitles.add(new Subtitle(name, range, position, sound.canRepeat() && sound.getRepeatDelay() == 0));
+		this.subtitles.add(new Subtitle(key, range, position, sound.canRepeat() && sound.getRepeatDelay() == 0));
 	}
 
 	@SubscribeEvent
@@ -155,20 +170,20 @@ public final class Subtitles {
 
 	/** A kind of sound that was heard lately, perhaps in several places. */
 	private static final class Subtitle {
-		private final String name;
+		private final String key;
 		private final float range;
 		private final boolean isLooping;
 		private final List<Occurrence> occurrences = new ArrayList<>();
 
-		private Subtitle(final String name, final float range, final Vec3 position, final boolean isLooping) {
-			this.name = name;
+		private Subtitle(final String key, final float range, final Vec3 position, final boolean isLooping) {
+			this.key = key;
 			this.range = range;
 			this.isLooping = isLooping;
 			this.occurrences.add(new Occurrence(position));
 		}
 
 		private String text() {
-			return I18n.format(KEY_PREFIX + this.name);
+			return I18n.format(this.key);
 		}
 
 		private void refresh(final Vec3 position) {
