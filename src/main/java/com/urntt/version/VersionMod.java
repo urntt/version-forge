@@ -3,6 +3,7 @@ package com.urntt.version;
 import com.urntt.version.advancement.AdvancementEvents;
 import com.urntt.version.advancement.Advancements;
 import com.urntt.version.block.BlockBoxEvents;
+import com.urntt.version.block.ChestPairEvents;
 import com.urntt.version.boat.BoatPlacement;
 import com.urntt.version.command.AdvancementCommand;
 import com.urntt.version.command.LocateCommand;
@@ -18,6 +19,9 @@ import com.urntt.version.hand.HandEvents;
 import com.urntt.version.locator.Locator;
 import com.urntt.version.network.ClientMessages;
 import com.urntt.version.network.VersionNetworking;
+import com.urntt.version.potion.PotionCloud;
+import com.urntt.version.potion.PotionEvents;
+import com.urntt.version.potion.TippedArrowRecipe;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.survival.WorldRuleEvents;
 import com.urntt.version.tick.TickEvents;
@@ -31,6 +35,8 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
+import net.minecraftforge.fml.common.registry.GameRegistry;
+import net.minecraftforge.oredict.RecipeSorter;
 
 /**
  * The mod's entry point, and the part of it that both sides load: the server's rules, the payload that suggests them to
@@ -63,14 +69,19 @@ public final class VersionMod {
 		MinecraftForge.EVENT_BUS.register(new HandEvents());
 		MinecraftForge.EVENT_BUS.register(new Locator());
 		MinecraftForge.EVENT_BUS.register(new AdvancementEvents());
+		MinecraftForge.EVENT_BUS.register(new PotionEvents());
+		MinecraftForge.EVENT_BUS.register(new ChestPairEvents());
 		ClientMessages.register();
 		NewerEffect.register();
+		PotionCloud.register();
 		proxy.preInit(event.getModConfigurationDirectory());
 	}
 
 	@Mod.EventHandler
 	public void init(final FMLInitializationEvent event) {
 		BoatPlacement.registerDispenser();
+		RecipeSorter.register(MOD_ID + ":tipped_arrow", TippedArrowRecipe.class, RecipeSorter.Category.SHAPED, "after:minecraft:shaped");
+		GameRegistry.addRecipe(new TippedArrowRecipe());
 		proxy.init();
 	}
 

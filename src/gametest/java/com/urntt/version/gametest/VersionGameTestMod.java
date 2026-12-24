@@ -1,5 +1,7 @@
 package com.urntt.version.gametest;
 
+import com.urntt.version.feature.Features;
+import com.urntt.version.feature.GameVersion;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -30,7 +32,7 @@ public final class VersionGameTestMod {
 			new VersionBlockEntitiesGameTest(), new VersionCombatGameTest(),
 			new VersionDamageGameTest(), new VersionKnockbackGameTest(), new VersionCooldownGameTest(), new VersionSurvivalGameTest(),
 			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionInterfaceGameTest(), new VersionHeldItemsGameTest(), new VersionItemUsesGameTest(),
-			new VersionItemLooksGameTest(), new VersionHandsGameTest(), new VersionOffhandUsesGameTest(), new VersionOptionsGameTest(), new VersionToolsGameTest(), new VersionNewerRulesGameTest(), new VersionCommandsGameTest(), new VersionEnchantmentsGameTest(), new VersionEffectsGameTest(),
+			new VersionItemLooksGameTest(), new VersionHandsGameTest(), new VersionOffhandUsesGameTest(), new VersionOptionsGameTest(), new VersionToolsGameTest(), new VersionNewerRulesGameTest(), new VersionPlacingGameTest(), new VersionCommandsGameTest(), new VersionEnchantmentsGameTest(), new VersionPotionsGameTest(), new VersionEffectsGameTest(),
 			new VersionRecipeBookGameTest(), new VersionAdvancementsGameTest(), new VersionTriggersGameTest(), new VersionScreensGameTest(), new VersionLocatorGameTest(), new VersionRowingGameTest(), new VersionBoatsGameTest(),
 			new VersionWorldRulesGameTest(),
 			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),
@@ -72,6 +74,7 @@ public final class VersionGameTestMod {
 				String name = test.getClass().getSimpleName();
 				ClientGameTestContext.LOGGER.info("Running {}", name);
 				test.run(context);
+				resetSettings(context);
 				ClientGameTestContext.LOGGER.info("{} passed", name);
 			}
 			ClientGameTestContext.LOGGER.info("All client game tests passed");
@@ -88,6 +91,13 @@ public final class VersionGameTestMod {
 		});
 		context.release();
 		FMLCommonHandler.instance().exitJava(code, false);
+	}
+
+	/** What a test has chosen should not change what the next one measures. */
+	private static void resetSettings(final ClientGameTestContext context) {
+		Settings.configure(context, config -> Features.ALL.stream()
+				.filter(feature -> config.effective().choices().get(feature) != GameVersion.VANILLA)
+				.forEach(feature -> config.setVersion(feature, GameVersion.VANILLA)));
 	}
 
 	private static List<ClientGameTest> selectedTests() {

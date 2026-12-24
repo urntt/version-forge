@@ -124,6 +124,12 @@
 			"mob_effect/slow_falling"
 		]
 	},
+	"lingering_potions": {
+		"textures": [
+			"item/lingering_potion",
+			"item/potion_overlay"
+		]
+	},
 	"locatorBar": {
 		"textures": [
 			"gui/sprites/hud/locator_bar_arrow_down",
@@ -187,6 +193,13 @@
 			"particle/sweep_5",
 			"particle/sweep_6",
 			"particle/sweep_7"
+		]
+	},
+	"tipped_arrows": {
+		"textures": [
+			"entity/projectiles/arrow_tipped",
+			"item/tipped_arrow_base",
+			"item/tipped_arrow_head"
 		]
 	},
 	"trade_list": {

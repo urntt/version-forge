@@ -90,10 +90,11 @@ public final class InventorySwaps {
 		int position = EntityLiving.getArmorPosition(held);
 		ItemStack worn = player.getEquipmentInSlot(position);
 		// Vanilla puts armor on when there is none.
-		if (worn == null || ItemStack.areItemStacksEqual(held, worn)) {
+		int slot = HEAD_SLOT + HEAD - position;
+		if (worn == null || ItemStack.areItemStacksEqual(held, worn) || !player.inventoryContainer.getSlot(slot).canTakeStack(player)) {
 			return false;
 		}
-		swap(player, HEAD_SLOT + HEAD - position, player.inventory.currentItem);
+		swap(player, slot, player.inventory.currentItem);
 		return true;
 	}
 

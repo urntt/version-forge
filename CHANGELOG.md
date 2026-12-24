@@ -70,9 +70,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Advancements: 49 advancements in five trees instead of the achievements, for players with the mod. Data packs can add more. The key L opens them, and administrators have `/advancement` and `/reload`.
 - Ender Pearl Cooldown, Monster Spawn Light, Experience Orb Merging, and Bed Respawn Point: newer rules for pearls, monsters, experience, and beds.
 - Soft Landing, Bouncy Beds, Free Trapdoors, Trapdoors on Ladders, and Editing Signs: newer uses of hay bales, beds, trapdoors, and signs.
+- Placing Without Support and Attaching to Glass: fence gates, pumpkins, flower pots, and beds in the air, and torches, levers, rails, and the like on every whole face.
+- Chests Side by Side: chests that you put next to each other while sneaking stay apart, also next to a large one.
 - Locate Command and Tick Command: `/locate structure` finds villages, strongholds, and other structures, and `/tick` freezes the world, moves it step by step, and changes its speed.
 - Glowing Entities and Levitation and Slow Falling: three newer status effects, the first of which shows through walls.
 - Mending, Sweeping Edge, and Walking Enchantments (Frost Walker, Soul Speed, and Swift Sneak): newer enchantments. Players without the mod can still join and only miss their names.
+- Curses: armor that cannot be taken off, and items that are gone when their owner dies.
+- Lingering Potions and Tipped Arrows: splash potions that leave a cloud, and arrows that carry a potion.
+- Potion Glint and Potion Colors: whether potions shimmer, and their newer, brighter colors.
 - Chat Length, Pick Block From Inventory, and Armor Swapping: longer messages, and items that swap places without opening the inventory.
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.

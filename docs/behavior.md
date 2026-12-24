@@ -603,6 +603,29 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** The numbers are 9, 11, and 12. A new block would keep players without the mod out, so `FrostWalker` makes normal ice, and `FrostedIce` remembers in the world's data which ice it is and how far it has melted. It shows no cracks, and Silk Touch does not collect it. Clients without the mod get the higher speed on soul sand from the server, but still slow down by themselves. The last two enchantments come from structures that 1.8.9 does not have, so only commands and creative mode give them.
 - **Measured.** The shape of the ice for both levels; how long it takes to melt at noon, that it does not in the dark, and that it is remembered; the distances over soul sand and while sneaking for every level; the wear; the souls.
 
+### Curses (`curses`, server rule)
+
+- **1.8.9**: neither of the two exists. 1.7.10 does not have them either.
+- **26.4.1** (since 1.11, both with weight 1, for 25 to 50 levels, one level, and treasures like Mending; their names are red):
+  - Curse of Binding, on everything that is worn: nobody but creative players takes such armor off (`ArmorSlot.mayPickup`), and using another piece does not swap it (`Equippable.swapWithEquipmentSlot`). It leaves the wearer when they die, or breaks.
+  - Curse of Vanishing, on everything that wears out, compasses, skulls, and pumpkins: such items are gone when a player dies (`Player.destroyVanishingCursedItems`), unless `keepInventory` is on, and mobs do not drop them.
+- **Here.** The numbers are 10 and 71, as in 1.9 to 1.12. `Slot.canTakeStack` refuses to give the armor away, which covers clicks, the number keys, the offhand's key, Armor Swapping, and other mods that ask. Clients without the mod see the armor come back after a click.
+- **Measured.** Which items the curses fit on; every way to take a cursed helmet off, also in creative mode; what a player and a zombie with cursed and ordinary items leave.
+
+### Lingering Potions (`lingering_potions`, server rule)
+
+- **1.8.9**: they do not exist. 1.7.10 does not have them either.
+- **26.4.1** (`ThrownLingeringPotion`, `AreaEffectCloud`, since 1.9): the bottle leaves a cloud where it breaks, or at the feet of the entity it hits. After 10 ticks, it has a radius of 3 blocks, which gets 0.005 smaller in each tick and 0.5 with each use, and it is gone below 0.5, or after 600 ticks. Every 5 ticks, those in it that have not had it in the last 20 get the effects: a quarter of the time that they last for whoever drinks the potion, and half the strength of healing and harming.
+- **Here.** A new item would keep players without the mod out, so `PotionItems` marks a splash potion (`VersionLingering`), which is what players without the mod see. The cloud (`PotionCloud`) is an entity that only the server knows. It tells clients with the mod where it is and how large (`CloudPayload`), which then draw 26.4.1's particles, and sends the others a few particles instead. The world saves it under 1.9's name, and 1.8.9 leaves it out. The potions are in the creative inventory, and brewing them takes dragon's breath, which version-extra adds. While the feature follows 1.8.9, marked potions splash.
+- **Measured.** What a bottle does to a cow it hits; how long a cloud lasts; when a cow in it, one just outside it, and an armor stand get the effect, for how long, and how the radius changes; the damage of harming; what is saved; the number, color, and places of the particles, with and without the mod.
+
+### Tipped Arrows (`tipped_arrows`, server rule)
+
+- **1.8.9**: they do not exist. 1.7.10 does not have them either.
+- **26.4.1** (`Arrow`, `ImbueRecipe`, since 1.9): 8 arrows around a lingering potion make 8 arrows with it. Whoever they hit gets the effects for an eighth of the time that they last for whoever drinks the potion. Infinity does not spare them, dispensers shoot them, and they can be picked up again. After 600 ticks in a block, an arrow loses its potion.
+- **Here.** They are arrows with the number of the potion in their data (`VersionPotion`), so they stack apart from ordinary ones, and players without the mod see ordinary ones. Clients with the mod hear which arrows carry a potion (`PotionPayload`) and draw 26.4.1's texture and particles.
+- **Measured.** The recipe; what a bow shoots and takes, also with Infinity and in creative mode; a dispenser; the effects on a cow; what is picked up before and after an arrow dries; the arrow's texture and particles.
+
 ## Blocks and sounds
 
 ### Mining Fatigue (`mining_fatigue`, server rule)
@@ -688,6 +711,27 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (`TrapDoorBlock.getStateForPlacement`, since 1.9): anywhere. On the floor or below a ceiling they open towards the player, and next to a redstone signal they are placed open.
 - **Here.** `TrapdoorMixin`, on both sides, because 1.8.9's client checks the place itself before it tells the server.
 - **Measured.** The state of trapdoors at a wall, once that is gone, on the floor, below a ceiling, and next to a redstone block, on both sides.
+
+### Placing Without Support (`free_placing`, server rule)
+
+- **1.8.9** (`BlockFenceGate`, `BlockPumpkin`, `BlockFlowerPot`, `ItemBed`): fence gates need a block of a solid material below them to be placed; pumpkins, jack o'lanterns, flower pots, and both halves of beds one with a solid top. Flower pots also fall when it goes. 1.7.10 does the same.
+- **26.4.1** (since 1.13): none of them need anything.
+- **Here.** `FreeFenceGateMixin`, `FreePumpkinMixin`, `FreeFlowerPotMixin`, and `FreeBedMixin`, on both sides, because 1.8.9's client checks the place itself before it tells the server.
+- **Measured.** Which of them a player places at the side of a block with nothing below, on both sides, and whether a flower pot stays when the block below it goes.
+
+### Attaching to Glass (`attaching`, server rule)
+
+- **1.8.9** (`World.isSideSolid`, `World.doesBlockHaveSolidTopSurface`): opaque full blocks hold everything, and so do some faces of slabs, stairs, hoppers, and pistons that the game (and Forge) lists. Torches also stand on fences, walls, and glass, and redstone wire lies on glowstone. 1.7.10 does the same.
+- **26.4.1** (`BlockState.isFaceSturdy`, since 1.13): the shape of the block decides. Torches at walls, levers, buttons, ladders, redstone wire, tripwire hooks, and doors need the whole face; standing torches only its middle; rails, repeaters, and comparators its rim, as a hopper or cauldron has it; pressure plates the middle or the rim. Leaves hold nothing.
+- **Here.** `Supports` looks at the boxes that entities bump into, one pixel at a time, with 26.4.1's exceptions (farmland, soul sand, eight layers of snow, leaves), and the `Attached…Mixin`s ask it on both sides. Blocks of other mods also hold what they say they hold. Wire that climbs a slab or stairs is drawn as connected, which 1.8.9 leaves out.
+- **Measured.** The faces of 56 block states compared with the ones of 26.4.1, what a player attaches to a block of glass on both sides and what is left of it when the glass goes, and how wire next to a slab looks.
+
+### Chests Side by Side (`chest_pairs`, server rule)
+
+- **1.8.9** (`BlockChest`): two chests of a kind next to each other are always a large one, so no third one can be put next to them. 1.7.10 does the same.
+- **26.4.1** (`ChestBlock.getStateForPlacement`, since 1.13): a chest has a type, single, left, or right. One that a player puts next to a single one that looks the same way goes together with it. One put there while sneaking stays single, unless the click was at the side of a single chest, which it then joins.
+- **Here.** 1.8.9's chests have no state for that, so `ChestPairs` keeps the direction of the other half in the block entity (`VersionPartner` in the world's files) and tells clients with the mod (`version:chests`). Chests about which nothing is saved, such as those that commands and the world's generation make, go together as in 1.8.9 once they are looked at. The order of the slots stays 1.8.9's. Players without the mod see chests next to each other as large ones. With 1.8.9 again, all of them go together, and nothing is lost.
+- **Measured.** Chests put next to each other with and without sneaking, in front of each other, at the side of another one, and next to a large one; what is left when a half is broken, and that three in a row stay as they are when the world is loaded again. All on both sides.
 
 ### Aiming at Crops (`crop_outline`, client feel)
 
@@ -844,6 +888,19 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **1.7.10** (`ItemInHandRenderer.render`, `ItemRenderer.renderGuiItem`): 1.8.9's layers, but twice as wide and only 0.76 as bright on held items; in screens a pixel of the item is a pixel of the stripes, sheared instead of turned, and brighter. Its blocks had no glint in the hand, which is left out here, and its armor was as in 1.8.9.
 - **Here.** `Glint` uses 26.4.1's texture, see [Newer sounds and textures](#newer-sounds-and-textures), and stripes that the mod draws until it has it. In 26.4.1 the pattern lies on the texture atlas, so its size on an item depends on the size of the atlas; the mod uses that of the plain game. Its speed and strength are [options](#options).
 - **Measured.** How much of the texture lies on a sword, a block, and armor, where it moves over time, and the color it is drawn with.
+
+### Potion Glint (`potion_glint`, display)
+
+- **1.8.9** (`ItemPotion.hasEffect`): potions with an effect glint. 1.7.10 does the same.
+- **26.4.1** (since 1.19.4): only enchanted ones do, as other items.
+- **Measured.** Whether water, a potion, and an enchanted potion glint.
+
+### Potion Colors (`potion_colors`, display)
+
+- **1.8.9** (`Potion.getLiquidColor`, `PotionHelper.calcPotionLiquidColor`): each effect has a color, and a potion, and the particles around whoever has several effects, have the average, in which each effect counts once per level. 1.7.10 does the same.
+- **26.4.1** (`MobEffects`, `PotionContents.getColorOptional`, since 1.19.4): 12 of the 23 effects have another color, such as cyan instead of gray blue for Speed.
+- **Here.** Servers only tell the color that they have mixed. `PotionColors` recognizes which effect with up to 5 levels, or which two with up to 2, it was mixed from, and draws the newer mix. Other colors stay as they are. Since 1.20.5, particles show the color of one effect at a time instead of the mix, which is left out here.
+- **Measured.** The colors of potions and of the particles around a player with one and two effects.
 
 ### Swing While Using Items (`swing_while_using`, display)
 
@@ -1033,12 +1090,12 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand, Boats |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand, Boats, Lingering Potions, Tipped Arrows |
 | 1.10 | Farmland Shape |
-| 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command |
+| 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command, Curses |
 | 1.11.1 | Sweeping Edge |
 | 1.12 | Soft Landing, Bouncy Beds, Recipe Book, Advancements |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water, Trade List |
 | 1.14.2 | Sprint: Slow Input |
 | 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point |

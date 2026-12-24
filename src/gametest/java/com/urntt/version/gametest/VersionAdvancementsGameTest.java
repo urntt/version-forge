@@ -302,10 +302,15 @@ final class VersionAdvancementsGameTest implements ClientGameTest {
 	}
 
 	private static void expectReply(final ClientGameTestContext context, final String command, final String reply) {
+		String answer = reply(context, command);
+		check(answer.contains(reply), "/" + command + " should answer \"" + reply + "\", not " + answer);
+	}
+
+	private static String reply(final ClientGameTestContext context, final String command) {
 		try (ChatRecorder chat = new ChatRecorder()) {
 			context.sendChat("/" + command);
 			GameRuleValues.waitForAnswer(context, 2);
-			check(chat.toString().contains(reply), "/" + command + " should answer \"" + reply + "\", not " + chat);
+			return chat.toString();
 		}
 	}
 
@@ -313,7 +318,11 @@ final class VersionAdvancementsGameTest implements ClientGameTest {
 		context.runOnServer(server -> server.getConfigurationManager().setCommandsAllowedForAll(true));
 		String name = context.computeOnClient(client -> client.thePlayer.getName());
 		expectReply(context, "advancement revoke " + name + " everything", "Revoked " + BUILT_IN + " advancements from " + name);
-		expectReply(context, "advancement revoke " + name + " everything", "Couldn't revoke " + BUILT_IN + " advancements from " + name);
+		// Where the player is counts once a second, which may have been just now.
+		String none = "Couldn't revoke " + BUILT_IN + " advancements from " + name;
+		if (!reply(context, "advancement revoke " + name + " everything").contains(none)) {
+			expectReply(context, "advancement revoke " + name + " everything", none);
+		}
 		expectReply(context, "advancement grant @p only story/root", "Granted the advancement [Minecraft] to " + name);
 		expectReply(context, "advancement grant @p only story/root", "Couldn't grant advancement [Minecraft] to " + name);
 		expectReply(context, "advancement grant @p until story/iron_tools", "Granted 5 advancements to " + name);

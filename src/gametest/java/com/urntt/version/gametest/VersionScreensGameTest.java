@@ -116,6 +116,7 @@ final class VersionScreensGameTest implements ClientGameTest {
 		});
 		// The server tells of the hotbar last.
 		context.waitFor("the inventory", client -> client.thePlayer.inventory.getStackInSlot(0) != null);
+		GameRuleValues.waitForAnswer(context, 2);
 		clickTrade(context, left, top, 0);
 		expect(context, "0: 64 emerald, null, 1 diamond", VersionScreensGameTest::slots, "a click should pay with as much as fits");
 		expectOnServer(context, "0: 64 emerald, null, 1 diamond");

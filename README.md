@@ -111,6 +111,9 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Mending | Server rule | It does not exist. | Librarians sell it, and you can fish for it. | As 1.8.9. |
 | Sweeping Edge | Server rule | It does not exist. | Enchanting tables offer it. It only works while Sweeping is 26.4.1, too. | As 1.8.9. |
 | Walking Enchantments | Server rule | They do not exist. | They do. Librarians and fishing give Frost Walker, only commands and creative mode give the others. | As 1.8.9. |
+| Curses | Server rule | They do not exist. | They do. Librarians and fishing give them. | As 1.8.9. |
+| Lingering Potions | Server rule | They do not exist. | The creative inventory has one of each. Brewing them takes dragon's breath. | As 1.8.9. |
+| Tipped Arrows | Server rule | They do not exist. | Eight arrows around a lingering potion make them. Infinity does not spare them. | As 1.8.9. |
 | Mining Fatigue | Server rule | Levels III and IV slow breaking ten times as much as in 26.4.1. | Each level multiplies the breaking speed by 0.3. | Each level takes away 20% of the speed, so level V stops you. |
 | Ladder Shape | Server rule | Ladders are 2/16 of a block thick. | 3/16 thick. | As 1.8.9. |
 | Lily Pad Shape | Server rule | Lily pads are the whole block wide and 0.25/16 high. | 14/16 wide and 1.5/16 high. | As 1.8.9. |
@@ -124,6 +127,9 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Carpets and Cakes | Server rule | Carpets are 1/16 high, and cakes 8/16. | As 1.8.9. | Carpets have no height to stand on, and cakes are 7/16 high. |
 | Boxes of Blocks | Server rule | All blocks of a type share one box. The client, the server of a singleplayer world, and the drawing of chunks change it at the same time, so you can fall into slabs and stairs, and chests and anvils can have the box of another one. | Each has its own. | As 1.8.9. |
 | Free Trapdoors | Server rule | Only at the side of a block. They fall when that block is gone. | Anywhere, also on the floor, below a ceiling, and in the air next to other blocks. | As 1.8.9. |
+| Placing Without Support | Server rule | They need a solid block below to be placed, and flower pots fall without it. | They can be placed anywhere, also in the air next to other blocks. | As 1.8.9. |
+| Attaching to Glass | Server rule | Mostly opaque blocks. Glass, ice, sea lanterns, and other see-through blocks do not. | Every block whose face there is whole, such as glass, except leaves. | As 1.8.9. |
+| Chests Side by Side | Server rule | All chests next to each other, so there is no place next to a large one. | The ones that you put next to each other without sneaking. Others stay apart, also next to a large one. Sneak and click a chest to put one next to it. | As 1.8.9. |
 | Aiming at Crops | Client feel | Your crosshair only hits the lowest 4/16 of a crop's block, at any age. | It hits crops as high as they look. | As 1.8.9. |
 | Aiming at Fences and Walls | Client feel | One box around every connection, so your crosshair also hits the empty corners between them. | Only the post and the parts it connects with. | As 1.8.9. |
 | Aiming at Redstone Wire | Client feel | Your crosshair hits redstone wire anywhere on the floor of its block. | Only in the middle and on the sides it connects to. | As 1.8.9. |
@@ -147,6 +153,8 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Fishing Line | Display | In first person, the line starts at a fixed point near your eyes, whatever your field of view. | It starts at the tip of the rod on your screen. | In first person, the line starts further ahead of your eyes than in 1.8.9; in third person, slightly further from the body. |
 | Hurt Tint | Display | Hurt and dying mobs and players turn 30% red. | As 1.8.9. | They turn 40% red. |
 | Enchantment Glint | Display | Two layers of upright stripes move quickly against each other over enchanted items and armor. | One slow pattern of crossed stripes. | The stripes are wide and dim on held items, and bright in screens. |
+| Potion Glint | Display | Those with an effect do. | Only enchanted ones do. | As 1.8.9. |
+| Potion Colors | Display | The older colors, some of which are hard to tell apart. | Brighter colors that differ more. | As 1.8.9. |
 | Swing While Using Items | Display | The pose for blocking, eating, or drawing a bow stays still. | As 1.8.9. | The first-person swing turns the item in that pose. |
 | Item Pickup | Display | An item that is picked up flies to half a block above the feet. | It flies to the middle of the body, 0.81 blocks above your feet. | An item you pick up flies to 1.12 blocks above your feet, but one that others pick up to half a block below their feet. |
 | Thrown Items | Display | Snowballs, ender pearls, potions, and other thrown items are 1/8 of a block lower and mirrored. | They look as in your inventory. | As 26.4.1. |
@@ -224,7 +232,7 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, Trade List, Recipe Book, Advancements, Offhand, Boats, Glowing Entities, Levitation and Slow Falling, Walking Enchantments, the option Distortion Effects, and the game rule `locatorBar` use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, Trade List, Recipe Book, Advancements, Offhand, Boats, Glowing Entities, Levitation and Slow Falling, Walking Enchantments, Lingering Potions, Tipped Arrows, the option Distortion Effects, and the game rule `locatorBar` use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
 2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
@@ -449,6 +457,9 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 经验修补 | 服务端规则 | 没有。 | 有。可以向图书管理员买，也可以钓到。 | 和 1.8.9 一样。 |
 | 横扫之刃 | 服务端规则 | 没有。 | 有，附魔台可以附上。横扫攻击也选 26.4.1 时才有用。 | 和 1.8.9 一样。 |
 | 行走类附魔 | 服务端规则 | 没有。 | 有。冰霜行者可以买到或钓到，另外两个只能用命令或在创造模式里获得。 | 和 1.8.9 一样。 |
+| 诅咒 | 服务端规则 | 没有。 | 有，可以买到或钓到。 | 和 1.8.9 一样。 |
+| 滞留药水 | 服务端规则 | 没有。 | 创造模式物品栏里每种都有。酿造需要龙息。 | 和 1.8.9 一样。 |
+| 药箭 | 服务端规则 | 没有。 | 用八支箭围住滞留药水合成。无限附魔对它不起作用。 | 和 1.8.9 一样。 |
 | 挖掘疲劳 | 服务端规则 | III 级和 IV 级让挖掘变慢的程度是 26.4.1 的 10 倍。 | 每一级让挖掘速度乘 0.3。 | 每一级减去 20% 的速度，V 级时完全挖不动。 |
 | 梯子的形状 | 服务端规则 | 梯子厚 2/16 格。 | 厚 3/16 格。 | 和 1.8.9 一样。 |
 | 睡莲的形状 | 服务端规则 | 睡莲占满整格宽，高 0.25/16。 | 宽 14/16，高 1.5/16。 | 和 1.8.9 一样。 |
@@ -462,6 +473,9 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 地毯和蛋糕 | 服务端规则 | 地毯高 1/16 格，蛋糕高 8/16 格。 | 和 1.8.9 一样。 | 地毯没有高度，蛋糕高 7/16 格。 |
 | 方块碰撞箱互不影响 | 服务端规则 | 同一种方块共用一个碰撞箱。客户端、单人世界的服务端和区块渲染会同时改它，所以偶尔会掉进台阶和楼梯，箱子和铁砧可能用到另一个的碰撞箱。 | 每个方块各用各的。 | 和 1.8.9 一样。 |
 | 活板门的放置 | 服务端规则 | 只能贴着方块的侧面，那个方块没了就会掉。 | 哪里都可以，也能放在地面上和天花板下，不需要支撑。 | 和 1.8.9 一样。 |
+| 更多方块可以悬空放 | 服务端规则 | 下面必须有实心方块才能放，下面没了花盆就会掉。 | 哪里都可以放，也能悬空贴着别的方块放。 | 和 1.8.9 一样。 |
+| 贴在玻璃等方块上 | 服务端规则 | 基本只有不透明的方块。玻璃、冰、海晶灯这类透光的方块不行。 | 只要那一面是完整的就行，例如玻璃。树叶除外。 | 和 1.8.9 一样。 |
+| 箱子可以并排放 | 服务端规则 | 挨着的箱子都会合并，所以大箱子旁边不能再放。 | 不潜行时并排放下的才会合并。潜行放下的不合并，大箱子旁边也能继续放。潜行点击一个箱子的侧面，会和它合并。 | 和 1.8.9 一样。 |
 | 作物的选取范围 | 客户端手感 | 准星只能点到作物最下面 4/16 格，不管长到多大。 | 和看起来一样高。 | 和 1.8.9 一样。 |
 | 栅栏和墙的选取范围 | 客户端手感 | 一个长方体罩住所有连接，拐角处的空当也会被点到。 | 只有柱子和连出去的部分。 | 和 1.8.9 一样。 |
 | 红石线的选取范围 | 客户端手感 | 整格地面都能点到红石线。 | 只有中间和连出去的方向。 | 和 1.8.9 一样。 |
@@ -485,6 +499,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 鱼线 | 显示 | 第一人称时，鱼线从眼睛附近的固定位置开始，不管视野多大。 | 从屏幕上钓竿的尖端开始。 | 第一人称时，鱼线的起点比 1.8.9 更靠前；第三人称时离身体稍远一点。 |
 | 受伤变红 | 显示 | 受伤和死亡的生物和玩家变得 30% 红。 | 和 1.8.9 一样。 | 变得 40% 红。 |
 | 附魔光效 | 显示 | 附魔物品和盔甲上有两层竖条纹，朝不同方向快速移动。 | 一层缓慢移动的交叉条纹。 | 条纹在手里又宽又暗，在界面里很亮。 |
+| 药水光效 | 显示 | 有效果的药水都会。 | 只有附魔的药水才会。 | 和 1.8.9 一样。 |
+| 药水颜色 | 显示 | 旧的颜色，有些不容易分清。 | 更鲜艳，彼此更容易分清。 | 和 1.8.9 一样。 |
 | 使用物品时挥手 | 显示 | 格挡、吃喝或拉弓时，姿势保持不动。 | 和 1.8.9 一样。 | 第一人称的挥手会让物品在这个姿势里转动。 |
 | 捡起物品 | 显示 | 捡起的物品飞向脚上方 0.5 格处。 | 飞向身体中间，你自己是脚上方 0.81 格。 | 自己捡起的物品飞向脚上方 1.12 格处，别人捡起的飞向对方脚下 0.5 格处。 |
 | 扔出的物品 | 显示 | 雪球、末影珍珠、药水等扔出的物品低 1/8 格，并且左右相反。 | 和物品栏里的样子一样。 | 和 26.4.1 一样。 |
@@ -562,7 +578,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器、交易列表、配方书、进度、副手、船、发光效果、飘浮和缓降、行走类附魔、“屏幕扭曲效果”选项，以及游戏规则 `locatorBar` 会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器、交易列表、配方书、进度、副手、船、发光效果、飘浮和缓降、行走类附魔、滞留药水、药箭、“屏幕扭曲效果”选项，以及游戏规则 `locatorBar` 会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
 2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。

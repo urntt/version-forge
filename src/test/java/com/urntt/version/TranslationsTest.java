@@ -53,7 +53,7 @@ class TranslationsTest {
 	private static final Pattern PLACEHOLDER = Pattern.compile("%[^%]|%%");
 	/** The command writes its keys out where it uses them. */
 	private static final Path SOURCES = Paths.get("src/main/java");
-	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:key|message|screen|config|commands)\\.version\\.[a-z0-9_.]*[a-z0-9_])\"");
+	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:key|message|screen|config|commands|item|potion)\\.version\\.[a-z0-9_.]*[a-z0-9_])\"");
 	private static final Path ADVANCEMENTS = Paths.get("src/main/resources/assets/version/advancements.json");
 	private static final Pattern TRANSLATION = Pattern.compile("\"translate\": \"([^\"]+)\"");
 	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
@@ -71,7 +71,7 @@ class TranslationsTest {
 			"decline", "progress", "failed", "complete");
 	/** The game builds the keys of enchantments and status effects from their names. */
 	private static final List<String> ENCHANTMENTS = Arrays.asList("mending", "sweeping_edge", "frost_walker", "soul_speed",
-			"swift_sneak");
+			"swift_sneak", "binding_curse", "vanishing_curse");
 	private static final List<String> EFFECTS = Arrays.asList("glowing", "levitation", "slow_falling");
 
 	@Test

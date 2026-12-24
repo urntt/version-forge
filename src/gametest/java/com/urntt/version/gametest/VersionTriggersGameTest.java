@@ -673,6 +673,7 @@ final class VersionTriggersGameTest implements ClientGameTest {
 		context.runOnServer(server -> travel(player(server), -1));
 		waitForWorld(context, -1);
 		context.runOnServer(server -> enter(server, server.worldServerForDimension(-1), "fortress", "nether/find_fortress"));
+		Settings.choose(context, Features.ADVANCEMENTS, GameVersion.VANILLA);
 	}
 
 	private static void enter(final MinecraftServer server, final WorldServer world, final String structure, final String name) {

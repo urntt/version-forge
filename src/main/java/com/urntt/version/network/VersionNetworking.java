@@ -26,9 +26,9 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 
 /**
- * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, what is in
- * their hands, where others and boats are, what players have achieved, and how fast the worlds move to clients that have the
- * mod. Clients without it never receive anything.
+ * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, which
+ * potions they carry and leave behind, which chests go together, what is in players' hands, where others and boats are, what players have achieved,
+ * and how fast the worlds move to clients that have the mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -39,7 +39,8 @@ public final class VersionNetworking {
 	/** The channels to clients, and what is set on the connection of a client that registered one. */
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
 			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
-			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL);
+			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL,
+			PotionPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -171,12 +172,36 @@ public final class VersionNetworking {
 		send(player, AdvancementsPayload.CHANNEL, advancements::write);
 	}
 
-	/** Sends a payload to {@code player}, if their client takes the channel. */
-	private static void send(final EntityPlayerMP player, final String channel, final Consumer<PacketBuffer> writer) {
+	/** Tells the client of {@code player}, if it has the mod, which potion an entity carries. */
+	public static void sendPotion(final EntityPlayerMP player, final PotionPayload potion) {
+		send(player, PotionPayload.CHANNEL, potion::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, about a potion's cloud. */
+	public static void sendCloud(final EntityPlayerMP player, final CloudPayload cloud) {
+		send(player, CloudPayload.CHANNEL, cloud::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, which chests go together. */
+	public static void sendChests(final EntityPlayerMP player, final ChestsPayload chests) {
+		send(player, ChestsPayload.CHANNEL, chests::write);
+	}
+
+	/** Whether {@link #sendCloud} reaches the client of {@code player}. */
+	public static boolean takesClouds(final EntityPlayerMP player) {
+		return accepts(player, CloudPayload.CHANNEL);
+	}
+
+	private static boolean accepts(final EntityPlayerMP player, final String channel) {
 		// A mod's fake player has no connection.
 		NetworkManager connection = player.playerNetServerHandler == null ? null : player.playerNetServerHandler.netManager;
-		if (connection != null && connection.channel() != null
-				&& Boolean.TRUE.equals(connection.channel().attr(ACCEPTED.get(channel)).get())) {
+		return connection != null && connection.channel() != null
+				&& Boolean.TRUE.equals(connection.channel().attr(ACCEPTED.get(channel)).get());
+	}
+
+	/** Sends a payload to {@code player}, if their client takes the channel. */
+	private static void send(final EntityPlayerMP player, final String channel, final Consumer<PacketBuffer> writer) {
+		if (accepts(player, channel)) {
 			PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
 			writer.accept(buffer);
 			player.playerNetServerHandler.sendPacket(new S3FPacketCustomPayload(channel, buffer));

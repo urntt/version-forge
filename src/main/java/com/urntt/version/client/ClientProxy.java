@@ -25,6 +25,8 @@ import com.urntt.version.client.hud.GuiScales;
 import com.urntt.version.client.hud.LocatorBar;
 import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.option.BiomeBlend;
+import com.urntt.version.client.potion.Clouds;
+import com.urntt.version.client.potion.PotionModels;
 import com.urntt.version.client.screen.ScreenParts;
 import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.client.sound.NewerSounds;
@@ -66,6 +68,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final Subtitles SUBTITLES = new Subtitles();
 	private static final LocatorBar LOCATOR_BAR = new LocatorBar();
 	private static final Toasts TOASTS = new Toasts(Minecraft::getSystemTime, NewerSounds::play);
+	private static final Clouds CLOUDS = new Clouds();
 	private static final ClientAdvancements ADVANCEMENTS = new ClientAdvancements(TOASTS::add);
 
 	private static KeyBinding advancementsKey;
@@ -100,6 +103,7 @@ public final class ClientProxy extends CommonProxy {
 		savedHotbars = new SavedHotbars(configDirectory, KEY_CATEGORY);
 		ownHands = new OwnHands(KEY_CATEGORY);
 		MinecraftForge.EVENT_BUS.register(ownHands);
+		PotionModels.register();
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.
@@ -176,6 +180,11 @@ public final class ClientProxy extends CommonProxy {
 	/** What the server has told about the player's advancements. */
 	public static ClientAdvancements advancements() {
 		return ADVANCEMENTS;
+	}
+
+	/** The clouds of lingering potions. */
+	public static Clouds clouds() {
+		return CLOUDS;
 	}
 
 	public static Toasts toasts() {

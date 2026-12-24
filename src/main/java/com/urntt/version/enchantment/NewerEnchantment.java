@@ -10,10 +10,15 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.EnumEnchantmentType;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
@@ -35,6 +40,12 @@ public final class NewerEnchantment extends Enchantment {
 			EnumEnchantmentType.ARMOR_FEET, 3, 10, 10, 15, Source.STRUCTURES, null);
 	public static final NewerEnchantment SWIFT_SNEAK = new NewerEnchantment(Features.WALKER_ENCHANTS, 12, "swift_sneak", 1,
 			EnumEnchantmentType.ARMOR_LEGS, 3, 25, 25, 50, Source.STRUCTURES, null);
+	public static final NewerEnchantment BINDING_CURSE = new NewerEnchantment(Features.CURSES, 10, "binding_curse", 1,
+			EnumEnchantmentType.ARMOR, 1, 25, 0, 25, Source.TREASURE, null);
+	public static final NewerEnchantment VANISHING_CURSE = new NewerEnchantment(Features.CURSES, 71, "vanishing_curse", 1,
+			EnumEnchantmentType.BREAKABLE, 1, 25, 0, 25, Source.TREASURE, null);
+
+	private static final int ARMOR_SLOTS = 4;
 
 	/** Where 26.4.1's players find an enchantment. */
 	private enum Source {
@@ -149,14 +160,27 @@ public final class NewerEnchantment extends Enchantment {
 		return this.getMinEnchantability(level) + this.costRange;
 	}
 
+	/** 1.8.9 has no types for everything that players wear, and for everything that is worth to vanish. */
+	@Override
+	public boolean canApplyAtEnchantingTable(final ItemStack stack) {
+		return super.canApplyAtEnchantingTable(stack) || this == BINDING_CURSE && isWorn(stack) || this == VANISHING_CURSE
+				&& (stack.getItem() == Items.compass || stack.getItem() == Items.skull || stack.getItem() == Item.getItemFromBlock(Blocks.pumpkin));
+	}
+
+	private static boolean isWorn(final ItemStack stack) {
+		// Only which slot it is matters, not who asks.
+		return IntStream.range(0, ARMOR_SLOTS).anyMatch(slot -> stack.getItem().isValidArmor(stack, slot, null));
+	}
+
 	@Override
 	public boolean canApplyTogether(final Enchantment other) {
 		return super.canApplyTogether(other) && other != this.excluded;
 	}
 
-	/** Without the level if there is only one. */
+	/** Without the level if there is only one, and curses in red ({@code Enchantment.getFullname}). */
 	@Override
 	public String getTranslatedName(final int level) {
-		return this.maxLevel == 1 && level == 1 ? StatCollector.translateToLocal(this.getName()) : super.getTranslatedName(level);
+		String name = this.maxLevel == 1 && level == 1 ? StatCollector.translateToLocal(this.getName()) : super.getTranslatedName(level);
+		return this.feature == Features.CURSES ? EnumChatFormatting.RED + name : name;
 	}
 }

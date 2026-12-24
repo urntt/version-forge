@@ -357,6 +357,12 @@ public final class Features {
 	public static final Feature SWEEPING_EDGE = Feature.of("sweeping_edge", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_11_1);
 	/** Whether the enchantments Frost Walker, Soul Speed, and Swift Sneak exist, the last of which came with 1.19. */
 	public static final Feature WALKER_ENCHANTS = Feature.of("walker_enchants", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_19);
+	/** Whether the enchantments Curse of Binding and Curse of Vanishing exist. */
+	public static final Feature CURSES = Feature.of("curses", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_11);
+	/** Whether splash potions can be marked to leave a cloud behind. */
+	public static final Feature LINGERING_POTIONS = Feature.of("lingering_potions", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+	/** Whether arrows can carry a potion. */
+	public static final Feature TIPPED_ARROWS = Feature.of("tipped_arrows", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
 	/** A ladder's thickness: 2/16 of a block in 1.8.9; now 3/16. */
 	public static final Feature LADDER_SHAPE = Feature.of("ladder_shape", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
@@ -416,6 +422,18 @@ public final class Features {
 
 	/** Where trapdoors hold: only at the side of a block in 1.8.9, without which they fall; now anywhere. */
 	public static final Feature FREE_TRAPDOOR = Feature.of("free_trapdoor", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/** Whether fence gates, pumpkins, jack o'lanterns, flower pots, and beds need a solid block below them; now not. */
+	public static final Feature FREE_PLACING = Feature.of("free_placing", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/**
+	 * What holds torches, levers, ladders, rails, and the like: opaque blocks and some that the game lists in 1.8.9; now
+	 * every block whose face there is whole, such as glass.
+	 */
+	public static final Feature ATTACHING = Feature.of("attaching", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/** Which chests make up a large one: all that are next to each other, or the ones that a player puts together; now those. */
+	public static final Feature CHEST_PAIRS = Feature.of("chest_pairs", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
 
 	/**
 	 * How much of a crop the player aims at: in 1.8.9 the lowest 4/16 of the block at any age, and stems 4/16 wide; now as
@@ -546,6 +564,10 @@ public final class Features {
 	 * 1.7.10 drew twice as wide and dimmer on held items, and brighter in screens; now one slow pattern of crossed stripes.
 	 */
 	public static final Feature GLINT = Feature.displayAll("glint", Category.ANIMATIONS);
+	/** Whether potions with an effect glint as if they were enchanted. */
+	public static final Feature POTION_GLINT = Feature.display("potion_glint", Category.ANIMATIONS);
+	/** The colors of potions and their particles, some of which hardly differed. */
+	public static final Feature POTION_COLORS = Feature.display("potion_colors", Category.ANIMATIONS);
 
 	/**
 	 * Whether the first-person swing shows while the player blocks, eats, drinks, or draws a bow: in 1.7.10 the item
@@ -689,13 +711,15 @@ public final class Features {
 			CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
 			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
 			ROD_HIT, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, PEARL_COOLDOWN,
-			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS, OFFHAND, BOATS, GLOWING, LEVITATION,
-			MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, LADDER_SHAPE, LILY_PAD_SHAPE,
+			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS,
+			OFFHAND, BOATS, GLOWING, LEVITATION, MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, CURSES, LINGERING_POTIONS,
+			TIPPED_ARROWS, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
-			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
+			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
 			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
-			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
+			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS,
+			SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
 			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS,

@@ -677,6 +677,12 @@
 			"offset": 12828617,
 			"compressed": 1062
 		},
+		"textures/entity/projectiles/arrow_tipped.png": {
+			"sha1": "38d8df11d81c579d0f4b3b9c900f604dc9bb784a",
+			"size": 186,
+			"offset": 13163644,
+			"compressed": 180
+		},
 		"textures/gui/advancements/backgrounds/adventure.png": {
 			"sha1": "63e2e4d9f1c1598d2e829b7f12ac7875066ee2e1",
 			"size": 179,
@@ -1234,6 +1240,30 @@
 			"size": 157,
 			"offset": 14208648,
 			"compressed": 148
+		},
+		"textures/item/lingering_potion.png": {
+			"sha1": "c044909163d3e04a2478311498c48192c5079ba1",
+			"size": 138,
+			"offset": 14500738,
+			"compressed": 137
+		},
+		"textures/item/potion_overlay.png": {
+			"sha1": "edacedcd307eb0a8655fe1140ac8c257b87ac712",
+			"size": 124,
+			"offset": 14540523,
+			"compressed": 122
+		},
+		"textures/item/tipped_arrow_base.png": {
+			"sha1": "7882772b4356c73a11e3f2703d75eacc9a1387e6",
+			"size": 111,
+			"offset": 14584296,
+			"compressed": 109
+		},
+		"textures/item/tipped_arrow_head.png": {
+			"sha1": "caba9a55449f8a699d6006f8cd0ca1461501239d",
+			"size": 132,
+			"offset": 14584503,
+			"compressed": 128
 		},
 		"textures/misc/enchanted_glint_armor.png": {
 			"sha1": "fb31ac130cc8a5c09bfe6fbb0ac3987c2805ebd6",

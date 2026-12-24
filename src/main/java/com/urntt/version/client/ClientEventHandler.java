@@ -1,6 +1,7 @@
 package com.urntt.version.client;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.block.ChestPairs;
 import com.urntt.version.client.boat.OwnBoat;
 import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.config.SettingKeys;
@@ -9,15 +10,19 @@ import com.urntt.version.client.effect.Outlines;
 import com.urntt.version.client.enchantment.SoulSpeedEffects;
 import com.urntt.version.client.entity.RemoteMovement;
 import com.urntt.version.client.hand.Hands;
+import com.urntt.version.client.potion.CarriedPotions;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.AdvancementsPayload;
 import com.urntt.version.network.AttackPayload;
 import com.urntt.version.network.BoatPayload;
+import com.urntt.version.network.ChestsPayload;
+import com.urntt.version.network.CloudPayload;
 import com.urntt.version.network.GlowPayload;
 import com.urntt.version.network.HandsPayload;
 import com.urntt.version.network.HurtPayload;
 import com.urntt.version.network.LocatorPayload;
 import com.urntt.version.network.MovePayload;
+import com.urntt.version.network.PotionPayload;
 import com.urntt.version.network.SuggestionsPayload;
 import com.urntt.version.network.TickPayload;
 import com.urntt.version.tick.TickRate;
@@ -86,6 +91,9 @@ public final class ClientEventHandler {
 		OwnBoat.tick(this.minecraft);
 		if (this.minecraft.theWorld != null && !this.minecraft.isGamePaused()) {
 			SoulSpeedEffects.tick(this.minecraft.theWorld);
+			if (Ticks.client().runs()) {
+				ClientProxy.clouds().tick(this.minecraft.theWorld);
+			}
 		}
 		while (this.toggleKey.isPressed()) {
 			this.toggle();
@@ -139,6 +147,7 @@ public final class ClientEventHandler {
 		ClientProxy.locatorBar().reset();
 		ClientProxy.advancements().reset();
 		ClientProxy.toasts().reset();
+		ClientProxy.clouds().reset();
 		Ticks.client().set(TickRate.NORMAL, false, 0);
 	}
 
@@ -164,6 +173,22 @@ public final class ClientEventHandler {
 				case GlowPayload.CHANNEL:
 					final GlowPayload glow = GlowPayload.read(payload);
 					this.minecraft.addScheduledTask(() -> Outlines.onTold(glow));
+					break;
+				case PotionPayload.CHANNEL:
+					final PotionPayload potion = PotionPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> CarriedPotions.onTold(potion));
+					break;
+				case CloudPayload.CHANNEL:
+					final CloudPayload cloud = CloudPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> ClientProxy.clouds().onTold(cloud));
+					break;
+				case ChestsPayload.CHANNEL:
+					final ChestsPayload chests = ChestsPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> {
+						if (this.minecraft.theWorld != null) {
+							chests.partners().forEach((pos, partner) -> ChestPairs.note(this.minecraft.theWorld, pos, partner));
+						}
+					});
 					break;
 				case HandsPayload.CHANNEL:
 					final HandsPayload hands = HandsPayload.read(payload);

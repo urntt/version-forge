@@ -16,9 +16,12 @@ import com.urntt.version.enchantment.SoulSpeed;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.hand.Offhand;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.IntSummaryStatistics;
 import java.util.List;
 import java.util.Locale;
@@ -34,9 +37,12 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityXPOrb;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -55,11 +61,14 @@ import net.minecraft.world.WorldServer;
 
 /** The enchantments that 1.8.9 lacks: where they come from and what they do. */
 final class VersionEnchantmentsGameTest implements ClientGameTest {
-	private static final Feature[] FEATURES = {Features.MENDING, Features.SWEEPING_EDGE, Features.WALKER_ENCHANTS};
+	private static final Feature[] FEATURES = {Features.MENDING, Features.SWEEPING_EDGE, Features.WALKER_ENCHANTS, Features.CURSES};
 	private static final int TRIES = 4_000;
 	private static final int HIGHEST_COST = 100;
 	private static final int BOOTS = 0;
 	private static final int LEGGINGS = 1;
+	private static final int HELMET = 3;
+	/** Where the helmet is in the player's own inventory. */
+	private static final int HELMET_SLOT = 5;
 	private static final int POOL = 6;
 	private static final int MOST_MELTING_TICKS = 3_000;
 	private static final int RUN_UP_TICKS = 20;
@@ -83,6 +92,7 @@ final class VersionEnchantmentsGameTest implements ClientGameTest {
 		checkFrostWalker(context, course);
 		checkSoulSpeed(context, course);
 		checkSwiftSneak(context, course);
+		checkCurses(context);
 		context.leaveWorld();
 	}
 
@@ -97,14 +107,15 @@ final class VersionEnchantmentsGameTest implements ClientGameTest {
 			expect(version, "an enchanting table offers for a sword and for boots", newer ? "sweeping_edge, " : ", ",
 					context.computeOnServer(server -> tableOffers(new ItemStack(Items.diamond_sword)) + ", "
 							+ tableOffers(new ItemStack(Items.diamond_boots))));
-			expect(version, "books are fished with", newer ? "frost_walker mending sweeping_edge" : "",
+			expect(version, "books are fished with", newer ? "binding_curse frost_walker mending sweeping_edge vanishing_curse" : "",
 					context.computeOnServer(server -> found(random -> new WeightedRandomFishable(new ItemStack(Items.book), 1).setEnchantable()
 							.getItemStack(random))));
 			expect(version, "books in chests have", "",
 					context.computeOnServer(server -> found(random -> Items.enchanted_book.getRandom(random).theItemId)));
-			expect(version, "librarians sell", newer ? "frost_walker mending sweeping_edge" : "",
+			expect(version, "librarians sell", newer ? "binding_curse frost_walker mending sweeping_edge vanishing_curse" : "",
 					context.computeOnServer(server -> found(random -> trade(random).getItemToSell())));
-			expect(version, "the creative inventory's tabs and its search have", newer ? "frost_walker mending soul_speed sweeping_edge swift_sneak" : "",
+			expect(version, "the creative inventory's tabs and its search have", 
+					newer ? "binding_curse frost_walker mending soul_speed sweeping_edge swift_sneak vanishing_curse" : "",
 					context.computeOnClient(client -> inCreativeTabs()));
 			expect(version, "the creative inventory finds books for \"Swift\"", newer ? "3" : "0", searchCreative(context));
 			expect(version, "/enchant knows", newer ? "true true, completes minecraft:mending" : "false false, completes ",
@@ -123,8 +134,9 @@ final class VersionEnchantmentsGameTest implements ClientGameTest {
 		LOGGER.info("In 26.4.1, librarians want for treasures of level I and for Sweeping Edge I: {}", prices);
 		check(prices.equals("10-38 even, 5-19"), "treasures should cost twice as much, was: " + prices);
 		String name = context.computeOnClient(client -> NewerEnchantment.MENDING.getTranslatedName(1) + ", "
-				+ NewerEnchantment.FROST_WALKER.getTranslatedName(2));
-		check(name.equals("Mending, Frost Walker II"), "the names were: " + name);
+				+ NewerEnchantment.FROST_WALKER.getTranslatedName(2) + ", " + NewerEnchantment.BINDING_CURSE.getTranslatedName(1) + ", "
+				+ NewerEnchantment.VANISHING_CURSE.getTranslatedName(1));
+		check(name.equals("Mending, Frost Walker II, §cCurse of Binding, §cCurse of Vanishing"), "the names were: " + name);
 		for (Feature feature : FEATURES) {
 			Settings.choose(context, feature, GameVersion.VANILLA);
 		}
@@ -588,5 +600,96 @@ final class VersionEnchantmentsGameTest implements ClientGameTest {
 		}
 		wear(context, LEGGINGS, null);
 		Settings.choose(context, Features.WALKER_ENCHANTS, GameVersion.VANILLA);
+	}
+
+	private static void checkCurses(final ClientGameTestContext context) {
+		Item[] items = {Items.iron_helmet, Items.golden_boots, Items.skull, Item.getItemFromBlock(Blocks.pumpkin), Items.iron_sword, Items.compass,
+				Items.stick};
+		String fitting = context.computeOnServer(server -> fitting(NewerEnchantment.BINDING_CURSE, items) + ", "
+				+ fitting(NewerEnchantment.VANISHING_CURSE, items));
+		LOGGER.info("The curses fit on a helmet, boots, a skull, a pumpkin, a sword, a compass, and a stick: {}", fitting);
+		check(fitting.equals("1 1 1 1 0 0 0, 1 1 1 1 1 1 0"), "the curses fit on: " + fitting);
+		compare(context, Features.CURSES, "whether a player takes off a cursed helmet with a click, a shift-click, a number, and in creative mode, and "
+				+ "an ordinary one", unused -> context.computeOnServer(server -> takeOff(player(server), 1, 0, false) + " "
+						+ takeOff(player(server), 1, 1, false) + " " + takeOff(player(server), 1, 2, false) + " "
+						+ takeOff(player(server), 1, 0, true) + " " + takeOff(player(server), 0, 0, false)),
+				"yes yes yes yes yes", "no no no yes yes");
+		Settings.choose(context, Features.ARMOR_SWAP, GameVersion.V26_4_1);
+		compare(context, Features.CURSES, "after using a golden helmet, a player with a cursed one wears", VersionEnchantmentsGameTest::useHelmet,
+				"golden", "iron");
+		Settings.choose(context, Features.ARMOR_SWAP, GameVersion.VANILLA);
+		Settings.choose(context, Features.OFFHAND, GameVersion.V26_4_1);
+		compare(context, Features.CURSES, "of a cursed sword, helmet, and stick in the offhand, and of ordinary ones, a player leaves",
+				unused -> context.computeOnServer(server -> leave(player(server), 1) + ", " + leave(player(server), 0)),
+				"sword stick helmet, sword stick helmet", ", sword stick helmet");
+		Settings.choose(context, Features.OFFHAND, GameVersion.VANILLA);
+		compare(context, Features.CURSES, "of a cursed sword and helmet, and an ordinary sword and helmet, a zombie drops",
+				unused -> context.computeOnServer(server -> drop(world(server), 1) + ", " + drop(world(server), 0)),
+				"sword helmet, sword helmet", ", sword helmet");
+	}
+
+	private static String fitting(final Enchantment enchantment, final Item[] items) {
+		return Arrays.stream(items).map(item -> enchantment.canApply(new ItemStack(item)) ? "1" : "0").collect(Collectors.joining(" "));
+	}
+
+	private static String takeOff(final EntityPlayerMP player, final int level, final int mode, final boolean isCreative) {
+		player.inventory.clear();
+		player.inventory.armorInventory[HELMET] = enchanted(Items.iron_helmet, NewerEnchantment.BINDING_CURSE, level);
+		player.capabilities.isCreativeMode = isCreative;
+		player.inventoryContainer.slotClick(HELMET_SLOT, 0, mode, player);
+		player.capabilities.isCreativeMode = false;
+		boolean isOff = player.inventory.armorInventory[HELMET] == null;
+		player.inventory.clear();
+		player.inventory.setItemStack(null);
+		return isOff ? "yes" : "no";
+	}
+
+	/** Uses a helmet in the hand while a cursed one is worn. */
+	private static String useHelmet(final ClientGameTestContext context) {
+		context.runOnServer(server -> {
+			EntityPlayerMP player = player(server);
+			player.inventory.clear();
+			player.inventory.armorInventory[HELMET] = enchanted(Items.iron_helmet, NewerEnchantment.BINDING_CURSE, 1);
+			player.inventory.mainInventory[player.inventory.currentItem] = new ItemStack(Items.golden_helmet);
+		});
+		context.waitFor("the helmets", client -> client.thePlayer.inventory.armorInventory[HELMET] != null && client.thePlayer.getHeldItem() != null);
+		context.runOnClient(client -> client.playerController.sendUseItem(client.thePlayer, client.theWorld, client.thePlayer.getHeldItem()));
+		waitForAnswer(context, 3);
+		String worn = context.computeOnServer(server -> player(server).inventory.armorInventory[HELMET].getItem() == Items.iron_helmet ? "iron" : "golden");
+		String seen = context.computeOnClient(client -> client.thePlayer.inventory.armorInventory[HELMET].getItem() == Items.iron_helmet ? "iron" : "golden");
+		check(worn.equals(seen), "the client should see what the player wears, " + worn + ", not " + seen);
+		context.runOnServer(server -> player(server).inventory.clear());
+		waitForAnswer(context, 3);
+		return worn;
+	}
+
+	private static String leave(final EntityPlayerMP player, final int level) {
+		player.inventory.clear();
+		player.inventory.mainInventory[20] = enchanted(Items.iron_sword, NewerEnchantment.VANISHING_CURSE, level);
+		player.inventory.armorInventory[HELMET] = enchanted(Items.iron_helmet, NewerEnchantment.VANISHING_CURSE, level);
+		Offhand.set(player, enchanted(Items.stick, NewerEnchantment.VANISHING_CURSE, level));
+		return captured(player, player.inventory::dropAllItems);
+	}
+
+	private static String drop(final WorldServer world, final int level) {
+		EntityZombie zombie = new EntityZombie(world);
+		zombie.setCurrentItemOrArmor(0, enchanted(Items.iron_sword, NewerEnchantment.VANISHING_CURSE, level));
+		zombie.setCurrentItemOrArmor(4, enchanted(Items.iron_helmet, NewerEnchantment.VANISHING_CURSE, level));
+		zombie.setEquipmentDropChance(0, 2.0F);
+		zombie.setEquipmentDropChance(4, 2.0F);
+		Method dropEquipment = Internals.method(EntityLiving.class, "dropEquipment", boolean.class, int.class);
+		return captured(zombie, () -> Internals.call(dropEquipment, zombie, true, 0));
+	}
+
+	/** Which items {@code entity} drops in {@code action}. */
+	private static String captured(final Entity entity, final Runnable action) {
+		entity.captureDrops = true;
+		entity.capturedDrops.clear();
+		action.run();
+		entity.captureDrops = false;
+		String result = entity.capturedDrops.stream().map(drop -> drop.getEntityItem().getItem()).map(item -> item == Items.iron_sword ? "sword"
+				: item == Items.iron_helmet ? "helmet" : "stick").sorted(Comparator.reverseOrder()).collect(Collectors.joining(" "));
+		entity.capturedDrops.clear();
+		return result;
 	}
 }

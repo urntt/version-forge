@@ -18,6 +18,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiScreenBook;
@@ -272,9 +273,15 @@ final class VersionHandsGameTest implements ClientGameTest {
 	}
 
 	private static void checkCreativeWindow(final ClientGameTestContext context) {
-		context.runOnServer(server -> player(server).inventory.clear());
+		context.runOnServer(server -> {
+			player(server).inventory.clear();
+			// Two quick clicks are a double click, after which the closed window drops the apples.
+			world(server).getEntities(EntityItem.class, item -> true).forEach(Entity::setDead);
+		});
 		// The creative inventory tells the server of everything the client still has.
 		context.waitFor("an empty inventory", client -> Arrays.stream(client.thePlayer.inventory.mainInventory).allMatch(Objects::isNull));
+		// It may also be empty because the client has yet to learn what was there.
+		GameRuleValues.waitForAnswer(context, 2);
 		context.runCommand("gamemode 1 @p");
 		context.waitFor("creative mode", client -> client.playerController.isInCreativeMode());
 		context.setScreen(() -> new GuiContainerCreative(Minecraft.getMinecraft().thePlayer));
@@ -296,6 +303,10 @@ final class VersionHandsGameTest implements ClientGameTest {
 		context.runOnClient(client -> client.thePlayer.closeScreen());
 		context.runCommand("gamemode 0 @p");
 		context.waitFor("survival mode", client -> !client.playerController.isInCreativeMode());
+		String rest = "0: 64 stone";
+		check(context.computeOnServer(server -> slots(player(server))).equals(rest) && context.computeOnClient(client -> slots(client.thePlayer)).equals(rest),
+				"only the stone should be left, not " + context.computeOnServer(server -> slots(player(server))) + " on the server and "
+						+ context.computeOnClient(client -> slots(client.thePlayer)) + " on the client");
 	}
 
 	private static void chooseTab(final ClientGameTestContext context, final CreativeTabs tab) {
@@ -307,6 +318,12 @@ final class VersionHandsGameTest implements ClientGameTest {
 		context.moveCursor(x + HALF_SLOT, y + HALF_SLOT);
 		context.waitForFrames(2);
 		tapSwapKey(context);
+	}
+
+	/** The slots of {@code player} that hold something. */
+	private static String slots(final EntityPlayer player) {
+		return IntStream.range(0, player.inventory.getSizeInventory()).filter(slot -> player.inventory.getStackInSlot(slot) != null)
+				.mapToObj(slot -> slot + ": " + describe(player.inventory.getStackInSlot(slot))).collect(Collectors.joining(", "));
 	}
 
 	/** What other parts of the game do with a player's items. */
