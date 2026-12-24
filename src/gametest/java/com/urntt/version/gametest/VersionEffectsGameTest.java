@@ -471,7 +471,7 @@ final class VersionEffectsGameTest implements ClientGameTest {
 			server.getCommandManager().executeCommand(server, "entitydata " + item.getUniqueID() + " {Glowing:1b}");
 		});
 		context.waitTicks(20);
-		int item = pixels(context, "item", VersionEffectsGameTest::isWhite);
+		int item = pixelsOfItem(context, "item", VersionEffectsGameTest::isWhite, 1.0);
 		context.runOnServer(server -> {
 			Entity named = world(server).getEntities(EntityItem.class, other -> other.getEntityItem().getItem() == Items.diamond).get(0);
 			named.setCustomNameTag("Somebody");
@@ -480,7 +480,7 @@ final class VersionEffectsGameTest implements ClientGameTest {
 		});
 		context.waitTicks(20);
 		// The game only shows names together with the rest of the interface.
-		int nameless = pixels(context, "nameless", VersionEffectsGameTest::isRed, ABOVE_HOTBAR);
+		int nameless = pixelsOfItem(context, "nameless", VersionEffectsGameTest::isRed, ABOVE_HOTBAR);
 		context.runOnClient(client -> client.gameSettings.hideGUI = false);
 		int named = pixels(context, "named", VersionEffectsGameTest::isRed, ABOVE_HOTBAR);
 		context.runOnClient(client -> client.gameSettings.hideGUI = true);
@@ -501,7 +501,7 @@ final class VersionEffectsGameTest implements ClientGameTest {
 		check(nameless > 10 && named < nameless + 60, "the item's name should have no outline");
 		check(again > red / 2 && again < 2 * red, "a client that sees the zombie again should know its color, too");
 		check(Math.abs(invisible - red) < red / 5, "an invisible zombie should have the same outline");
-		check(item > 10 && item < white, "the item should have an outline, however it has turned");
+		check(item > 10 && item < white, "the item should have an outline from at least one side");
 		check(own > item + 300 && firstPerson < own / 3, "the own player should have an outline in third person only");
 		give(context, null, 0);
 		context.runOnClient(client -> client.gameSettings.hideGUI = false);
@@ -517,6 +517,16 @@ final class VersionEffectsGameTest implements ClientGameTest {
 
 	private static int pixels(final ClientGameTestContext context, final String name, final IntPredicate isWanted) {
 		return pixels(context, name, isWanted, 1.0);
+	}
+
+	/** Counts until the turning item has shown a side that is not thin, whose outline would be dark. */
+	private static int pixelsOfItem(final ClientGameTestContext context, final String name, final IntPredicate isWanted, final double part) {
+		int count = pixels(context, name, isWanted, part);
+		for (int turn = 0; turn < 4 && count <= 10; turn++) {
+			context.waitTicks(10);
+			count = pixels(context, name, isWanted, part);
+		}
+		return count;
 	}
 
 	/** Counts in the upper {@code part} of the picture. */
