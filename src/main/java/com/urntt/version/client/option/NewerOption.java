@@ -34,7 +34,11 @@ public enum NewerOption {
 	/** Whether the attack key goes on until it is pressed again. */
 	ATTACK_TOGGLE("attack_toggle", Kind.CLIENT_FEEL),
 	/** Whether the use key goes on until it is pressed again. */
-	USE_TOGGLE("use_toggle", Kind.CLIENT_FEEL);
+	USE_TOGGLE("use_toggle", Kind.CLIENT_FEEL),
+	/** Whether the player holds things in the left hand and has the offhand on the right. */
+	MAIN_HAND("main_hand", Kind.DISPLAY),
+	/** Whether the player jumps by themself in front of a block one high. */
+	AUTO_JUMP("auto_jump", Kind.CLIENT_FEEL);
 
 	private static final int OFF = 0;
 	private static final int ON = 1;

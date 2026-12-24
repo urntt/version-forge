@@ -47,6 +47,21 @@
 			"gui/sprites/boss_bar/purple_progress"
 		]
 	},
+	"offhand": {
+		"textures": [
+			"gui/sprites/container/slot/shield",
+			"gui/sprites/hud/hotbar_offhand_left",
+			"gui/sprites/hud/hotbar_offhand_right"
+		]
+	},
+	"trade_list": {
+		"textures": [
+			"gui/sprites/container/villager/scroller",
+			"gui/sprites/container/villager/scroller_disabled",
+			"gui/sprites/container/villager/trade_arrow",
+			"gui/sprites/container/villager/trade_arrow_out_of_stock"
+		]
+	},
 	"mode_switcher": {
 		"textures": [
 			"gui/container/gamemode_switcher",
@@ -92,6 +107,17 @@
 			"particle/soul_8",
 			"particle/soul_9",
 			"particle/soul_10"
+		]
+	},
+	"locatorBar": {
+		"textures": [
+			"gui/sprites/hud/locator_bar_arrow_down",
+			"gui/sprites/hud/locator_bar_arrow_up",
+			"gui/sprites/hud/locator_bar_background",
+			"gui/sprites/hud/locator_bar_dot/default_0",
+			"gui/sprites/hud/locator_bar_dot/default_1",
+			"gui/sprites/hud/locator_bar_dot/default_2",
+			"gui/sprites/hud/locator_bar_dot/default_3"
 		]
 	}
 }

@@ -1,10 +1,12 @@
 package com.urntt.version.client.assets;
 
+import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.VersionController;
-import com.urntt.version.mixin.client.assets.MinecraftAccessor;
 import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.gamerule.NewerGameRule;
+import com.urntt.version.mixin.client.assets.MinecraftAccessor;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import net.minecraft.client.Minecraft;
@@ -41,11 +43,18 @@ public final class NewerAssetEvents {
 		return new NewerAssetEvents(minecraft, assets);
 	}
 
-	/** Whether the feature with the id {@code user} follows its newer version, or the option with that id is not at 1.8.9's value. */
+	/**
+	 * Whether the feature with the id {@code user} follows its newer version, the option with that id is not at 1.8.9's value,
+	 * or a server had the game rule with that id turned on.
+	 */
 	private static boolean isUsed(final VersionController controller, final String user) {
 		NewerOption option = NewerOption.byId(user);
 		if (option != null) {
 			return controller.option(option) != option.defaultValue();
+		}
+		if (user.equals(NewerGameRule.LOCATOR_BAR.id())) {
+			// Only servers know the rule.
+			return ClientProxy.locatorBar().wasUsed();
 		}
 		return Features.byId(user).map(feature -> controller.version(feature) == GameVersion.V26_4_1).orElse(false);
 	}

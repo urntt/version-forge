@@ -29,6 +29,8 @@ public enum NewerGameRule {
 	FIRE_SPREAD_RADIUS_AROUND_PLAYER("fireSpreadRadiusAroundPlayer", NewerGameRule.EVERYWHERE, NewerGameRule.EVERYWHERE),
 	GLOBAL_SOUND_EVENTS("globalSoundEvents", true),
 	LAVA_SOURCE_CONVERSION("lavaSourceConversion", false),
+	/** Whether players with the mod see where the others are. */
+	LOCATOR_BAR("locatorBar", false),
 	/** How many entities may push against each other before they suffocate; 0 never harms them. */
 	MAX_ENTITY_CRAMMING("maxEntityCramming", 0, 0),
 	MOB_EXPLOSION_DROP_DECAY("mobExplosionDropDecay", true),

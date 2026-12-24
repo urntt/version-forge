@@ -7,10 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.urntt.version.client.sound.NewerSounds;
 import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.sound.NewerSounds;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.gamerule.NewerGameRule;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -33,10 +34,11 @@ class NewerFilesTest {
 
 	/** {@code updateNewerAssets} has to run again after a change to {@code features.json}. */
 	@Test
-	void theFilesAreExactlyThoseTheFeaturesAndOptionsUse() {
+	void theFilesAreExactlyThoseTheFeaturesOptionsAndGameRulesUse() {
 		Set<NewerFile> needed = new HashSet<>();
 		for (String user : this.files.users()) {
-			assertTrue(Features.byId(user).isPresent() || NewerOption.byId(user) != null, "nothing is called " + user);
+			assertTrue(Features.byId(user).isPresent() || NewerOption.byId(user) != null || user.equals(NewerGameRule.LOCATOR_BAR.id()),
+					"nothing is called " + user);
 			for (NewerFile file : this.files.neededBy(user)) {
 				assertNotNull(file, user + " uses a file that files.json lacks");
 				needed.add(file);

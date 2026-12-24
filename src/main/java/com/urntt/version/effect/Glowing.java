@@ -44,7 +44,7 @@ public interface Glowing {
 			if (glows != glowing.version$isMarked()) {
 				glowing.version$mark(glows);
 			}
-			int color = glows ? color(entity) : WHITE;
+			int color = glows ? color(entity, WHITE) : WHITE;
 			if (color != glowing.version$color()) {
 				glowing.version$setColor(color);
 				GlowPayload payload = new GlowPayload(entity.getEntityId(), color);
@@ -54,11 +54,11 @@ public interface Glowing {
 		}
 	}
 
-	/** The color of the entity's team, or white ({@code Entity.getTeamColor}). Clients only know the teams of players. */
-	static int color(final Entity entity) {
+	/** The color of the entity's team, or {@code none} ({@code Entity.getTeamColor}). Clients only know the teams of players. */
+	static int color(final Entity entity, final int none) {
 		Team team = entity instanceof EntityLivingBase ? ((EntityLivingBase) entity).getTeam()
 				: entity.worldObj.getScoreboard().getPlayersTeam(entity.getUniqueID().toString());
 		int number = team instanceof ScorePlayerTeam ? ((ScorePlayerTeam) team).getChatFormat().getColorIndex() : NO_COLOR;
-		return number == NO_COLOR ? WHITE : COLORS[number];
+		return number == NO_COLOR ? none : COLORS[number];
 	}
 }

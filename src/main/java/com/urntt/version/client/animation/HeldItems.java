@@ -1,6 +1,7 @@
 package com.urntt.version.client.animation;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.hand.DrawnHand;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.util.Arrays;
@@ -20,6 +21,7 @@ import net.minecraft.block.BlockEnderChest;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.BlockFurnace;
 import net.minecraft.block.BlockPumpkin;
+import net.minecraft.block.BlockStairs;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.block.model.ItemCameraTransforms.TransformType;
@@ -28,6 +30,8 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.EnumAction;
+import net.minecraft.item.ItemBow;
+import net.minecraft.item.ItemFishingRod;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.client.ForgeHooksClient;
@@ -84,6 +88,11 @@ public final class HeldItems {
 	/** 1.7.10 turned most blocks by another 90 degrees than the models of 1.8.9 are turned, but not these. */
 	private static final Predicate<ItemStack> NOT_TURNED_1_7_10 =
 			blocks(BlockFence.class, BlockAnvil.class, BlockCactus.class, BlockBeacon.class, BlockDragonEgg.class);
+
+	private static final Predicate<ItemStack> STAIRS = blocks(BlockStairs.class);
+	private static final Predicate<ItemStack> TOOLS =
+			stack -> stack.getItem().isFull3D() || stack.getItem() instanceof ItemFishingRod || stack.getItem() instanceof ItemBow;
+	private static final float HALF_TURN = 180.0F;
 
 	/** How far the middle of 1.8.9's pressure plates in the hand is above that of the newer ones, which lie on the ground. */
 	private static final float PLATE_RISE = 7.5F * PIXEL * MODEL_SCALE;
@@ -169,6 +178,30 @@ public final class HeldItems {
 		return ForgeHooksClient.handleCameraTransforms(model, view);
 	}
 
+	/**
+	 * Undoes the mirroring of what a left hand holds, after {@link #place}. The newer game then holds most items like in the
+	 * right hand, seen in a mirror, but turns some around, so that a sword still points forwards.
+	 */
+	public static void unmirror(final ItemStack stack, final IBakedModel model, final TransformType view) {
+		if (DrawnHand.isLeft() && (view == TransformType.FIRST_PERSON || view == TransformType.THIRD_PERSON)) {
+			GlStateManager.scale(-1.0F, 1.0F, 1.0F);
+			GlStateManager.rotate(leftTurn(stack, model, view), 0.0F, 1.0F, 0.0F);
+		}
+	}
+
+	private static float leftTurn(final ItemStack stack, final IBakedModel model, final TransformType view) {
+		if (TOOLS.test(stack)) {
+			return HALF_TURN;
+		}
+		if (view == TransformType.THIRD_PERSON) {
+			return STAIRS.test(stack) ? HALF_TURN : 0.0F;
+		}
+		if (!model.isGui3d() || model.isBuiltInRenderer()) {
+			return 0.0F;
+		}
+		return FRONTS.test(stack) && VersionRules.client(Features.FIRST_PERSON_ITEMS) == GameVersion.V26_4_1 ? HALF_TURN + 90.0F : HALF_TURN;
+	}
+
 	private static List<Rule> rules(final TransformType view) {
 		if (view == TransformType.FIRST_PERSON) {
 			GameVersion version = VersionRules.client(Features.FIRST_PERSON_ITEMS);
@@ -196,7 +229,7 @@ public final class HeldItems {
 	/** 1.7.10 turned a sword that its holder blocks with, seen from outside, and not the arm. */
 	public static void turnBlockingSword(final EntityLivingBase holder, final ItemStack stack) {
 		if (VersionRules.client(Features.THIRD_PERSON_ITEMS) == GameVersion.V1_7_10 && holder instanceof EntityPlayer
-				&& ((EntityPlayer) holder).getItemInUseCount() > 0 && stack.getItemUseAction() == EnumAction.BLOCK) {
+				&& DrawnHand.useCount((EntityPlayer) holder) > 0 && stack.getItemUseAction() == EnumAction.BLOCK) {
 			ForgeHooksClient.multiplyCurrentGlMatrix(new Pose().translate(0.05F, 0.0F, -0.1F).rotateY(-50.0F).rotateX(-10.0F)
 					.rotateZ(-60.0F).matrix());
 		}
@@ -205,7 +238,7 @@ public final class HeldItems {
 	/** In 1.7.10 a fishing rod whose bobber is out was a stick, seen from outside. */
 	public static ItemStack shownInThirdPerson(final ItemStack stack, final EntityLivingBase holder) {
 		return VersionRules.client(Features.THIRD_PERSON_ITEMS) == GameVersion.V1_7_10 && holder instanceof EntityPlayer
-				&& ((EntityPlayer) holder).fishEntity != null ? new ItemStack(Items.stick) : stack;
+				&& DrawnHand.bobber((EntityPlayer) holder) != null ? new ItemStack(Items.stick) : stack;
 	}
 
 	/** How far an arm that blocks with a sword is turned in, in radians, instead of {@code vanilla}, while the head turns by {@code head}. */

@@ -1,6 +1,7 @@
 package com.urntt.version.enchantment;
 
 import com.urntt.version.feature.Features;
+import com.urntt.version.hand.Offhand;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,6 +18,7 @@ public final class Mending {
 	public static int repair(final EntityPlayer player, final int experience) {
 		List<ItemStack> damaged = new ArrayList<>();
 		addIfDamaged(player, player.getHeldItem(), damaged);
+		addIfDamaged(player, Offhand.get(player), damaged);
 		for (ItemStack armor : player.inventory.armorInventory) {
 			addIfDamaged(player, armor, damaged);
 		}

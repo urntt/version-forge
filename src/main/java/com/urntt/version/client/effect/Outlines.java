@@ -136,7 +136,7 @@ public final class Outlines {
 
 	/** Other clients' players have their teams even on servers without the mod. */
 	private static int color(final Entity entity) {
-		int ofTeam = Glowing.color(entity);
+		int ofTeam = Glowing.color(entity, Glowing.WHITE);
 		return ofTeam == Glowing.WHITE ? ((Glowing) entity).version$color() : ofTeam;
 	}
 

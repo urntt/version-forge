@@ -8,6 +8,8 @@ public interface MovedPlayer {
 	/** The block that holds the player up. */
 	SupportingBlock version$supportingBlock();
 
+	AutoJump version$autoJump();
+
 	/** Whether the player ran into a wall that only turned them a little aside. */
 	boolean version$onlyBrushesWall();
 }

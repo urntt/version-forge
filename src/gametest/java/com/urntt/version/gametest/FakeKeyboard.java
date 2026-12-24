@@ -16,6 +16,9 @@ final class FakeKeyboard {
 	/** The key, whether it is pressed, its character, the time, and whether it repeats. */
 	private static final int EVENT_BYTES = 18;
 
+	/** The key of typed letters, which does nothing. Without one, 1.8.9 takes the letter's number for a key. */
+	private static final int LETTER_KEY = Keyboard.KEY_UNLABELED;
+
 	/** Used on the client thread only. */
 	private static final Set<Integer> HELD = new HashSet<>();
 	private static final Queue<int[]> EVENTS = new ArrayDeque<>();
@@ -65,6 +68,16 @@ final class FakeKeyboard {
 	static void tap(final ClientGameTestContext context, final int key) {
 		press(context, key);
 		release(context, key);
+	}
+
+	/** Writes a text, in one tick. */
+	static void type(final ClientGameTestContext context, final String text) {
+		context.runOnClient(client -> {
+			install();
+			text.chars().forEach(letter -> EVENTS.add(new int[] {LETTER_KEY, 1, letter}));
+		});
+		context.waitForFrames(1);
+		context.waitTicks(1);
 	}
 
 	private static void change(final ClientGameTestContext context, final int key, final boolean isPressed) {

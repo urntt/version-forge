@@ -103,6 +103,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Chat Length | Server rule | 100 characters. | 256 characters. Works where the server is known to accept it. | As 1.8.9. |
 | Locate Command | Server rule | There is no such command. | /locate structure tells where the nearest village, stronghold, or other structure is. | As 1.8.9. |
 | Tick Command | Server rule | There is no such command. | /tick freezes the world, moves it step by step, slows it down, or speeds it up. Players can still move. | As 1.8.9. |
+| Offhand | Server rule | Players only use one hand. | Right-clicking uses the item in the offhand if the one in the main hand does nothing. A sword then only blocks if neither does anything. | As 1.8.9. |
 | Glowing Entities | Server rule | Nothing glows. | Entities glow by command, and those that glow on newer servers show it, too. | As 1.8.9. |
 | Levitation and Slow Falling | Server rule | They do not exist. | They do. On a server, only players who have the mod can get them. | As 1.8.9. |
 | Mending | Server rule | It does not exist. | Librarians sell it, and you can fish for it. | As 1.8.9. |
@@ -165,6 +166,8 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Debug Keys | Display | No chunk borders and nothing to copy. F3 shows the debug screen when pressed. | F3+G shows chunk borders, F3+C copies your location as a command, F3+I the block or entity you look at. F3 alone works when released. | As 1.8.9. |
 | Game Mode Switcher | Display | There is only the command /gamemode. | Hold F3 and press F4 to go through the modes, or use the mouse. Release F3 to get the mode. | As 1.8.9. |
 | Saved Hotbars | Display | Hotbars cannot be saved. | Hold C and press a number to save the hotbar, hold X and press it to load it. The keys can be changed in the controls. | As 1.8.9. |
+| Trade List | Client feel | The arrows go through the trades one by one, and you put in the items yourself. | Click a trade in the list to select it. What it costs is put in for you, with the clicks you would need for it. | As 1.8.9. |
+| Command Hints | Display | The Tab key asks for the words that fit. | The list opens by itself once you pause. Up and Down select, Tab or a click fills in, Escape closes it. | As 1.8.9. |
 | Pick Block From Inventory | Client feel | It only selects a block that is in your hotbar. | If the block is in the rest of your inventory, it swaps it into your hand. | As 1.8.9. |
 | Armor Swapping | Client feel | Nothing. You have to take off the other piece first. | It swaps the two. | As 1.8.9. |
 
@@ -189,6 +192,8 @@ The menus of 26.4.1 have options that 1.8.9 lacks. They are in a section of thei
 | Chat Drafts | A message you did not send is there again when you open the chat, in gray. Backspace deletes it at once. |
 | Toggle Sneak | You sneak until you press the key again. |
 | Toggle Attack, Toggle Use | The keys for attacking and using stay down until you press them again. Client feel: on servers without the mod only where the multiplayer mode allows it. |
+| Left Main Hand | You hold things in your left hand, and the offhand is the right one. Other players with the mod see it if the server has the mod too. |
+| Auto-Jump | You jump by yourself when you walk against something that is up to one block high. Client feel: on servers without the mod only where the multiplayer mode allows it. |
 
 ## Usage
 
@@ -197,6 +202,7 @@ The mod adds these key bindings in **Options → Controls**; the first two are u
 - **Toggle version** turns the mod on or off and shows the new state above the hotbar. While it is off, everything behaves like 1.8.9.
 - **Open version Settings** opens the configuration screen. **Mods → version → Config** opens it too.
 - **Save Hotbar** (C) and **Load Hotbar** (X) work together with a number key in creative mode while Saved Hotbars is 26.4.1's. They do not take the key away from another binding that uses it too.
+- **Swap Item With Offhand** (F) lets the hands change their items while Offhand is 26.4.1's on the server, and swaps a slot with the offhand if the cursor is on one. It leaves the key to other bindings too.
 
 The configuration screen, from top to bottom:
 
@@ -214,7 +220,7 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, and the option Distortion Effects use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, Trade List, Offhand, Glowing Entities, Levitation and Slow Falling, Walking Enchantments, the option Distortion Effects, and the game rule `locatorBar` use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
 2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
@@ -243,7 +249,7 @@ If a server supports 1.8.9 by itself, for example with ViaVersion and ViaBackwar
 
 ## Game Rules
 
-Newer versions control much of what a world does with game rules. The mod adds those that 1.8.9 lacks to `/gamerule`, for each world. They work without mods on the players' side, and the versions chosen for the features do not change them. Every rule starts on 1.8.9's behavior; the third column shows 26.4.1's default. For example, `/gamerule tntExplosionDropDecay false` makes TNT drop every block it destroys.
+Newer versions control much of what a world does with game rules. The mod adds those that 1.8.9 lacks to `/gamerule`, for each world. Except for `locatorBar`, they work without mods on the players' side, and the versions chosen for the features do not change them. Every rule starts on 1.8.9's behavior; the third column shows 26.4.1's default. For example, `/gamerule tntExplosionDropDecay false` makes TNT drop every block it destroys.
 
 | Rule | Default | 26.4.1 | Effect |
 | --- | --- | --- | --- |
@@ -262,6 +268,7 @@ Newer versions control much of what a world does with game rules. The mod adds t
 | `fireSpreadRadiusAroundPlayer` | `-1` | `128` | Fire only spreads this close to a player; `-1` is everywhere. |
 | `globalSoundEvents` | `true` | same | Everyone hears a wither appear and the ender dragon die. |
 | `lavaSourceConversion` | `false` | same | Lava between two sources becomes a source. |
+| `locatorBar` | `false` | `true` | Players with the mod see where the others are, in the place of the experience bar. The server tells them only the direction of players far away, and nothing about those who sneak, are invisible, or wear a pumpkin or a head. |
 | `maxEntityCramming` | `0` | `24` | Entities that touch at least this many others suffocate; `0` is never. |
 | `mobExplosionDropDecay` | `true` | same | Blocks that creepers, ghasts, and withers blow up may drop nothing. |
 | `playersNetherPortalCreativeDelay` | `0` | same | How many ticks a portal takes in creative mode. |
@@ -419,6 +426,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 聊天长度 | 服务端规则 | 100 个字。 | 256 个字。只在确定服务器能接收时有效。 | 和 1.8.9 一样。 |
 | 定位命令 /locate | 服务端规则 | 没有这个命令。 | /locate structure 会告诉你最近的村庄、要塞等结构在哪里。 | 和 1.8.9 一样。 |
 | 游戏刻命令 /tick | 服务端规则 | 没有这个命令。 | /tick 可以冻结世界、逐刻前进、放慢或加速，玩家仍然可以活动。 | 和 1.8.9 一样。 |
+| 副手 | 服务端规则 | 只能用一只手里的物品。 | 右键时，主手的物品没用上，就用副手的。两样都没用上时，剑才会格挡。 | 和 1.8.9 一样。 |
 | 发光效果 | 服务端规则 | 没有东西会发光。 | 可以用命令让实体发光；新版服务器上发光的实体也会显示出来。 | 和 1.8.9 一样。 |
 | 飘浮和缓降 | 服务端规则 | 没有。 | 有。在服务器上，只有装了本模组的玩家会受到影响。 | 和 1.8.9 一样。 |
 | 经验修补 | 服务端规则 | 没有。 | 有。可以向图书管理员买，也可以钓到。 | 和 1.8.9 一样。 |
@@ -481,6 +489,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | F3 快捷键 | 显示 | 没有区块边界，也不能复制。按下 F3 就打开调试界面。 | F3+G 显示区块边界，F3+C 把坐标复制成命令，F3+I 复制所看的方块或生物。单按 F3 时松开才生效。 | 和 1.8.9 一样。 |
 | 游戏模式切换器 | 显示 | 只有 /gamemode 命令。 | 按住 F3，按 F4 依次选择，也可以用鼠标选，松开 F3 后切换。 | 和 1.8.9 一样。 |
 | 保存快捷栏 | 显示 | 不能保存。 | 按住 C 再按数字保存快捷栏，按住 X 再按数字取出。按键可以在“控制”里改。 | 和 1.8.9 一样。 |
+| 交易列表 | 客户端手感 | 用箭头逐个翻看，物品要自己放。 | 点列表里的一笔就能选中，需要的物品会自动放进去，也就是替你依次点那些格子。 | 和 1.8.9 一样。 |
+| 命令提示 | 显示 | 按 Tab 才会给出能用的词。 | 停下输入后列表会自己出现。上下方向键选择，按 Tab 或点击填入，按 Esc 关闭。 | 和 1.8.9 一样。 |
 | 从背包选取方块 | 客户端手感 | 只能选中快捷栏里已有的方块。 | 方块在背包里时，会把它换到手上。 | 和 1.8.9 一样。 |
 | 盔甲交换 | 客户端手感 | 没有反应，要先脱下身上那件。 | 直接和身上那件交换。 | 和 1.8.9 一样。 |
 
@@ -505,6 +515,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 保存聊天草稿 | 没发出的消息在下次打开聊天栏时还在，显示为灰色。按一次退格键就会全部删除。 |
 | 潜行：切换 | 按一下开始潜行，再按一下停止。 |
 | 攻击：切换、使用：切换 | 攻击键和使用键按一下就一直按着，直到再按一下。属于客户端手感：在没装本模组的服务器上，只有多人游戏模式允许时才有效。 |
+| 主手为左手 | 用左手拿东西，副手在右边。服务器也装了模组时，其他装了模组的玩家也会看到。 |
+| 自动跳跃 | 客户端手感：走到不超过一格高的东西前面时自动跳上去。没装模组的服务器上，要多人模式允许才有效。 |
 
 ## 使用
 
@@ -513,6 +525,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **切换 version** 会开启或关闭模组，并在快捷栏上方显示新的状态。关闭时，一切都和 1.8.9 一样。
 - **打开 version 设置**会打开设置界面。也可以从 **Mods → version → Config** 打开。
 - **保存快捷栏**(C)和**加载快捷栏**(X)在创造模式里和数字键一起按，“保存快捷栏”选 26.4.1 时有效。别的功能也用这两个键时不会受影响。
+- **与副手交换物品**(F)让两只手互换物品，服务器上的“副手”是 26.4.1 时有效；在物品栏里指着一个格子按，会把那格的物品和副手互换。别的功能也用这个键时同样不受影响。
 
 设置界面从上到下依次是：
 
@@ -530,7 +543,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器，以及“屏幕扭曲效果”选项会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器、交易列表、副手、发光效果、飘浮和缓降、行走类附魔、“屏幕扭曲效果”选项，以及游戏规则 `locatorBar` 会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
 2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
@@ -559,7 +572,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 游戏规则
 
-更新的版本用游戏规则控制世界的很多行为。本模组把 1.8.9 没有的这些规则加进 `/gamerule`，每个世界单独设置。玩家不需要装本模组，它们也和各项功能选择的版本无关。每条规则默认都保持 1.8.9 的行为，第三列是 26.4.1 的默认值。例如 `/gamerule tntExplosionDropDecay false` 会让 TNT 掉落它炸掉的全部方块。
+更新的版本用游戏规则控制世界的很多行为。本模组把 1.8.9 没有的这些规则加进 `/gamerule`，每个世界单独设置。除 `locatorBar` 外，玩家不需要装本模组；它们也和各项功能选择的版本无关。每条规则默认都保持 1.8.9 的行为，第三列是 26.4.1 的默认值。例如 `/gamerule tntExplosionDropDecay false` 会让 TNT 掉落它炸掉的全部方块。
 
 | 规则 | 默认值 | 26.4.1 | 作用 |
 | --- | --- | --- | --- |
@@ -578,6 +591,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `fireSpreadRadiusAroundPlayer` | `-1` | `128` | 火只在玩家周围这么多格内蔓延；`-1` 表示任何地方。 |
 | `globalSoundEvents` | `true` | 相同 | 所有人都能听到凋灵生成和末影龙死亡的声音。 |
 | `lavaSourceConversion` | `false` | 相同 | 两个熔岩源之间的熔岩会变成熔岩源。 |
+| `locatorBar` | `false` | `true` | 装有本模组的玩家会在经验条的位置看到其他玩家的方位。对远处的玩家，服务器只告知方向；潜行、隐身、戴着南瓜或头颅的玩家不会显示。 |
 | `maxEntityCramming` | `0` | `24` | 同时碰到至少这么多个其他实体时会窒息；`0` 表示不会。 |
 | `mobExplosionDropDecay` | `true` | 相同 | 苦力怕、恶魂和凋灵炸掉的方块可能什么都不掉落。 |
 | `playersNetherPortalCreativeDelay` | `0` | 相同 | 创造模式下在传送门里要等多少刻。 |

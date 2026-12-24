@@ -29,6 +29,9 @@ import java.io.InputStreamReader;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -37,6 +40,8 @@ import java.util.Map;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /** Checks that both translations hold exactly the keys the mod uses, with the same values filled in. */
@@ -45,6 +50,8 @@ class TranslationsTest {
 	private static final String GLYPH_WIDTHS = "/assets/minecraft/font/glyph_sizes.bin";
 	private static final Pattern PLACEHOLDER = Pattern.compile("%[^%]|%%");
 	/** The command writes its keys out where it uses them. */
+	private static final Path SOURCES = Paths.get("src/main/java");
+	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:key|message|screen|config|commands)\\.version\\.[a-z0-9_.]*[a-z0-9_])\"");
 	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
 			"rules.entry", "set.success", "set.unchanged", "set.unknown_feature", "set.unsupported", "preset.success",
 			"preset.unchanged", "preset.unknown", "reload.changed", "reload.unchanged", "hosted",
@@ -107,7 +114,7 @@ class TranslationsTest {
 	}
 
 	/** The keys the code refers to, directly or through the registry, the enums, and the settings' descriptions. */
-	private static TreeSet<String> usedKeys() {
+	private static TreeSet<String> usedKeys() throws IOException {
 		TreeSet<String> keys = new TreeSet<>(Arrays.asList(ClientProxy.KEY_CATEGORY, ClientProxy.TOGGLE_KEY_NAME,
 				ClientProxy.OPEN_SETTINGS_KEY_NAME, ClientEventHandler.LIMITED_MESSAGE_KEY,
 				ClientEventHandler.UNAVAILABLE_MESSAGE_KEY, SavedHotbars.SAVE_KEY_NAME, SavedHotbars.LOAD_KEY_NAME,
@@ -161,6 +168,22 @@ class TranslationsTest {
 		for (String name : EFFECTS) {
 			keys.add("effect.version." + name);
 		}
+		keys.addAll(writtenKeys());
+		return keys;
+	}
+
+	/** The keys of the mod's own texts that are written out in its sources; what only starts one ends with a dot there. */
+	private static TreeSet<String> writtenKeys() throws IOException {
+		TreeSet<String> keys = new TreeSet<>();
+		try (Stream<Path> files = Files.walk(SOURCES)) {
+			for (Path file : files.filter(path -> path.toString().endsWith(".java")).collect(Collectors.toList())) {
+				Matcher matcher = WRITTEN_KEY.matcher(new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
+				while (matcher.find()) {
+					keys.add(matcher.group(1));
+				}
+			}
+		}
+		assertTrue(keys.contains(ClientProxy.TOGGLE_KEY_NAME), "the sources should be in " + SOURCES.toAbsolutePath());
 		return keys;
 	}
 

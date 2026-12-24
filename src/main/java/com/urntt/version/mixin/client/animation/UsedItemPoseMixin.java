@@ -2,6 +2,7 @@ package com.urntt.version.mixin.client.animation;
 
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.animation.HeldItems;
+import com.urntt.version.client.hand.DrawnHand;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import net.minecraft.client.Minecraft;
@@ -32,9 +33,9 @@ public abstract class UsedItemPoseMixin {
 	private void version$swingUsedItem(final ItemRenderer renderer, final float equipProgress, final float swingProgress,
 			final float partialTicks) {
 		AbstractClientPlayer player = this.mc.thePlayer;
-		boolean swings = VersionRules.client(Features.SWING_WHILE_USING) == GameVersion.V1_7_10 && player.getItemInUseCount() > 0
+		boolean swings = VersionRules.client(Features.SWING_WHILE_USING) == GameVersion.V1_7_10 && DrawnHand.useCount(player) > 0
 				&& this.itemToRender.getItemUseAction() != EnumAction.NONE;
-		this.transformFirstPersonItem(equipProgress, swings ? player.getSwingProgress(partialTicks) : swingProgress);
+		this.transformFirstPersonItem(equipProgress, swings ? DrawnHand.swing(player, partialTicks) : swingProgress);
 	}
 
 	@Redirect(method = "doBowTransformations",

@@ -1,9 +1,11 @@
 package com.urntt.version.client.animation;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.hand.Hands;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import net.minecraft.client.Minecraft;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.Vec3;
 
 /** {@link Features#ROD_LINE}: where a fishing line starts. */
@@ -22,8 +24,18 @@ public final class FishingLine {
 	private FishingLine() {
 	}
 
+	/** Whether the rod of {@code angler} is on their left. */
+	public static boolean isLeft(final EntityPlayer angler) {
+		return Hands.fishesWithOffhand(angler) != Hands.isLeftHanded(angler);
+	}
+
 	/** The point in first person, instead of {@code vanilla}, before it is turned with the head and swung with the arm. */
-	public static Vec3 start(final Vec3 vanilla) {
+	public static Vec3 start(final Vec3 vanilla, final EntityPlayer angler) {
+		Vec3 right = start(vanilla);
+		return isLeft(angler) ? new Vec3(-right.xCoord, right.yCoord, right.zCoord) : right;
+	}
+
+	private static Vec3 start(final Vec3 vanilla) {
 		GameVersion version = VersionRules.client(Features.ROD_LINE);
 		if (version == GameVersion.V1_7_10) {
 			return OLDER_POINT;

@@ -1,9 +1,11 @@
 package com.urntt.version.client.animation;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.hand.HandClicks;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.hand.Offhand;
 import com.urntt.version.mixin.client.animation.ArmSwingInvoker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
@@ -65,6 +67,9 @@ public final class ItemUses {
 		}
 		boolean started = !wasUsing && player.isUsingItem();
 		boolean succeeded = item.getItem() != Items.carrot_on_a_stick && (changed || started || counted || succeedsUncounted(player, item));
+		if (succeeded) {
+			HandClicks.settle();
+		}
 		if (succeeded && !started && isNewer(Features.USE_SWING)) {
 			swing(player);
 		}
@@ -96,9 +101,11 @@ public final class ItemUses {
 
 	/** Swings the arm after the player used {@code target}, if the newer game would. {@code succeeded} is what the client knows. */
 	public static void swingAt(final EntityPlayer player, final Entity target, final boolean succeeded) {
-		if (!player.isSpectator() && isNewer(Features.USE_SWING)
-				&& (succeeded ? !isEmptyHanded(player, target) : succeedsOnServer(player, target))) {
-			swing(player);
+		if (!player.isSpectator() && (succeeded ? !isEmptyHanded(player, target) : succeedsOnServer(player, target))) {
+			HandClicks.settle();
+			if (isNewer(Features.USE_SWING)) {
+				swing(player);
+			}
 		}
 	}
 
@@ -136,6 +143,7 @@ public final class ItemUses {
 				|| player.swingProgressInt >= ((ArmSwingInvoker) player).version$getSwingDuration() / 2) {
 			player.swingProgressInt = -1;
 			player.isSwingInProgress = true;
+			Offhand.swing(player);
 		}
 	}
 

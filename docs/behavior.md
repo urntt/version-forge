@@ -125,7 +125,7 @@ How each feature behaves in each version, where that behavior lives in the game'
     - `LocalPlayer.aiStep`: pressing jump twice does not start to fly.
     - `LivingEntity.jumpOutOfFluid`: a wall lifts a swimming player without the jump key.
     - `AvatarRenderer.setupRotations`, `HumanoidModel.setupSwimAnimation`: the body lies down over eleven ticks, along the look while in water, and the arms and legs swim.
-- **Here.** `PlayerPoseMixin` holds the pose and whether the player swims, on both sides; `FluidContactMixin` updates the latter after the fluids. `LocalPlayerSprintMixin`, `FluidMovementMixin`, `SneakSlowdownMixin`, and `PosedLocalPlayerMixin` hold the local player's rules, and `RenderPlayerMixin`, `SwimmingModelMixin`, and `RenderedPlayer` draw it. With the box of 1.8.9 for sneaking, a player crawls in every gap lower than 1.8 blocks. Items, armor, and other layers on the body follow the model.
+- **Here.** `PlayerPoseMixin` holds the pose and whether the player swims, on both sides; `FluidContactMixin` updates the latter after the fluids. `LocalPlayerSprintMixin`, `FluidMovementMixin`, `SneakSlowdownMixin`, and `PosedLocalPlayerMixin` hold the local player's rules, and `RenderPlayerMixin`, `PlayerModelMixin`, and `RenderedPlayer` draw it. With the box of 1.8.9 for sneaking, a player crawls in every gap lower than 1.8 blocks. Items, armor, and other layers on the body follow the model.
 - **Limits.** While a player swims, Sprint: Slow Input and Sprint: Walls do not matter, but before that they do: with 1.8.9's Slow Input, a sneaking player cannot start to sprint under water. Other players are drawn in the pose that follows from whether they sprint and sneak, and from the blocks around them, as the server does not send it.
 - **Measured.** The pose, box, and eyes on both sides, in a pool and in a tunnel one block high; the distance crawled in a second (1.28 blocks); the vertical speed while looking up, ahead, and down; how close to the surface looking up gets, with and without jump; the sprint against a wall, while sneaking, without any key, and its start while sneaking; pressing jump twice in creative mode; and where the neck and the soles of the player and of another one are drawn, and the angles of the limbs.
 
@@ -534,6 +534,16 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (`TickCommand`, `ServerTickRateManager`, since 1.20.3): `/tick` for administrators has `query`, `rate` (1 to 10000 ticks per second), `freeze`, `unfreeze`, `step` (some ticks of a frozen world), and `sprint` (some ticks without waiting). In a frozen world, only players, what they ride, and commands go on. The client gets slower with the server, but never faster.
 - **Here.** `ServerTicks` sets the pace of vanilla's loop, and `Ticks.isFrozen` stops the worlds on both sides. `TickPayload` tells clients with the mod. Clients without it go on moving items and arrows by themselves until the server corrects them. Nobody can sleep through the night while the world is frozen. When the feature goes back to 1.8.9, the world runs normally again.
 - **Measured.** That a falling pig, sand, a furnace, and the time stay as they are in a frozen world on both sides while the player walks, and move exactly 5 ticks in 5 steps; a sprint's number of ticks and duration; the server's ticks per second at four rates; the client's speed; and every answer.
+
+### Offhand (`offhand`, server rule)
+
+- **1.8.9**: a player holds one item. 1.7.10 does the same.
+- **26.4.1** (`Minecraft.startUseItem`, `MultiPlayerGameMode.useItem`, `ServerGamePacketListenerImpl`, since 1.9): the other hand has a slot of its own. A right click first tries the main hand and, if that does nothing, the offhand; a block that cannot be placed ends the click. The key F exchanges the hands' items, or a slot under the cursor with the offhand's. The offhand swings, holds bobbers, tempts animals, steers pigs, and its arrows are shot first. Items like those in it go there when they are picked up.
+- **Here.** 1.8.9's code asks for "the held item" in many places. `Offhand.act` lets the two hands' items change places for as long as the offhand has its turn, so that all of it, and the code of other mods, works without knowing of a second hand. Meanwhile, `HeldBackSlots` keeps back what the server would tell the client about these slots. The item is in slot 40 of the inventory and slot 45 of its window, which are the newer game's numbers, but `getSizeInventory` does not count it. It is saved under slot -106, as in the newer game, so vanilla 1.8.9 drops it when it loads the player. `OffhandPayload` tells the server which hand a use belongs to; `HandsPayload` tells clients what other players hold, use, and swing. The server decides whether there is an offhand; when it no longer does, `Offhand.tick` puts the item into the inventory.
+- **Without the mod.** A client without it never hears of slot 45. It sees what others do with the offhand as if it was the main hand. On a server of 1.9 or later behind ViaVersion that offers `/offhand`, the key sends this command; there is no slot then.
+- **Looks.** The offhand's item is the main hand's in a mirror. For most tools and blocks, 26.4.1's models turn it by 180 degrees around the vertical axis (`display` in the models, `HeldItems.leftTurn`). 1.8.9 draws players 3 pixels wider in the inventory, so the slot is 3 pixels farther to the right than in 26.4.1.
+- **Swords.** Blocking with a sword (`sword_block`) comes last: 26.4.1's swords do nothing on a right click, so the offhand has its turn first.
+- **Measured.** Items on both sides after the key, clicks in the windows, and right clicks with a torch, blocks without room, snowballs, a bucket on a cow, and a crafting table with and without sneaking; eating, drawing a bow, blocking, fishing, and writing a book with the offhand; picking up, `/clear`, dying, saving, and turning the feature off; the places of ten items in the first person and eight in the third against the mirrored main hand; the arms while swinging and blocking; the slot on the HUD; and what a client learns of another player.
 
 ### Glowing Entities (`glowing`, server rule)
 
@@ -976,19 +986,33 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **Here.** `InventorySwaps`, in the same way.
 - **Measured.** The held and the worn armor on both sides.
 
+### Trade List (`trade_list`, client feel)
+
+- **1.8.9** (`GuiMerchant`): the window shows one trade at a time, and two arrows go through them. The player puts in the items. 1.7.10 does the same.
+- **26.4.1** (`MerchantScreen`, `MerchantMenu.tryMoveItems`, since 1.14): a list of all trades next to the slots, seven at a time, with a scroll bar. A click selects a trade; the server then puts what is in the payment slots back into the inventory and fills them with as much of the costs as fits.
+- **Here.** `TradeList` adds the list to the left of 1.8.9's window, which moves to the right if there is not enough room, and draws it from the edges and the background of the window's own texture. 1.8.9's message `MC|TrSel` selects the trade. Then the client clicks the slots like a player would (`playerController.windowClick`), so any server accepts it, which is why it counts as client feel. A newer server behind ViaForge fills the slots itself.
+- **Measured.** Which trades the list shows before and after scrolling, and what is in the slots after a click on the client and on the server: for two costs, damaged and named items, and a full hand; that a trade can be paid that way; and the place of the window with little room.
+
+### Command Hints (`command_hints`, display)
+
+- **1.8.9** (`GuiChat`): the Tab key asks the server for the words that can come next (`C14PacketTabComplete`), writes the first one, and lists all of them in the chat. 1.7.10 does the same.
+- **26.4.1** (`CommandSuggestions`, since 1.13): the server tells the client all commands on joining, so that the list above the text field opens and changes with every letter. It has ten lines. Up and Down select, Tab uses the selected word and then goes on to the next, a click uses a word, and Escape closes the list. The rest of the selected word is shown in gray behind the cursor.
+- **Here.** `CommandHints` works like that with 1.8.9's question to the server. It asks 4 ticks after the last letter and never before the last answer has come, so that no server takes it for spam. More letters of the same word only make the list shorter. The usage of a command and the colors of its parts are missing, because 1.8.9's servers do not tell them.
+- **Measured.** What the client asks and when, what the list shows, and what each key, the wheel, and a click do.
+
 ## Servers of other versions
 
 With ViaForge, a server takes this client for one of its own version. `Choices.expectedAt` then says what it expects of a player, and that acts as its suggestion: the newer behavior of each client feel and server rule feature from the release on that brought it, 1.7.10's before 1.8, and 1.8.9's otherwise. The releases were found in the changes ViaFabricPlus undoes for older servers, and in the clients around them:
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand |
 | 1.10 | Farmland Shape |
 | 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command |
 | 1.11.1 | Sweeping Edge |
 | 1.12 | Soft Landing, Bouncy Beds |
 | 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling |
-| 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water |
+| 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water, Trade List |
 | 1.14.2 | Sprint: Slow Input |
 | 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point |
 | 1.16 | Shallow Lava, Lava Currents, Knockback |
@@ -1022,10 +1046,12 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 - **Subtitles** (`showSubtitles`). 26.4.1 (`SubtitleOverlay`) lists the sounds of the last 3 seconds that the player is near enough to hear, one line for each name, and fades them. An arrow points to the last one unless it is within 60 degrees of the view. 1.8.9 has no names for sounds, so `assets/version/subtitles.json` gives each of them one of the mod's own. 1.8.9 plays the same sound for placing and breaking a block, which have one name here, and the sound of steps at half the pitch for hitting one.
 - **Chat Drafts** (`saveChatDrafts`). 26.4.1 (`ChatScreen`, `ChatComponent.Draft`) shows the last unsent message in gray and italics when the chat opens, deletes all of it with one press of Backspace, and forgets it once a message is sent or the field is empty. The key for commands only restores commands. 26.4.1 also keeps the message without the option when something else closes the chat, such as dying; 1.8.9 does not, and neither does this mod.
 - **Toggle Sneak, Attack, and Use** (`toggleCrouch`, `toggleAttack`, `toggleUse`). In 26.4.1 (`ToggleKeyMapping`) each press flips the state and releasing the key does nothing. A screen releases the keys; when it closes, sneaking and attacking go on if they are bound to the keyboard and were on, using does not. Respawning turns them off. `ToggledKeys` does the same.
+- **Left Main Hand** (`mainHand`). 26.4.1 draws the main hand on the left, both for the player and, because clients tell the server (`ServerboundClientInformationPacket`), for everyone else. Attacks and clicks stay the same. `OwnHands` tells the server with `OffhandPayload`, which passes it on with `HandsPayload`. It works without Offhand too.
+- **Auto-Jump** (`autoJump`). 26.4.1 (`LocalPlayer.updateAutoJump`) looks ahead after every move of a player on the ground: if something within the next 7 ticks of walking is higher than half a block and not higher than a jump, including Jump Boost, and there is room above it and the player, the player jumps in the next tick. `AutoJump` does the same. 26.4.1 does not jump from honey, which 1.8.9 does not have.
 
 ## Newer sounds and textures
 
-Ten features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/features.json`): 13 sound events with their sounds, the empty bubble, the 8 pictures of the sweep, the 3 parts of the attack indicator, the 2 textures of the enchantment glint, the 4 frames of effects, the 4 parts of the boss bars, and the 3 of the game mode switcher. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
+`assets/version/newer_assets/features.json` lists the features that use sounds and textures of 26.4.1 which 1.8.9 lacks, and the files of each. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
 
 - **From an installed copy**, the sounds are found by their hash in the launcher's `assets/objects`, which all versions share, and the textures in the version's jar.
 - **From Mojang's servers**, sounds are single files. Of the client's jar, only the bytes of the wanted entries are requested (`Range`), and the mod unpacks them.
@@ -1033,7 +1059,7 @@ Ten features use files of 26.4.1 that 1.8.9 lacks (`assets/version/newer_assets/
 
 ## Game rules
 
-The rules of 26.4.1 that 1.8.9 lacks (`NewerGameRule`). They are game rules in 26.4.1 too, so they are not features with versions: each world sets them with `/gamerule`, and their defaults keep 1.8.9's behavior. The names are the older ones, which 26.4.1 still converts when it loads a world (`GameRuleRegistryFix`), because 1.8.9's own rules look like them; the table lists 26.4.1's. All of them work on the server alone.
+The rules of 26.4.1 that 1.8.9 lacks (`NewerGameRule`). They are game rules in 26.4.1 too, so they are not features with versions: each world sets them with `/gamerule`, and their defaults keep 1.8.9's behavior. The names are the older ones, which 26.4.1 still converts when it loads a world (`GameRuleRegistryFix`), because 1.8.9's own rules look like them; the table lists 26.4.1's. All of them but `locatorBar` work on the server alone.
 
 | Rule | 26.4.1 | Where 1.8.9 decides it |
 | --- | --- | --- |
@@ -1052,6 +1078,7 @@ The rules of 26.4.1 that 1.8.9 lacks (`NewerGameRule`). They are game rules in 2
 | `fireSpreadRadiusAroundPlayer` | `fire_spread_radius_around_player` | `BlockFire.updateTick`, `BlockStaticLiquid.updateTick`. Fire out of reach waits instead of going out |
 | `globalSoundEvents` | `global_sound_events` | `WorldManager.broadcastSound`. In 26.4.1 the sound is then played near its source instead; its client has no such sound for the wither and the dragon, so nobody hears them there either |
 | `lavaSourceConversion` | `lava_source_conversion` | `BlockDynamicLiquid.updateTick`, which only turns water into sources |
+| `locatorBar` | `locator_bar`, since 1.21.6 | Nowhere, see [Locator bar](#locator-bar) |
 | `maxEntityCramming` | `max_entity_cramming` | `EntityLivingBase.collideWithNearbyEntities`. From `LivingEntity.pushEntities`: 6 damage in one of 4 ticks while at least as many entities as the limit, not counting riders, touch the entity |
 | `mobExplosionDropDecay` | `mob_explosion_drop_decay` | As `blockExplosionDropDecay`. 1.8.9 explodes a ghast's fireball without naming it, so `FireballExplosionMixin` does |
 | `playersNetherPortalCreativeDelay` | `players_nether_portal_creative_delay` | `EntityPlayer.getMaxInPortalTime` |
@@ -1067,5 +1094,11 @@ The rules of 26.4.1 that 1.8.9 lacks (`NewerGameRule`). They are game rules in 2
 | `waterSourceConversion` | `water_source_conversion` | `BlockDynamicLiquid.updateTick` |
 
 - **Differences.** With `tntExplodes` off, flint and steel used on TNT lights a fire next to it; in 26.4.1 it does nothing. A hardcore world has no immediate respawn, because "Respawn" deletes the world in 1.8.9.
-- **Not here.** Rules about things 1.8.9 does not have (raids, patrols, wandering traders, wardens, phantoms, freezing, elytra, chains of command blocks, angry neutral mobs, recipes to unlock, the locator bar, advancements), rules 1.8.9 has already (such as `keepInventory`), and `spectators_generate_chunks`, `max_minecart_speed`, and `projectiles_can_break_blocks`.
+- **Not here.** Rules about things 1.8.9 does not have (raids, patrols, wandering traders, wardens, phantoms, freezing, elytra, chains of command blocks, angry neutral mobs, recipes to unlock, advancements), rules 1.8.9 has already (such as `keepInventory`), and `spectators_generate_chunks`, `max_minecart_speed`, and `projectiles_can_break_blocks`.
 - **Measured.** Each rule on and off: for example, TNT, a TNT minecart, a creeper, a ghast's fireball, and a bed drop between a sixth and a third of the blocks they destroy, and all of them once their own rule is off.
+
+### Locator bar
+
+- **26.4.1** (`ServerWaypointManager`, `WaypointTransmitter`, `contextualbar.LocatorBar`): each server tick, the server tells the players of a world what has changed about where the others are: the block of those whose chunk the player's client has, otherwise the chunk, and only the direction from 332 blocks on. Nobody is told of players who sneak, are invisible, wear a pumpkin or a head, or carry the one who asks. Spectators see everyone and are only seen by each other. The bar shows a dot for everyone at most 60 degrees to either side, in the color of their team or one made from their id, with one of four pictures for the distance. An arrow points up or down at someone nearby who is above or below the screen; for all others, it is the horizon that counts.
+- **Here.** `Locator` does this on the server and sends what is new to players with the mod (`LocatorPayload`); `LocatorBar` draws it. As in 26.4.1, the experience is shown instead for 5 seconds after it changes or a player opens an anvil or enchanting table, and the jump of a horse while it is charged. The two attributes for the ranges, `/waypoint`, and the second style are left out. The rule is off by default, because 1.8.9 tells nobody where players far away are.
+- **Measured.** What the client is told and what it draws for a player ahead, 30 degrees and 59 degrees to the side, beyond 60 degrees, behind, above and below, and 100, 200, 300, and 340 blocks away; each way to hide; the colors with and without a team against 26.4.1's code; the experience, the jump, creative mode, and the main toggle.

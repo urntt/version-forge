@@ -18,6 +18,8 @@ public abstract class HeldItemPlaceMixin {
 					+ "Lnet/minecraft/client/resources/model/IBakedModel;", remap = false))
 	private IBakedModel version$place(final IBakedModel model, final ItemCameraTransforms.TransformType view, final ItemStack stack,
 			final IBakedModel stackModel, final ItemCameraTransforms.TransformType stackView) {
-		return HeldItems.place(stack, model, view);
+		IBakedModel placed = HeldItems.place(stack, model, view);
+		HeldItems.unmirror(stack, placed, view);
+		return placed;
 	}
 }

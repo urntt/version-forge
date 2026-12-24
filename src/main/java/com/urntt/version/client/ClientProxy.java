@@ -15,18 +15,24 @@ import com.urntt.version.client.compat.oneconfig.OneConfigIntegration;
 import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.debug.DebugKeys;
+import com.urntt.version.client.hand.OwnHands;
 import com.urntt.version.client.hud.BossBars;
 import com.urntt.version.client.hud.GuiScales;
+import com.urntt.version.client.hud.LocatorBar;
 import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.option.BiomeBlend;
+import com.urntt.version.client.screen.ScreenParts;
 import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.client.sound.Subtitles;
 import com.urntt.version.feature.Choices;
+import com.urntt.version.feature.Feature;
+import com.urntt.version.feature.GameVersion;
 import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
 import java.io.File;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.Entity;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Loader;
@@ -53,8 +59,10 @@ public final class ClientProxy extends CommonProxy {
 	private static final RawMouse RAW_MOUSE = RawMouse.create();
 	private static final BossBars BOSS_BARS = new BossBars();
 	private static final Subtitles SUBTITLES = new Subtitles();
+	private static final LocatorBar LOCATOR_BAR = new LocatorBar();
 
 	private static SavedHotbars savedHotbars;
+	private static OwnHands ownHands;
 
 	private static ClientEventHandler events;
 
@@ -77,8 +85,11 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(ARMOR_SOUNDS);
 		MinecraftForge.EVENT_BUS.register(new BiomeBlend());
 		MinecraftForge.EVENT_BUS.register(new DebugKeys());
+		MinecraftForge.EVENT_BUS.register(new ScreenParts());
 		MinecraftForge.EVENT_BUS.register(SUBTITLES);
 		savedHotbars = new SavedHotbars(configDirectory, KEY_CATEGORY);
+		ownHands = new OwnHands(KEY_CATEGORY);
+		MinecraftForge.EVENT_BUS.register(ownHands);
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.
@@ -97,6 +108,16 @@ public final class ClientProxy extends CommonProxy {
 			// OneConfig's settings may apply from now on.
 			settingsChanged();
 		}
+	}
+
+	@Override
+	public boolean isOwnPlayer(final Entity entity) {
+		return entity == Minecraft.getMinecraft().thePlayer;
+	}
+
+	@Override
+	public boolean isServers(final Feature feature, final GameVersion version) {
+		return controller.hasServerMod() && controller.isServers(feature, version);
 	}
 
 	public static VersionConfig config() {
@@ -133,6 +154,10 @@ public final class ClientProxy extends CommonProxy {
 		return HURT_TILT;
 	}
 
+	public static LocatorBar locatorBar() {
+		return LOCATOR_BAR;
+	}
+
 	public static CinematicCamera cinematicCamera() {
 		return CINEMATIC_CAMERA;
 	}
@@ -151,6 +176,10 @@ public final class ClientProxy extends CommonProxy {
 
 	public static SavedHotbars savedHotbars() {
 		return savedHotbars;
+	}
+
+	public static OwnHands ownHands() {
+		return ownHands;
 	}
 
 	/**

@@ -26,8 +26,8 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 
 /**
- * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, and how fast
- * the worlds move to clients that have the mod. Clients without it never receive anything.
+ * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, what is in
+ * their hands, where others are, and how fast the worlds move to clients that have the mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -37,7 +37,8 @@ public final class VersionNetworking {
 	private static final String REGISTER = "REGISTER";
 	/** The channels to clients, and what is set on the connection of a client that registered one. */
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
-			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL);
+			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
+			HandsPayload.CHANNEL, LocatorPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -147,6 +148,16 @@ public final class VersionNetworking {
 	/** Tells the client of {@code player}, if it has the mod, in which color an entity glows. */
 	public static void sendGlow(final EntityPlayerMP player, final GlowPayload glow) {
 		send(player, GlowPayload.CHANNEL, glow::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, about the hands of someone they see. */
+	public static void sendHands(final EntityPlayerMP player, final HandsPayload hands) {
+		send(player, HandsPayload.CHANNEL, hands::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, where others are. */
+	public static void sendWaypoints(final EntityPlayerMP player, final LocatorPayload waypoints) {
+		send(player, LocatorPayload.CHANNEL, waypoints::write);
 	}
 
 	/** Sends a payload to {@code player}, if their client takes the channel. */

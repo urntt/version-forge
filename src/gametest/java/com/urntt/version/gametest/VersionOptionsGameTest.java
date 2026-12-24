@@ -16,6 +16,7 @@ import java.util.function.Function;
 import java.util.function.IntUnaryOperator;
 import java.util.stream.Collectors;
 import net.minecraft.block.Block;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiChat;
@@ -51,6 +52,11 @@ final class VersionOptionsGameTest implements ClientGameTest {
 	private static final float PRECISION = 1.0E-4F;
 	private static final ResourceLocation NAUSEA = new ResourceLocation(VersionMod.MOD_ID, "textures/misc/nausea.png");
 	private static final int WHOLE_CHUNK = 0xFFFF;
+	/** How far the obstacles of the course are away. */
+	private static final int OBSTACLE = 3;
+	private static final int WALK_TICKS = 40;
+	/** The time in which a second tap of the jump key makes a creative player fly. */
+	private static final int TAP_TICKS = 7;
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -63,6 +69,7 @@ final class VersionOptionsGameTest implements ClientGameTest {
 			checkBiomeBlend(context);
 			checkNewChunks(context);
 			checkOutline(context);
+			checkAutoJump(context);
 		} finally {
 			Settings.configure(context, config -> {
 				for (NewerOption option : NewerOption.values()) {
@@ -546,5 +553,86 @@ final class VersionOptionsGameTest implements ClientGameTest {
 		DrawnOutline.forget();
 		context.waitForFrames(3);
 		return DrawnOutline.lines();
+	}
+
+	// Auto-Jump
+
+	private static void checkAutoJump(final ClientGameTestContext context) {
+		Course course = new Course(context);
+		IBlockState stone = Blocks.stone.getDefaultState();
+		course.clear(new BlockPos(-4, GROUND, -4), new BlockPos(4, GROUND + 6, 12));
+
+		set(context, NewerOption.AUTO_JUMP, 1);
+		check(highestJump(context, course) == 0.0, "the player should not jump without an obstacle");
+		course.fill(new BlockPos(-2, GROUND, OBSTACLE), new BlockPos(2, GROUND, OBSTACLE + 1), stone);
+		check(walksUp(context, course), "the player should jump onto a block");
+		check(context.computeOnClient(client -> !client.thePlayer.movementInput.jump), "the player should not go on jumping");
+		set(context, NewerOption.AUTO_JUMP, 0);
+		check(!walksUp(context, course), "without the option, a block should stop the player");
+		set(context, NewerOption.AUTO_JUMP, 1);
+		context.holdKey(settings -> settings.keyBindSneak);
+		check(!walksUp(context, course), "a sneaking player should not jump");
+		context.releaseKey(settings -> settings.keyBindSneak);
+		context.waitTicks(3);
+
+		// Vanilla's player jumps 1.25 blocks high.
+		course.fill(new BlockPos(-2, GROUND + 1, OBSTACLE), new BlockPos(2, GROUND + 1, OBSTACLE + 1), stone);
+		check(highestJump(context, course) == 0.0, "the player should not jump at a wall");
+		context.runCommand("effect @p 8 1000 1 true");
+		context.waitFor("the effect", client -> client.thePlayer.isPotionActive(Potion.jump));
+		check(walksUp(context, course), "the player should jump onto a wall that Jump Boost is enough for");
+		context.runCommand("effect @p clear");
+		context.waitFor("no effect", client -> !client.thePlayer.isPotionActive(Potion.jump));
+		course.clear(new BlockPos(-2, GROUND, OBSTACLE), new BlockPos(2, GROUND + 1, OBSTACLE + 1));
+		course.fill(new BlockPos(-2, GROUND, OBSTACLE), new BlockPos(2, GROUND, OBSTACLE + 1), Blocks.oak_fence.getDefaultState());
+		check(highestJump(context, course) == 0.0, "the player should not jump at a fence");
+		course.fill(new BlockPos(-2, GROUND, OBSTACLE), new BlockPos(2, GROUND, OBSTACLE + 1), Blocks.stone_slab.getDefaultState());
+		check(highestJump(context, course) == 0.5, "the player should step onto a slab without jumping");
+		course.fill(new BlockPos(-2, GROUND, OBSTACLE), new BlockPos(2, GROUND, OBSTACLE + 1), stone);
+		course.fill(new BlockPos(-2, GROUND + 2, -1), new BlockPos(2, GROUND + 2, OBSTACLE - 1), stone);
+		check(highestJump(context, course) == 0.0, "the player should not jump below a ceiling");
+		course.clear(new BlockPos(-2, GROUND, -1), new BlockPos(2, GROUND + 2, OBSTACLE + 1));
+
+		// The jump is no tap of the key: for a player who has just tapped it, the next tap would mean to fly.
+		context.runCommand("gamemode 1 @p");
+		context.waitFor("creative mode", client -> client.thePlayer.capabilities.allowFlying);
+		course.fill(new BlockPos(-2, GROUND, OBSTACLE), new BlockPos(2, GROUND, OBSTACLE + 1), stone);
+		course.stand(0.5, GROUND, 0.5, 0.0F);
+		context.holdKey(settings -> settings.keyBindForward);
+		for (int tick = 0; tick < WALK_TICKS && context.computeOnClient(client -> client.thePlayer.posZ < OBSTACLE + 0.5); tick++) {
+			context.runOnClient(client -> Internals.set(client.thePlayer, EntityPlayer.class, "flyToggleTimer", TAP_TICKS));
+			context.waitTick();
+		}
+		context.releaseKey(settings -> settings.keyBindForward);
+		check(context.computeOnClient(client -> client.thePlayer.posY > GROUND && !client.thePlayer.capabilities.isFlying),
+				"Auto-Jump should not make the player fly");
+		context.runCommand("gamemode 0 @p");
+		course.clear(new BlockPos(-2, GROUND, OBSTACLE), new BlockPos(2, GROUND + 1, OBSTACLE + 1));
+		set(context, NewerOption.AUTO_JUMP, 0);
+	}
+
+	/** Whether the player is on something after walking forwards. */
+	private static boolean walksUp(final ClientGameTestContext context, final Course course) {
+		highestJump(context, course);
+		return context.computeOnClient(client -> client.thePlayer.posY > GROUND);
+	}
+
+	/** How high the feet get while the player walks forwards. */
+	private static double highestJump(final ClientGameTestContext context, final Course course) {
+		course.stand(0.5, GROUND, 0.5, 0.0F);
+		context.holdKey(settings -> settings.keyBindForward);
+		double highest = 0.0;
+		for (int tick = 0; tick < WALK_TICKS; tick++) {
+			context.waitTick();
+			highest = Math.max(highest, context.computeOnClient(client -> client.thePlayer.posY - GROUND));
+			if (context.computeOnClient(client -> client.thePlayer.posZ > OBSTACLE + 1.5)) {
+				break;
+			}
+		}
+		context.releaseKey(settings -> settings.keyBindForward);
+		context.waitTicks(5);
+		LOGGER.info("Walking on, the feet get {} blocks high and the player to {}", highest,
+				context.computeOnClient(client -> client.thePlayer.getPositionVector()));
+		return highest;
 	}
 }

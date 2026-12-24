@@ -655,6 +655,18 @@ public final class Features {
 	/** The nine hotbars that creative players can save and load with two keys and a number, which came with 1.12. */
 	public static final Feature SAVED_HOTBARS = Feature.display("saved_hotbars", Category.HUD);
 
+	/** The list of a villager's trades next to them, which came with 1.14. */
+	public static final Feature TRADE_LIST = Feature.of("trade_list", Category.HUD, Kind.CLIENT_FEEL, Protocol.V1_14);
+
+	/** The list of words that can come next in a command, which opens while the player types since 1.13. */
+	public static final Feature COMMAND_HINTS = Feature.display("command_hints", Category.HUD);
+
+	/**
+	 * The second hand of players, which holds an item of its own, swaps with the main hand, and does something when that
+	 * does not. It came with 1.9.
+	 */
+	public static final Feature OFFHAND = Feature.of("offhand", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
 			VELOCITY_CUTOFF, COLLISION_ORDER, STEP_UP, SNEAK_EDGE, MOVEMENT_BLOCK, LADDER_JUMP, POSITION_PACKETS,
@@ -665,7 +677,7 @@ public final class Features {
 			CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
 			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
 			ROD_HIT, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, PEARL_COOLDOWN,
-			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, GLOWING, LEVITATION,
+			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, OFFHAND, GLOWING, LEVITATION,
 			MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
@@ -674,7 +686,8 @@ public final class Features {
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
-			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS));
+			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS,
+			TRADE_LIST, COMMAND_HINTS));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

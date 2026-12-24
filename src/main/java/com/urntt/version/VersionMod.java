@@ -9,6 +9,9 @@ import com.urntt.version.effect.NewerEffect;
 import com.urntt.version.enchantment.EnchantmentEvents;
 import com.urntt.version.enchantment.NewerEnchantment;
 import com.urntt.version.gamerule.GameRuleEvents;
+import com.urntt.version.hand.HandEvents;
+import com.urntt.version.locator.Locator;
+import com.urntt.version.network.ClientMessages;
 import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.survival.WorldRuleEvents;
@@ -52,6 +55,9 @@ public final class VersionMod {
 		MinecraftForge.EVENT_BUS.register(new TickEvents());
 		MinecraftForge.EVENT_BUS.register(new EnchantmentEvents());
 		MinecraftForge.EVENT_BUS.register(new EffectEvents());
+		MinecraftForge.EVENT_BUS.register(new HandEvents());
+		MinecraftForge.EVENT_BUS.register(new Locator());
+		ClientMessages.register();
 		NewerEffect.register();
 		proxy.preInit(event.getModConfigurationDirectory());
 	}

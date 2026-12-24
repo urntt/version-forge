@@ -15,4 +15,7 @@ public interface ContainerScreenAccessor {
 
 	@Accessor("xSize")
 	int version$getWidth();
+
+	@Accessor("ySize")
+	int version$getHeight();
 }

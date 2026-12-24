@@ -1,0 +1,64 @@
+package com.urntt.version.client.hand;
+
+import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.hand.Offhand;
+import com.urntt.version.hand.TwoHandedPlayer;
+import com.urntt.version.network.HandsPayload;
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.EnumAction;
+import net.minecraft.item.ItemFishingRod;
+import net.minecraft.item.ItemStack;
+
+/** What the client shows of the hands of those it draws. */
+public final class Hands {
+	private Hands() {
+	}
+
+	/** Whether the main hand is the left one. */
+	public static boolean isLeftHanded(final EntityLivingBase holder) {
+		return holder == Minecraft.getMinecraft().thePlayer ? NewerOption.MAIN_HAND.isOn()
+				: holder instanceof EntityPlayer && ((TwoHandedPlayer) holder).version$isLeftHanded();
+	}
+
+	/** What {@code player} holds in the offhand, or {@code null} if that is nothing or the hand does not count. */
+	public static ItemStack offhand(final EntityPlayer player) {
+		return player == Minecraft.getMinecraft().thePlayer ? Offhand.usable(player) : Offhand.get(player);
+	}
+
+	/** Whether the left arm swings, or swung last. */
+	public static boolean swingsLeft(final EntityPlayer player) {
+		return ((TwoHandedPlayer) player).version$swingsOffhand() != isLeftHanded(player);
+	}
+
+	/** Whether the item in use is in the left hand. */
+	public static boolean usesLeft(final EntityPlayer player) {
+		return ((TwoHandedPlayer) player).version$usesOffhand() != isLeftHanded(player);
+	}
+
+	/** Whether {@code player} sees that hand of theirs: a drawn bow hides the other ({@code evaluateWhichHandsToRender}). */
+	public static boolean isInView(final EntityPlayer player, final boolean isOffhand) {
+		return player.getItemInUseCount() <= 0 || player.getItemInUse().getItemUseAction() != EnumAction.BOW
+				|| offhand(player) == null || ((TwoHandedPlayer) player).version$usesOffhand() == isOffhand;
+	}
+
+	/** Whether a fishing line comes from the offhand: only if there is no rod in the main hand ({@code FishingHookRenderer.getHoldingArm}). */
+	public static boolean fishesWithOffhand(final EntityPlayer player) {
+		return !isRod(player.inventory.getCurrentItem()) && isRod(offhand(player));
+	}
+
+	private static boolean isRod(final ItemStack stack) {
+		return stack != null && stack.getItem() instanceof ItemFishingRod;
+	}
+
+	/** Called when the server tells about the hands of another player. */
+	public static void onTold(final HandsPayload hands) {
+		Minecraft client = Minecraft.getMinecraft();
+		Entity entity = client.theWorld == null ? null : client.theWorld.getEntityByID(hands.entityId());
+		if (entity instanceof EntityPlayer && entity != client.thePlayer) {
+			hands.applyTo((EntityPlayer) entity);
+		}
+	}
+}

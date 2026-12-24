@@ -123,6 +123,20 @@ public final class VersionController {
 		return suggestions != null && suggestions.get(feature) == version;
 	}
 
+	/** Whether the server has the mod, as far as the client knows. */
+	public boolean hasServerMod() {
+		return this.scene.kind() == Scene.Kind.SINGLEPLAYER || this.suggestions != null;
+	}
+
+	/**
+	 * Whether the server does by itself what the newer behavior of {@code feature} is on a client of 1.8.9, because it is newer
+	 * and takes this client for one of its own version.
+	 */
+	public boolean doesServerItself(final Feature feature) {
+		Choices expected = this.scene.expected();
+		return expected != null && expected.get(feature) == GameVersion.V26_4_1;
+	}
+
 	/**
 	 * Whether the client draws what a server marks for {@code feature}. A server that does so without the mod is a newer one,
 	 * which decides itself what its players see, so that the rules for such servers do not count.
@@ -153,6 +167,11 @@ public final class VersionController {
 			return settings.followsServer(feature) ? suggestions.get(feature) : own;
 		}
 		return this.allowsServerWithoutMod(settings) ? own : GameVersion.VANILLA;
+	}
+
+	/** Whether the player has the mod turned on. */
+	public boolean isEnabled() {
+		return this.settings.get().enabled();
 	}
 
 	/** The value of {@code option} that applies right now. Servers suggest none, so one that has the mod rules nothing out. */

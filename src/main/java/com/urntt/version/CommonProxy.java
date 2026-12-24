@@ -1,6 +1,9 @@
 package com.urntt.version;
 
+import com.urntt.version.feature.Feature;
+import com.urntt.version.feature.GameVersion;
 import java.io.File;
+import net.minecraft.entity.Entity;
 
 /** What the mod does on one side only: nothing on a dedicated server. */
 public class CommonProxy {
@@ -9,5 +12,15 @@ public class CommonProxy {
 	}
 
 	public void init() {
+	}
+
+	/** Whether {@code entity} is the player of this client. */
+	public boolean isOwnPlayer(final Entity entity) {
+		return false;
+	}
+
+	/** Whether this client is on a server with the mod that follows {@code version} of {@code feature}. */
+	public boolean isServers(final Feature feature, final GameVersion version) {
+		return false;
 	}
 }

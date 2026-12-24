@@ -1,16 +1,20 @@
 package com.urntt.version.mixin.client.hud;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.hud.EffectIcons;
+import com.urntt.version.client.hud.LocatorBar;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.client.gui.ScaledResolution;
+import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.client.GuiIngameForge;
+import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -24,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * What Forge draws around the screen: {@link Features#HUD_EFFECTS}, {@link Features#HEART_FLASH}, {@link
- * Features#BOAT_FOOD}, and {@link Features#CHAT_POSITION}.
+ * Features#BOAT_FOOD}, {@link Features#CHAT_POSITION}, and the game rule for {@link LocatorBar}.
  */
 @Mixin(value = GuiIngameForge.class, remap = false)
 public abstract class ForgeHudMixin extends GuiIngame {
@@ -42,7 +46,15 @@ public abstract class ForgeHudMixin extends GuiIngame {
 	}
 
 	@Shadow
+	private RenderGameOverlayEvent eventParent;
+
+	@Shadow
 	public abstract ScaledResolution getResolution();
+
+	@Shadow
+	private void post(final RenderGameOverlayEvent.ElementType type) {
+		throw new AssertionError();
+	}
 
 	/** The newer game draws the icons above the hotbar and the hearts, and what fills the screen over them. */
 	@Inject(method = "renderGameOverlay", remap = true, at = @At(value = "INVOKE", remap = false,
@@ -80,6 +92,20 @@ public abstract class ForgeHudMixin extends GuiIngame {
 			target = "Lnet/minecraftforge/client/GuiIngameForge;lastPlayerHealth:I"))
 	private int version$lostHearts(final GuiIngameForge hud) {
 		return VersionRules.client(Features.HEART_FLASH) == GameVersion.V1_7_10 ? 0 : this.lastPlayerHealth;
+	}
+
+	/** {@link LocatorBar}, once other mods have had the chance to draw something else there. */
+	@Inject(method = {"renderExperience", "renderJumpBar"}, cancellable = true, at = @At(value = "INVOKE", remap = true, shift = At.Shift.AFTER,
+			target = "Lnet/minecraft/client/renderer/GlStateManager;disableBlend()V"))
+	private void version$drawLocatorBar(final int width, final int height, final CallbackInfo ci) {
+		boolean rides = this.mc.thePlayer.isRidingHorse();
+		if (ClientProxy.locatorBar().isShown(rides)) {
+			ClientProxy.locatorBar().draw(this.getResolution(), this.eventParent.partialTicks);
+			GlStateManager.enableBlend();
+			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
+			this.post(rides ? RenderGameOverlayEvent.ElementType.JUMPBAR : RenderGameOverlayEvent.ElementType.EXPERIENCE);
+			ci.cancel();
+		}
 	}
 
 	@ModifyConstant(method = "renderChat", constant = @Constant(intValue = 48))

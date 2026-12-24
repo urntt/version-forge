@@ -63,6 +63,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Boss Bars and GUI Scales: a bar for every boss, and every size of the interface that fits on the screen.
 - Debug Keys and Game Mode Switcher: F3+G shows chunk borders, F3+C and F3+I copy locations, blocks, and entities as commands, and F3+F4 opens a screen that changes your game mode.
 - Saved Hotbars: nine hotbars for creative mode that you can use in every world.
+- Offhand: a second hand with its own slot. Other players with the mod see what it does.
+- Trade List and Command Hints: a list of a villager's trades that also puts in what they cost, and a list of what can come next in a command.
 - Ender Pearl Cooldown, Monster Spawn Light, Experience Orb Merging, and Bed Respawn Point: newer rules for pearls, monsters, experience, and beds.
 - Soft Landing, Bouncy Beds, Free Trapdoors, Trapdoors on Ladders, and Editing Signs: newer uses of hay bales, beds, trapdoors, and signs.
 - Locate Command and Tick Command: `/locate structure` finds villages, strongholds, and other structures, and `/tick` freezes the world, moves it step by step, and changes its speed.
@@ -72,5 +74,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.
 - With ViaForge, servers of other versions get what they expect: each feature follows the version of the server you join, unless you decline it.
-- Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Biome Blend, Bold Outline, Subtitles, Chat Drafts, and keys for sneaking, attacking, and using that switch instead of being held.
-- 28 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, and `doImmediateRespawn`. They start on 1.8.9's behavior.
+- Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Biome Blend, Bold Outline, Subtitles, Chat Drafts, Left Main Hand, Auto-Jump, and keys for sneaking, attacking, and using that switch instead of being held.
+- 29 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, `doImmediateRespawn`, and `locatorBar`, which shows players with the mod where the others are. They start on 1.8.9's behavior.

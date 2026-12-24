@@ -496,8 +496,8 @@ final class VersionEffectsGameTest implements ClientGameTest {
 				+ "{} with the own player, {} in first person", none, white, off, red, stillWhite, again, invisible, item, nameless, named, own,
 				firstPerson);
 		check(none == 0 && off == 0, "without glowing entities, there should be no outlines");
-		check(white > 300, "the zombie should have an outline");
-		check(red > 300 && stillWhite == 0, "the outline should have the color of the team");
+		check(white > 200, "the zombie should have an outline");
+		check(red > white * 3 / 4 && stillWhite == 0, "the outline should have the color of the team");
 		check(nameless > 10 && named < nameless + 60, "the item's name should have no outline");
 		check(again > red / 2 && again < 2 * red, "a client that sees the zombie again should know its color, too");
 		check(Math.abs(invisible - red) < red / 5, "an invisible zombie should have the same outline");

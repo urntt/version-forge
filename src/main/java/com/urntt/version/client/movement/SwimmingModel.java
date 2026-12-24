@@ -42,8 +42,9 @@ public final class SwimmingModel {
 		}
 	}
 
-	/** Moves the arms, legs, and head of a model that is posed for a standing player. */
-	public static void pose(final ModelBiped model, final EntityPlayer player, final float limbSwing, final float partialTicks) {
+	/** Moves the arms, legs, and head of a model that is posed for a standing player. {@code swingsLeft} tells of an attack. */
+	public static void pose(final ModelBiped model, final EntityPlayer player, final float limbSwing, final float partialTicks,
+			final boolean swingsLeft) {
 		float amount = ((PosedPlayer) player).version$swimAmount(partialTicks);
 		if (amount <= 0.0F) {
 			return;
@@ -51,7 +52,7 @@ public final class SwimmingModel {
 		model.bipedHead.rotateAngleX = turn(amount, model.bipedHead.rotateAngleX, HEAD_PITCH);
 		if (player.getItemInUseCount() <= 0) {
 			// An arm that swings keeps doing so.
-			poseArms(model, limbSwing % STROKE, amount, model.swingProgress > 0.0F ? 0.0F : amount);
+			poseArms(model, limbSwing % STROKE, swingsLeft ? 0.0F : amount, model.swingProgress > 0.0F ? 0.0F : amount);
 		}
 		model.bipedLeftLeg.rotateAngleX = move(amount, model.bipedLeftLeg.rotateAngleX,
 				LEG_SWING * MathHelper.cos(limbSwing * LEG_SPEED + PI));

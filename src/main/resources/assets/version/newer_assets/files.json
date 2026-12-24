@@ -585,6 +585,36 @@
 			"offset": 14119930,
 			"compressed": 132
 		},
+		"textures/gui/sprites/container/slot/shield.png": {
+			"sha1": "36f42f848cf87539e0ff819caf4bd7324659c844",
+			"size": 112,
+			"offset": 14127092,
+			"compressed": 109
+		},
+		"textures/gui/sprites/container/villager/scroller.png": {
+			"sha1": "1cd19a8c38bb09b1166749384408cdd13e9e50bc",
+			"size": 89,
+			"offset": 14132032,
+			"compressed": 84
+		},
+		"textures/gui/sprites/container/villager/scroller_disabled.png": {
+			"sha1": "ac48381f234bc5d531214ec1928aece61d0561f6",
+			"size": 87,
+			"offset": 14132240,
+			"compressed": 83
+		},
+		"textures/gui/sprites/container/villager/trade_arrow.png": {
+			"sha1": "8ef989922c2893a9d4bd4f0cd790c4237ca6d4fc",
+			"size": 95,
+			"offset": 14132441,
+			"compressed": 91
+		},
+		"textures/gui/sprites/container/villager/trade_arrow_out_of_stock.png": {
+			"sha1": "3ff114a6bb294cc078378e861242132dad513cba",
+			"size": 122,
+			"offset": 14132663,
+			"compressed": 120
+		},
 		"textures/gui/sprites/gamemode_switcher/selection.png": {
 			"sha1": "00ee0e86fce42f1c66b1a994e325d4e930c82ab0",
 			"size": 342,
@@ -632,6 +662,60 @@
 			"size": 123,
 			"offset": 14149643,
 			"compressed": 119
+		},
+		"textures/gui/sprites/hud/hotbar_offhand_left.png": {
+			"sha1": "47fb659e4e069135b2b2f312379524a00274f4a2",
+			"size": 850,
+			"offset": 14155410,
+			"compressed": 855
+		},
+		"textures/gui/sprites/hud/hotbar_offhand_right.png": {
+			"sha1": "9ca4c251018e5d930840b675cdee60615e577178",
+			"size": 917,
+			"offset": 14156377,
+			"compressed": 922
+		},
+		"textures/gui/sprites/hud/locator_bar_arrow_down.png": {
+			"sha1": "7511fc375065923421e5466fb07faecc4c90bfbe",
+			"size": 85,
+			"offset": 14159947,
+			"compressed": 82
+		},
+		"textures/gui/sprites/hud/locator_bar_arrow_up.png": {
+			"sha1": "e81ab2d55198770b2c8949e2544b87473be0155a",
+			"size": 86,
+			"offset": 14160355,
+			"compressed": 83
+		},
+		"textures/gui/sprites/hud/locator_bar_background.png": {
+			"sha1": "def137e9845adb052523a6cefe0e36ea446d16ed",
+			"size": 170,
+			"offset": 14160764,
+			"compressed": 170
+		},
+		"textures/gui/sprites/hud/locator_bar_dot/default_0.png": {
+			"sha1": "52d652cc1f1c5fcc7edf20a43ee24452dcd5f9dc",
+			"size": 106,
+			"offset": 14172609,
+			"compressed": 102
+		},
+		"textures/gui/sprites/hud/locator_bar_dot/default_1.png": {
+			"sha1": "31b15cd99df760df4e05d53292fd31fba649e2d8",
+			"size": 95,
+			"offset": 14172828,
+			"compressed": 91
+		},
+		"textures/gui/sprites/hud/locator_bar_dot/default_2.png": {
+			"sha1": "c86c5ab50026bd8d7b39ea4f10be1f227c2c3626",
+			"size": 82,
+			"offset": 14173036,
+			"compressed": 78
+		},
+		"textures/gui/sprites/hud/locator_bar_dot/default_3.png": {
+			"sha1": "64c68a03e7ef24eeeca47c478d7052e947aa1a2b",
+			"size": 88,
+			"offset": 14173231,
+			"compressed": 84
 		},
 		"textures/misc/enchanted_glint_armor.png": {
 			"sha1": "fb31ac130cc8a5c09bfe6fbb0ac3987c2805ebd6",
