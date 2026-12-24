@@ -27,7 +27,8 @@ import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 
 /**
  * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, what is in
- * their hands, where others are, and how fast the worlds move to clients that have the mod. Clients without it never receive anything.
+ * their hands, where others and boats are, what players have achieved, and how fast the worlds move to clients that have the
+ * mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -38,7 +39,7 @@ public final class VersionNetworking {
 	/** The channels to clients, and what is set on the connection of a client that registered one. */
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
 			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
-			HandsPayload.CHANNEL, LocatorPayload.CHANNEL);
+			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -158,6 +159,16 @@ public final class VersionNetworking {
 	/** Tells the client of {@code player}, if it has the mod, where others are. */
 	public static void sendWaypoints(final EntityPlayerMP player, final LocatorPayload waypoints) {
 		send(player, LocatorPayload.CHANNEL, waypoints::write);
+	}
+
+	/** Tells the client of {@code player}, who rows a newer boat, where it is. */
+	public static void sendBoat(final EntityPlayerMP player, final BoatPayload boat) {
+		send(player, BoatPayload.CORRECTED_CHANNEL, boat::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, what is new about their advancements. */
+	public static void sendAdvancements(final EntityPlayerMP player, final AdvancementsPayload advancements) {
+		send(player, AdvancementsPayload.CHANNEL, advancements::write);
 	}
 
 	/** Sends a payload to {@code player}, if their client takes the channel. */

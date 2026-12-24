@@ -1,6 +1,7 @@
 package com.urntt.version.movement;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.boat.Boats;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.util.LinkedHashMap;
@@ -56,7 +57,7 @@ public final class FluidContact {
 			contact.touch(aboveBoat(player, box.contract(MARGIN, MARGIN, MARGIN)), fluid, false);
 		} else if (fluid == Material.lava) {
 			contact.touch(box.expand(VANILLA_LAVA_MARGIN, VANILLA_HEIGHT_MARGIN, VANILLA_LAVA_MARGIN), fluid, true);
-		} else {
+		} else if (!Boats.keepDry(player)) {
 			contact.touch(box.expand(0.0, VANILLA_HEIGHT_MARGIN, 0.0).contract(MARGIN, MARGIN, MARGIN), fluid, true);
 		}
 		return contact;
@@ -64,10 +65,11 @@ public final class FluidContact {
 
 	/** What of the box is above the boat that carries the player, which keeps the rest dry while it floats. */
 	private static AxisAlignedBB aboveBoat(final Entity player, final AxisAlignedBB box) {
-		if (!(player.ridingEntity instanceof EntityBoat)) {
+		Entity vehicle = Boats.vehicle(player);
+		if (!(vehicle instanceof EntityBoat)) {
 			return box;
 		}
-		AxisAlignedBB boat = player.ridingEntity.getEntityBoundingBox();
+		AxisAlignedBB boat = vehicle.getEntityBoundingBox();
 		AxisAlignedBB surface = new AxisAlignedBB(boat.minX, boat.maxY, boat.minZ, boat.maxX, boat.maxY + MARGIN, boat.maxZ);
 		for (BlockPos pos : BlockPos.getAllInBox(first(surface), last(surface))) {
 			IBlockState state = player.worldObj.getBlockState(pos);
@@ -117,7 +119,7 @@ public final class FluidContact {
 	}
 
 	/** How much of its block a fluid fills: all of it below more of the same fluid. */
-	static double height(final World world, final BlockPos pos, final IBlockState state, final Material fluid) {
+	public static double height(final World world, final BlockPos pos, final IBlockState state, final Material fluid) {
 		Block block = state.getBlock();
 		if (world.getBlockState(pos.up()).getBlock().getMaterial() == fluid) {
 			return 1.0;

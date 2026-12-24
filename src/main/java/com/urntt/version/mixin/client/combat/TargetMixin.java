@@ -1,12 +1,18 @@
 package com.urntt.version.mixin.client.combat;
 
+import com.google.common.base.Predicate;
+import com.google.common.base.Predicates;
 import com.urntt.version.VersionRules;
+import com.urntt.version.boat.Boats;
 import com.urntt.version.client.combat.TargetReach;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MovingObjectPosition;
@@ -23,6 +29,15 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public abstract class TargetMixin {
 	@Shadow
 	private Minecraft mc;
+
+	/** Vanilla only leaves out what the player rides on. */
+	@Redirect(method = "getMouseOver", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/multiplayer/WorldClient;getEntitiesInAABBexcluding(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/AxisAlignedBB;Lcom/google/common/base/Predicate;)Ljava/util/List;"))
+	private List<Entity> version$leaveOutBoat(final WorldClient world, final Entity viewer, final AxisAlignedBB area,
+			final Predicate<Entity> filter) {
+		return world.getEntitiesInAABBexcluding(viewer, area, Boats.of(viewer) == null ? filter
+				: Predicates.and(filter, entity -> !Boats.share(viewer, entity)));
+	}
 
 	@Redirect(method = "getMouseOver", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getCollisionBorderSize()F"))
 	private float version$margin(final Entity entity) {

@@ -3,6 +3,48 @@
 	"client": "https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar",
 	"objects": "https://resources.download.minecraft.net",
 	"sounds": {
+		"entity.boat.paddle_land": [
+			"entity/boat/paddle_land1",
+			"entity/boat/paddle_land2",
+			"entity/boat/paddle_land3",
+			"entity/boat/paddle_land4",
+			"entity/boat/paddle_land5",
+			"entity/boat/paddle_land6"
+		],
+		"entity.boat.paddle_water": [
+			{
+				"name": "entity/boat/paddle_water1",
+				"volume": 0.8
+			},
+			{
+				"name": "entity/boat/paddle_water2",
+				"volume": 0.8
+			},
+			{
+				"name": "entity/boat/paddle_water3",
+				"volume": 0.8
+			},
+			{
+				"name": "entity/boat/paddle_water4",
+				"volume": 0.8
+			},
+			{
+				"name": "entity/boat/paddle_water5",
+				"volume": 0.8
+			},
+			{
+				"name": "entity/boat/paddle_water6",
+				"volume": 0.8
+			},
+			{
+				"name": "entity/boat/paddle_water7",
+				"volume": 0.8
+			},
+			{
+				"name": "entity/boat/paddle_water8",
+				"volume": 0.8
+			}
+		],
 		"entity.player.attack.crit": [
 			{
 				"name": "entity/player/attack/crit1",
@@ -244,6 +286,24 @@
 		],
 		"ui.hud.bubble_pop": [
 			"ui/hud/hud_bubble"
+		],
+		"ui.toast.challenge_complete": [
+			{
+				"name": "ui/toast/challenge_complete",
+				"volume": 0.6
+			}
+		],
+		"ui.toast.in": [
+			{
+				"name": "ui/toast/in",
+				"volume": 0.4
+			}
+		],
+		"ui.toast.out": [
+			{
+				"name": "ui/toast/out",
+				"volume": 0.4
+			}
 		]
 	},
 	"files": {
@@ -298,6 +358,62 @@
 		"sounds/enchant/soulspeed/soulspeed9.ogg": {
 			"sha1": "0ea63ab9ae3849d51863299604e7fbbfed7cbfdb",
 			"size": 25763
+		},
+		"sounds/entity/boat/paddle_land1.ogg": {
+			"sha1": "64bfe63e0e769c4048fc87a4e30e58836ef14cf1",
+			"size": 8153
+		},
+		"sounds/entity/boat/paddle_land2.ogg": {
+			"sha1": "e49c0c26da1c6a7bfd6d8b4771518c1cdfe3f1fb",
+			"size": 8871
+		},
+		"sounds/entity/boat/paddle_land3.ogg": {
+			"sha1": "118a9274f2d1fa899f135eb670ea37fac1c77161",
+			"size": 9517
+		},
+		"sounds/entity/boat/paddle_land4.ogg": {
+			"sha1": "2800055fbed23e1f0f3f1fcc4beafaa3b2e07690",
+			"size": 10531
+		},
+		"sounds/entity/boat/paddle_land5.ogg": {
+			"sha1": "7ff747597389d9d485ab873114dd80bf3e2ab50c",
+			"size": 9606
+		},
+		"sounds/entity/boat/paddle_land6.ogg": {
+			"sha1": "25cd1504b3514c4ac2e1b5cb39065ad081587aed",
+			"size": 10505
+		},
+		"sounds/entity/boat/paddle_water1.ogg": {
+			"sha1": "a8e8f828ff3d44fdec0ce34c12727a0e075310e3",
+			"size": 11192
+		},
+		"sounds/entity/boat/paddle_water2.ogg": {
+			"sha1": "bb9658d1bc476ab148a13a9c13f465622797eeaf",
+			"size": 10787
+		},
+		"sounds/entity/boat/paddle_water3.ogg": {
+			"sha1": "69dc81055187d0e31f8ee24cc35d37d4297d9a7e",
+			"size": 12733
+		},
+		"sounds/entity/boat/paddle_water4.ogg": {
+			"sha1": "10c460699d18665b9e7eee123722dbba524efb56",
+			"size": 12418
+		},
+		"sounds/entity/boat/paddle_water5.ogg": {
+			"sha1": "80a7880c1b190f4faeeca1d5a3b584108dfa480a",
+			"size": 14211
+		},
+		"sounds/entity/boat/paddle_water6.ogg": {
+			"sha1": "cd4d1e4514138832c4e73728e73505e67dabd3fe",
+			"size": 13168
+		},
+		"sounds/entity/boat/paddle_water7.ogg": {
+			"sha1": "20fee08df557431fb61a70413758c0788badac79",
+			"size": 10386
+		},
+		"sounds/entity/boat/paddle_water8.ogg": {
+			"sha1": "742a002ecc284e8a474c4a36e71e3e89d04cdb8c",
+			"size": 11286
 		},
 		"sounds/entity/player/attack/crit1.ogg": {
 			"sha1": "caa8f5d2de3c3fa53eca358967e930a45cafca18",
@@ -543,11 +659,269 @@
 			"sha1": "08706ea135117fcc5b3385e817c3ad27765f03d7",
 			"size": 8133
 		},
+		"sounds/ui/toast/challenge_complete.ogg": {
+			"sha1": "bd01dff39a7bd1e0e7f6847f7aee981f157e4f94",
+			"size": 101185
+		},
+		"sounds/ui/toast/in.ogg": {
+			"sha1": "506f2fdb1b7530df66134aa04c71e66513df0c93",
+			"size": 21392
+		},
+		"sounds/ui/toast/out.ogg": {
+			"sha1": "984a7d9501fd7d679c1c91af756ca8633beb09b6",
+			"size": 21361
+		},
+		"textures/entity/boat/oak.png": {
+			"sha1": "97b86c0d78d778d8976f08b6051ed6615c616852",
+			"size": 1057,
+			"offset": 12828617,
+			"compressed": 1062
+		},
+		"textures/gui/advancements/backgrounds/adventure.png": {
+			"sha1": "63e2e4d9f1c1598d2e829b7f12ac7875066ee2e1",
+			"size": 179,
+			"offset": 13380859,
+			"compressed": 179
+		},
+		"textures/gui/advancements/backgrounds/end.png": {
+			"sha1": "88955697192e4ecfa39692309129473732f34987",
+			"size": 200,
+			"offset": 13381146,
+			"compressed": 201
+		},
+		"textures/gui/advancements/backgrounds/husbandry.png": {
+			"sha1": "2a19245024b191ac02411159cdb29ac5c14edb7b",
+			"size": 185,
+			"offset": 13381461,
+			"compressed": 183
+		},
+		"textures/gui/advancements/backgrounds/nether.png": {
+			"sha1": "12bbcbe5935f64dfcfcd70d8886d51142e240248",
+			"size": 211,
+			"offset": 13381755,
+			"compressed": 211
+		},
+		"textures/gui/advancements/backgrounds/stone.png": {
+			"sha1": "730b77cdb1fc6c08b870e32b5e69c78720db73ef",
+			"size": 151,
+			"offset": 13382076,
+			"compressed": 150
+		},
+		"textures/gui/advancements/window.png": {
+			"sha1": "0fe6e01e2d484463cdde7863e1852e3c06e03ecb",
+			"size": 747,
+			"offset": 13380051,
+			"compressed": 591
+		},
 		"textures/gui/container/gamemode_switcher.png": {
 			"sha1": "fe052bdeadf42dc1ebf0664706ea7221aa5fb749",
 			"size": 208,
 			"offset": 13387840,
 			"compressed": 195
+		},
+		"textures/gui/recipe_book.png": {
+			"sha1": "e7c97a3baca5649ba082a52133b244775f7c694a",
+			"size": 394,
+			"offset": 13379372,
+			"compressed": 322
+		},
+		"textures/gui/sprites/advancements/box_obtained.png": {
+			"sha1": "fa123ecc52808f8047e2964ee241eb5fb6d30a68",
+			"size": 157,
+			"offset": 14083376,
+			"compressed": 148
+		},
+		"textures/gui/sprites/advancements/box_unobtained.png": {
+			"sha1": "7d9bb7049158d2c2e0ba43900a95fb434179a6b4",
+			"size": 157,
+			"offset": 14083849,
+			"compressed": 147
+		},
+		"textures/gui/sprites/advancements/challenge_frame_obtained.png": {
+			"sha1": "23822076b219d874e3e8644761cca0144c3a0cc5",
+			"size": 192,
+			"offset": 14084333,
+			"compressed": 187
+		},
+		"textures/gui/sprites/advancements/challenge_frame_unobtained.png": {
+			"sha1": "3a75d420879577a88a6f289932becce8f96d14ad",
+			"size": 162,
+			"offset": 14084647,
+			"compressed": 162
+		},
+		"textures/gui/sprites/advancements/goal_frame_obtained.png": {
+			"sha1": "e116e05195df683c384b7bb3df9fe3217cb67af2",
+			"size": 158,
+			"offset": 14084929,
+			"compressed": 153
+		},
+		"textures/gui/sprites/advancements/goal_frame_unobtained.png": {
+			"sha1": "2f552b96720e172012460c61ab7a8d5b265a6b13",
+			"size": 133,
+			"offset": 14085204,
+			"compressed": 132
+		},
+		"textures/gui/sprites/advancements/tab_above_left.png": {
+			"sha1": "7d86e95de361b057eff2b674bf7e15258a06ffa8",
+			"size": 112,
+			"offset": 14085451,
+			"compressed": 111
+		},
+		"textures/gui/sprites/advancements/tab_above_left_selected.png": {
+			"sha1": "e3bc3e1b4c6809205de70cae8e8c703b55ad3507",
+			"size": 114,
+			"offset": 14085686,
+			"compressed": 111
+		},
+		"textures/gui/sprites/advancements/tab_above_middle.png": {
+			"sha1": "2e02d8ea0954d091ac971d9cf0000fbc61a7b3db",
+			"size": 109,
+			"offset": 14085914,
+			"compressed": 107
+		},
+		"textures/gui/sprites/advancements/tab_above_middle_selected.png": {
+			"sha1": "74c87bdb5de8673c57901cf7ee5cf43fb9e80f4f",
+			"size": 116,
+			"offset": 14086147,
+			"compressed": 114
+		},
+		"textures/gui/sprites/advancements/tab_above_right.png": {
+			"sha1": "8fea3ded2d947cc3dae6c7a8700ed379d109fcdf",
+			"size": 117,
+			"offset": 14086377,
+			"compressed": 115
+		},
+		"textures/gui/sprites/advancements/tab_above_right_selected.png": {
+			"sha1": "875dbef7cd08689dfa30df1ba469acbdb7f2c313",
+			"size": 114,
+			"offset": 14086617,
+			"compressed": 113
+		},
+		"textures/gui/sprites/advancements/tab_below_left.png": {
+			"sha1": "fde7ca83c4d4d59f625ccef79b86d797c50eeec0",
+			"size": 115,
+			"offset": 14086845,
+			"compressed": 113
+		},
+		"textures/gui/sprites/advancements/tab_below_left_selected.png": {
+			"sha1": "aa2d1d780ae04949b2cc4fa319750e7a010f02cb",
+			"size": 111,
+			"offset": 14087082,
+			"compressed": 108
+		},
+		"textures/gui/sprites/advancements/tab_below_middle.png": {
+			"sha1": "cb82004a3397a6dafe895def5c50ee80ab3bb216",
+			"size": 111,
+			"offset": 14087307,
+			"compressed": 109
+		},
+		"textures/gui/sprites/advancements/tab_below_middle_selected.png": {
+			"sha1": "49201cf5cb96d4800c8c25c8fad2211f6dceb2bd",
+			"size": 116,
+			"offset": 14087542,
+			"compressed": 113
+		},
+		"textures/gui/sprites/advancements/tab_below_right.png": {
+			"sha1": "dde2b1353e2c19378a9a739d7a6a5bc610cc5e6f",
+			"size": 113,
+			"offset": 14087771,
+			"compressed": 111
+		},
+		"textures/gui/sprites/advancements/tab_below_right_selected.png": {
+			"sha1": "6b1d0c31ef1db45c05f81c7452c02bc8355faa29",
+			"size": 114,
+			"offset": 14088007,
+			"compressed": 112
+		},
+		"textures/gui/sprites/advancements/tab_left_bottom.png": {
+			"sha1": "639d273bf49f32cbbc24493c5153de3960297610",
+			"size": 118,
+			"offset": 14088235,
+			"compressed": 117
+		},
+		"textures/gui/sprites/advancements/tab_left_bottom_selected.png": {
+			"sha1": "0d424e62bef5b8836f170af974a20b1235ca3b76",
+			"size": 114,
+			"offset": 14088477,
+			"compressed": 112
+		},
+		"textures/gui/sprites/advancements/tab_left_middle.png": {
+			"sha1": "639d273bf49f32cbbc24493c5153de3960297610",
+			"size": 118,
+			"offset": 14088705,
+			"compressed": 117
+		},
+		"textures/gui/sprites/advancements/tab_left_middle_selected.png": {
+			"sha1": "0550d160f82b95871ea05e5dc6ceac9f65f497ef",
+			"size": 120,
+			"offset": 14088947,
+			"compressed": 119
+		},
+		"textures/gui/sprites/advancements/tab_left_top.png": {
+			"sha1": "639d273bf49f32cbbc24493c5153de3960297610",
+			"size": 118,
+			"offset": 14089179,
+			"compressed": 117
+		},
+		"textures/gui/sprites/advancements/tab_left_top_selected.png": {
+			"sha1": "c89bdf4db0bc8221658896fcfdce2049eb7a3eac",
+			"size": 117,
+			"offset": 14089418,
+			"compressed": 116
+		},
+		"textures/gui/sprites/advancements/tab_right_bottom.png": {
+			"sha1": "797a563d282ebbc480866f8a0c8bb82d38fa144b",
+			"size": 118,
+			"offset": 14089651,
+			"compressed": 117
+		},
+		"textures/gui/sprites/advancements/tab_right_bottom_selected.png": {
+			"sha1": "1f1c6c041e48f8ec5cabf39716b84274271c016e",
+			"size": 119,
+			"offset": 14089894,
+			"compressed": 118
+		},
+		"textures/gui/sprites/advancements/tab_right_middle.png": {
+			"sha1": "797a563d282ebbc480866f8a0c8bb82d38fa144b",
+			"size": 118,
+			"offset": 14090129,
+			"compressed": 117
+		},
+		"textures/gui/sprites/advancements/tab_right_middle_selected.png": {
+			"sha1": "1fb3d04d039953b3c9f126017363d58e05e38c46",
+			"size": 120,
+			"offset": 14090372,
+			"compressed": 119
+		},
+		"textures/gui/sprites/advancements/tab_right_top.png": {
+			"sha1": "797a563d282ebbc480866f8a0c8bb82d38fa144b",
+			"size": 118,
+			"offset": 14090605,
+			"compressed": 117
+		},
+		"textures/gui/sprites/advancements/tab_right_top_selected.png": {
+			"sha1": "6c02fdc034e925bebac6e29f2d23bc56cebccd50",
+			"size": 115,
+			"offset": 14090845,
+			"compressed": 115
+		},
+		"textures/gui/sprites/advancements/task_frame_obtained.png": {
+			"sha1": "a402fcd7ffd5f77c2baed29a6858bfdd5d52e348",
+			"size": 125,
+			"offset": 14091080,
+			"compressed": 117
+		},
+		"textures/gui/sprites/advancements/task_frame_unobtained.png": {
+			"sha1": "6b581dbacb1bff9440fb544d9ba8e14cfb3c4366",
+			"size": 106,
+			"offset": 14091319,
+			"compressed": 103
+		},
+		"textures/gui/sprites/advancements/title_box.png": {
+			"sha1": "e6e81ea252c6e7b23926003f4ef14ac258268b34",
+			"size": 139,
+			"offset": 14091532,
+			"compressed": 135
 		},
 		"textures/gui/sprites/boss_bar/pink_background.png": {
 			"sha1": "1b0a04eb0ee057c924e28d2c75ba28011883d76a",
@@ -716,6 +1090,150 @@
 			"size": 88,
 			"offset": 14173231,
 			"compressed": 84
+		},
+		"textures/gui/sprites/recipe_book/button.png": {
+			"sha1": "3431ab665968df7c34bb633f8205832dc63c82b3",
+			"size": 247,
+			"offset": 14187385,
+			"compressed": 241
+		},
+		"textures/gui/sprites/recipe_book/button_highlighted.png": {
+			"sha1": "014574ebdbb25b61e806491aa4063fe1e22a8091",
+			"size": 246,
+			"offset": 14187744,
+			"compressed": 244
+		},
+		"textures/gui/sprites/recipe_book/crafting_overlay.png": {
+			"sha1": "1a8d09e1aa7d4b38b04a166c82d2d80ff35d696f",
+			"size": 118,
+			"offset": 14188104,
+			"compressed": 115
+		},
+		"textures/gui/sprites/recipe_book/crafting_overlay_disabled.png": {
+			"sha1": "fd9e9cb3d807aaf0940c473f87e202adc7cad8c0",
+			"size": 133,
+			"offset": 14188344,
+			"compressed": 132
+		},
+		"textures/gui/sprites/recipe_book/crafting_overlay_disabled_highlighted.png": {
+			"sha1": "0077799b76ece565ce8acb97acb57dcacd4e5eff",
+			"size": 138,
+			"offset": 14188613,
+			"compressed": 137
+		},
+		"textures/gui/sprites/recipe_book/crafting_overlay_highlighted.png": {
+			"sha1": "eb4b4d2102b2834d72ddb585d53b134772c326e0",
+			"size": 140,
+			"offset": 14188878,
+			"compressed": 138
+		},
+		"textures/gui/sprites/recipe_book/filter_disabled.png": {
+			"sha1": "ff7f5a615f17872f7c5d04069dc38b4f12fd0d01",
+			"size": 206,
+			"offset": 14189131,
+			"compressed": 205
+		},
+		"textures/gui/sprites/recipe_book/filter_disabled_highlighted.png": {
+			"sha1": "38a1e7eba5cb479da01b10038ccb21199b05b840",
+			"size": 210,
+			"offset": 14189463,
+			"compressed": 210
+		},
+		"textures/gui/sprites/recipe_book/filter_enabled.png": {
+			"sha1": "21fcec2db698d1c561ab4f954687541e224b87a8",
+			"size": 208,
+			"offset": 14189787,
+			"compressed": 206
+		},
+		"textures/gui/sprites/recipe_book/filter_enabled_highlighted.png": {
+			"sha1": "0454d69fb4316f6c86770a407528f19e64ce0205",
+			"size": 207,
+			"offset": 14190119,
+			"compressed": 206
+		},
+		"textures/gui/sprites/recipe_book/overlay_recipe.png": {
+			"sha1": "46cc54b6ab30367de3fc119cf4131dab1cb27c06",
+			"size": 122,
+			"offset": 14192891,
+			"compressed": 119
+		},
+		"textures/gui/sprites/recipe_book/page_backward.png": {
+			"sha1": "c075bbdece24360933cd0bceab2b45fc8800e3fa",
+			"size": 120,
+			"offset": 14193329,
+			"compressed": 119
+		},
+		"textures/gui/sprites/recipe_book/page_backward_highlighted.png": {
+			"sha1": "80c525181d6e086f6764d821af3b627f1ea085e9",
+			"size": 149,
+			"offset": 14193573,
+			"compressed": 140
+		},
+		"textures/gui/sprites/recipe_book/page_forward.png": {
+			"sha1": "bd715836475daf6c0e32cf84ee22d782c22748e2",
+			"size": 124,
+			"offset": 14193825,
+			"compressed": 116
+		},
+		"textures/gui/sprites/recipe_book/page_forward_highlighted.png": {
+			"sha1": "dad8ddf9e3f5b0911f6b38802600f4c4829c11e8",
+			"size": 147,
+			"offset": 14194065,
+			"compressed": 148
+		},
+		"textures/gui/sprites/recipe_book/slot_craftable.png": {
+			"sha1": "0f97aedb9a692ae0621743e4a04d88a44c15da0c",
+			"size": 109,
+			"offset": 14194327,
+			"compressed": 107
+		},
+		"textures/gui/sprites/recipe_book/slot_highlight_back.png": {
+			"sha1": "fb7bd03207ad95ec9c2375598b97d57c7668f059",
+			"size": 83,
+			"offset": 14194553,
+			"compressed": 79
+		},
+		"textures/gui/sprites/recipe_book/slot_highlight_front.png": {
+			"sha1": "c6308db724a64d24fc1538a5f95238436e292ebe",
+			"size": 83,
+			"offset": 14194752,
+			"compressed": 79
+		},
+		"textures/gui/sprites/recipe_book/slot_many_craftable.png": {
+			"sha1": "b9bd64017c0c20bf9eea386fd8282720b2bf82d1",
+			"size": 106,
+			"offset": 14194950,
+			"compressed": 104
+		},
+		"textures/gui/sprites/recipe_book/slot_many_uncraftable.png": {
+			"sha1": "c0647ef8fe551710061764c84a46655e72e33c3f",
+			"size": 127,
+			"offset": 14195175,
+			"compressed": 120
+		},
+		"textures/gui/sprites/recipe_book/slot_uncraftable.png": {
+			"sha1": "c0647ef8fe551710061764c84a46655e72e33c3f",
+			"size": 127,
+			"offset": 14195411,
+			"compressed": 120
+		},
+		"textures/gui/sprites/recipe_book/tab.png": {
+			"sha1": "14029a9cdb8a6125ea3bb52083f9bed42559010d",
+			"size": 111,
+			"offset": 14195634,
+			"compressed": 109
+		},
+		"textures/gui/sprites/recipe_book/tab_selected.png": {
+			"sha1": "5cc5743f6de1bbcaa79353fa01f2dab5fa5997dc",
+			"size": 111,
+			"offset": 14195855,
+			"compressed": 109
+		},
+		"textures/gui/sprites/toast/advancement.png": {
+			"sha1": "478720116d636439d213644b81735673d3c16cdb",
+			"size": 157,
+			"offset": 14208648,
+			"compressed": 148
 		},
 		"textures/misc/enchanted_glint_armor.png": {
 			"sha1": "fb31ac130cc8a5c09bfe6fbb0ac3987c2805ebd6",

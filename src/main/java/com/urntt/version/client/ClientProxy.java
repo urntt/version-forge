@@ -3,7 +3,11 @@ package com.urntt.version.client;
 import com.urntt.version.CommonProxy;
 import com.urntt.version.VersionRules;
 import com.urntt.version.block.BlockBoxes;
+import com.urntt.version.client.advancement.AdvancementsMenu;
+import com.urntt.version.client.advancement.ClientAdvancements;
+import com.urntt.version.client.advancement.Toasts;
 import com.urntt.version.client.assets.NewerAssetEvents;
+import com.urntt.version.client.boat.OwnBoat;
 import com.urntt.version.client.camera.CinematicCamera;
 import com.urntt.version.client.camera.HurtTilt;
 import com.urntt.version.client.camera.RawMouse;
@@ -23,6 +27,7 @@ import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.option.BiomeBlend;
 import com.urntt.version.client.screen.ScreenParts;
 import com.urntt.version.client.sound.ArmorSounds;
+import com.urntt.version.client.sound.NewerSounds;
 import com.urntt.version.client.sound.Subtitles;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -60,7 +65,10 @@ public final class ClientProxy extends CommonProxy {
 	private static final BossBars BOSS_BARS = new BossBars();
 	private static final Subtitles SUBTITLES = new Subtitles();
 	private static final LocatorBar LOCATOR_BAR = new LocatorBar();
+	private static final Toasts TOASTS = new Toasts(Minecraft::getSystemTime, NewerSounds::play);
+	private static final ClientAdvancements ADVANCEMENTS = new ClientAdvancements(TOASTS::add);
 
+	private static KeyBinding advancementsKey;
 	private static SavedHotbars savedHotbars;
 	private static OwnHands ownHands;
 
@@ -87,6 +95,8 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new DebugKeys());
 		MinecraftForge.EVENT_BUS.register(new ScreenParts());
 		MinecraftForge.EVENT_BUS.register(SUBTITLES);
+		advancementsKey = SharedKeys.register("key.version.advancements", Keyboard.KEY_L, KEY_CATEGORY);
+		MinecraftForge.EVENT_BUS.register(new AdvancementsMenu());
 		savedHotbars = new SavedHotbars(configDirectory, KEY_CATEGORY);
 		ownHands = new OwnHands(KEY_CATEGORY);
 		MinecraftForge.EVENT_BUS.register(ownHands);
@@ -118,6 +128,11 @@ public final class ClientProxy extends CommonProxy {
 	@Override
 	public boolean isServers(final Feature feature, final GameVersion version) {
 		return controller.hasServerMod() && controller.isServers(feature, version);
+	}
+
+	@Override
+	public void playOar(final boolean isInWater, final double x, final double y, final double z) {
+		OwnBoat.playOar(isInWater, x, y, z);
 	}
 
 	public static VersionConfig config() {
@@ -156,6 +171,19 @@ public final class ClientProxy extends CommonProxy {
 
 	public static LocatorBar locatorBar() {
 		return LOCATOR_BAR;
+	}
+
+	/** What the server has told about the player's advancements. */
+	public static ClientAdvancements advancements() {
+		return ADVANCEMENTS;
+	}
+
+	public static Toasts toasts() {
+		return TOASTS;
+	}
+
+	public static KeyBinding advancementsKey() {
+		return advancementsKey;
 	}
 
 	public static CinematicCamera cinematicCamera() {

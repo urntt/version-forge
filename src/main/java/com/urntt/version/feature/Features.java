@@ -344,6 +344,9 @@ public final class Features {
 	/** Whether {@code /tick} freezes the world, moves it step by step, and changes its speed. */
 	public static final Feature TICK_COMMAND = Feature.of("tick_command", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_20_3);
 
+	/** What players can achieve: 1.8.9's fixed list; now trees that data packs can add to. */
+	public static final Feature ADVANCEMENTS = Feature.of("advancements", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
+
 	/** Whether the Glowing effect exists and clients outline glowing entities through walls. */
 	public static final Feature GLOWING = Feature.of("glowing", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 	/** Whether the effects Levitation and Slow Falling exist. */
@@ -658,6 +661,9 @@ public final class Features {
 	/** The list of a villager's trades next to them, which came with 1.14. */
 	public static final Feature TRADE_LIST = Feature.of("trade_list", Category.HUD, Kind.CLIENT_FEEL, Protocol.V1_14);
 
+	/** The book that lists the recipes next to the inventory and the crafting table, which came with 1.12. */
+	public static final Feature RECIPE_BOOK = Feature.of("recipe_book", Category.HUD, Kind.CLIENT_FEEL, Protocol.V1_12);
+
 	/** The list of words that can come next in a command, which opens while the player types since 1.13. */
 	public static final Feature COMMAND_HINTS = Feature.display("command_hints", Category.HUD);
 
@@ -666,6 +672,12 @@ public final class Features {
 	 * does not. It came with 1.9.
 	 */
 	public static final Feature OFFHAND = Feature.of("offhand", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
+	/**
+	 * Boats: since 1.9, two can sit in one, each of its oars is rowed on its own, it does not break when it hits something, and
+	 * whoever rows it moves it on their own client.
+	 */
+	public static final Feature BOATS = Feature.of("boats", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 
 	/** Every feature. */
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
@@ -677,7 +689,7 @@ public final class Features {
 			CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
 			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
 			ROD_HIT, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, PEARL_COOLDOWN,
-			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, OFFHAND, GLOWING, LEVITATION,
+			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS, OFFHAND, BOATS, GLOWING, LEVITATION,
 			MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
@@ -687,7 +699,7 @@ public final class Features {
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
 			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS,
-			TRADE_LIST, COMMAND_HINTS));
+			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

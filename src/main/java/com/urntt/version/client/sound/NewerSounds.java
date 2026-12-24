@@ -23,7 +23,12 @@ public final class NewerSounds {
 	public static final String ARMOR_IRON = "item.armor.equip_iron";
 	public static final String ARMOR_LEATHER = "item.armor.equip_leather";
 	public static final String BUBBLE_POP = "ui.hud.bubble_pop";
+	public static final String CHALLENGE_COMPLETE = "ui.toast.challenge_complete";
+	public static final String PADDLE_LAND = "entity.boat.paddle_land";
+	public static final String PADDLE_WATER = "entity.boat.paddle_water";
 	public static final String SOUL_ESCAPE = "particle.soul_escape";
+	public static final String TOAST_IN = "ui.toast.in";
+	public static final String TOAST_OUT = "ui.toast.out";
 
 	private NewerSounds() {
 	}
@@ -33,5 +38,10 @@ public final class NewerSounds {
 			final float pitch) {
 		Minecraft.getMinecraft().getSoundHandler().playSound(new PositionedSoundRecord(
 				new ResourceLocation(VersionMod.MOD_ID, name), volume, pitch, (float) x, (float) y, (float) z));
+	}
+
+	/** Plays the sound event {@code name} for the interface, which has no place in the world. */
+	public static void play(final String name) {
+		Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.create(new ResourceLocation(VersionMod.MOD_ID, name)));
 	}
 }

@@ -167,6 +167,22 @@ public final class VersionConfig implements EditableSettings {
 		return this.options;
 	}
 
+	public boolean isRecipeBookOpen() {
+		return this.settings.recipeBookOpen;
+	}
+
+	/** Whether the recipe book only lists what the player has enough for. */
+	public boolean isRecipeBookFiltering() {
+		return this.settings.recipeBookFiltering;
+	}
+
+	/** Remembers how the player left the recipe book, which is no setting that anything else has to hear of. */
+	public void setRecipeBook(final boolean isOpen, final boolean isFiltering) {
+		this.settings.recipeBookOpen = isOpen;
+		this.settings.recipeBookFiltering = isFiltering;
+		this.write();
+	}
+
 	public void setOption(final NewerOption option, final int value) {
 		this.settings.options.put(option.id(), option.limit(value));
 		this.save();
@@ -278,6 +294,8 @@ public final class VersionConfig implements EditableSettings {
 		private Map<String, FeatureSetting> features = new LinkedHashMap<>();
 		/** Each option's value by id, of which those the mod no longer has are kept, too. */
 		private Map<String, Integer> options = new LinkedHashMap<>();
+		private boolean recipeBookOpen;
+		private boolean recipeBookFiltering;
 		private boolean singleplayerDefault = SceneRules.DEFAULTS.singleplayerDefault();
 		private boolean multiplayerDefault = SceneRules.DEFAULTS.multiplayerDefault();
 		private boolean resetOnWorldExit = SceneRules.DEFAULTS.resetOnWorldExit();

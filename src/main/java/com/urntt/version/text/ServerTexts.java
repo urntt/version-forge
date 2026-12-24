@@ -58,6 +58,11 @@ public final class ServerTexts {
 		return translation;
 	}
 
+	/** A copy of {@code text} in square brackets, as the game names things in messages. */
+	public static IChatComponent inBrackets(final IChatComponent text) {
+		return new ChatComponentText("[").appendSibling(text.createCopy()).appendText("]");
+	}
+
 	/** Shows the translation of {@code key} above the hotbar of {@code player}, whom the server knows. */
 	public static void showOnActionBar(final EntityPlayer player, final String key, final Object... args) {
 		if (player instanceof EntityPlayerMP && ((EntityPlayerMP) player).playerNetServerHandler != null) {

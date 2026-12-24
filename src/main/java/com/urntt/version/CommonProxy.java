@@ -23,4 +23,8 @@ public class CommonProxy {
 	public boolean isServers(final Feature feature, final GameVersion version) {
 		return false;
 	}
+
+	/** Lets the client hear an oar of a newer boat in water or on land. */
+	public void playOar(final boolean isInWater, final double x, final double y, final double z) {
+	}
 }

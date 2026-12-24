@@ -10,6 +10,9 @@ public interface ContainerScreenAccessor {
 	@Accessor("guiLeft")
 	int version$getLeft();
 
+	@Accessor("guiLeft")
+	void version$setLeft(int left);
+
 	@Accessor("guiTop")
 	int version$getTop();
 

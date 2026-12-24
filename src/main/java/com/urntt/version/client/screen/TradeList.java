@@ -73,15 +73,19 @@ public final class TradeList implements ScreenPart {
 
 	private final Minecraft minecraft = Minecraft.getMinecraft();
 	private final GuiMerchant screen;
-	private final int x;
-	private final int y;
-	private final int height;
+	private int x;
+	private int y;
+	private int height;
 	private int first;
 	private boolean isScrolling;
 
-	TradeList(final GuiMerchant screen, final List<GuiButton> buttons) {
+	TradeList(final GuiMerchant screen) {
 		this.screen = screen;
-		ContainerScreenAccessor window = (ContainerScreenAccessor) screen;
+	}
+
+	@Override
+	public void init(final List<GuiButton> buttons) {
+		ContainerScreenAccessor window = (ContainerScreenAccessor) this.screen;
 		this.x = window.version$getLeft() - WIDTH;
 		this.y = window.version$getTop();
 		this.height = window.version$getHeight();

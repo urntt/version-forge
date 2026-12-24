@@ -1,6 +1,7 @@
 package com.urntt.version.client;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.client.boat.OwnBoat;
 import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
@@ -9,7 +10,9 @@ import com.urntt.version.client.enchantment.SoulSpeedEffects;
 import com.urntt.version.client.entity.RemoteMovement;
 import com.urntt.version.client.hand.Hands;
 import com.urntt.version.feature.Choices;
+import com.urntt.version.network.AdvancementsPayload;
 import com.urntt.version.network.AttackPayload;
+import com.urntt.version.network.BoatPayload;
 import com.urntt.version.network.GlowPayload;
 import com.urntt.version.network.HandsPayload;
 import com.urntt.version.network.HurtPayload;
@@ -80,6 +83,7 @@ public final class ClientEventHandler {
 		ClientProxy.sneakCamera().afterTick(this.minecraft);
 		ClientProxy.ownHands().tick(this.minecraft);
 		ClientProxy.locatorBar().tick();
+		OwnBoat.tick(this.minecraft);
 		if (this.minecraft.theWorld != null && !this.minecraft.isGamePaused()) {
 			SoulSpeedEffects.tick(this.minecraft.theWorld);
 		}
@@ -133,6 +137,8 @@ public final class ClientEventHandler {
 		ClientProxy.hurtTilt().reset();
 		ClientProxy.ownHands().reset();
 		ClientProxy.locatorBar().reset();
+		ClientProxy.advancements().reset();
+		ClientProxy.toasts().reset();
 		Ticks.client().set(TickRate.NORMAL, false, 0);
 	}
 
@@ -167,6 +173,14 @@ public final class ClientEventHandler {
 					final LocatorPayload waypoints = LocatorPayload.read(payload);
 					this.connectionChanges.add(() -> ClientProxy.locatorBar().onTold(waypoints));
 					break;
+				case AdvancementsPayload.CHANNEL:
+					final AdvancementsPayload advancements = AdvancementsPayload.read(payload);
+					this.connectionChanges.add(() -> this.onAdvancements(advancements));
+					break;
+				case BoatPayload.CORRECTED_CHANNEL:
+					final BoatPayload boat = BoatPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> OwnBoat.onCorrected(boat));
+					break;
 				case TickPayload.CHANNEL:
 					final TickPayload ticks = TickPayload.read(payload);
 					this.connectionChanges.add(() -> ticks.applyTo(Ticks.client()));
@@ -191,6 +205,14 @@ public final class ClientEventHandler {
 	}
 
 	/** Flips the main toggle in the settings of the configuration mode and shows the outcome on the action bar. */
+	private void onAdvancements(final AdvancementsPayload told) {
+		ClientProxy.advancements().onTold(told);
+		if (told.isWhole() && told.isOn()) {
+			// The hint to open the inventory waits for an achievement that nobody gets any more.
+			this.minecraft.guiAchievement.clearAchievements();
+		}
+	}
+
 	private void toggle() {
 		VersionController.ToggleResult result = this.controller.toggle();
 		if (this.minecraft.thePlayer == null) {

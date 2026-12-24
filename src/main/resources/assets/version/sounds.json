@@ -1,4 +1,54 @@
 {
+	"entity.boat.paddle_land": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:step/wood1",
+				"volume": 0.3,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/wood2",
+				"volume": 0.3,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/wood3",
+				"volume": 0.3,
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:step/wood4",
+				"volume": 0.3,
+				"pitch": 0.8
+			}
+		]
+	},
+	"entity.boat.paddle_water": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:liquid/swim1",
+				"volume": 0.35,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:liquid/swim2",
+				"volume": 0.35,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:liquid/swim3",
+				"volume": 0.35,
+				"pitch": 1.1
+			},
+			{
+				"name": "minecraft:liquid/swim4",
+				"volume": 0.35,
+				"pitch": 1.1
+			}
+		]
+	},
 	"entity.player.attack.crit": {
 		"category": "player",
 		"sounds": [
@@ -179,6 +229,16 @@
 			}
 		]
 	},
+	"particle.soul_escape": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "minecraft:random/breath",
+				"volume": 0.25,
+				"pitch": 0.7
+			}
+		]
+	},
 	"ui.hud.bubble_pop": {
 		"category": "player",
 		"sounds": [
@@ -189,13 +249,33 @@
 			}
 		]
 	},
-	"particle.soul_escape": {
-		"category": "player",
+	"ui.toast.challenge_complete": {
+		"category": "master",
 		"sounds": [
 			{
-				"name": "minecraft:random/breath",
-				"volume": 0.25,
-				"pitch": 0.7
+				"name": "minecraft:random/levelup",
+				"volume": 0.6,
+				"pitch": 1.0
+			}
+		]
+	},
+	"ui.toast.in": {
+		"category": "master",
+		"sounds": [
+			{
+				"name": "minecraft:random/pop",
+				"volume": 0.3,
+				"pitch": 0.8
+			}
+		]
+	},
+	"ui.toast.out": {
+		"category": "master",
+		"sounds": [
+			{
+				"name": "minecraft:random/pop",
+				"volume": 0.3,
+				"pitch": 0.6
 			}
 		]
 	}

@@ -1,10 +1,12 @@
 package com.urntt.version;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.urntt.version.advancement.Frame;
 import com.urntt.version.client.ClientEventHandler;
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.config.ConfigMode;
@@ -52,6 +54,8 @@ class TranslationsTest {
 	/** The command writes its keys out where it uses them. */
 	private static final Path SOURCES = Paths.get("src/main/java");
 	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:key|message|screen|config|commands)\\.version\\.[a-z0-9_.]*[a-z0-9_])\"");
+	private static final Path ADVANCEMENTS = Paths.get("src/main/resources/assets/version/advancements.json");
+	private static final Pattern TRANSLATION = Pattern.compile("\"translate\": \"([^\"]+)\"");
 	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
 			"rules.entry", "set.success", "set.unchanged", "set.unknown_feature", "set.unsupported", "preset.success",
 			"preset.unchanged", "preset.unknown", "reload.changed", "reload.unchanged", "hosted",
@@ -60,7 +64,8 @@ class TranslationsTest {
 			"tick.query.time", "tick.query.time.sprinting", "tick.rate.success", "tick.sprint.report",
 			"tick.sprint.stop.fail", "tick.sprint.stop.success", "tick.status.frozen", "tick.status.lagging",
 			"tick.status.running", "tick.status.sprinting", "tick.step.fail", "tick.step.stop.fail",
-			"tick.step.stop.success", "tick.step.success");
+			"tick.step.stop.success", "tick.step.success", "advancement.usage", "advancement.unknown", "advancement.unknown_criterion",
+			"advancement.nobody", "advancement.without_mod", "reload.usage");
 	/** The screen about the newer sounds and textures does the same. */
 	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("title", "question", "otherwise", "download", "retry",
 			"decline", "progress", "failed", "complete");
@@ -159,8 +164,26 @@ class TranslationsTest {
 		for (String key : COMMAND_KEYS) {
 			keys.add("commands.version." + key);
 		}
+		for (String action : new String[] {"grant", "revoke"}) {
+			for (String what : new String[] {".one", ".many", ".criterion"}) {
+				for (String who : new String[] {".to_one", ".to_many"}) {
+					String key = "commands.version.advancement." + action + what + who;
+					keys.addAll(Arrays.asList(key, key + ".failure"));
+				}
+			}
+		}
+		for (Frame frame : Frame.values()) {
+			keys.addAll(Arrays.asList("advancements.toast." + frame.id(), "chat.type.advancement." + frame.id()));
+		}
+		keys.addAll(Arrays.asList("gui.advancements", "advancements.empty", "advancements.sad_label", "advancements.progress"));
+		keys.addAll(advancementKeys());
 		for (String key : NEWER_ASSETS_KEYS) {
 			keys.add("screen.version.newer_assets." + key);
+		}
+		keys.add("screen.version.recipe_book");
+		for (String key : new String[] {"all", "craftable", "more", "next", "page", "previous", "search", "tab.all", "tab.building",
+				"tab.equipment", "tab.misc", "tab.redstone"}) {
+			keys.add("screen.version.recipe_book." + key);
 		}
 		for (String name : ENCHANTMENTS) {
 			keys.add("enchantment.version." + name);
@@ -169,6 +192,18 @@ class TranslationsTest {
 			keys.add("effect.version." + name);
 		}
 		keys.addAll(writtenKeys());
+		return keys;
+	}
+
+	/** What the advancements that come with the mod are called. */
+	private static List<String> advancementKeys() throws IOException {
+		List<String> keys = new ArrayList<>();
+		String file = new String(Files.readAllBytes(ADVANCEMENTS), StandardCharsets.UTF_8);
+		Matcher matcher = TRANSLATION.matcher(file);
+		while (matcher.find()) {
+			keys.add(matcher.group(1));
+		}
+		assertFalse(keys.isEmpty(), "the advancements should have names");
 		return keys;
 	}
 

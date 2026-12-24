@@ -1,4 +1,67 @@
 {
+	"advancements": {
+		"textures": [
+			"gui/advancements/backgrounds/adventure",
+			"gui/advancements/backgrounds/end",
+			"gui/advancements/backgrounds/husbandry",
+			"gui/advancements/backgrounds/nether",
+			"gui/advancements/backgrounds/stone",
+			"gui/advancements/window",
+			"gui/sprites/advancements/box_obtained",
+			"gui/sprites/advancements/box_unobtained",
+			"gui/sprites/advancements/challenge_frame_obtained",
+			"gui/sprites/advancements/challenge_frame_unobtained",
+			"gui/sprites/advancements/goal_frame_obtained",
+			"gui/sprites/advancements/goal_frame_unobtained",
+			"gui/sprites/advancements/tab_above_left",
+			"gui/sprites/advancements/tab_above_left_selected",
+			"gui/sprites/advancements/tab_above_middle",
+			"gui/sprites/advancements/tab_above_middle_selected",
+			"gui/sprites/advancements/tab_above_right",
+			"gui/sprites/advancements/tab_above_right_selected",
+			"gui/sprites/advancements/tab_below_left",
+			"gui/sprites/advancements/tab_below_left_selected",
+			"gui/sprites/advancements/tab_below_middle",
+			"gui/sprites/advancements/tab_below_middle_selected",
+			"gui/sprites/advancements/tab_below_right",
+			"gui/sprites/advancements/tab_below_right_selected",
+			"gui/sprites/advancements/tab_left_bottom",
+			"gui/sprites/advancements/tab_left_bottom_selected",
+			"gui/sprites/advancements/tab_left_middle",
+			"gui/sprites/advancements/tab_left_middle_selected",
+			"gui/sprites/advancements/tab_left_top",
+			"gui/sprites/advancements/tab_left_top_selected",
+			"gui/sprites/advancements/tab_right_bottom",
+			"gui/sprites/advancements/tab_right_bottom_selected",
+			"gui/sprites/advancements/tab_right_middle",
+			"gui/sprites/advancements/tab_right_middle_selected",
+			"gui/sprites/advancements/tab_right_top",
+			"gui/sprites/advancements/tab_right_top_selected",
+			"gui/sprites/advancements/task_frame_obtained",
+			"gui/sprites/advancements/task_frame_unobtained",
+			"gui/sprites/advancements/title_box",
+			"gui/sprites/toast/advancement"
+		],
+		"sounds": [
+			"ui.toast.challenge_complete",
+			"ui.toast.in",
+			"ui.toast.out"
+		]
+	},
+	"air_bubbles": {
+		"sounds": ["ui.hud.bubble_pop"],
+		"textures": ["gui/sprites/hud/air_empty"]
+	},
+	"armor_sounds": {
+		"sounds": [
+			"item.armor.equip_chain",
+			"item.armor.equip_diamond",
+			"item.armor.equip_generic",
+			"item.armor.equip_gold",
+			"item.armor.equip_iron",
+			"item.armor.equip_leather"
+		]
+	},
 	"attack_cooldown": {
 		"textures": [
 			"gui/sprites/hud/crosshair_attack_indicator_background",
@@ -16,28 +79,12 @@
 			"entity.player.attack.weak"
 		]
 	},
-	"armor_sounds": {
+	"boats": {
 		"sounds": [
-			"item.armor.equip_chain",
-			"item.armor.equip_diamond",
-			"item.armor.equip_generic",
-			"item.armor.equip_gold",
-			"item.armor.equip_iron",
-			"item.armor.equip_leather"
-		]
-	},
-	"air_bubbles": {
-		"sounds": ["ui.hud.bubble_pop"],
-		"textures": ["gui/sprites/hud/air_empty"]
-	},
-	"hud_effects": {
-		"textures": ["gui/sprites/hud/effect_background", "gui/sprites/hud/effect_background_ambient"]
-	},
-	"inventory_effects": {
-		"textures": [
-			"gui/sprites/container/inventory/effect_background",
-			"gui/sprites/container/inventory/effect_background_ambient"
-		]
+			"entity.boat.paddle_land",
+			"entity.boat.paddle_water"
+		],
+		"textures": ["entity/boat/oak"]
 	},
 	"boss_bars": {
 		"textures": [
@@ -47,19 +94,45 @@
 			"gui/sprites/boss_bar/purple_progress"
 		]
 	},
-	"offhand": {
+	"distortion": {
+		"textures": ["misc/nausea"]
+	},
+	"glint": {
 		"textures": [
-			"gui/sprites/container/slot/shield",
-			"gui/sprites/hud/hotbar_offhand_left",
-			"gui/sprites/hud/hotbar_offhand_right"
+			"misc/enchanted_glint_armor",
+			"misc/enchanted_glint_item"
 		]
 	},
-	"trade_list": {
+	"glowing": {
+		"textures": ["mob_effect/glowing"]
+	},
+	"hud_effects": {
 		"textures": [
-			"gui/sprites/container/villager/scroller",
-			"gui/sprites/container/villager/scroller_disabled",
-			"gui/sprites/container/villager/trade_arrow",
-			"gui/sprites/container/villager/trade_arrow_out_of_stock"
+			"gui/sprites/hud/effect_background",
+			"gui/sprites/hud/effect_background_ambient"
+		]
+	},
+	"inventory_effects": {
+		"textures": [
+			"gui/sprites/container/inventory/effect_background",
+			"gui/sprites/container/inventory/effect_background_ambient"
+		]
+	},
+	"levitation": {
+		"textures": [
+			"mob_effect/levitation",
+			"mob_effect/slow_falling"
+		]
+	},
+	"locatorBar": {
+		"textures": [
+			"gui/sprites/hud/locator_bar_arrow_down",
+			"gui/sprites/hud/locator_bar_arrow_up",
+			"gui/sprites/hud/locator_bar_background",
+			"gui/sprites/hud/locator_bar_dot/default_0",
+			"gui/sprites/hud/locator_bar_dot/default_1",
+			"gui/sprites/hud/locator_bar_dot/default_2",
+			"gui/sprites/hud/locator_bar_dot/default_3"
 		]
 	},
 	"mode_switcher": {
@@ -69,11 +142,40 @@
 			"gui/sprites/gamemode_switcher/slot"
 		]
 	},
-	"distortion": {
-		"textures": ["misc/nausea"]
+	"offhand": {
+		"textures": [
+			"gui/sprites/container/slot/shield",
+			"gui/sprites/hud/hotbar_offhand_left",
+			"gui/sprites/hud/hotbar_offhand_right"
+		]
 	},
-	"glint": {
-		"textures": ["misc/enchanted_glint_armor", "misc/enchanted_glint_item"]
+	"recipe_book": {
+		"textures": [
+			"gui/recipe_book",
+			"gui/sprites/recipe_book/button",
+			"gui/sprites/recipe_book/button_highlighted",
+			"gui/sprites/recipe_book/crafting_overlay",
+			"gui/sprites/recipe_book/crafting_overlay_disabled",
+			"gui/sprites/recipe_book/crafting_overlay_disabled_highlighted",
+			"gui/sprites/recipe_book/crafting_overlay_highlighted",
+			"gui/sprites/recipe_book/filter_disabled",
+			"gui/sprites/recipe_book/filter_disabled_highlighted",
+			"gui/sprites/recipe_book/filter_enabled",
+			"gui/sprites/recipe_book/filter_enabled_highlighted",
+			"gui/sprites/recipe_book/overlay_recipe",
+			"gui/sprites/recipe_book/page_backward",
+			"gui/sprites/recipe_book/page_backward_highlighted",
+			"gui/sprites/recipe_book/page_forward",
+			"gui/sprites/recipe_book/page_forward_highlighted",
+			"gui/sprites/recipe_book/slot_craftable",
+			"gui/sprites/recipe_book/slot_highlight_back",
+			"gui/sprites/recipe_book/slot_highlight_front",
+			"gui/sprites/recipe_book/slot_many_craftable",
+			"gui/sprites/recipe_book/slot_many_uncraftable",
+			"gui/sprites/recipe_book/slot_uncraftable",
+			"gui/sprites/recipe_book/tab",
+			"gui/sprites/recipe_book/tab_selected"
+		]
 	},
 	"sweep": {
 		"textures": [
@@ -87,11 +189,13 @@
 			"particle/sweep_7"
 		]
 	},
-	"glowing": {
-		"textures": ["mob_effect/glowing"]
-	},
-	"levitation": {
-		"textures": ["mob_effect/levitation", "mob_effect/slow_falling"]
+	"trade_list": {
+		"textures": [
+			"gui/sprites/container/villager/scroller",
+			"gui/sprites/container/villager/scroller_disabled",
+			"gui/sprites/container/villager/trade_arrow",
+			"gui/sprites/container/villager/trade_arrow_out_of_stock"
+		]
 	},
 	"walker_enchants": {
 		"sounds": ["particle.soul_escape"],
@@ -107,17 +211,6 @@
 			"particle/soul_8",
 			"particle/soul_9",
 			"particle/soul_10"
-		]
-	},
-	"locatorBar": {
-		"textures": [
-			"gui/sprites/hud/locator_bar_arrow_down",
-			"gui/sprites/hud/locator_bar_arrow_up",
-			"gui/sprites/hud/locator_bar_background",
-			"gui/sprites/hud/locator_bar_dot/default_0",
-			"gui/sprites/hud/locator_bar_dot/default_1",
-			"gui/sprites/hud/locator_bar_dot/default_2",
-			"gui/sprites/hud/locator_bar_dot/default_3"
 		]
 	}
 }

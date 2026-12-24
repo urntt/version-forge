@@ -11,6 +11,8 @@
 	"dig.snow": "block.change",
 	"dig.stone": "block.change",
 	"dig.wood": "block.change",
+	"entity.boat.paddle_land": "paddle",
+	"entity.boat.paddle_water": "paddle",
 	"fire.fire": "fire",
 	"fire.ignite": "fire.ignite",
 	"fireworks.blast": "firework.blast",

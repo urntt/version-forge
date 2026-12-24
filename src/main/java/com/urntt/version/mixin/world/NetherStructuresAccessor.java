@@ -10,4 +10,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface NetherStructuresAccessor {
 	@Accessor("genNetherBridge")
 	MapGenNetherBridge version$fortresses();
+
+	@Accessor("field_177466_i")
+	boolean version$hasStructures();
 }

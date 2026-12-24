@@ -66,7 +66,7 @@ class NewerFilesTest {
 		Set<String> events = new TreeSet<>();
 		for (Map.Entry<String, JsonElement> event : own.entrySet()) {
 			events.add(event.getKey());
-			assertEquals("player", event.getValue().getAsJsonObject().get("category").getAsString());
+			assertEquals(event.getKey().startsWith("ui.toast.") ? "master" : "player", event.getValue().getAsJsonObject().get("category").getAsString());
 			for (JsonElement sound : event.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
 				assertTrue(sound.getAsJsonObject().get("name").getAsString().startsWith("minecraft:"), event.getKey());
 			}

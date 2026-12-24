@@ -103,7 +103,9 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Chat Length | Server rule | 100 characters. | 256 characters. Works where the server is known to accept it. | As 1.8.9. |
 | Locate Command | Server rule | There is no such command. | /locate structure tells where the nearest village, stronghold, or other structure is. | As 1.8.9. |
 | Tick Command | Server rule | There is no such command. | /tick freezes the world, moves it step by step, slows it down, or speeds it up. Players can still move. | As 1.8.9. |
+| Advancements | Server rule | A fixed list of achievements. | Trees of advancements, which data packs can add to. The key L opens them. Players without the mod keep the achievements. | As 1.8.9. |
 | Offhand | Server rule | Players only use one hand. | Right-clicking uses the item in the offhand if the one in the main hand does nothing. A sword then only blocks if neither does anything. | As 1.8.9. |
+| Boats | Server rule | One passenger. The boat turns to where they look, and breaks when it hits something fast. | Room for two. The left and right keys each move one oar, and the boat is faster and does not break. The passenger in front rows. | As 1.8.9. |
 | Glowing Entities | Server rule | Nothing glows. | Entities glow by command, and those that glow on newer servers show it, too. | As 1.8.9. |
 | Levitation and Slow Falling | Server rule | They do not exist. | They do. On a server, only players who have the mod can get them. | As 1.8.9. |
 | Mending | Server rule | It does not exist. | Librarians sell it, and you can fish for it. | As 1.8.9. |
@@ -167,6 +169,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Game Mode Switcher | Display | There is only the command /gamemode. | Hold F3 and press F4 to go through the modes, or use the mouse. Release F3 to get the mode. | As 1.8.9. |
 | Saved Hotbars | Display | Hotbars cannot be saved. | Hold C and press a number to save the hotbar, hold X and press it to load it. The keys can be changed in the controls. | As 1.8.9. |
 | Trade List | Client feel | The arrows go through the trades one by one, and you put in the items yourself. | Click a trade in the list to select it. What it costs is put in for you, with the clicks you would need for it. | As 1.8.9. |
+| Recipe Book | Client feel | There is no such book. | A button opens the book. You can search it, and a click on a recipe puts what it takes into the grid, with the clicks you would need for it. All recipes are known from the start. | As 1.8.9. |
 | Command Hints | Display | The Tab key asks for the words that fit. | The list opens by itself once you pause. Up and Down select, Tab or a click fills in, Escape closes it. | As 1.8.9. |
 | Pick Block From Inventory | Client feel | It only selects a block that is in your hotbar. | If the block is in the rest of your inventory, it swaps it into your hand. | As 1.8.9. |
 | Armor Swapping | Client feel | Nothing. You have to take off the other piece first. | It swaps the two. | As 1.8.9. |
@@ -203,6 +206,7 @@ The mod adds these key bindings in **Options → Controls**; the first two are u
 - **Open version Settings** opens the configuration screen. **Mods → version → Config** opens it too.
 - **Save Hotbar** (C) and **Load Hotbar** (X) work together with a number key in creative mode while Saved Hotbars is 26.4.1's. They do not take the key away from another binding that uses it too.
 - **Swap Item With Offhand** (F) lets the hands change their items while Offhand is 26.4.1's on the server, and swaps a slot with the offhand if the cursor is on one. It leaves the key to other bindings too.
+- **Advancements** (L) opens the advancements while they are 26.4.1's on the server, and also leaves the key to other bindings.
 
 The configuration screen, from top to bottom:
 
@@ -220,7 +224,7 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, Trade List, Offhand, Glowing Entities, Levitation and Slow Falling, Walking Enchantments, the option Distortion Effects, and the game rule `locatorBar` use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, Trade List, Recipe Book, Advancements, Offhand, Boats, Glowing Entities, Levitation and Slow Falling, Walking Enchantments, the option Distortion Effects, and the game rule `locatorBar` use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
 2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
@@ -240,6 +244,17 @@ A dedicated server with the mod applies the server rule features to everyone, an
 | `/version reload` | Reads `config/version-server.json` again. |
 
 In singleplayer and LAN worlds, the world follows the host's settings screen instead, and the commands that change settings say so.
+
+## Advancements and Data Packs
+
+While Advancements is 26.4.1's, a world has 49 of the newer game's advancements: all that 1.8.9 allows. Data packs can add more or replace them. Put a pack, a folder or a zip file with a `pack.mcmeta`, into the `datapacks` folder of the world. Advancements that ask for things 1.8.9 does not have are left out, and the log says which.
+
+| Command | Effect |
+| --- | --- |
+| `/advancement grant <players> everything` | Gives all advancements. `revoke` instead of `grant` takes them back. |
+| `/advancement grant <players> only <advancement> [criterion]` | Gives one advancement, or one part of it. |
+| `/advancement grant <players> from <advancement>` | Gives it and everything behind it. `until` gives it and everything before it, and `through` both. |
+| `/reload` | Reads the data packs again. |
 
 ## Servers of Other Versions
 
@@ -426,7 +441,9 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 聊天长度 | 服务端规则 | 100 个字。 | 256 个字。只在确定服务器能接收时有效。 | 和 1.8.9 一样。 |
 | 定位命令 /locate | 服务端规则 | 没有这个命令。 | /locate structure 会告诉你最近的村庄、要塞等结构在哪里。 | 和 1.8.9 一样。 |
 | 游戏刻命令 /tick | 服务端规则 | 没有这个命令。 | /tick 可以冻结世界、逐刻前进、放慢或加速，玩家仍然可以活动。 | 和 1.8.9 一样。 |
+| 进度 | 服务端规则 | 一张固定的成就表。 | 进度组成的树，数据包可以添加新的。按 L 键打开。没装模组的玩家仍然用成就。 | 和 1.8.9 一样。 |
 | 副手 | 服务端规则 | 只能用一只手里的物品。 | 右键时，主手的物品没用上，就用副手的。两样都没用上时，剑才会格挡。 | 和 1.8.9 一样。 |
+| 船 | 服务端规则 | 只能坐一个。船朝玩家看的方向走，快速撞上东西会碎。 | 能坐两个，由前面的人划。左右键各划一支桨，船更快，撞了也不会碎。 | 和 1.8.9 一样。 |
 | 发光效果 | 服务端规则 | 没有东西会发光。 | 可以用命令让实体发光；新版服务器上发光的实体也会显示出来。 | 和 1.8.9 一样。 |
 | 飘浮和缓降 | 服务端规则 | 没有。 | 有。在服务器上，只有装了本模组的玩家会受到影响。 | 和 1.8.9 一样。 |
 | 经验修补 | 服务端规则 | 没有。 | 有。可以向图书管理员买，也可以钓到。 | 和 1.8.9 一样。 |
@@ -490,6 +507,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 游戏模式切换器 | 显示 | 只有 /gamemode 命令。 | 按住 F3，按 F4 依次选择，也可以用鼠标选，松开 F3 后切换。 | 和 1.8.9 一样。 |
 | 保存快捷栏 | 显示 | 不能保存。 | 按住 C 再按数字保存快捷栏，按住 X 再按数字取出。按键可以在“控制”里改。 | 和 1.8.9 一样。 |
 | 交易列表 | 客户端手感 | 用箭头逐个翻看，物品要自己放。 | 点列表里的一笔就能选中，需要的物品会自动放进去，也就是替你依次点那些格子。 | 和 1.8.9 一样。 |
+| 配方书 | 客户端手感 | 没有这本书。 | 点按钮打开，可以搜索，点一下配方就会把材料摆进格子，也就是替你依次点那些格子。所有配方一开始就全部列出。 | 和 1.8.9 一样。 |
 | 命令提示 | 显示 | 按 Tab 才会给出能用的词。 | 停下输入后列表会自己出现。上下方向键选择，按 Tab 或点击填入，按 Esc 关闭。 | 和 1.8.9 一样。 |
 | 从背包选取方块 | 客户端手感 | 只能选中快捷栏里已有的方块。 | 方块在背包里时，会把它换到手上。 | 和 1.8.9 一样。 |
 | 盔甲交换 | 客户端手感 | 没有反应，要先脱下身上那件。 | 直接和身上那件交换。 | 和 1.8.9 一样。 |
@@ -526,6 +544,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **打开 version 设置**会打开设置界面。也可以从 **Mods → version → Config** 打开。
 - **保存快捷栏**(C)和**加载快捷栏**(X)在创造模式里和数字键一起按，“保存快捷栏”选 26.4.1 时有效。别的功能也用这两个键时不会受影响。
 - **与副手交换物品**(F)让两只手互换物品，服务器上的“副手”是 26.4.1 时有效；在物品栏里指着一个格子按，会把那格的物品和副手互换。别的功能也用这个键时同样不受影响。
+- **进度**(L)打开进度界面，服务器上的“进度”是 26.4.1 时有效，同样不影响用这个键的别的功能。
 
 设置界面从上到下依次是：
 
@@ -543,7 +562,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器、交易列表、副手、发光效果、飘浮和缓降、行走类附魔、“屏幕扭曲效果”选项，以及游戏规则 `locatorBar` 会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器、交易列表、配方书、进度、副手、船、发光效果、飘浮和缓降、行走类附魔、“屏幕扭曲效果”选项，以及游戏规则 `locatorBar` 会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
 2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
@@ -563,6 +582,17 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `/version reload` | 重新读取 `config/version-server.json`。 |
 
 在单人游戏和局域网世界里，世界跟随房主的设置界面，修改设置的命令会提示这一点。
+
+## 进度和数据包
+
+“进度”选 26.4.1 时，世界里有新版的 49 个进度，也就是 1.8.9 里能做到的全部。数据包可以增加或替换进度：把带有 `pack.mcmeta` 的文件夹或 zip 文件放进世界的 `datapacks` 文件夹。用到 1.8.9 没有的东西的进度会被略过，日志里会写明是哪些。
+
+| 命令 | 作用 |
+| --- | --- |
+| `/advancement grant <玩家> everything` | 给予全部进度。把 `grant` 换成 `revoke` 就是收回。 |
+| `/advancement grant <玩家> only <进度> [条件]` | 给予一个进度，或者它的一部分。 |
+| `/advancement grant <玩家> from <进度>` | 给予它和它后面的全部进度。`until` 是它和它前面的，`through` 是两边都给。 |
+| `/reload` | 重新读取数据包。 |
 
 ## 其他版本的服务器
 

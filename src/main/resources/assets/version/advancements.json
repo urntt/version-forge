@@ -1,0 +1,483 @@
+{
+	"minecraft:story/root": {
+		"display": {"icon": {"id": "grass"}, "title": {"translate": "advancements.story.root.title"}, "description": {"translate": "advancements.story.root.description"}, "background": "minecraft:gui/advancements/backgrounds/stone", "show_toast": false, "announce_to_chat": false},
+		"criteria": {
+			"crafting_table": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "crafting_table"}]}}
+		}
+	},
+	"minecraft:story/mine_stone": {
+		"parent": "minecraft:story/root",
+		"display": {"icon": {"id": "wooden_pickaxe"}, "title": {"translate": "advancements.story.mine_stone.title"}, "description": {"translate": "advancements.story.mine_stone.description"}},
+		"criteria": {
+			"stone": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "cobblestone"}]}}
+		}
+	},
+	"minecraft:story/upgrade_tools": {
+		"parent": "minecraft:story/mine_stone",
+		"display": {"icon": {"id": "stone_pickaxe"}, "title": {"translate": "advancements.story.upgrade_tools.title"}, "description": {"translate": "advancements.story.upgrade_tools.description"}},
+		"criteria": {
+			"stone_pickaxe": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "stone_pickaxe"}]}}
+		}
+	},
+	"minecraft:story/smelt_iron": {
+		"parent": "minecraft:story/upgrade_tools",
+		"display": {"icon": {"id": "iron_ingot"}, "title": {"translate": "advancements.story.smelt_iron.title"}, "description": {"translate": "advancements.story.smelt_iron.description"}},
+		"criteria": {
+			"iron": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "iron_ingot"}]}}
+		}
+	},
+	"minecraft:story/obtain_armor": {
+		"parent": "minecraft:story/smelt_iron",
+		"display": {"icon": {"id": "iron_chestplate"}, "title": {"translate": "advancements.story.obtain_armor.title"}, "description": {"translate": "advancements.story.obtain_armor.description"}},
+		"criteria": {
+			"iron_helmet": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "iron_helmet"}]}},
+			"iron_chestplate": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "iron_chestplate"}]}},
+			"iron_leggings": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "iron_leggings"}]}},
+			"iron_boots": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "iron_boots"}]}}
+		},
+		"requirements": [["iron_helmet", "iron_chestplate", "iron_leggings", "iron_boots"]]
+	},
+	"minecraft:story/lava_bucket": {
+		"parent": "minecraft:story/smelt_iron",
+		"display": {"icon": {"id": "lava_bucket"}, "title": {"translate": "advancements.story.lava_bucket.title"}, "description": {"translate": "advancements.story.lava_bucket.description"}},
+		"criteria": {
+			"lava_bucket": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "lava_bucket"}]}}
+		}
+	},
+	"minecraft:story/iron_tools": {
+		"parent": "minecraft:story/smelt_iron",
+		"display": {"icon": {"id": "iron_pickaxe"}, "title": {"translate": "advancements.story.iron_tools.title"}, "description": {"translate": "advancements.story.iron_tools.description"}},
+		"criteria": {
+			"iron_pickaxe": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "iron_pickaxe"}]}}
+		}
+	},
+	"minecraft:story/form_obsidian": {
+		"parent": "minecraft:story/lava_bucket",
+		"display": {"icon": {"id": "obsidian"}, "title": {"translate": "advancements.story.form_obsidian.title"}, "description": {"translate": "advancements.story.form_obsidian.description"}},
+		"criteria": {
+			"obsidian": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "obsidian"}]}}
+		}
+	},
+	"minecraft:story/mine_diamond": {
+		"parent": "minecraft:story/iron_tools",
+		"display": {"icon": {"id": "diamond"}, "title": {"translate": "advancements.story.mine_diamond.title"}, "description": {"translate": "advancements.story.mine_diamond.description"}},
+		"criteria": {
+			"diamond": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "diamond"}]}}
+		}
+	},
+	"minecraft:story/enter_the_nether": {
+		"parent": "minecraft:story/form_obsidian",
+		"display": {"icon": {"id": "flint_and_steel"}, "title": {"translate": "advancements.story.enter_the_nether.title"}, "description": {"translate": "advancements.story.enter_the_nether.description"}},
+		"criteria": {
+			"entered_nether": {"trigger": "changed_dimension", "conditions": {"to": "the_nether"}}
+		}
+	},
+	"minecraft:story/shiny_gear": {
+		"parent": "minecraft:story/mine_diamond",
+		"display": {"icon": {"id": "diamond_chestplate"}, "title": {"translate": "advancements.story.shiny_gear.title"}, "description": {"translate": "advancements.story.shiny_gear.description"}},
+		"criteria": {
+			"diamond_helmet": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "diamond_helmet"}]}},
+			"diamond_chestplate": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "diamond_chestplate"}]}},
+			"diamond_leggings": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "diamond_leggings"}]}},
+			"diamond_boots": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "diamond_boots"}]}}
+		},
+		"requirements": [["diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"]]
+	},
+	"minecraft:story/enchant_item": {
+		"parent": "minecraft:story/mine_diamond",
+		"display": {"icon": {"id": "enchanted_book"}, "title": {"translate": "advancements.story.enchant_item.title"}, "description": {"translate": "advancements.story.enchant_item.description"}},
+		"criteria": {
+			"enchanted_item": {"trigger": "enchanted_item"}
+		}
+	},
+	"minecraft:story/cure_zombie_villager": {
+		"parent": "minecraft:story/enter_the_nether",
+		"display": {"icon": {"id": "golden_apple"}, "title": {"translate": "advancements.story.cure_zombie_villager.title"}, "description": {"translate": "advancements.story.cure_zombie_villager.description"}, "frame": "goal"},
+		"criteria": {
+			"cured_zombie": {"trigger": "cured_zombie_villager"}
+		}
+	},
+	"minecraft:story/follow_ender_eye": {
+		"parent": "minecraft:story/enter_the_nether",
+		"display": {"icon": {"id": "ender_eye"}, "title": {"translate": "advancements.story.follow_ender_eye.title"}, "description": {"translate": "advancements.story.follow_ender_eye.description"}},
+		"criteria": {
+			"in_stronghold": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"structures": "stronghold"}}}}}
+		}
+	},
+	"minecraft:story/enter_the_end": {
+		"parent": "minecraft:story/follow_ender_eye",
+		"display": {"icon": {"id": "end_stone"}, "title": {"translate": "advancements.story.enter_the_end.title"}, "description": {"translate": "advancements.story.enter_the_end.description"}},
+		"criteria": {
+			"entered_end": {"trigger": "changed_dimension", "conditions": {"to": "the_end"}}
+		}
+	},
+	"minecraft:nether/root": {
+		"display": {"icon": {"id": "nether_brick"}, "title": {"translate": "advancements.nether.root.title"}, "description": {"translate": "advancements.nether.root.description"}, "background": "minecraft:gui/advancements/backgrounds/nether", "show_toast": false, "announce_to_chat": false},
+		"criteria": {
+			"entered_nether": {"trigger": "changed_dimension", "conditions": {"to": "the_nether"}}
+		}
+	},
+	"minecraft:nether/return_to_sender": {
+		"parent": "minecraft:nether/root",
+		"display": {"icon": {"id": "fire_charge"}, "title": {"translate": "advancements.nether.return_to_sender.title"}, "description": {"translate": "advancements.nether.return_to_sender.description"}, "frame": "challenge"},
+		"criteria": {
+			"killed_ghast": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "ghast"}}, "killing_blow": {"tags": [{"id": "is_projectile"}], "direct_entity": {"entity_type": "fireball"}}}}
+		},
+		"rewards": {"experience": 50}
+	},
+	"minecraft:nether/fast_travel": {
+		"parent": "minecraft:nether/root",
+		"display": {"icon": {"id": "map"}, "title": {"translate": "advancements.nether.fast_travel.title"}, "description": {"translate": "advancements.nether.fast_travel.description"}, "frame": "challenge"},
+		"criteria": {
+			"travelled": {"trigger": "nether_travel", "conditions": {"distance": {"horizontal": {"min": 7000}}}}
+		},
+		"rewards": {"experience": 100}
+	},
+	"minecraft:nether/find_fortress": {
+		"parent": "minecraft:nether/root",
+		"display": {"icon": {"id": "nether_brick"}, "title": {"translate": "advancements.nether.find_fortress.title"}, "description": {"translate": "advancements.nether.find_fortress.description"}},
+		"criteria": {
+			"fortress": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"structures": "fortress"}}}}}
+		}
+	},
+	"minecraft:nether/get_wither_skull": {
+		"parent": "minecraft:nether/find_fortress",
+		"display": {"icon": {"id": "skull", "data": 1}, "title": {"translate": "advancements.nether.get_wither_skull.title"}, "description": {"translate": "advancements.nether.get_wither_skull.description"}},
+		"criteria": {
+			"wither_skull": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "skull", "data": 1}]}}
+		}
+	},
+	"minecraft:nether/obtain_blaze_rod": {
+		"parent": "minecraft:nether/find_fortress",
+		"display": {"icon": {"id": "blaze_rod"}, "title": {"translate": "advancements.nether.obtain_blaze_rod.title"}, "description": {"translate": "advancements.nether.obtain_blaze_rod.description"}},
+		"criteria": {
+			"blaze_rod": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "blaze_rod"}]}}
+		}
+	},
+	"minecraft:nether/summon_wither": {
+		"parent": "minecraft:nether/get_wither_skull",
+		"display": {"icon": {"id": "nether_star"}, "title": {"translate": "advancements.nether.summon_wither.title"}, "description": {"translate": "advancements.nether.summon_wither.description"}},
+		"criteria": {
+			"summoned": {"trigger": "summoned_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "wither"}}}}
+		}
+	},
+	"minecraft:nether/brew_potion": {
+		"parent": "minecraft:nether/obtain_blaze_rod",
+		"display": {"icon": {"id": "potion"}, "title": {"translate": "advancements.nether.brew_potion.title"}, "description": {"translate": "advancements.nether.brew_potion.description"}},
+		"criteria": {
+			"potion": {"trigger": "brewed_potion"}
+		}
+	},
+	"minecraft:nether/create_beacon": {
+		"parent": "minecraft:nether/summon_wither",
+		"display": {"icon": {"id": "beacon"}, "title": {"translate": "advancements.nether.create_beacon.title"}, "description": {"translate": "advancements.nether.create_beacon.description"}},
+		"criteria": {
+			"beacon": {"trigger": "construct_beacon", "conditions": {"level": {"min": 1}}}
+		}
+	},
+	"minecraft:nether/create_full_beacon": {
+		"parent": "minecraft:nether/create_beacon",
+		"display": {"icon": {"id": "beacon"}, "title": {"translate": "advancements.nether.create_full_beacon.title"}, "description": {"translate": "advancements.nether.create_full_beacon.description"}, "frame": "goal"},
+		"criteria": {
+			"beacon": {"trigger": "construct_beacon", "conditions": {"level": 4}}
+		}
+	},
+	"minecraft:nether/uneasy_alliance": {
+		"parent": "minecraft:nether/return_to_sender",
+		"display": {"icon": {"id": "ghast_tear"}, "title": {"translate": "advancements.nether.uneasy_alliance.title"}, "description": {"translate": "advancements.nether.uneasy_alliance.description"}, "frame": "challenge"},
+		"criteria": {
+			"killed_ghast": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "ghast", "location": {"dimension": "overworld"}}}}}
+		},
+		"rewards": {"experience": 100}
+	},
+	"minecraft:nether/all_potions": {
+		"parent": "minecraft:nether/brew_potion",
+		"display": {"icon": {"id": "milk_bucket"}, "title": {"translate": "advancements.nether.all_potions.title"}, "description": {"translate": "advancements.nether.all_potions.description"}, "frame": "challenge"},
+		"criteria": {
+			"all_effects": {"trigger": "effects_changed", "conditions": {"effects": {"fire_resistance": {}, "invisibility": {}, "jump_boost": {}, "night_vision": {}, "poison": {}, "regeneration": {}, "slowness": {}, "speed": {}, "strength": {}, "water_breathing": {}, "weakness": {}}}}
+		},
+		"rewards": {"experience": 100}
+	},
+	"minecraft:nether/all_effects": {
+		"parent": "minecraft:nether/all_potions",
+		"display": {"icon": {"id": "bucket"}, "title": {"translate": "advancements.nether.all_effects.title"}, "description": {"translate": "advancements.nether.all_effects.description"}, "frame": "challenge", "hidden": true},
+		"criteria": {
+			"all_effects": {"trigger": "effects_changed", "conditions": {"effects": {"absorption": {}, "fire_resistance": {}, "haste": {}, "hunger": {}, "invisibility": {}, "jump_boost": {}, "mining_fatigue": {}, "nausea": {}, "night_vision": {}, "poison": {}, "regeneration": {}, "resistance": {}, "slowness": {}, "speed": {}, "strength": {}, "water_breathing": {}, "weakness": {}, "wither": {}}}}
+		},
+		"rewards": {"experience": 1000}
+	},
+	"minecraft:end/root": {
+		"display": {"icon": {"id": "end_stone"}, "title": {"translate": "advancements.end.root.title"}, "description": {"translate": "advancements.end.root.description"}, "background": "minecraft:gui/advancements/backgrounds/end", "show_toast": false, "announce_to_chat": false},
+		"criteria": {
+			"entered_end": {"trigger": "changed_dimension", "conditions": {"to": "the_end"}}
+		}
+	},
+	"minecraft:end/kill_dragon": {
+		"parent": "minecraft:end/root",
+		"display": {"icon": {"id": "ender_eye"}, "title": {"translate": "advancements.end.kill_dragon.title"}, "description": {"translate": "advancements.end.kill_dragon.description"}},
+		"criteria": {
+			"killed_dragon": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "ender_dragon"}}}}
+		}
+	},
+	"minecraft:end/dragon_egg": {
+		"parent": "minecraft:end/kill_dragon",
+		"display": {"icon": {"id": "dragon_egg"}, "title": {"translate": "advancements.end.dragon_egg.title"}, "description": {"translate": "advancements.end.dragon_egg.description"}, "frame": "goal"},
+		"criteria": {
+			"dragon_egg": {"trigger": "inventory_changed", "conditions": {"items": [{"items": "dragon_egg"}]}}
+		}
+	},
+	"minecraft:adventure/root": {
+		"display": {"icon": {"id": "map"}, "title": {"translate": "advancements.adventure.root.title"}, "description": {"translate": "advancements.adventure.root.description"}, "background": "minecraft:gui/advancements/backgrounds/adventure", "show_toast": false, "announce_to_chat": false},
+		"criteria": {
+			"killed_something": {"trigger": "player_killed_entity"},
+			"killed_by_something": {"trigger": "entity_killed_player"}
+		},
+		"requirements": [["killed_something", "killed_by_something"]]
+	},
+	"minecraft:adventure/kill_a_mob": {
+		"parent": "minecraft:adventure/root",
+		"display": {"icon": {"id": "iron_sword"}, "title": {"translate": "advancements.adventure.kill_a_mob.title"}, "description": {"translate": "advancements.adventure.kill_a_mob.description"}},
+		"criteria": {
+			"blaze": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "blaze"}}}},
+			"cave_spider": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "cave_spider"}}}},
+			"creeper": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "creeper"}}}},
+			"elder_guardian": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "elder_guardian"}}}},
+			"ender_dragon": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "ender_dragon"}}}},
+			"enderman": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "enderman"}}}},
+			"endermite": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "endermite"}}}},
+			"ghast": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "ghast"}}}},
+			"guardian": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "guardian"}}}},
+			"magma_cube": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "magma_cube"}}}},
+			"silverfish": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "silverfish"}}}},
+			"skeleton": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "skeleton"}}}},
+			"slime": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "slime"}}}},
+			"spider": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "spider"}}}},
+			"witch": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "witch"}}}},
+			"wither": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "wither"}}}},
+			"wither_skeleton": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "wither_skeleton"}}}},
+			"zombie": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "zombie"}}}},
+			"zombie_villager": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "zombie_villager"}}}},
+			"zombified_piglin": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "zombified_piglin"}}}}
+		},
+		"requirements": [["blaze", "cave_spider", "creeper", "elder_guardian", "ender_dragon", "enderman", "endermite", "ghast", "guardian", "magma_cube", "silverfish", "skeleton", "slime", "spider", "witch", "wither", "wither_skeleton", "zombie", "zombie_villager", "zombified_piglin"]]
+	},
+	"minecraft:adventure/kill_all_mobs": {
+		"parent": "minecraft:adventure/kill_a_mob",
+		"display": {"icon": {"id": "diamond_sword"}, "title": {"translate": "advancements.adventure.kill_all_mobs.title"}, "description": {"translate": "advancements.adventure.kill_all_mobs.description"}, "frame": "challenge"},
+		"criteria": {
+			"blaze": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "blaze"}}}},
+			"cave_spider": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "cave_spider"}}}},
+			"creeper": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "creeper"}}}},
+			"elder_guardian": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "elder_guardian"}}}},
+			"ender_dragon": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "ender_dragon"}}}},
+			"enderman": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "enderman"}}}},
+			"endermite": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "endermite"}}}},
+			"ghast": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "ghast"}}}},
+			"guardian": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "guardian"}}}},
+			"magma_cube": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "magma_cube"}}}},
+			"silverfish": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "silverfish"}}}},
+			"skeleton": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "skeleton"}}}},
+			"slime": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "slime"}}}},
+			"spider": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "spider"}}}},
+			"witch": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "witch"}}}},
+			"wither": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "wither"}}}},
+			"wither_skeleton": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "wither_skeleton"}}}},
+			"zombie": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "zombie"}}}},
+			"zombie_villager": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "zombie_villager"}}}},
+			"zombified_piglin": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "zombified_piglin"}}}}
+		},
+		"rewards": {"experience": 100}
+	},
+	"minecraft:adventure/shoot_arrow": {
+		"parent": "minecraft:adventure/kill_a_mob",
+		"display": {"icon": {"id": "bow"}, "title": {"translate": "advancements.adventure.shoot_arrow.title"}, "description": {"translate": "advancements.adventure.shoot_arrow.description"}},
+		"criteria": {
+			"shot_arrow": {"trigger": "player_hurt_entity", "conditions": {"damage": {"type": {"tags": [{"id": "is_projectile"}], "direct_entity": {"entity_type": "#arrows"}}}}}
+		}
+	},
+	"minecraft:adventure/sniper_duel": {
+		"parent": "minecraft:adventure/shoot_arrow",
+		"display": {"icon": {"id": "arrow"}, "title": {"translate": "advancements.adventure.sniper_duel.title"}, "description": {"translate": "advancements.adventure.sniper_duel.description"}, "frame": "challenge"},
+		"criteria": {
+			"killed_skeleton": {"trigger": "player_killed_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "skeleton", "distance": {"horizontal": {"min": 50}}}}, "killing_blow": {"tags": [{"id": "is_projectile"}]}}}
+		},
+		"rewards": {"experience": 50}
+	},
+	"minecraft:adventure/sleep_in_bed": {
+		"parent": "minecraft:adventure/root",
+		"display": {"icon": {"id": "bed"}, "title": {"translate": "advancements.adventure.sleep_in_bed.title"}, "description": {"translate": "advancements.adventure.sleep_in_bed.description"}},
+		"criteria": {
+			"slept_in_bed": {"trigger": "slept_in_bed"}
+		}
+	},
+	"minecraft:adventure/trade": {
+		"parent": "minecraft:adventure/root",
+		"display": {"icon": {"id": "emerald"}, "title": {"translate": "advancements.adventure.trade.title"}, "description": {"translate": "advancements.adventure.trade.description"}},
+		"criteria": {
+			"traded": {"trigger": "villager_trade"}
+		}
+	},
+	"minecraft:adventure/trade_at_world_height": {
+		"parent": "minecraft:adventure/trade",
+		"display": {"icon": {"id": "emerald"}, "title": {"translate": "advancements.adventure.trade_at_world_height.title"}, "description": {"translate": "advancements.adventure.trade_at_world_height.description"}},
+		"criteria": {
+			"trade_at_world_height": {"trigger": "villager_trade", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"position": {"y": {"min": 255}}}}}}}
+		}
+	},
+	"minecraft:adventure/summon_iron_golem": {
+		"parent": "minecraft:adventure/trade",
+		"display": {"icon": {"id": "pumpkin"}, "title": {"translate": "advancements.adventure.summon_iron_golem.title"}, "description": {"translate": "advancements.adventure.summon_iron_golem.description"}, "frame": "goal"},
+		"criteria": {
+			"summoned_golem": {"trigger": "summoned_entity", "conditions": {"entity": {"type": "entity_properties", "predicate": {"entity_type": "iron_golem"}}}}
+		}
+	},
+	"minecraft:adventure/adventuring_time": {
+		"parent": "minecraft:adventure/sleep_in_bed",
+		"display": {"icon": {"id": "diamond_boots"}, "title": {"translate": "advancements.adventure.adventuring_time.title"}, "description": {"translate": "advancements.adventure.adventuring_time.description"}, "frame": "challenge"},
+		"criteria": {
+			"badlands": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "badlands"}}}}},
+			"badlands_plateau": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "badlands_plateau"}}}}},
+			"beach": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "beach"}}}}},
+			"birch_forest": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "birch_forest"}}}}},
+			"birch_forest_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "birch_forest_hills"}}}}},
+			"dark_forest": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "dark_forest"}}}}},
+			"deep_ocean": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "deep_ocean"}}}}},
+			"desert": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "desert"}}}}},
+			"desert_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "desert_hills"}}}}},
+			"forest": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "forest"}}}}},
+			"frozen_river": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "frozen_river"}}}}},
+			"giant_tree_taiga_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "giant_tree_taiga_hills"}}}}},
+			"jungle": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "jungle"}}}}},
+			"jungle_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "jungle_hills"}}}}},
+			"mushroom_field_shore": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "mushroom_field_shore"}}}}},
+			"mushroom_fields": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "mushroom_fields"}}}}},
+			"ocean": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "ocean"}}}}},
+			"old_growth_pine_taiga": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "old_growth_pine_taiga"}}}}},
+			"plains": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "plains"}}}}},
+			"river": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "river"}}}}},
+			"savanna": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "savanna"}}}}},
+			"savanna_plateau": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "savanna_plateau"}}}}},
+			"snowy_beach": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "snowy_beach"}}}}},
+			"snowy_mountains": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "snowy_mountains"}}}}},
+			"snowy_plains": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "snowy_plains"}}}}},
+			"snowy_taiga": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "snowy_taiga"}}}}},
+			"snowy_taiga_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "snowy_taiga_hills"}}}}},
+			"sparse_jungle": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "sparse_jungle"}}}}},
+			"stony_shore": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "stony_shore"}}}}},
+			"swamp": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "swamp"}}}}},
+			"taiga": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "taiga"}}}}},
+			"taiga_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "taiga_hills"}}}}},
+			"windswept_forest": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "windswept_forest"}}}}},
+			"windswept_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "windswept_hills"}}}}},
+			"wooded_badlands": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "wooded_badlands"}}}}},
+			"wooded_hills": {"trigger": "location", "conditions": {"player": {"type": "entity_properties", "predicate": {"location": {"biomes": "wooded_hills"}}}}}
+		},
+		"rewards": {"experience": 500}
+	},
+	"minecraft:adventure/fall_from_world_height": {
+		"parent": "minecraft:adventure/root",
+		"display": {"icon": {"id": "water_bucket"}, "title": {"translate": "advancements.adventure.fall_from_world_height.title"}, "description": {"translate": "advancements.adventure.fall_from_world_height.description"}},
+		"criteria": {
+			"fall_from_world_height": {"trigger": "fall_from_height", "conditions": {"start_position": {"position": {"y": {"min": 255}}}, "distance": {"y": {"min": 250}}, "player": {"type": "entity_properties", "predicate": {"location": {"position": {"y": {"max": 5}}}}}}}
+		}
+	},
+	"minecraft:husbandry/root": {
+		"display": {"icon": {"id": "hay_block"}, "title": {"translate": "advancements.husbandry.root.title"}, "description": {"translate": "advancements.husbandry.root.description"}, "background": "minecraft:gui/advancements/backgrounds/husbandry", "show_toast": false, "announce_to_chat": false},
+		"criteria": {
+			"consumed_item": {"trigger": "consume_item"}
+		}
+	},
+	"minecraft:husbandry/breed_an_animal": {
+		"parent": "minecraft:husbandry/root",
+		"display": {"icon": {"id": "wheat"}, "title": {"translate": "advancements.husbandry.breed_an_animal.title"}, "description": {"translate": "advancements.husbandry.breed_an_animal.description"}},
+		"criteria": {
+			"bred": {"trigger": "bred_animals"}
+		}
+	},
+	"minecraft:husbandry/bred_all_animals": {
+		"parent": "minecraft:husbandry/breed_an_animal",
+		"display": {"icon": {"id": "golden_carrot"}, "title": {"translate": "advancements.husbandry.breed_all_animals.title"}, "description": {"translate": "advancements.husbandry.breed_all_animals.description"}, "frame": "challenge"},
+		"criteria": {
+			"chicken": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "chicken"}}}},
+			"cow": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "cow"}}}},
+			"donkey": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "donkey"}}}},
+			"horse": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "horse"}}}},
+			"mooshroom": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "mooshroom"}}}},
+			"mule": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "mule"}}}},
+			"ocelot": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "ocelot"}}}},
+			"pig": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "pig"}}}},
+			"rabbit": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "rabbit"}}}},
+			"sheep": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "sheep"}}}},
+			"wolf": {"trigger": "bred_animals", "conditions": {"child": {"type": "entity_properties", "predicate": {"entity_type": "wolf"}}}}
+		},
+		"rewards": {"experience": 100}
+	},
+	"minecraft:husbandry/plant_seed": {
+		"parent": "minecraft:husbandry/root",
+		"display": {"icon": {"id": "wheat"}, "title": {"translate": "advancements.husbandry.plant_seed.title"}, "description": {"translate": "advancements.husbandry.plant_seed.description"}},
+		"criteria": {
+			"wheat": {"trigger": "placed_block", "conditions": {"location": {"type": "match_block", "blocks": "wheat"}}},
+			"pumpkin_stem": {"trigger": "placed_block", "conditions": {"location": {"type": "match_block", "blocks": "pumpkin_stem"}}},
+			"melon_stem": {"trigger": "placed_block", "conditions": {"location": {"type": "match_block", "blocks": "melon_stem"}}},
+			"nether_wart": {"trigger": "placed_block", "conditions": {"location": {"type": "match_block", "blocks": "nether_wart"}}}
+		},
+		"requirements": [["wheat", "pumpkin_stem", "melon_stem", "nether_wart"]]
+	},
+	"minecraft:husbandry/tame_an_animal": {
+		"parent": "minecraft:husbandry/root",
+		"display": {"icon": {"id": "lead"}, "title": {"translate": "advancements.husbandry.tame_an_animal.title"}, "description": {"translate": "advancements.husbandry.tame_an_animal.description"}},
+		"criteria": {
+			"tamed_animal": {"trigger": "tame_animal"}
+		}
+	},
+	"minecraft:husbandry/fishy_business": {
+		"parent": "minecraft:husbandry/root",
+		"display": {"icon": {"id": "fishing_rod"}, "title": {"translate": "advancements.husbandry.fishy_business.title"}, "description": {"translate": "advancements.husbandry.fishy_business.description"}},
+		"criteria": {
+			"cod": {"trigger": "fishing_rod_hooked", "conditions": {"item": {"items": "fish", "data": 0}}},
+			"salmon": {"trigger": "fishing_rod_hooked", "conditions": {"item": {"items": "fish", "data": 1}}},
+			"tropical_fish": {"trigger": "fishing_rod_hooked", "conditions": {"item": {"items": "fish", "data": 2}}},
+			"pufferfish": {"trigger": "fishing_rod_hooked", "conditions": {"item": {"items": "fish", "data": 3}}}
+		},
+		"requirements": [["cod", "salmon", "tropical_fish", "pufferfish"]]
+	},
+	"minecraft:husbandry/balanced_diet": {
+		"parent": "minecraft:husbandry/plant_seed",
+		"display": {"icon": {"id": "apple"}, "title": {"translate": "advancements.husbandry.balanced_diet.title"}, "description": {"translate": "advancements.husbandry.balanced_diet.description"}, "frame": "challenge"},
+		"criteria": {
+			"apple": {"trigger": "consume_item", "conditions": {"item": {"items": "apple"}}},
+			"baked_potato": {"trigger": "consume_item", "conditions": {"item": {"items": "baked_potato"}}},
+			"beef": {"trigger": "consume_item", "conditions": {"item": {"items": "beef"}}},
+			"bread": {"trigger": "consume_item", "conditions": {"item": {"items": "bread"}}},
+			"carrot": {"trigger": "consume_item", "conditions": {"item": {"items": "carrot"}}},
+			"chicken": {"trigger": "consume_item", "conditions": {"item": {"items": "chicken"}}},
+			"cod": {"trigger": "consume_item", "conditions": {"item": {"items": "fish", "data": 0}}},
+			"cooked_beef": {"trigger": "consume_item", "conditions": {"item": {"items": "cooked_beef"}}},
+			"cooked_chicken": {"trigger": "consume_item", "conditions": {"item": {"items": "cooked_chicken"}}},
+			"cooked_cod": {"trigger": "consume_item", "conditions": {"item": {"items": "cooked_fish", "data": 0}}},
+			"cooked_mutton": {"trigger": "consume_item", "conditions": {"item": {"items": "cooked_mutton"}}},
+			"cooked_porkchop": {"trigger": "consume_item", "conditions": {"item": {"items": "cooked_porkchop"}}},
+			"cooked_rabbit": {"trigger": "consume_item", "conditions": {"item": {"items": "cooked_rabbit"}}},
+			"cooked_salmon": {"trigger": "consume_item", "conditions": {"item": {"items": "cooked_fish", "data": 1}}},
+			"cookie": {"trigger": "consume_item", "conditions": {"item": {"items": "cookie"}}},
+			"enchanted_golden_apple": {"trigger": "consume_item", "conditions": {"item": {"items": "golden_apple", "data": 1}}},
+			"golden_apple": {"trigger": "consume_item", "conditions": {"item": {"items": "golden_apple", "data": 0}}},
+			"golden_carrot": {"trigger": "consume_item", "conditions": {"item": {"items": "golden_carrot"}}},
+			"melon_slice": {"trigger": "consume_item", "conditions": {"item": {"items": "melon"}}},
+			"mushroom_stew": {"trigger": "consume_item", "conditions": {"item": {"items": "mushroom_stew"}}},
+			"mutton": {"trigger": "consume_item", "conditions": {"item": {"items": "mutton"}}},
+			"poisonous_potato": {"trigger": "consume_item", "conditions": {"item": {"items": "poisonous_potato"}}},
+			"porkchop": {"trigger": "consume_item", "conditions": {"item": {"items": "porkchop"}}},
+			"potato": {"trigger": "consume_item", "conditions": {"item": {"items": "potato"}}},
+			"pufferfish": {"trigger": "consume_item", "conditions": {"item": {"items": "fish", "data": 3}}},
+			"pumpkin_pie": {"trigger": "consume_item", "conditions": {"item": {"items": "pumpkin_pie"}}},
+			"rabbit": {"trigger": "consume_item", "conditions": {"item": {"items": "rabbit"}}},
+			"rabbit_stew": {"trigger": "consume_item", "conditions": {"item": {"items": "rabbit_stew"}}},
+			"rotten_flesh": {"trigger": "consume_item", "conditions": {"item": {"items": "rotten_flesh"}}},
+			"salmon": {"trigger": "consume_item", "conditions": {"item": {"items": "fish", "data": 1}}},
+			"spider_eye": {"trigger": "consume_item", "conditions": {"item": {"items": "spider_eye"}}},
+			"tropical_fish": {"trigger": "consume_item", "conditions": {"item": {"items": "fish", "data": 2}}}
+		},
+		"rewards": {"experience": 100}
+	}
+}

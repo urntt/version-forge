@@ -57,11 +57,18 @@ final class FakeMouse {
 		send(context, x, y, 0, false, 0);
 	}
 
-	/** Drags with the left button. */
-	static void drag(final ClientGameTestContext context, final int x, final int fromY, final int toY) {
+	static void rightClick(final ClientGameTestContext context, final int x, final int y) {
+		send(context, x, y, 1, true, 0);
+		send(context, x, y, 1, false, 0);
+	}
+
+	/** Drags with the left button from {@code fromY} to each of {@code toY}. */
+	static void drag(final ClientGameTestContext context, final int x, final int fromY, final int... toY) {
 		send(context, x, fromY, 0, true, 0);
-		send(context, x, toY, NO_BUTTON, false, 0);
-		send(context, x, toY, 0, false, 0);
+		for (int y : toY) {
+			send(context, x, y, NO_BUTTON, false, 0);
+		}
+		send(context, x, toY[toY.length - 1], 0, false, 0);
 	}
 
 	/** Turns the wheel, away from the player if {@code steps} is above 0. */

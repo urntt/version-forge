@@ -1,6 +1,7 @@
 package com.urntt.version.mixin.client.hud;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.boat.Boats;
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.hud.EffectIcons;
 import com.urntt.version.client.hud.LocatorBar;
@@ -70,7 +71,8 @@ public abstract class ForgeHudMixin extends GuiIngame {
 			target = "Lnet/minecraft/client/entity/EntityPlayerSP;ridingEntity:Lnet/minecraft/entity/Entity;"))
 	private Entity version$vehicleWithHealth(final EntityPlayerSP player) {
 		boolean isNewer = VersionRules.client(Features.BOAT_FOOD) == GameVersion.V26_4_1;
-		return isNewer && !(player.ridingEntity instanceof EntityLivingBase) ? null : player.ridingEntity;
+		Entity vehicle = Boats.vehicle(player);
+		return isNewer && !(vehicle instanceof EntityLivingBase) ? null : vehicle;
 	}
 
 	/**

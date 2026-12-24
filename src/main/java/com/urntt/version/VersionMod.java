@@ -1,7 +1,12 @@
 package com.urntt.version;
 
+import com.urntt.version.advancement.AdvancementEvents;
+import com.urntt.version.advancement.Advancements;
 import com.urntt.version.block.BlockBoxEvents;
+import com.urntt.version.boat.BoatPlacement;
+import com.urntt.version.command.AdvancementCommand;
 import com.urntt.version.command.LocateCommand;
+import com.urntt.version.command.ReloadCommand;
 import com.urntt.version.command.TickCommand;
 import com.urntt.version.command.VersionCommand;
 import com.urntt.version.effect.EffectEvents;
@@ -57,6 +62,7 @@ public final class VersionMod {
 		MinecraftForge.EVENT_BUS.register(new EffectEvents());
 		MinecraftForge.EVENT_BUS.register(new HandEvents());
 		MinecraftForge.EVENT_BUS.register(new Locator());
+		MinecraftForge.EVENT_BUS.register(new AdvancementEvents());
 		ClientMessages.register();
 		NewerEffect.register();
 		proxy.preInit(event.getModConfigurationDirectory());
@@ -64,6 +70,7 @@ public final class VersionMod {
 
 	@Mod.EventHandler
 	public void init(final FMLInitializationEvent event) {
+		BoatPlacement.registerDispenser();
 		proxy.init();
 	}
 
@@ -81,6 +88,7 @@ public final class VersionMod {
 	public void serverAboutToStart(final FMLServerAboutToStartEvent event) {
 		ServerRules.start(event.getServer());
 		Ticks.startServer();
+		Advancements.clear();
 	}
 
 	@Mod.EventHandler
@@ -88,6 +96,8 @@ public final class VersionMod {
 		event.registerServerCommand(new VersionCommand());
 		event.registerServerCommand(new LocateCommand());
 		event.registerServerCommand(new TickCommand());
+		event.registerServerCommand(new AdvancementCommand());
+		event.registerServerCommand(new ReloadCommand());
 	}
 
 	@Mod.EventHandler

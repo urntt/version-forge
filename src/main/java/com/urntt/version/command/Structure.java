@@ -30,7 +30,7 @@ import net.minecraft.world.gen.structure.StructureStart;
  * The structures of 1.8.9 with 26.4.1's names. Where they are follows from the seed, so the generators know it before a
  * chunk exists.
  */
-enum Structure {
+public enum Structure {
 	VILLAGE("Village"),
 	STRONGHOLD("Stronghold"),
 	MINESHAFT("Mineshaft"),
@@ -62,7 +62,7 @@ enum Structure {
 		return this.name().toLowerCase(Locale.ROOT);
 	}
 
-	static Optional<Structure> byId(final String id) {
+	public static Optional<Structure> byId(final String id) {
 		return Arrays.stream(values()).filter(structure -> structure.id().equals(id)).findFirst();
 	}
 
@@ -82,6 +82,19 @@ enum Structure {
 		return Optional.empty();
 	}
 
+	/** Whether {@code pos} is inside one of its parts, in a world that has been there. */
+	public boolean contains(final WorldServer world, final BlockPos pos) {
+		for (MapGenStructure structures : generators(world)) {
+			if (structures.getStructureName().equals(this.generator)) {
+				((MapGenAccessor) structures).version$setWorld(world);
+				((StructureAccessor) structures).version$load(world);
+				StructureStart start = ((StructureAccessor) structures).version$startWithPartAt(pos);
+				return start != null && this.part.isInstance(start.getComponents().get(0));
+			}
+		}
+		return false;
+	}
+
 	/** Those that the dimension makes. */
 	private static List<MapGenStructure> generators(final WorldServer world) {
 		IChunkProvider chunks = world.theChunkProviderServer.serverChunkGenerator;
@@ -89,7 +102,8 @@ enum Structure {
 			return ((FlatStructuresAccessor) chunks).version$structures();
 		}
 		if (chunks instanceof ChunkProviderHell) {
-			return Collections.singletonList(((NetherStructuresAccessor) chunks).version$fortresses());
+			NetherStructuresAccessor structures = (NetherStructuresAccessor) chunks;
+			return structures.version$hasStructures() ? Collections.singletonList(structures.version$fortresses()) : Collections.emptyList();
 		}
 		List<MapGenStructure> generators = new ArrayList<>();
 		if (chunks instanceof ChunkProviderGenerate && ((SurfaceStructuresAccessor) chunks).version$hasStructures()) {

@@ -7,6 +7,7 @@ import static com.urntt.version.gametest.GameRuleValues.waitForAnswer;
 import static com.urntt.version.gametest.GameRuleValues.waitForServer;
 import static com.urntt.version.gametest.GameRuleValues.world;
 
+import com.urntt.version.command.Structure;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.mixin.client.item.TimerAccessor;
@@ -76,6 +77,7 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		context.createWorld(new WorldSettings(0L, WorldSettings.GameType.SPECTATOR, true, false, WorldType.DEFAULT));
 		Settings.choose(context, Features.LOCATE_COMMAND, GameVersion.V26_4_1);
 		checkStructures(context);
+		VersionTriggersGameTest.checkStructures(context);
 		Settings.choose(context, Features.LOCATE_COMMAND, GameVersion.VANILLA);
 		context.leaveWorld();
 	}
@@ -169,6 +171,10 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		expect(context, "tick", "0 Usage: /tick .*");
 		expect(context, "locate", "0 Usage: /locate .*");
 		expect(context, "locate structure village", "0 Could not find a structure of type \"village\" nearby");
+		context.runOnServer(server -> {
+			String fortress = new Sender(server.worldServerForDimension(-1), BlockPos.ORIGIN, 4).use(server, "locate structure fortress");
+			check(fortress.startsWith("0 Could not find"), "a world without structures should have no fortress, but " + fortress);
+		});
 		expect(context, "locate structure igloo", "0 There is no structure with type \"igloo\"");
 		check(isListed(context, "locate", 2) && !isListed(context, "locate", 1), "operators should have /locate");
 		check(isListed(context, "tick", 3) && !isListed(context, "tick", 2), "only administrators should have /tick");
@@ -413,9 +419,24 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		check(made.contains(first), "the game should make a " + name + " at " + first + ", but makes " + made);
 		double nearest = made.stream().mapToDouble(pos -> pos.distanceSq(from)).min().getAsDouble();
 		check(made.contains(second) && second.distanceSq(from) == nearest, "of " + made + ", the nearest from " + from + " should not be " + second);
+		BlockPos inside = inside(world, name, first);
+		check(!Structure.byId(name.replaceAll("^.*:", "")).get().contains(world, new BlockPos(inside.getX(), 255, inside.getZ())),
+				"nothing of a " + name + " should be at the top of the world");
 	}
 
-	private static BlockPos locate(final MinecraftServer server, final World world, final BlockPos from, final String name) {
+	/** A place in a structure whose nearest one starts at {@code corner}. */
+	static BlockPos inside(final WorldServer world, final String name, final BlockPos corner) {
+		Structure structure = Structure.byId(name.replaceAll("^.*:", "")).get();
+		world.getChunkFromBlockCoords(corner);
+		for (BlockPos pos : BlockPos.getAllInBox(corner, corner.add(CHUNK - 1, 120, CHUNK - 1))) {
+			if (structure.contains(world, pos)) {
+				return pos;
+			}
+		}
+		throw new AssertionError("The game should know where the " + name + " at " + corner + " is");
+	}
+
+	static BlockPos locate(final MinecraftServer server, final World world, final BlockPos from, final String name) {
 		Sender sender = new Sender(world, from, 2);
 		String answer = sender.use(server, "locate structure " + name);
 		check(answer.matches("1 The nearest " + name + " is at \\[-?[0-9]+, ~, -?[0-9]+] \\([0-9]+ blocks away\\)"), "there should be a " + name + ", but "

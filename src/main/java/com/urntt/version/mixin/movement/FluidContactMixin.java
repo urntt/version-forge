@@ -1,6 +1,7 @@
 package com.urntt.version.mixin.movement;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.boat.Boats;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.FluidContact;
@@ -21,7 +22,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * {@link Features#FLUID_BOX}, {@link Features#WATER_CURRENT}, and {@link Features#LAVA_CURRENT} for players, on both sides: the
- * server decides with the fluids a player touches whether water ends a fall and lava burns.
+ * server decides with the fluids a player touches whether water ends a fall and lava burns. Also {@link Boats}, whose
+ * passengers are dry.
  */
 @Mixin(Entity.class)
 public abstract class FluidContactMixin {
@@ -31,7 +33,7 @@ public abstract class FluidContactMixin {
 	private boolean version$touchWater(final World world, final AxisAlignedBB box, final Material water, final Entity self) {
 		boolean ownPush = VersionRules.version(Features.WATER_CURRENT, self) == GameVersion.V26_4_1;
 		if (!(self instanceof EntityPlayer) || !ownPush && VersionRules.version(Features.FLUID_BOX, self) != GameVersion.V26_4_1) {
-			return world.handleMaterialAcceleration(box, water, self);
+			return !Boats.keepDry(self) && world.handleMaterialAcceleration(box, water, self);
 		}
 		FluidContact contact = FluidContact.of(self, water);
 		if (!ownPush && self.isPushedByWater()) {

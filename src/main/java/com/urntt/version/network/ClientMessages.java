@@ -1,6 +1,9 @@
 package com.urntt.version.network;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.boat.Boats;
+import com.urntt.version.boat.RowedBoat;
+import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.PacketBuffer;
@@ -19,19 +22,34 @@ public final class ClientMessages {
 
 	/** Called on both sides while the game starts. */
 	public static void register() {
-		NetworkRegistry.INSTANCE.newEventDrivenChannel(OffhandPayload.CHANNEL).register(new ClientMessages());
+		ClientMessages messages = new ClientMessages();
+		for (String channel : new String[] {OffhandPayload.CHANNEL, BoatPayload.ROWED_CHANNEL}) {
+			NetworkRegistry.INSTANCE.newEventDrivenChannel(channel).register(messages);
+		}
 	}
 
 	/** Fired on a network thread. The server handles 1.8.9's packets in the same queue, so all keep their order. */
 	@SubscribeEvent
 	public void onPayload(final FMLNetworkEvent.ServerCustomPacketEvent event) {
-		EntityPlayerMP player = ((NetHandlerPlayServer) event.handler).playerEntity;
+		NetHandlerPlayServer connection = (NetHandlerPlayServer) event.handler;
+		PacketBuffer buffer = new PacketBuffer(event.packet.payload());
 		try {
-			OffhandPayload payload = OffhandPayload.read(new PacketBuffer(event.packet.payload()));
-			// The player may be another one by then, after a respawn.
-			player.mcServer.addScheduledTask(() -> payload.applyTo(((NetHandlerPlayServer) event.handler).playerEntity));
+			// The player may be another one when the server gets to it, after a respawn.
+			if (event.packet.channel().equals(BoatPayload.ROWED_CHANNEL)) {
+				BoatPayload boat = BoatPayload.read(buffer);
+				connection.playerEntity.mcServer.addScheduledTask(() -> moveBoat(connection.playerEntity, boat));
+			} else {
+				OffhandPayload payload = OffhandPayload.read(buffer);
+				connection.playerEntity.mcServer.addScheduledTask(() -> payload.applyTo(connection.playerEntity));
+			}
 		} catch (RuntimeException e) {
-			LOGGER.warn("Ignored a malformed payload from {}", player.getName(), e);
+			LOGGER.warn("Ignored a malformed payload from {}", connection.playerEntity.getName(), e);
+		}
+	}
+
+	private static void moveBoat(final EntityPlayerMP player, final BoatPayload told) {
+		if (player.ridingEntity instanceof EntityBoat && Boats.of(player) != null && player.ridingEntity.riddenByEntity == player) {
+			RowedBoat.of((EntityBoat) player.ridingEntity).onRowed(player, told);
 		}
 	}
 }

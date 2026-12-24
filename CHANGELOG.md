@@ -64,7 +64,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Debug Keys and Game Mode Switcher: F3+G shows chunk borders, F3+C and F3+I copy locations, blocks, and entities as commands, and F3+F4 opens a screen that changes your game mode.
 - Saved Hotbars: nine hotbars for creative mode that you can use in every world.
 - Offhand: a second hand with its own slot. Other players with the mod see what it does.
+- Boats: rowed with two oars, faster, unbreakable by crashes, and with room for two.
 - Trade List and Command Hints: a list of a villager's trades that also puts in what they cost, and a list of what can come next in a command.
+- Recipe Book: a list of all recipes next to the inventory and the crafting table, which also puts in what they take.
+- Advancements: 49 advancements in five trees instead of the achievements, for players with the mod. Data packs can add more. The key L opens them, and administrators have `/advancement` and `/reload`.
 - Ender Pearl Cooldown, Monster Spawn Light, Experience Orb Merging, and Bed Respawn Point: newer rules for pearls, monsters, experience, and beds.
 - Soft Landing, Bouncy Beds, Free Trapdoors, Trapdoors on Ladders, and Editing Signs: newer uses of hay bales, beds, trapdoors, and signs.
 - Locate Command and Tick Command: `/locate structure` finds villages, strongholds, and other structures, and `/tick` freezes the world, moves it step by step, and changes its speed.

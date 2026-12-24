@@ -1,6 +1,8 @@
 package com.urntt.version.client.screen;
 
 import com.urntt.version.VersionMod;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
@@ -37,5 +39,39 @@ public final class Sprites {
 		GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
 		Minecraft.getMinecraft().getTextureManager().bindTexture(new ResourceLocation(VersionMod.MOD_ID, "textures/gui/sprites/" + name + ".png"));
 		Gui.drawModalRectWithCustomSizedTexture(x, y, u, v, width, height, wholeWidth, wholeHeight);
+	}
+
+	/**
+	 * Draws a part of a box of any size: the edge of the picture, which is {@code border} wide, stays as it is, and what is
+	 * between repeats.
+	 *
+	 * @param u where the part starts in the box
+	 */
+	public static void drawBox(final String name, final int x, final int y, final int u, final int width, final int height, final int boxWidth,
+			final int wholeWidth, final int wholeHeight, final int border) {
+		for (int[] column : pieces(boxWidth, wholeWidth, border)) {
+			int from = Math.max(column[0], u);
+			int to = Math.min(column[0] + column[2], u + width);
+			for (int[] row : from < to ? pieces(height, wholeHeight, border) : new ArrayList<int[]>()) {
+				drawPart(name, x + from - u, y + row[0], column[1] + from - column[0], row[1], to - from, row[2], wholeWidth, wholeHeight);
+			}
+		}
+	}
+
+	/** Where along a side each piece of the picture goes, where it is in the picture, and how long it is. */
+	static List<int[]> pieces(final int length, final int whole, final int border) {
+		List<int[]> pieces = new ArrayList<>();
+		if (length == whole) {
+			pieces.add(new int[] {0, 0, length});
+			return pieces;
+		}
+		int edge = Math.min(border, length / 2);
+		pieces.add(new int[] {0, 0, edge});
+		int middle = whole - 2 * border;
+		for (int place = edge; place < length - edge; place += middle) {
+			pieces.add(new int[] {place, border, Math.min(middle, length - edge - place)});
+		}
+		pieces.add(new int[] {length - edge, whole - edge, edge});
+		return pieces;
 	}
 }
