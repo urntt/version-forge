@@ -4,6 +4,7 @@ import com.google.common.collect.Multimap;
 import com.urntt.version.VersionRules;
 import com.urntt.version.combat.AttackSpeeds;
 import com.urntt.version.combat.DamageRules;
+import com.urntt.version.combat.OtherEquipment;
 import com.urntt.version.combat.WeaponDamage;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
@@ -32,6 +33,8 @@ public final class AttributeLines {
 	private static final String[] ARMOR_SLOTS = {TooltipTexts.HEAD, TooltipTexts.CHEST, TooltipTexts.LEGS, TooltipTexts.FEET};
 	/** The operation that adds a modifier's amount; the others multiply. */
 	private static final int ADD = 0;
+	/** In tooltips, full resistance to knockback counts as this many points. */
+	private static final double KNOCKBACK_POINTS = 10.0;
 	private static final double PLAYER_DAMAGE = 1.0;
 
 	private AttributeLines() {
@@ -116,7 +119,7 @@ public final class AttributeLines {
 
 	private static void addModifier(final List<String> lines, final String attribute, final AttributeModifier modifier) {
 		double amount = modifier.getAmount();
-		double shown = modifier.getOperation() != ADD ? amount * 100.0 : attribute.equals(KNOCKBACK_RESISTANCE) ? amount * 10.0 : amount;
+		double shown = modifier.getOperation() != ADD ? amount * 100.0 : attribute.equals(KNOCKBACK_RESISTANCE) ? amount * KNOCKBACK_POINTS : amount;
 		if (amount != 0.0) {
 			lines.add((amount > 0.0 ? EnumChatFormatting.BLUE : EnumChatFormatting.RED) + StatCollector.translateToLocalFormatted(
 					"attribute.modifier." + (amount > 0.0 ? "plus." : "take.") + modifier.getOperation(), number(Math.abs(shown)),
@@ -124,12 +127,13 @@ public final class AttributeLines {
 		}
 	}
 
-	/** Armor points, which were no attribute in 1.8.9, and the toughness, if it counts. */
+	/** Armor points, which were no attribute in 1.8.9, the toughness, if it counts, and what other mods' armor has. */
 	private static void addArmor(final List<String> lines, final ItemArmor armor) {
 		addPoints(lines, armor.damageReduceAmount, TooltipTexts.ARMOR);
 		if (VersionRules.client(Features.ARMOR) == GameVersion.V26_4_1) {
 			addPoints(lines, DamageRules.toughness(armor), TooltipTexts.ARMOR_TOUGHNESS);
 		}
+		addPoints(lines, OtherEquipment.knockbackResistance(armor.getArmorMaterial()) * KNOCKBACK_POINTS, VANILLA_NAME + KNOCKBACK_RESISTANCE);
 	}
 
 	private static void addPoints(final List<String> lines, final double points, final String name) {

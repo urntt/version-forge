@@ -37,11 +37,16 @@ public final class NewerSounds {
 	public static void play(final String name, final double x, final double y, final double z, final float volume,
 			final float pitch) {
 		Minecraft.getMinecraft().getSoundHandler().playSound(new PositionedSoundRecord(
-				new ResourceLocation(VersionMod.MOD_ID, name), volume, pitch, (float) x, (float) y, (float) z));
+				location(name), volume, pitch, (float) x, (float) y, (float) z));
+	}
+
+	/** Events of other mods come with the name of the mod. */
+	private static ResourceLocation location(final String name) {
+		return name.indexOf(':') < 0 ? new ResourceLocation(VersionMod.MOD_ID, name) : new ResourceLocation(name);
 	}
 
 	/** Plays the sound event {@code name} for the interface, which has no place in the world. */
 	public static void play(final String name) {
-		Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.create(new ResourceLocation(VersionMod.MOD_ID, name)));
+		Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.create(location(name)));
 	}
 }

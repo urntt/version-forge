@@ -324,8 +324,8 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 
 - **1.8.9**: on top of the player's 1, in wood, stone, iron, diamond, and gold, swords add 4, 5, 6, 7, and 4, axes 3, 4, 5, 6, and 3, pickaxes 2, 3, 4, 5, and 2, and shovels 1, 2, 3, 4, and 1. 1.7.10 does the same.
 - **26.4.1** (`Items`, `ToolMaterial`), since 1.9: swords 3, 4, 5, 6, and 3, axes 6, 8, 8, 8, and 6, pickaxes 1, 2, 3, 4, and 1, shovels 1.5, 2.5, 3.5, 4.5, and 1.5.
-- **Here.** The game adds the damage to its holder's attributes when the item is taken in hand, which is where `WeaponDamage` changes it. So a changed setting applies from the next time on; tooltips show it at once. Weapons of other mods and those with a damage from a command keep theirs.
-- **Measured.** All of the above, a weapon with 20 of its own, a zombie with a stone sword, and the tooltip.
+- **Here.** The game adds the damage to its holder's attributes when the item is taken in hand, which is where `WeaponDamage` changes it. So a changed setting applies from the next time on; tooltips show it at once. Weapons of other mods keep theirs, unless their mod tells `OtherEquipment` what the newer game gives them, and so do those with a damage from a command.
+- **Measured.** All of the above, a weapon of another mod with 20 of its own and after its mod told of 7, a zombie with a stone sword, and the tooltip.
 
 ### Sharpness (`sharpness`, server rule)
 
@@ -343,9 +343,9 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 ### Armor (`armor`, server rule)
 
 - **1.8.9** (`EntityLivingBase.applyArmorCalculations`, Forge's `ISpecialArmor` for players): each point takes off 4%. 1.7.10 does the same.
-- **26.4.1** (`CombatRules.getDamageAfterAbsorb`), since 1.9: a point per 2 damage does not count, down to a fifth of them. Diamond armor, with a toughness of 2 per piece, loses fewer.
-- **Here.** Together with armor of another mod that decides itself how it protects, Forge's calculation stays.
-- **Measured.** What 10 and 2 damage leave: 4 and 0.8 in iron armor in 1.8.9, 6 and 0.88 in 26.4.1; 2 and 0.4, and 3 and 0.44 in diamond armor. A skeleton's armor does the same as a player's. Damage that ignores armor stays, and a hit wears armor by the same amount.
+- **26.4.1** (`CombatRules.getDamageAfterAbsorb`), since 1.9: a point per 2 damage does not count, down to a fifth of them. Diamond armor, with a toughness of 2 per piece, loses fewer, and so does diamond horse armor.
+- **Here.** Together with armor of another mod that decides itself how it protects, Forge's calculation stays. Other mods can tell `OtherEquipment` how tough their armor and horse armor is.
+- **Measured.** What 10 and 2 damage leave: 4 and 0.8 in iron armor in 1.8.9, 6 and 0.88 in 26.4.1; 2 and 0.4, and 3 and 0.44 in diamond armor. A skeleton's armor does the same as a player's. Damage that ignores armor stays, and a hit wears armor by the same amount. What 10 damage leaves of a horse in iron and in diamond (9.6 and 7.2), and of a skeleton in another mod's armor.
 
 ### Protection Enchantments (`protection`, server rule)
 
@@ -801,7 +801,7 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 
 - **1.8.9**: putting on armor makes no sound. 1.7.10 does the same.
 - **26.4.1** (`LivingEntity.onEquipItem`): the server plays a sound of the armor's material when a slot gets another item, except for spectators and silent entities and in an entity's first tick. Pumpkins and heads have the generic sound.
-- **Here.** The client notices the change (`ArmorSounds`), so it works on every server: for the player by comparing their armor in each tick, starting when the server has sent their inventory, and for others when the server tells about their equipment, except within 5 ticks after the entity appeared. A piece that only got more damaged is still the same piece. 26.4.1 has no sound for armor of a mod's own material; here it is the generic one.
+- **Here.** The client notices the change (`ArmorSounds`), so it works on every server: for the player by comparing their armor in each tick, starting when the server has sent their inventory, and for others when the server tells about their equipment, except within 5 ticks after the entity appeared. A piece that only got more damaged is still the same piece. Armor of a mod's own material has the generic sound, unless the mod names another one (`OtherEquipment`).
 - **Measured.** The sound of each material, of a pumpkin, and of a head; of a piece that is worn out, repaired, enchanted, taken off, and in a slot where it does not belong; nothing after a respawn; and a zombie's armor when it appears, when it changes, and while the zombie is silent.
 
 ## Animations
@@ -976,7 +976,7 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 
 - **1.8.9** (`ItemStack.getTooltip`): a blue line for each attribute modifier. An item's own damage includes Sharpness. Armor has no such line, because its points are no attribute. 1.7.10 does the same.
 - **26.4.1** (`ItemStack.addAttributeTooltips`): the lines are under a heading for the slot in which they apply. An item's own damage and attack speed are dark green totals with those of an empty hand, without enchantments.
-- **Here.** `AttributeLines`. It lists what this game does: the attack speed only if Attack Cooldown is 26.4.1's, the damage of Weapon Damage's version, and armor toughness only if Armor is 26.4.1's. Modifiers that a command gave an item are under "When equipped:", because 1.8.9 lets them apply in any slot. 26.4.1 also lists the attributes of some enchantments, such as Efficiency's; 1.8.9 has no such attributes, so they are left out.
+- **Here.** `AttributeLines`. It lists what this game does: the attack speed only if Attack Cooldown is 26.4.1's, the damage of Weapon Damage's version, and armor toughness only if Armor is 26.4.1's. Armor of other mods that resists knockback says so, if their mod told `OtherEquipment` of it. Modifiers that a command gave an item are under "When equipped:", because 1.8.9 lets them apply in any slot. 26.4.1 also lists the attributes of some enchantments, such as Efficiency's; 1.8.9 has no such attributes, so they are left out.
 - **Measured.** Every line and color of the tooltips of weapons, a hoe, an apple, armor, a sword with hidden modifiers, and a chestplate with modifiers of its own, with the related features at both versions.
 
 ### Heart Flash (`heart_flash`, display)

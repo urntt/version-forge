@@ -1,8 +1,11 @@
 package com.urntt.version.client.sound;
 
+import com.google.common.collect.ImmutableMap;
 import com.urntt.version.VersionRules;
+import com.urntt.version.combat.OtherEquipment;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import java.util.Map;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -28,6 +31,10 @@ public final class ArmorSounds {
 	private static final int PIECES = 4;
 	/** The server tells what a new entity wears right after it tells of the entity, which is no putting on. */
 	private static final int NEW_ENTITY_TICKS = 5;
+	/** Not by a switch or in an enum map, which would not take materials that other mods add later. */
+	private static final Map<ItemArmor.ArmorMaterial, String> SOUNDS = ImmutableMap.of(ItemArmor.ArmorMaterial.LEATHER, NewerSounds.ARMOR_LEATHER,
+			ItemArmor.ArmorMaterial.CHAIN, NewerSounds.ARMOR_CHAIN, ItemArmor.ArmorMaterial.IRON, NewerSounds.ARMOR_IRON,
+			ItemArmor.ArmorMaterial.GOLD, NewerSounds.ARMOR_GOLD, ItemArmor.ArmorMaterial.DIAMOND, NewerSounds.ARMOR_DIAMOND);
 
 	/** The player whose armor {@link #worn} is, or {@code null} until the server has sent the player's inventory. */
 	private EntityPlayerSP player;
@@ -109,20 +116,11 @@ public final class ArmorSounds {
 	}
 
 	private static String soundOf(final ItemArmor.ArmorMaterial material) {
-		switch (material) {
-			case LEATHER:
-				return NewerSounds.ARMOR_LEATHER;
-			case CHAIN:
-				return NewerSounds.ARMOR_CHAIN;
-			case IRON:
-				return NewerSounds.ARMOR_IRON;
-			case GOLD:
-				return NewerSounds.ARMOR_GOLD;
-			case DIAMOND:
-				return NewerSounds.ARMOR_DIAMOND;
-			default:
-				// A mod's own material.
-				return NewerSounds.ARMOR_GENERIC;
+		String sound = SOUNDS.get(material);
+		if (sound == null) {
+			// A mod's own material.
+			sound = OtherEquipment.sound(material);
 		}
+		return sound == null ? NewerSounds.ARMOR_GENERIC : sound;
 	}
 }

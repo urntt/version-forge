@@ -42,6 +42,10 @@ public final class WeaponDamage {
 		}
 	}
 
+	static void add(final Item weapon, final double damage) {
+		NEWER.put(weapon, damage);
+	}
+
 	/** Whether a modifier of {@code attribute} is the damage that a weapon has by itself. */
 	public static boolean isWeapons(final String attribute, final AttributeModifier modifier) {
 		return attribute.equals(DAMAGE) && modifier.getID().equals(WEAPON_MODIFIER);

@@ -4,6 +4,7 @@ import com.urntt.version.feature.Features;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentProtection;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -16,8 +17,10 @@ import net.minecraftforge.common.ISpecialArmor;
 public final class DamageRules {
 	private static final float ARMOR_POINTS = 25.0F;
 	private static final float MOST_ARMOR = 20.0F;
-	/** The toughness of each piece of diamond armor, the only armor of 1.8.9 that has any in 26.4.1. */
+	/** The toughness of each piece of diamond armor, also a horse's, the only armor of 1.8.9 that has any in 26.4.1. */
 	private static final float DIAMOND_TOUGHNESS = 2.0F;
+	/** How horses know diamond armor. */
+	private static final int DIAMOND_HORSE_ARMOR = 3;
 	private static final float LEAST_ARMOR = 0.2F;
 	private static final int ALL = 0;
 	private static final int FALLING = 2;
@@ -34,13 +37,18 @@ public final class DamageRules {
 				toughness += toughness((ItemArmor) stack.getItem());
 			}
 		}
+		if (entity instanceof EntityHorse) {
+			int armorType = ((EntityHorse) entity).getHorseArmorIndexSynced();
+			toughness += armorType == DIAMOND_HORSE_ARMOR ? DIAMOND_TOUGHNESS : OtherEquipment.horseToughness(armorType);
+		}
 		float effective = MathHelper.clamp_float(armor - damage / (2.0F + toughness / 4.0F), armor * LEAST_ARMOR, MOST_ARMOR);
 		return damage * (1.0F - effective / ARMOR_POINTS);
 	}
 
 	/** The toughness that {@code armor} has in 26.4.1. */
 	public static float toughness(final ItemArmor armor) {
-		return armor.getArmorMaterial() == ItemArmor.ArmorMaterial.DIAMOND ? DIAMOND_TOUGHNESS : 0.0F;
+		ItemArmor.ArmorMaterial material = armor.getArmorMaterial();
+		return material == ItemArmor.ArmorMaterial.DIAMOND ? DIAMOND_TOUGHNESS : OtherEquipment.toughness(material);
 	}
 
 	/** Whether another mod's armor among {@code armor} decides itself how it protects. */
