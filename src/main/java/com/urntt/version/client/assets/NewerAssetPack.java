@@ -29,6 +29,7 @@ import net.minecraft.util.ResourceLocation;
  */
 final class NewerAssetPack implements IResourcePack {
 	private static final String SOUNDS = "sounds.json";
+	private static final String TEXTURE_SUFFIX = ".png";
 	private static final String OWN_SOUNDS = "/assets/version/" + SOUNDS;
 
 	private final NewerAssets assets;
@@ -52,7 +53,9 @@ final class NewerAssetPack implements IResourcePack {
 		if (file == null) {
 			throw new FileNotFoundException(location.toString());
 		}
-		return Files.newInputStream(this.assets.pathOf(file));
+		return location.getResourcePath().endsWith(TEXTURE_SUFFIX)
+				? new ByteArrayInputStream(GrayTextures.convert(Files.readAllBytes(this.assets.pathOf(file))))
+				: Files.newInputStream(this.assets.pathOf(file));
 	}
 
 	@Override
