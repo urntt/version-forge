@@ -9,10 +9,13 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.monster.EntityGuardian;
@@ -21,6 +24,7 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.world.World;
 
 /** What newer versions call the entities of 1.8.9, some of which 1.8.9 has only as variants of another. */
 public final class EntityNames {
@@ -83,7 +87,7 @@ public final class EntityNames {
 		if (name == null) {
 			return entity instanceof EntityMinecart ? "minecart" : "";
 		}
-		return NEWER.getOrDefault(name, name.toLowerCase(Locale.ROOT));
+		return newer(name);
 	}
 
 	/**
@@ -108,8 +112,56 @@ public final class EntityNames {
 		return any;
 	}
 
+	/** The newer names of everything that 1.8.9 has. */
+	public static List<String> all() {
+		return Stream.concat(KINDS.stream(), EntityList.stringToClassMapping.keySet().stream().map(EntityNames::newer)).distinct().sorted()
+				.collect(Collectors.toList());
+	}
+
+	public static List<String> groups() {
+		return TAGS.keySet().stream().sorted().collect(Collectors.toList());
+	}
+
+	/** A new entity of the kind with this name, which may also be one of 1.8.9; null if there is no such kind. */
+	public static Entity create(final String name, final World world) {
+		if (name.equals("lightning_bolt") || name.equals("LightningBolt")) {
+			return new EntityLightningBolt(world, 0.0, 0.0, 0.0);
+		}
+		for (String old : EntityList.stringToClassMapping.keySet()) {
+			if (name.equals(old) || name.equals(newer(old))) {
+				return EntityList.createEntityByName(old, world);
+			}
+		}
+		if (name.equals("wither_skeleton")) {
+			EntitySkeleton skeleton = new EntitySkeleton(world);
+			skeleton.setSkeletonType(1);
+			return skeleton;
+		}
+		if (name.equals("elder_guardian")) {
+			EntityGuardian guardian = new EntityGuardian(world);
+			guardian.setElder(true);
+			return guardian;
+		}
+		if (name.equals("zombie_villager")) {
+			EntityZombie zombie = new EntityZombie(world);
+			zombie.setVillager(true);
+			return zombie;
+		}
+		int type = Arrays.asList(HORSES).indexOf(name);
+		if (type < 0) {
+			return null;
+		}
+		EntityHorse horse = new EntityHorse(world);
+		horse.setHorseType(type);
+		return horse;
+	}
+
+	private static String newer(final String name) {
+		return NEWER.getOrDefault(name, name.toLowerCase(Locale.ROOT));
+	}
+
 	private static boolean exists(final String name) {
 		return KINDS.contains(name) || EntityList.stringToClassMapping.keySet().stream()
-				.anyMatch(old -> name.equals(old) || name.equals(NEWER.getOrDefault(old, old.toLowerCase(Locale.ROOT))));
+				.anyMatch(old -> name.equals(old) || name.equals(newer(old)));
 	}
 }

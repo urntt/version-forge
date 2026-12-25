@@ -347,6 +347,30 @@ public final class Features {
 	/** What players can achieve: 1.8.9's fixed list; now trees that data packs can add to. */
 	public static final Feature ADVANCEMENTS = Feature.of("advancements", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
 
+	/**
+	 * Commands: since 1.13, {@code /execute} puts together as whom, where, and whether a command runs, and can store what comes
+	 * of it. The form of 1.8.9 goes on to work.
+	 */
+	public static final Feature EXECUTE_COMMAND = Feature.of("execute_command", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Commands: since 1.13, selectors have {@code distance=..5}, {@code limit}, {@code nbt}, {@code @s}, and others. */
+	public static final Feature TARGET_SELECTORS = Feature.of("target_selectors", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Commands: since 1.13, {@code ^1 ^ ^3} is a place to the left and in front of whoever runs the command. */
+	public static final Feature LOCAL_COORDINATES = Feature.of("local_coordinates", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Commands: the forms of {@code /effect} and {@code /experience}, and blocks like {@code wool[color=red]}, since 1.13. */
+	public static final Feature COMMAND_FORMS = Feature.of("command_forms", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Commands: {@code /data}, {@code /item}, and {@code /tag}, which look into and change what things save, since 1.13. */
+	public static final Feature DATA_COMMANDS = Feature.of("data_commands", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Commands: {@code /attribute}, {@code /damage}, {@code /ride}, {@code /rotate}, and others, since 1.15. */
+	public static final Feature ENTITY_COMMANDS = Feature.of("entity_commands", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_15);
+	/** Commands: {@code /fillbiome}, {@code /forceload}, and {@code /place}, since 1.13. */
+	public static final Feature WORLD_COMMANDS = Feature.of("world_commands", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Commands: since 1.12, files in data packs can contain commands, which run together. */
+	public static final Feature FUNCTION_COMMANDS = Feature.of("function_commands", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
+	/** Commands: {@code /team} and {@code /teammsg}, and teams whose members do not push each other, since 1.13. */
+	public static final Feature TEAM_COMMANDS = Feature.of("team_commands", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
+	/** Commands: {@code /bossbar}, {@code /stopsound}, and {@code /stopwatch}, the first of which came with 1.9. */
+	public static final Feature DISPLAY_COMMANDS = Feature.of("display_commands", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
+
 	/** Whether the Glowing effect exists and clients outline glowing entities through walls. */
 	public static final Feature GLOWING = Feature.of("glowing", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_9);
 	/** Whether the effects Levitation and Slow Falling exist. */
@@ -434,6 +458,9 @@ public final class Features {
 
 	/** Which chests make up a large one: all that are next to each other, or the ones that a player puts together; now those. */
 	public static final Feature CHEST_PAIRS = Feature.of("chest_pairs", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/** Whether slabs, stairs, fences, and the like can have water in them. */
+	public static final Feature WATERLOGGING = Feature.of("waterlogging", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
 
 	/**
 	 * How much of a crop the player aims at: in 1.8.9 the lowest 4/16 of the block at any age, and stems 4/16 wide; now as
@@ -679,6 +706,8 @@ public final class Features {
 
 	/** The nine hotbars that creative players can save and load with two keys and a number, which came with 1.12. */
 	public static final Feature SAVED_HOTBARS = Feature.display("saved_hotbars", Category.HUD);
+	/** The pages of the creative inventory. */
+	public static final Feature CREATIVE_TABS = Feature.display("creative_tabs", Category.HUD);
 
 	/** The list of a villager's trades next to them, which came with 1.14. */
 	public static final Feature TRADE_LIST = Feature.of("trade_list", Category.HUD, Kind.CLIENT_FEEL, Protocol.V1_14);
@@ -712,17 +741,19 @@ public final class Features {
 			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
 			ROD_HIT, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, PEARL_COOLDOWN,
 			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS,
+			EXECUTE_COMMAND, TARGET_SELECTORS, LOCAL_COORDINATES, COMMAND_FORMS, DATA_COMMANDS, ENTITY_COMMANDS, WORLD_COMMANDS,
+			FUNCTION_COMMANDS, TEAM_COMMANDS, DISPLAY_COMMANDS,
 			OFFHAND, BOATS, GLOWING, LEVITATION, MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, CURSES, LINGERING_POTIONS,
 			TIPPED_ARROWS, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
-			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
+			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS, WATERLOGGING, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
 			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS,
 			SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
-			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS,
+			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
 			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS));
 
 	private static final Map<String, Feature> BY_ID = byId();

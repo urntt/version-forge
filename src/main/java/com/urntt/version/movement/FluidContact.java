@@ -4,6 +4,7 @@ import com.urntt.version.VersionRules;
 import com.urntt.version.boat.Boats;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.water.Waterlogging;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.block.Block;
@@ -72,7 +73,7 @@ public final class FluidContact {
 		AxisAlignedBB boat = vehicle.getEntityBoundingBox();
 		AxisAlignedBB surface = new AxisAlignedBB(boat.minX, boat.maxY, boat.minZ, boat.maxX, boat.maxY + MARGIN, boat.maxZ);
 		for (BlockPos pos : BlockPos.getAllInBox(first(surface), last(surface))) {
-			IBlockState state = player.worldObj.getBlockState(pos);
+			IBlockState state = Waterlogging.fluidAt(player.worldObj, pos);
 			if (state.getBlock().getMaterial() == Material.water
 					&& surface.maxY < pos.getY() + height(player.worldObj, pos, state, Material.water)) {
 				return box;
@@ -104,7 +105,7 @@ public final class FluidContact {
 			for (int y = from.getY(); y <= to.getY(); y++) {
 				for (int z = from.getZ(); z <= to.getZ(); z++) {
 					BlockPos pos = new BlockPos(x, y, z);
-					IBlockState state = world.getBlockState(pos);
+					IBlockState state = Waterlogging.fluidAt(world, pos);
 					if (state.getBlock().getMaterial() != fluid) {
 						continue;
 					}
@@ -121,7 +122,7 @@ public final class FluidContact {
 	/** How much of its block a fluid fills: all of it below more of the same fluid. */
 	public static double height(final World world, final BlockPos pos, final IBlockState state, final Material fluid) {
 		Block block = state.getBlock();
-		if (world.getBlockState(pos.up()).getBlock().getMaterial() == fluid) {
+		if (Waterlogging.fluidAt(world, pos.up()).getBlock().getMaterial() == fluid) {
 			return 1.0;
 		} else if (block instanceof BlockLiquid) {
 			int level = state.getValue(BlockLiquid.LEVEL);
@@ -177,7 +178,7 @@ public final class FluidContact {
 	/** The direction of the current in a block, with the length 1 or 0. */
 	private Vec3 flow(final BlockPos pos) {
 		World world = this.player.worldObj;
-		return world.getBlockState(pos).getBlock().modifyAcceleration(world, pos, this.player, new Vec3(0.0, 0.0, 0.0));
+		return Waterlogging.fluidAt(world, pos).getBlock().modifyAcceleration(world, pos, this.player, new Vec3(0.0, 0.0, 0.0));
 	}
 
 	private static Vec3 scale(final Vec3 vector, final double factor) {

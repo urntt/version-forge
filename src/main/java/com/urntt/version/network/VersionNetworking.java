@@ -1,6 +1,10 @@
 package com.urntt.version.network;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.command.parse.ScoreHolders;
+import com.urntt.version.command.show.BossBars;
+import com.urntt.version.command.team.CollisionRule;
+import com.urntt.version.command.team.TeamData;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.tick.ServerTicks;
 import com.urntt.version.tick.Ticks;
@@ -13,12 +17,14 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.server.S3FPacketCustomPayload;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
@@ -27,7 +33,7 @@ import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 
 /**
  * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, which
- * potions they carry and leave behind, which chests go together, what is in players' hands, where others and boats are, what players have achieved,
+ * potions they carry and leave behind, which chests go together and which blocks have water in them, what is in players' hands, where others and boats are, what players have achieved,
  * and how fast the worlds move to clients that have the mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
@@ -40,7 +46,8 @@ public final class VersionNetworking {
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
 			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
 			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL,
-			PotionPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL);
+			PotionPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL, WaterPayload.CHANNEL, BossBarsPayload.CHANNEL, BiomesPayload.CHANNEL,
+			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -96,6 +103,13 @@ public final class VersionNetworking {
 		if (ServerTicks.applies()) {
 			sendTickRate(player);
 		}
+		if (!BossBars.get().of(player).isEmpty()) {
+			sendBossBars(player);
+		}
+		Map<String, CollisionRule> rules = TeamData.collisionRules(ScoreHolders.scoreboard());
+		if (!rules.isEmpty()) {
+			send(player, CollisionsPayload.CHANNEL, new CollisionsPayload(rules)::write);
+		}
 	}
 
 	/** Sends the running server's suggestions to {@code player}, if the player's client has the mod. */
@@ -110,7 +124,10 @@ public final class VersionNetworking {
 	public static void broadcastSuggestions(final MinecraftServer server) {
 		for (EntityPlayerMP player : server.getConfigurationManager().getPlayerList()) {
 			sendSuggestions(player);
+			// They only count as long as their commands exist.
+			sendBossBars(player);
 		}
+		broadcastCollisions(server);
 	}
 
 	private static void sendTickRate(final EntityPlayerMP player) {
@@ -185,6 +202,36 @@ public final class VersionNetworking {
 	/** Tells the client of {@code player}, if it has the mod, which chests go together. */
 	public static void sendChests(final EntityPlayerMP player, final ChestsPayload chests) {
 		send(player, ChestsPayload.CHANNEL, chests::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, which blocks have water in them. */
+	/** Tells everyone who sees a chunk about its new biomes. Those without the mod only learn of them when they see it anew. */
+	public static void sendBiomes(final WorldServer world, final BiomesPayload biomes) {
+		for (EntityPlayer player : world.playerEntities) {
+			if (world.getPlayerManager().isPlayerWatchingChunk((EntityPlayerMP) player, biomes.x, biomes.z)) {
+				send((EntityPlayerMP) player, BiomesPayload.CHANNEL, biomes::write);
+			}
+		}
+	}
+
+	/** Lets sounds of {@code player} end. 1.8.9 itself cannot do that. */
+	public static void sendStopSound(final EntityPlayerMP player, final StopSoundPayload sound) {
+		send(player, StopSoundPayload.CHANNEL, sound::write);
+	}
+
+	/** Tells everyone which teams push whom. */
+	public static void broadcastCollisions(final MinecraftServer server) {
+		CollisionsPayload collisions = new CollisionsPayload(TeamData.collisionRules(ScoreHolders.scoreboard()));
+		server.getConfigurationManager().getPlayerList().forEach(player -> send(player, CollisionsPayload.CHANNEL, collisions::write));
+	}
+
+	/** Tells {@code player} about all bars that commands have made for them. */
+	public static void sendBossBars(final EntityPlayerMP player) {
+		send(player, BossBarsPayload.CHANNEL, BossBarsPayload.of(BossBars.get().of(player))::write);
+	}
+
+	public static void sendWater(final EntityPlayerMP player, final WaterPayload water) {
+		send(player, WaterPayload.CHANNEL, water::write);
 	}
 
 	/** Whether {@link #sendCloud} reaches the client of {@code player}. */

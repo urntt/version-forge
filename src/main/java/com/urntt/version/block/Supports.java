@@ -113,17 +113,21 @@ public enum Supports {
 	/** Whether the parts of {@code boxes} that reach {@code side} of their block cover what is needed. */
 	boolean isCovered(final List<AxisAlignedBB> boxes, final EnumFacing side) {
 		boolean[] covered = new boolean[SIZE * SIZE];
-		for (AxisAlignedBB box : boxes) {
-			if (reaches(box, side)) {
-				cover(covered, box, side.getAxis());
-			}
-		}
+		cover(covered, boxes, side);
 		for (int pixel = 0; pixel < covered.length; pixel++) {
 			if (!covered[pixel] && this.needs(pixel % SIZE, pixel / SIZE)) {
 				return false;
 			}
 		}
 		return true;
+	}
+
+	private static void cover(final boolean[] covered, final List<AxisAlignedBB> boxes, final EnumFacing side) {
+		for (AxisAlignedBB box : boxes) {
+			if (reaches(box, side)) {
+				cover(covered, box, side.getAxis());
+			}
+		}
 	}
 
 	private static boolean reaches(final AxisAlignedBB box, final EnumFacing side) {
@@ -152,6 +156,20 @@ public enum Supports {
 			covered[pixel] |= across > (isX ? box.minZ : box.minX) && across < (isX ? box.maxZ : box.maxX)
 					&& along > (isY ? box.minZ : box.minY) && along < (isY ? box.maxZ : box.maxY);
 		}
+	}
+
+	/** Whether the block at {@code pos} and the one at its {@code side} leave nothing open between them ({@code Shapes.mergedFaceOccludes}). */
+	public static boolean areClosed(final World world, final BlockPos pos, final EnumFacing side) {
+		BlockPos beside = pos.offset(side);
+		boolean[] covered = new boolean[SIZE * SIZE];
+		cover(covered, boxes(world, pos, world.getBlockState(pos)), side);
+		cover(covered, boxes(world, beside, world.getBlockState(beside)), side.getOpposite());
+		for (boolean isCovered : covered) {
+			if (!isCovered) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/** Nearly the same for what is drawn, which knows less about the world: whether {@code side} is whole. */

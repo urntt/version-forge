@@ -10,6 +10,7 @@ final class BlockStates {
 	private BlockStates() {
 	}
 
+	/** A state from {@code block[property=value,...]}. */
 	static IBlockState of(final String text) {
 		String[] parts = text.split("[\\[\\],]");
 		IBlockState state = Block.getBlockFromName(parts[0]).getDefaultState();

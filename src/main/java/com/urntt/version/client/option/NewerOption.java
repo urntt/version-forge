@@ -38,7 +38,9 @@ public enum NewerOption {
 	/** Whether the player holds things in the left hand and has the offhand on the right. */
 	MAIN_HAND("main_hand", Kind.DISPLAY),
 	/** Whether the player jumps by themself in front of a block one high. */
-	AUTO_JUMP("auto_jump", Kind.CLIENT_FEEL);
+	AUTO_JUMP("auto_jump", Kind.CLIENT_FEEL),
+	/** Whether the creative inventory has a page with what only commands give. */
+	OPERATOR_TAB("operator_tab", Kind.DISPLAY);
 
 	private static final int OFF = 0;
 	private static final int ON = 1;

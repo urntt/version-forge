@@ -32,8 +32,8 @@ public final class VersionGameTestMod {
 			new VersionBlockEntitiesGameTest(), new VersionCombatGameTest(),
 			new VersionDamageGameTest(), new VersionKnockbackGameTest(), new VersionCooldownGameTest(), new VersionSurvivalGameTest(),
 			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionInterfaceGameTest(), new VersionHeldItemsGameTest(), new VersionItemUsesGameTest(),
-			new VersionItemLooksGameTest(), new VersionHandsGameTest(), new VersionOffhandUsesGameTest(), new VersionOptionsGameTest(), new VersionToolsGameTest(), new VersionNewerRulesGameTest(), new VersionPlacingGameTest(), new VersionCommandsGameTest(), new VersionEnchantmentsGameTest(), new VersionPotionsGameTest(), new VersionEffectsGameTest(),
-			new VersionRecipeBookGameTest(), new VersionAdvancementsGameTest(), new VersionTriggersGameTest(), new VersionScreensGameTest(), new VersionLocatorGameTest(), new VersionRowingGameTest(), new VersionBoatsGameTest(), new VersionOtherEquipmentGameTest(),
+			new VersionItemLooksGameTest(), new VersionHandsGameTest(), new VersionOffhandUsesGameTest(), new VersionOptionsGameTest(), new VersionToolsGameTest(), new VersionNewerRulesGameTest(), new VersionPlacingGameTest(), new VersionWaterloggingGameTest(), new VersionCommandsGameTest(), new VersionExecuteGameTest(), new VersionNewerCommandsGameTest(), new VersionEnchantmentsGameTest(), new VersionPotionsGameTest(), new VersionEffectsGameTest(),
+			new VersionRecipeBookGameTest(), new VersionAdvancementsGameTest(), new VersionTriggersGameTest(), new VersionScreensGameTest(), new VersionCreativeGameTest(), new VersionLocatorGameTest(), new VersionRowingGameTest(), new VersionBoatsGameTest(), new VersionOtherEquipmentGameTest(),
 			new VersionWorldRulesGameTest(),
 			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),
 			new VersionViaForgeGameTest());

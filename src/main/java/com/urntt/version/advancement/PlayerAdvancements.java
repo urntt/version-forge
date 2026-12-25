@@ -78,6 +78,10 @@ public final class PlayerAdvancements {
 		return this.progress.isDone(advancement);
 	}
 
+	public boolean isDone(final Advancement advancement, final String criterion) {
+		return this.progress.isMet(advancement, criterion);
+	}
+
 	/** Lets what has happened to {@code player} count wherever it is asked for. */
 	<T> void count(final EntityPlayerMP player, final Trigger<T> trigger, final T what) {
 		List<AdvancementTree.Watch<T>> met = new ArrayList<>();

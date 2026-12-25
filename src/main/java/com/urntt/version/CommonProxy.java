@@ -24,6 +24,11 @@ public class CommonProxy {
 		return false;
 	}
 
+	/** Whether the rules of teams that the server has told this client let {@code pusher} push {@code other}. */
+	public boolean allowsPush(final Entity pusher, final Entity other) {
+		return true;
+	}
+
 	/** Lets the client hear an oar of a newer boat in water or on land. */
 	public void playOar(final boolean isInWater, final double x, final double y, final double z) {
 	}

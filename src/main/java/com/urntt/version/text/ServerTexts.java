@@ -1,5 +1,6 @@
 package com.urntt.version.text;
 
+import com.urntt.version.command.CommandSource;
 import com.urntt.version.network.VersionNetworking;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.player.EntityPlayer;
@@ -33,11 +34,12 @@ public final class ServerTexts {
 	}
 
 	/**
-	 * Returns the translation of {@code key} for {@code receiver}.
+	 * Returns the translation of {@code key} for {@code sender}, or for whoever gave the command that runs as it.
 	 *
 	 * @param args the values filled into the text; an {@link IChatComponent} is translated too
 	 */
-	public static IChatComponent translatable(final ICommandSender receiver, final String key, final Object... args) {
+	public static IChatComponent translatable(final ICommandSender sender, final String key, final Object... args) {
+		ICommandSender receiver = CommandSource.origin(sender);
 		IChatComponent translation = new ChatComponentTranslation(key, args);
 		return receiver instanceof EntityPlayerMP && !VersionNetworking.hasMod((EntityPlayerMP) receiver)
 				? new ChatComponentText(translation.getUnformattedText())

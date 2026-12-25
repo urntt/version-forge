@@ -94,6 +94,32 @@
 			"gui/sprites/boss_bar/purple_progress"
 		]
 	},
+	"display_commands": {
+		"textures": [
+			"gui/sprites/boss_bar/blue_background",
+			"gui/sprites/boss_bar/blue_progress",
+			"gui/sprites/boss_bar/green_background",
+			"gui/sprites/boss_bar/green_progress",
+			"gui/sprites/boss_bar/notched_10_background",
+			"gui/sprites/boss_bar/notched_10_progress",
+			"gui/sprites/boss_bar/notched_12_background",
+			"gui/sprites/boss_bar/notched_12_progress",
+			"gui/sprites/boss_bar/notched_20_background",
+			"gui/sprites/boss_bar/notched_20_progress",
+			"gui/sprites/boss_bar/notched_6_background",
+			"gui/sprites/boss_bar/notched_6_progress",
+			"gui/sprites/boss_bar/pink_background",
+			"gui/sprites/boss_bar/pink_progress",
+			"gui/sprites/boss_bar/purple_background",
+			"gui/sprites/boss_bar/purple_progress",
+			"gui/sprites/boss_bar/red_background",
+			"gui/sprites/boss_bar/red_progress",
+			"gui/sprites/boss_bar/white_background",
+			"gui/sprites/boss_bar/white_progress",
+			"gui/sprites/boss_bar/yellow_background",
+			"gui/sprites/boss_bar/yellow_progress"
+		]
+	},
 	"distortion": {
 		"textures": ["misc/nausea"]
 	},

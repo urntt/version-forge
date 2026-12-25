@@ -7,8 +7,13 @@ import com.urntt.version.block.BlockShapes;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.FluidContact;
+import com.urntt.version.water.Waterlogging;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
@@ -99,6 +104,16 @@ public final class Boats {
 		return boat.riddenByEntity == null ? null : boat.riddenByEntity.riddenByEntity;
 	}
 
+	/** Who rides {@code vehicle} in the newer game's eyes. The game itself knows the second one in a boat as the first one's rider. */
+	public static List<Entity> passengers(final Entity vehicle) {
+		if (vehicle instanceof EntityBoat && isNewer(vehicle.worldObj)) {
+			return Stream.of(vehicle.riddenByEntity, second((EntityBoat) vehicle)).filter(Objects::nonNull).collect(Collectors.toList());
+		}
+		EntityBoat boat = of(vehicle);
+		return vehicle.riddenByEntity == null || boat != null && boat.riddenByEntity == vehicle ? Collections.emptyList()
+				: Collections.singletonList(vehicle.riddenByEntity);
+	}
+
 	/** Seats {@code passenger} in {@code boat} on the server. Answers with whether there was room. */
 	public static boolean enter(final Entity passenger, final EntityBoat boat) {
 		Entity first = boat.riddenByEntity;
@@ -126,7 +141,7 @@ public final class Boats {
 
 	/** How high the water in a block is, 0 without any. */
 	static double waterHeight(final World world, final BlockPos pos) {
-		IBlockState state = world.getBlockState(pos);
+		IBlockState state = Waterlogging.fluidAt(world, pos);
 		return state.getBlock().getMaterial() == Material.water ? FluidContact.height(world, pos, state, Material.water) : 0.0;
 	}
 

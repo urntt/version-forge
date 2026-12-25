@@ -1,5 +1,6 @@
 package com.urntt.version.entity;
 
+import com.urntt.version.command.team.CollisionRule;
 import com.urntt.version.feature.Features;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -19,6 +20,11 @@ public final class EntityPush {
 			return false;
 		}
 		return !(entity instanceof EntityLivingBase) || entity.isEntityAlive() && !((EntityLivingBase) entity).isOnLadder();
+	}
+
+	/** The same for one that {@code pusher} pushes, whose teams may be against it. */
+	public static boolean isPushableBy(final Entity pusher, final Entity entity) {
+		return isPushable(entity) && CollisionRule.allows(pusher, entity);
 	}
 
 	/** Whether both ride the same vehicle, or one of them the other. */

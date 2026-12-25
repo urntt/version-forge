@@ -1,7 +1,8 @@
 package com.urntt.version.client.movement;
 
-import com.urntt.version.feature.Features;
 import com.urntt.version.enchantment.SoulSpeed;
+import com.urntt.version.feature.Features;
+import com.urntt.version.water.Waterlogging;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.entity.EntityPlayerSP;
@@ -25,7 +26,7 @@ public final class SoulSand {
 		}
 		Block feet = block(player, new BlockPos(player.posX, player.posY, player.posZ));
 		if (feet == Blocks.soul_sand
-				|| feet.getMaterial() != Material.water && block(player, supportingBlock.affecting(player)) == Blocks.soul_sand) {
+				|| Waterlogging.fluidAt(player.worldObj, new BlockPos(player.posX, player.posY, player.posZ)).getBlock().getMaterial() != Material.water && block(player, supportingBlock.affecting(player)) == Blocks.soul_sand) {
 			player.motionX *= FACTOR;
 			player.motionZ *= FACTOR;
 		}

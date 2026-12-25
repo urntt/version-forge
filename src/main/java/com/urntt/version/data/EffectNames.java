@@ -1,8 +1,12 @@
 package com.urntt.version.data;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.potion.Potion;
+import net.minecraft.util.ResourceLocation;
 
 /** What newer versions call the status effects, of which 1.8.9 has only numbers and other names. */
 public final class EffectNames {
@@ -19,6 +23,17 @@ public final class EffectNames {
 	}
 
 	private EffectNames() {
+	}
+
+	/** Those of 1.8.9 by their newer names, and those of mods. */
+	public static List<String> all() {
+		List<String> names = new ArrayList<>(Arrays.asList(NEWER));
+		for (ResourceLocation id : Potion.getPotionLocations()) {
+			if (Potion.getPotionFromResourceLocation(id.toString()).id > NEWER.length) {
+				names.add(Fields.plain(id.toString()));
+			}
+		}
+		return names;
 	}
 
 	/** The effect with that name, or null. */

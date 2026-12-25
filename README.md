@@ -104,6 +104,16 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Locate Command | Server rule | There is no such command. | /locate structure tells where the nearest village, stronghold, or other structure is. | As 1.8.9. |
 | Tick Command | Server rule | There is no such command. | /tick freezes the world, moves it step by step, slows it down, or speeds it up. Players can still move. | As 1.8.9. |
 | Advancements | Server rule | A fixed list of achievements. | Trees of advancements, which data packs can add to. The key L opens them. Players without the mod keep the achievements. | As 1.8.9. |
+| Execute Subcommands | Server rule | /execute <entity> <x> <y> <z> [detect ...] <command>. | Also as, at, positioned, facing, if, unless, store, and run, in any combination, and @s for the one who runs the command. | As 1.8.9. |
+| Newer Target Selectors | Server rule | @p, @a, @r, and @e with options such as r=5, c=1, and lm=10. | Also @s and @n, and options such as distance=..5, limit, sort, tag, nbt, and scores. They can have spaces. | As 1.8.9. |
+| Coordinates with ^ | Server rule | Only numbers and ~. | ^left ^up ^forward also go where the one who runs the command looks. The old form of /execute does not have them. | As 1.8.9. |
+| Newer Command Forms | Server rule | Effects and blocks by numbers, experience with /xp. | Also /effect give and clear with infinite, /experience add, set, and query, and blocks such as wool[color=red] in /setblock, /fill, /clone, and /testforblock. | As 1.8.9. |
+| Data, Item, and Tag Commands | Server rule | /entitydata and /blockdata only add to what is there. | /data reads, changes, and removes values by their path, /item changes any slot, and /tag gives entities tags. | As 1.8.9. |
+| Entity Commands | Server rule | There are no such commands. | /attribute, /damage, /ride, /rotate, /swing, and /spectate, for 1.8.9's attributes and kinds of damage. | As 1.8.9. |
+| World Commands | Server rule | There are no such commands. | /fillbiome changes biomes, /forceload keeps chunks loaded, and /place puts one of 1.8.9's trees, structures, or other features there. | As 1.8.9. |
+| Functions | Server rule | Only in command blocks. | /function runs a file of commands in the world's datapacks folder, and /schedule does later. /return and /random go with them. | As 1.8.9. |
+| Team Commands | Server rule | /scoreboard teams. | Also /team, with which teams can stop pushing others if Entity Pushing is 26.4.1's, and /teammsg to talk to the own team. | As 1.8.9. |
+| Boss Bar and Sound Commands | Server rule | There are no such commands. | /bossbar shows your own bars, /stopsound ends sounds, and /stopwatch measures time. Only players with the mod see the bars. | As 1.8.9. |
 | Offhand | Server rule | Players only use one hand. | Right-clicking uses the item in the offhand if the one in the main hand does nothing. A sword then only blocks if neither does anything. | As 1.8.9. |
 | Boats | Server rule | One passenger. The boat turns to where they look, and breaks when it hits something fast. | Room for two. The left and right keys each move one oar, and the boat is faster and does not break. The passenger in front rows. | As 1.8.9. |
 | Glowing Entities | Server rule | Nothing glows. | Entities glow by command, and those that glow on newer servers show it, too. | As 1.8.9. |
@@ -130,6 +140,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Placing Without Support | Server rule | They need a solid block below to be placed, and flower pots fall without it. | They can be placed anywhere, also in the air next to other blocks. | As 1.8.9. |
 | Attaching to Glass | Server rule | Mostly opaque blocks. Glass, ice, sea lanterns, and other see-through blocks do not. | Every block whose face there is whole, such as glass, except leaves. | As 1.8.9. |
 | Chests Side by Side | Server rule | All chests next to each other, so there is no place next to a large one. | The ones that you put next to each other without sneaking. Others stay apart, also next to a large one. Sneak and click a chest to put one next to it. | As 1.8.9. |
+| Waterlogged Blocks | Server rule | A block takes the place of water, and rails are washed away. | A block put into a water source keeps the water, which flows out of it. Buckets fill and empty blocks, unless you sneak. Broken ones leave the water behind. | As 1.8.9. |
 | Aiming at Crops | Client feel | Your crosshair only hits the lowest 4/16 of a crop's block, at any age. | It hits crops as high as they look. | As 1.8.9. |
 | Aiming at Fences and Walls | Client feel | One box around every connection, so your crosshair also hits the empty corners between them. | Only the post and the parts it connects with. | As 1.8.9. |
 | Aiming at Redstone Wire | Client feel | Your crosshair hits redstone wire anywhere on the floor of its block. | Only in the middle and on the sides it connects to. | As 1.8.9. |
@@ -176,6 +187,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Debug Keys | Display | No chunk borders and nothing to copy. F3 shows the debug screen when pressed. | F3+G shows chunk borders, F3+C copies your location as a command, F3+I the block or entity you look at. F3 alone works when released. | As 1.8.9. |
 | Game Mode Switcher | Display | There is only the command /gamemode. | Hold F3 and press F4 to go through the modes, or use the mouse. Release F3 to get the mode. | As 1.8.9. |
 | Saved Hotbars | Display | Hotbars cannot be saved. | Hold C and press a number to save the hotbar, hold X and press it to load it. The keys can be changed in the controls. | As 1.8.9. |
+| Creative Tabs | Display | Building blocks, decorations, redstone, transportation, and so on. | Building blocks, colored blocks, natural blocks, and so on, in 26.4.1's order. Saved hotbars have a page if Saved Hotbars is 26.4.1's, and tooltips name an item's pages. | As 1.8.9. |
 | Trade List | Client feel | The arrows go through the trades one by one, and you put in the items yourself. | Click a trade in the list to select it. What it costs is put in for you, with the clicks you would need for it. | As 1.8.9. |
 | Recipe Book | Client feel | There is no such book. | A button opens the book. You can search it, and a click on a recipe puts what it takes into the grid, with the clicks you would need for it. All recipes are known from the start. | As 1.8.9. |
 | Command Hints | Display | The Tab key asks for the words that fit. | The list opens by itself once you pause. Up and Down select, Tab or a click fills in, Escape closes it. | As 1.8.9. |
@@ -205,6 +217,7 @@ The menus of 26.4.1 have options that 1.8.9 lacks. They are in a section of thei
 | Toggle Attack, Toggle Use | The keys for attacking and using stay down until you press them again. Client feel: on servers without the mod only where the multiplayer mode allows it. |
 | Left Main Hand | You hold things in your left hand, and the offhand is the right one. Other players with the mod see it if the server has the mod too. |
 | Auto-Jump | You jump by yourself when you walk against something that is up to one block high. Client feel: on servers without the mod only where the multiplayer mode allows it. |
+| Operator Items Tab | The creative inventory has another page with the command block, the minecart with one, and the barrier. |
 
 ## Usage
 
@@ -450,6 +463,16 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 定位命令 /locate | 服务端规则 | 没有这个命令。 | /locate structure 会告诉你最近的村庄、要塞等结构在哪里。 | 和 1.8.9 一样。 |
 | 游戏刻命令 /tick | 服务端规则 | 没有这个命令。 | /tick 可以冻结世界、逐刻前进、放慢或加速，玩家仍然可以活动。 | 和 1.8.9 一样。 |
 | 进度 | 服务端规则 | 一张固定的成就表。 | 进度组成的树，数据包可以添加新的。按 L 键打开。没装模组的玩家仍然用成就。 | 和 1.8.9 一样。 |
+| /execute 子命令 | 服务端规则 | /execute <实体> <x> <y> <z> [detect ……] <命令>。 | 还可以自由组合 as、at、positioned、facing、if、unless、store、run，并可以用 @s 指代执行者。 | 和 1.8.9 一样。 |
+| 新版目标选择器 | 服务端规则 | @p、@a、@r、@e，选项写成 r=5、c=1、lm=10 等。 | 还有 @s 和 @n，以及 distance=..5、limit、sort、tag、nbt、scores 等选项，中间可以有空格。 | 和 1.8.9 一样。 |
+| ^ 坐标 | 服务端规则 | 只有数字和 ~。 | 还可以写 ^左 ^上 ^前，跟着执行者面朝的方向走。/execute 的旧写法里不能用。 | 和 1.8.9 一样。 |
+| 新版命令写法 | 服务端规则 | 效果和方块用数字写，经验用 /xp。 | 还可以用 /effect give 和 clear(可以写 infinite)、/experience add、set、query；/setblock、/fill、/clone、/testforblock 的方块可以写 wool[color=red]。 | 和 1.8.9 一样。 |
+| 数据、物品和标签命令 | 服务端规则 | /entitydata 和 /blockdata 只能合并数据。 | /data 按路径读取、修改、删除数据，/item 修改任意格子里的物品，/tag 给实体打标签。 | 和 1.8.9 一样。 |
+| 实体命令 | 服务端规则 | 没有这些命令。 | /attribute、/damage、/ride、/rotate、/swing、/spectate，属性和伤害类型是 1.8.9 有的那些。 | 和 1.8.9 一样。 |
+| 世界命令 | 服务端规则 | 没有这些命令。 | /fillbiome 改生物群系，/forceload 让区块一直加载，/place 放一棵 1.8.9 的树、一座建筑等。 | 和 1.8.9 一样。 |
+| 函数 | 服务端规则 | 只能写在命令方块里。 | /function 执行存档的 datapacks 文件夹里的命令文件，/schedule 定时执行，另有 /return 和 /random。 | 和 1.8.9 一样。 |
+| 队伍命令 | 服务端规则 | 用 /scoreboard teams。 | 还有 /team，可以让队伍不推挤别人(实体推挤需为 26.4.1)，以及 /teammsg 队内聊天。 | 和 1.8.9 一样。 |
+| Boss 栏和声音命令 | 服务端规则 | 没有这些命令。 | /bossbar 显示自定义的 Boss 栏，/stopsound 停止声音，/stopwatch 计时。装了模组的玩家才看得到这些 Boss 栏。 | 和 1.8.9 一样。 |
 | 副手 | 服务端规则 | 只能用一只手里的物品。 | 右键时，主手的物品没用上，就用副手的。两样都没用上时，剑才会格挡。 | 和 1.8.9 一样。 |
 | 船 | 服务端规则 | 只能坐一个。船朝玩家看的方向走，快速撞上东西会碎。 | 能坐两个，由前面的人划。左右键各划一支桨，船更快，撞了也不会碎。 | 和 1.8.9 一样。 |
 | 发光效果 | 服务端规则 | 没有东西会发光。 | 可以用命令让实体发光；新版服务器上发光的实体也会显示出来。 | 和 1.8.9 一样。 |
@@ -476,6 +499,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 更多方块可以悬空放 | 服务端规则 | 下面必须有实心方块才能放，下面没了花盆就会掉。 | 哪里都可以放，也能悬空贴着别的方块放。 | 和 1.8.9 一样。 |
 | 贴在玻璃等方块上 | 服务端规则 | 基本只有不透明的方块。玻璃、冰、海晶灯这类透光的方块不行。 | 只要那一面是完整的就行，例如玻璃。树叶除外。 | 和 1.8.9 一样。 |
 | 箱子可以并排放 | 服务端规则 | 挨着的箱子都会合并，所以大箱子旁边不能再放。 | 不潜行时并排放下的才会合并。潜行放下的不合并，大箱子旁边也能继续放。潜行点击一个箱子的侧面，会和它合并。 | 和 1.8.9 一样。 |
+| 方块含水 | 服务端规则 | 放下的方块会占掉水的位置，铁轨会被水冲走。 | 放进水源里的方块会保留水，水也会从里面流出来。用桶可以给方块灌水和取水，潜行时除外。敲掉方块后水还在。 | 和 1.8.9 一样。 |
 | 作物的选取范围 | 客户端手感 | 准星只能点到作物最下面 4/16 格，不管长到多大。 | 和看起来一样高。 | 和 1.8.9 一样。 |
 | 栅栏和墙的选取范围 | 客户端手感 | 一个长方体罩住所有连接，拐角处的空当也会被点到。 | 只有柱子和连出去的部分。 | 和 1.8.9 一样。 |
 | 红石线的选取范围 | 客户端手感 | 整格地面都能点到红石线。 | 只有中间和连出去的方向。 | 和 1.8.9 一样。 |
@@ -522,6 +546,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | F3 快捷键 | 显示 | 没有区块边界，也不能复制。按下 F3 就打开调试界面。 | F3+G 显示区块边界，F3+C 把坐标复制成命令，F3+I 复制所看的方块或生物。单按 F3 时松开才生效。 | 和 1.8.9 一样。 |
 | 游戏模式切换器 | 显示 | 只有 /gamemode 命令。 | 按住 F3，按 F4 依次选择，也可以用鼠标选，松开 F3 后切换。 | 和 1.8.9 一样。 |
 | 保存快捷栏 | 显示 | 不能保存。 | 按住 C 再按数字保存快捷栏，按住 X 再按数字取出。按键可以在“控制”里改。 | 和 1.8.9 一样。 |
+| 创造模式分类 | 显示 | 建筑方块、装饰性方块、红石、交通运输等。 | 建筑方块、染色方块、自然方块等，顺序也和 26.4.1 一样。“保存快捷栏”选 26.4.1 时多一页放保存好的快捷栏，物品提示里写着它在哪几页。 | 和 1.8.9 一样。 |
 | 交易列表 | 客户端手感 | 用箭头逐个翻看，物品要自己放。 | 点列表里的一笔就能选中，需要的物品会自动放进去，也就是替你依次点那些格子。 | 和 1.8.9 一样。 |
 | 配方书 | 客户端手感 | 没有这本书。 | 点按钮打开，可以搜索，点一下配方就会把材料摆进格子，也就是替你依次点那些格子。所有配方一开始就全部列出。 | 和 1.8.9 一样。 |
 | 命令提示 | 显示 | 按 Tab 才会给出能用的词。 | 停下输入后列表会自己出现。上下方向键选择，按 Tab 或点击填入，按 Esc 关闭。 | 和 1.8.9 一样。 |
@@ -551,6 +576,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 攻击：切换、使用：切换 | 攻击键和使用键按一下就一直按着，直到再按一下。属于客户端手感：在没装本模组的服务器上，只有多人游戏模式允许时才有效。 |
 | 主手为左手 | 用左手拿东西，副手在右边。服务器也装了模组时，其他装了模组的玩家也会看到。 |
 | 自动跳跃 | 客户端手感：走到不超过一格高的东西前面时自动跳上去。没装模组的服务器上，要多人模式允许才有效。 |
+| 管理员用品标签页 | 创造模式物品栏多一页，放命令方块、命令方块矿车和屏障。 |
 
 ## 使用
 

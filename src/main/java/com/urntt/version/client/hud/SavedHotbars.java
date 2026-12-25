@@ -7,16 +7,23 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTTagByte;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.common.util.Constants;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -33,9 +40,12 @@ public final class SavedHotbars {
 	public static final String LOAD_KEY_NAME = "key.version.load_hotbar";
 	/** With the names of the two keys that load the hotbar. */
 	public static final String SAVED_MESSAGE_KEY = "message.version.hotbar_saved";
+	/** With the names of the two keys that save the hotbar. */
+	public static final String HINT_MESSAGE_KEY = "message.version.hotbar_info";
 	private static final Logger LOGGER = LogManager.getLogger(VersionMod.MOD_ID);
 	private static final String FILE_NAME = "version-hotbars.nbt";
 	private static final String SLOT_KEY = "Slot";
+	private static final String HINT_KEY = "VersionHotbarHint";
 	/** Where the hotbar starts in the player's inventory screen, which is how creative mode names slots to the server. */
 	private static final int FIRST_SLOT = 36;
 
@@ -69,7 +79,30 @@ public final class SavedHotbars {
 		return true;
 	}
 
-	private void load(final int index, final Minecraft minecraft) {
+	/** What the page of the saved hotbars shows: nine rows, those without a hotbar with a sheet of paper that tells how to save one. */
+	public List<ItemStack> list() {
+		GameSettings settings = Minecraft.getMinecraft().gameSettings;
+		List<ItemStack> all = new ArrayList<>();
+		for (int index = 0; index < settings.keyBindsHotbar.length; index++) {
+			ItemStack[] items = this.items(index);
+			if (Arrays.stream(items).allMatch(Objects::isNull)) {
+				items[index] = new ItemStack(Items.paper);
+				items[index].setTagInfo(HINT_KEY, new NBTTagByte((byte) 1));
+				items[index].setStackDisplayName(EnumChatFormatting.RESET + I18n.format(HINT_MESSAGE_KEY,
+						GameSettings.getKeyDisplayString(this.saveKey.getKeyCode()),
+						GameSettings.getKeyDisplayString(settings.keyBindsHotbar[index].getKeyCode())));
+			}
+			all.addAll(Arrays.asList(items));
+		}
+		return all;
+	}
+
+	/** Whether {@code stack} only tells how to save a hotbar, and is not to be taken. */
+	public static boolean isHint(final ItemStack stack) {
+		return stack != null && stack.hasTagCompound() && stack.getTagCompound().hasKey(HINT_KEY);
+	}
+
+	private ItemStack[] items(final int index) {
 		ItemStack[] items = new ItemStack[InventoryPlayer.getHotbarSize()];
 		NBTTagList saved = this.hotbars().getTagList(Integer.toString(index), Constants.NBT.TAG_COMPOUND);
 		for (int i = 0; i < saved.tagCount(); i++) {
@@ -80,6 +113,11 @@ public final class SavedHotbars {
 				items[slot] = ItemStack.loadItemStackFromNBT(tag);
 			}
 		}
+		return items;
+	}
+
+	private void load(final int index, final Minecraft minecraft) {
+		ItemStack[] items = this.items(index);
 		EntityPlayerSP player = minecraft.thePlayer;
 		for (int slot = 0; slot < items.length; slot++) {
 			player.inventory.setInventorySlotContents(slot, items[slot]);

@@ -3,6 +3,7 @@ package com.urntt.version.mixin.block;
 import com.urntt.version.block.Aim;
 import com.urntt.version.block.BlockShape;
 import com.urntt.version.block.BlockShapes;
+import com.urntt.version.water.Waterlogging;
 import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -34,8 +35,10 @@ public abstract class WorldShapesMixin {
 	@Redirect(method = "rayTraceBlocks(Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;ZZZ)Lnet/minecraft/util/MovingObjectPosition;",
 			at = @At(value = "INVOKE",
 					target = "Lnet/minecraft/block/Block;collisionRayTrace(Lnet/minecraft/world/World;Lnet/minecraft/util/BlockPos;Lnet/minecraft/util/Vec3;Lnet/minecraft/util/Vec3;)Lnet/minecraft/util/MovingObjectPosition;"))
-	private MovingObjectPosition version$hit(final Block block, final World world, final BlockPos pos, final Vec3 start, final Vec3 end) {
+	private MovingObjectPosition version$hit(final Block block, final World world, final BlockPos pos, final Vec3 start, final Vec3 end,
+			final Vec3 from, final Vec3 to, final boolean hitsFluids, final boolean needsCollision, final boolean returnsMiss) {
 		BlockShape shape = BlockShapes.hit(world, pos, world.getBlockState(pos), Aim.isAim());
-		return shape == null ? block.collisionRayTrace(world, pos, start, end) : shape.clip(pos, start, end);
+		MovingObjectPosition hit = shape == null ? block.collisionRayTrace(world, pos, start, end) : shape.clip(pos, start, end);
+		return hitsFluids ? Waterlogging.hit(world, pos, start, end, hit) : hit;
 	}
 }

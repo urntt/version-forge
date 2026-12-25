@@ -6,6 +6,7 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.PlayerPose;
 import com.urntt.version.movement.PosedPlayer;
+import com.urntt.version.water.Waterlogging;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -109,7 +110,7 @@ public abstract class PlayerPoseMixin extends EntityLivingBase implements PosedP
 	public void version$updateSwimming() {
 		this.version$swimming = this.version$isNewer(Features.POSES) && !this.capabilities.isFlying && !this.isRiding() && this.isSprinting()
 				&& this.isInWater() && (this.version$swimming || this.isInsideOfMaterial(Material.water)
-						&& this.worldObj.getBlockState(new BlockPos(this.posX, this.posY, this.posZ)).getBlock().getMaterial() == Material.water);
+						&& Waterlogging.fluidAt(this.worldObj, new BlockPos(this.posX, this.posY, this.posZ)).getBlock().getMaterial() == Material.water);
 		this.version$swimAmountBefore = this.version$swimAmount;
 		float step = this.version$pose == PlayerPose.SWIMMING ? SWIM_STEP : -SWIM_STEP;
 		this.version$swimAmount = Math.max(0.0F, Math.min(1.0F, this.version$swimAmount + step));

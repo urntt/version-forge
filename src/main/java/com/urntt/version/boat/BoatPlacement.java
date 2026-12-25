@@ -1,6 +1,7 @@
 package com.urntt.version.boat;
 
 import com.urntt.version.movement.FluidContact;
+import com.urntt.version.water.Waterlogging;
 import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
@@ -128,7 +129,7 @@ public final class BoatPlacement {
 	}
 
 	private static boolean isWater(final World world, final BlockPos pos) {
-		return world.getBlockState(pos).getBlock().getMaterial() == Material.water;
+		return Waterlogging.fluidAt(world, pos).getBlock().getMaterial() == Material.water;
 	}
 
 	/** Elsewhere, a dispenser drops the item in both versions. */

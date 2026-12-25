@@ -18,11 +18,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.command.CommandResultStats;
 import net.minecraft.command.ICommand;
-import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.passive.EntityPig;
@@ -32,11 +29,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.BlockPos;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.IChatComponent;
-import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.WorldSettings;
@@ -82,77 +77,8 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		context.leaveWorld();
 	}
 
-	/** Somebody with a permission level at a place in a world who remembers what a command answers. */
-	private static final class Sender implements ICommandSender {
-		private final World world;
-		private final BlockPos pos;
-		private final int level;
-		private final List<IChatComponent> answers = new ArrayList<>();
-
-		private Sender(final World world, final BlockPos pos, final int level) {
-			this.world = world;
-			this.pos = pos;
-			this.level = level;
-		}
-
-		private String use(final MinecraftServer server, final String command) {
-			this.answers.clear();
-			int result = server.getCommandManager().executeCommand(this, command);
-			return result + this.answers.stream().map(answer -> " " + answer.getUnformattedText()).collect(Collectors.joining());
-		}
-
-		@Override
-		public String getName() {
-			return "Tester";
-		}
-
-		@Override
-		public IChatComponent getDisplayName() {
-			return new ChatComponentText(this.getName());
-		}
-
-		@Override
-		public void addChatMessage(final IChatComponent message) {
-			this.answers.add(message);
-		}
-
-		@Override
-		public boolean canCommandSenderUseCommand(final int permissionLevel, final String command) {
-			return permissionLevel <= this.level;
-		}
-
-		@Override
-		public BlockPos getPosition() {
-			return this.pos;
-		}
-
-		@Override
-		public Vec3 getPositionVector() {
-			return new Vec3(this.pos);
-		}
-
-		@Override
-		public World getEntityWorld() {
-			return this.world;
-		}
-
-		@Override
-		public Entity getCommandSenderEntity() {
-			return null;
-		}
-
-		@Override
-		public boolean sendCommandFeedback() {
-			return false;
-		}
-
-		@Override
-		public void setCommandStat(final CommandResultStats.Type type, final int amount) {
-		}
-	}
-
 	private static String use(final ClientGameTestContext context, final String command) {
-		return context.computeOnServer(server -> new Sender(world(server), BlockPos.ORIGIN, 4).use(server, command));
+		return context.computeOnServer(server -> new TestSender(world(server), BlockPos.ORIGIN, 4).use(server, command));
 	}
 
 	private static void expect(final ClientGameTestContext context, final String command, final String expected) {
@@ -172,14 +98,14 @@ final class VersionCommandsGameTest implements ClientGameTest {
 		expect(context, "locate", "0 Usage: /locate .*");
 		expect(context, "locate structure village", "0 Could not find a structure of type \"village\" nearby");
 		context.runOnServer(server -> {
-			String fortress = new Sender(server.worldServerForDimension(-1), BlockPos.ORIGIN, 4).use(server, "locate structure fortress");
+			String fortress = new TestSender(server.worldServerForDimension(-1), BlockPos.ORIGIN, 4).use(server, "locate structure fortress");
 			check(fortress.startsWith("0 Could not find"), "a world without structures should have no fortress, but " + fortress);
 		});
 		expect(context, "locate structure igloo", "0 There is no structure with type \"igloo\"");
 		check(isListed(context, "locate", 2) && !isListed(context, "locate", 1), "operators should have /locate");
 		check(isListed(context, "tick", 3) && !isListed(context, "tick", 2), "only administrators should have /tick");
 		String completions = context.computeOnServer(server -> server.getCommandManager()
-				.getTabCompletionOptions(new Sender(world(server), BlockPos.ORIGIN, 4), "locate structure s", BlockPos.ORIGIN).toString());
+				.getTabCompletionOptions(new TestSender(world(server), BlockPos.ORIGIN, 4), "locate structure s", BlockPos.ORIGIN).toString());
 		check(completions.equals("[stronghold, swamp_hut]"), "the structures with s should be offered, but there is " + completions);
 		Settings.choose(context, Features.TICK_COMMAND, GameVersion.VANILLA);
 		Settings.choose(context, Features.LOCATE_COMMAND, GameVersion.VANILLA);
@@ -187,7 +113,7 @@ final class VersionCommandsGameTest implements ClientGameTest {
 
 	private static boolean isListed(final ClientGameTestContext context, final String command, final int level) {
 		return context.computeOnServer(server -> {
-			List<ICommand> commands = server.getCommandManager().getPossibleCommands(new Sender(world(server), BlockPos.ORIGIN, level));
+			List<ICommand> commands = server.getCommandManager().getPossibleCommands(new TestSender(world(server), BlockPos.ORIGIN, level));
 			return commands.stream().anyMatch(known -> known.getCommandName().equals(command));
 		});
 	}
@@ -402,7 +328,7 @@ final class VersionCommandsGameTest implements ClientGameTest {
 			checkStructure(server, surface, "#minecraft:swamp_hut", "Temple", "SwampHut");
 			checkStructure(server, surface, "monument", "Monument", "");
 			checkStructure(server, server.worldServerForDimension(-1), "fortress", "Fortress", "");
-			String missing = new Sender(surface, BlockPos.ORIGIN, 4).use(server, "locate structure fortress");
+			String missing = new TestSender(surface, BlockPos.ORIGIN, 4).use(server, "locate structure fortress");
 			check(missing.startsWith("0 Could not find"), "the surface should have no fortress, but " + missing);
 		});
 	}
@@ -437,7 +363,7 @@ final class VersionCommandsGameTest implements ClientGameTest {
 	}
 
 	static BlockPos locate(final MinecraftServer server, final World world, final BlockPos from, final String name) {
-		Sender sender = new Sender(world, from, 2);
+		TestSender sender = new TestSender(world, from, 2);
 		String answer = sender.use(server, "locate structure " + name);
 		check(answer.matches("1 The nearest " + name + " is at \\[-?[0-9]+, ~, -?[0-9]+] \\([0-9]+ blocks away\\)"), "there should be a " + name + ", but "
 				+ answer);

@@ -1,8 +1,14 @@
 package com.urntt.version.data;
 
+import com.urntt.version.command.parse.CommandReader;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import net.minecraft.command.CommandException;
 import net.minecraft.world.biome.BiomeGenBase;
 
 /** What newer versions call the biomes of 1.8.9. For those that are gone, it is the last name they had. */
@@ -39,6 +45,22 @@ public final class BiomeNames {
 	public static String of(final BiomeGenBase biome) {
 		String newer = NEWER.get(biome.biomeID);
 		return newer != null ? newer : biome.biomeName.toLowerCase(Locale.ROOT).replace(' ', '_');
+	}
+
+	/** Reads the name of a biome in a command. */
+	public static BiomeGenBase read(final CommandReader reader) throws CommandException {
+		int start = reader.place();
+		String name = reader.name(BiomeNames::all);
+		BiomeGenBase biome = find(name);
+		if (biome == null) {
+			reader.goTo(start);
+			throw reader.error("commands.version.parse.biome", name);
+		}
+		return biome;
+	}
+
+	private static List<String> all() {
+		return Arrays.stream(BiomeGenBase.getBiomeGenArray()).filter(Objects::nonNull).map(BiomeNames::of).sorted().collect(Collectors.toList());
 	}
 
 	/** The biome with that name, or null. */

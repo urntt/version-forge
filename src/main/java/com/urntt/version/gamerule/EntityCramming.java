@@ -28,7 +28,7 @@ public final class EntityCramming {
 			return;
 		}
 		List<Entity> touching = entity.worldObj.getEntitiesInAABBexcluding(entity, entity.getEntityBoundingBox(),
-				EntityPush::isPushable);
+				other -> EntityPush.isPushableBy(entity, other));
 		if (touching.size() < limit || entity.getRNG().nextInt(ONE_IN_TICKS) != 0) {
 			return;
 		}

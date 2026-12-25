@@ -1,5 +1,6 @@
 package com.urntt.version.mixin.client.enchantment;
 
+import com.urntt.version.client.creative.CreativePages;
 import com.urntt.version.enchantment.NewerEnchantment;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.enchantment.Enchantment;
@@ -15,6 +16,7 @@ public abstract class CreativeSearchMixin {
 			target = "Lnet/minecraft/enchantment/Enchantment;enchantmentsBookList:[Lnet/minecraft/enchantment/Enchantment;",
 			opcode = Opcodes.GETSTATIC))
 	private Enchantment[] version$listNewer() {
-		return NewerEnchantment.forCreative(Enchantment.enchantmentsBookList);
+		// 26.4.1's pages have them already.
+		return CreativePages.isNewer() ? new Enchantment[0] : NewerEnchantment.forCreative(Enchantment.enchantmentsBookList);
 	}
 }

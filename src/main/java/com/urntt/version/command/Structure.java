@@ -66,7 +66,7 @@ public enum Structure {
 		return Arrays.stream(values()).filter(structure -> structure.id().equals(id)).findFirst();
 	}
 
-	static List<String> ids() {
+	public static List<String> ids() {
 		return Arrays.stream(values()).map(Structure::id).collect(Collectors.toList());
 	}
 

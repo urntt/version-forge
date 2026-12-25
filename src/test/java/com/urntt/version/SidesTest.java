@@ -109,8 +109,17 @@ class SidesTest {
 			if (this.clientMembers(type).contains(member)) {
 				return type + "." + member;
 			}
+			if (this.declares(type, member)) {
+				// What it inherits may only be for the client, but this is not.
+				return null;
+			}
 		}
 		return null;
+	}
+
+	private boolean declares(final String type, final String member) throws IOException {
+		return this.read(type).methods.stream().anyMatch(method -> member.equals(method.name + method.desc))
+				|| this.read(type).fields.stream().anyMatch(field -> member.equals(field.name));
 	}
 
 	private Set<String> clientMembers(final String type) throws IOException {

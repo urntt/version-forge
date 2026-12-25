@@ -19,4 +19,12 @@ public abstract class BossBarMixin {
 			ci.cancel();
 		}
 	}
+
+	/** {@link Features#DISPLAY_COMMANDS}: the bars that a server has made by commands. */
+	@Inject(method = "renderBossHealth", at = @At("RETURN"))
+	private void version$drawCommandedBars(final CallbackInfo ci) {
+		if (VersionRules.client(Features.BOSS_BARS) != GameVersion.V26_4_1) {
+			ClientProxy.bossBars().drawBelow();
+		}
+	}
 }

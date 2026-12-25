@@ -9,22 +9,31 @@ import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.client.effect.Outlines;
 import com.urntt.version.client.enchantment.SoulSpeedEffects;
 import com.urntt.version.client.entity.RemoteMovement;
+import com.urntt.version.client.entity.TeamCollisions;
 import com.urntt.version.client.hand.Hands;
 import com.urntt.version.client.potion.CarriedPotions;
+import com.urntt.version.client.sound.StoppedSounds;
+import com.urntt.version.client.water.WaterView;
+import com.urntt.version.client.world.ChangedBiomes;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.AdvancementsPayload;
 import com.urntt.version.network.AttackPayload;
+import com.urntt.version.network.BiomesPayload;
 import com.urntt.version.network.BoatPayload;
+import com.urntt.version.network.BossBarsPayload;
 import com.urntt.version.network.ChestsPayload;
 import com.urntt.version.network.CloudPayload;
+import com.urntt.version.network.CollisionsPayload;
 import com.urntt.version.network.GlowPayload;
 import com.urntt.version.network.HandsPayload;
 import com.urntt.version.network.HurtPayload;
 import com.urntt.version.network.LocatorPayload;
 import com.urntt.version.network.MovePayload;
 import com.urntt.version.network.PotionPayload;
+import com.urntt.version.network.StopSoundPayload;
 import com.urntt.version.network.SuggestionsPayload;
 import com.urntt.version.network.TickPayload;
+import com.urntt.version.network.WaterPayload;
 import com.urntt.version.tick.TickRate;
 import com.urntt.version.tick.Ticks;
 import java.util.OptionalInt;
@@ -89,6 +98,7 @@ public final class ClientEventHandler {
 		ClientProxy.ownHands().tick(this.minecraft);
 		ClientProxy.locatorBar().tick();
 		OwnBoat.tick(this.minecraft);
+		WaterView.tick(this.minecraft.theWorld);
 		if (this.minecraft.theWorld != null && !this.minecraft.isGamePaused()) {
 			SoulSpeedEffects.tick(this.minecraft.theWorld);
 			if (Ticks.client().runs()) {
@@ -148,6 +158,8 @@ public final class ClientEventHandler {
 		ClientProxy.advancements().reset();
 		ClientProxy.toasts().reset();
 		ClientProxy.clouds().reset();
+		ClientProxy.bossBars().reset();
+		TeamCollisions.reset();
 		Ticks.client().set(TickRate.NORMAL, false, 0);
 	}
 
@@ -189,6 +201,26 @@ public final class ClientEventHandler {
 							chests.partners().forEach((pos, partner) -> ChestPairs.note(this.minecraft.theWorld, pos, partner));
 						}
 					});
+					break;
+				case WaterPayload.CHANNEL:
+					final WaterPayload water = WaterPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> WaterView.onTold(water));
+					break;
+				case BossBarsPayload.CHANNEL:
+					final BossBarsPayload bossBars = BossBarsPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> ClientProxy.bossBars().onTold(bossBars.bars));
+					break;
+				case StopSoundPayload.CHANNEL:
+					final StopSoundPayload sound = StopSoundPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> StoppedSounds.stop(sound));
+					break;
+				case CollisionsPayload.CHANNEL:
+					final CollisionsPayload collisions = CollisionsPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> TeamCollisions.onTold(collisions.rules));
+					break;
+				case BiomesPayload.CHANNEL:
+					final BiomesPayload biomes = BiomesPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> ChangedBiomes.onTold(biomes));
 					break;
 				case HandsPayload.CHANNEL:
 					final HandsPayload hands = HandsPayload.read(payload);

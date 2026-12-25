@@ -1,13 +1,15 @@
 package com.urntt.version.boat;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.command.team.CollisionRule;
 import com.urntt.version.network.BoatPayload;
 import com.urntt.version.network.VersionNetworking;
+import com.urntt.version.water.Waterlogging;
 import java.util.List;
 import net.minecraft.block.BlockLilyPad;
 import net.minecraft.block.BlockLiquid;
-import net.minecraft.block.state.IBlockState;
 import net.minecraft.block.material.Material;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityBoat;
@@ -367,7 +369,7 @@ public final class RowedBoat {
 	private void slowOnSoulSand() {
 		BlockPos feet = new BlockPos(this.boat);
 		World world = this.boat.worldObj;
-		if (world.getBlockState(feet).getBlock() == Blocks.soul_sand || world.getBlockState(feet).getBlock().getMaterial() != Material.water
+		if (world.getBlockState(feet).getBlock() == Blocks.soul_sand || Waterlogging.fluidAt(world, feet).getBlock().getMaterial() != Material.water
 				&& world.getBlockState(new BlockPos(this.boat.posX, this.boat.posY - GROUND, this.boat.posZ)).getBlock() == Blocks.soul_sand) {
 			this.boat.motionX *= SOUL_SAND_DRAG;
 			this.boat.motionZ *= SOUL_SAND_DRAG;
@@ -391,7 +393,7 @@ public final class RowedBoat {
 		List<Entity> others = world.getEntitiesWithinAABBExcludingEntity(this.boat, this.boat.getEntityBoundingBox().expand(0.2F, -0.01F, 0.2F));
 		for (Entity other : others) {
 			// A client only pushes its own player.
-			if (other.canBePushed() && (!world.isRemote || VersionMod.proxy.isOwnPlayer(other))
+			if (other.canBePushed() && (!world.isRemote || VersionMod.proxy.isOwnPlayer(other)) && CollisionRule.allows(this.boat, other)
 					&& !(takesMobs && canTake(other) && Boats.enter(other, this.boat))) {
 				this.boat.applyEntityCollision(other);
 			}

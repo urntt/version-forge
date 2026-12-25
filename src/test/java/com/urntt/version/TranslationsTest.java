@@ -12,6 +12,7 @@ import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.client.config.SettingKeys;
+import com.urntt.version.client.creative.CreativeCategory;
 import com.urntt.version.client.debug.DebugTexts;
 import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.hud.TooltipTexts;
@@ -36,6 +37,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,10 +52,12 @@ import org.junit.jupiter.api.Test;
 class TranslationsTest {
 	private static final String LANG_DIRECTORY = "/assets/" + VersionMod.MOD_ID + "/lang/";
 	private static final String GLYPH_WIDTHS = "/assets/minecraft/font/glyph_sizes.bin";
-	private static final Pattern PLACEHOLDER = Pattern.compile("%[^%]|%%");
+	private static final Pattern PLACEHOLDER = Pattern.compile("%(?:(\\d+)\\$)?(.)");
 	/** The command writes its keys out where it uses them. */
 	private static final Path SOURCES = Paths.get("src/main/java");
-	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:key|message|screen|config|commands|item|potion)\\.version\\.[a-z0-9_.]*[a-z0-9_])\"");
+	private static final Pattern WRITTEN_KEY = Pattern.compile("\"((?:key|message|screen|config|commands|item|potion)\\.version\\.[A-Za-z0-9_.]*[a-z0-9_])\"");
+	/** Each newer command has a key for how to write it. */
+	private static final Pattern NEWER_COMMAND = Pattern.compile("super\\(Features\\.[A-Z_]+, \"([a-z]+)\", [A-Z0-9_]+\\);");
 	private static final Path ADVANCEMENTS = Paths.get("src/main/resources/assets/version/advancements.json");
 	private static final Pattern TRANSLATION = Pattern.compile("\"translate\": \"([^\"]+)\"");
 	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
@@ -109,12 +113,17 @@ class TranslationsTest {
 		}
 	}
 
+	/** Which values {@code text} fills in; the languages may do so in another order. */
 	private static List<String> placeholders(final String text) {
 		List<String> placeholders = new ArrayList<>();
 		Matcher matcher = PLACEHOLDER.matcher(text);
+		int next = 1;
 		while (matcher.find()) {
-			placeholders.add(matcher.group());
+			boolean isPercent = matcher.group(2).equals("%");
+			String place = isPercent ? "" : matcher.group(1) == null ? Integer.toString(next++) : matcher.group(1);
+			placeholders.add(place + matcher.group(2));
 		}
+		Collections.sort(placeholders);
 		return placeholders;
 	}
 
@@ -157,6 +166,9 @@ class TranslationsTest {
 			for (GameVersion version : feature.versions()) {
 				keys.add(feature.behaviorKey(version));
 			}
+		}
+		for (CreativeCategory category : CreativeCategory.values()) {
+			keys.add("itemGroup.version." + category.id());
 		}
 		for (NewerOption option : NewerOption.values()) {
 			keys.addAll(Arrays.asList(option.nameKey(), option.descriptionKey()));
@@ -215,6 +227,10 @@ class TranslationsTest {
 				Matcher matcher = WRITTEN_KEY.matcher(new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
 				while (matcher.find()) {
 					keys.add(matcher.group(1));
+				}
+				Matcher command = NEWER_COMMAND.matcher(new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
+				while (command.find()) {
+					keys.add("commands.version." + command.group(1) + ".usage");
 				}
 			}
 		}

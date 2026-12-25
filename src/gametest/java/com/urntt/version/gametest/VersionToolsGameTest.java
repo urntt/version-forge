@@ -177,21 +177,21 @@ final class VersionToolsGameTest implements ClientGameTest {
 		return bars;
 	}
 
-	private static boolean isFrom(final Minecraft client, final Batch batch, final String texture) {
+	static boolean isFrom(final Minecraft client, final Batch batch, final String texture) {
 		ResourceLocation location = new ResourceLocation(VersionMod.MOD_ID, "textures/gui/" + texture + ".png");
 		return client.getTextureManager().getTexture(location) != null
 				&& client.getTextureManager().getTexture(location).getGlTextureId() == batch.state.texture;
 	}
 
-	private static float left(final Batch batch) {
+	static float left(final Batch batch) {
 		return (float) batch.vertices.stream().mapToDouble(vertex -> vertex.x).min().getAsDouble();
 	}
 
-	private static float right(final Batch batch) {
+	static float right(final Batch batch) {
 		return (float) batch.vertices.stream().mapToDouble(vertex -> vertex.x).max().getAsDouble();
 	}
 
-	private static float top(final Batch batch) {
+	static float top(final Batch batch) {
 		return (float) batch.vertices.stream().mapToDouble(vertex -> vertex.y).min().getAsDouble();
 	}
 

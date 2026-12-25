@@ -4,6 +4,7 @@ import com.urntt.version.VersionRules;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.mixin.combat.PlayerConnectionAccessor;
+import com.urntt.version.water.Waterlogging;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -40,7 +41,7 @@ public final class WaterPath {
 			return false;
 		}
 		for (BlockPos pos : BlockPos.getAllInBox(first, last)) {
-			IBlockState state = world.getBlockState(pos);
+			IBlockState state = Waterlogging.fluidAt(world, pos);
 			if (state.getBlock().getMaterial() == Material.water
 					&& passes(end, movement, pos, FluidContact.height(world, pos, state, Material.water))) {
 				return true;

@@ -63,6 +63,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Boss Bars and GUI Scales: a bar for every boss, and every size of the interface that fits on the screen.
 - Debug Keys and Game Mode Switcher: F3+G shows chunk borders, F3+C and F3+I copy locations, blocks, and entities as commands, and F3+F4 opens a screen that changes your game mode.
 - Saved Hotbars: nine hotbars for creative mode that you can use in every world.
+- Creative Tabs: the creative inventory with the pages and the order of 26.4.1, and an option for a page with command blocks and barriers.
 - Offhand: a second hand with its own slot. Other players with the mod see what it does.
 - Boats: rowed with two oars, faster, unbreakable by crashes, and with room for two.
 - Trade List and Command Hints: a list of a villager's trades that also puts in what they cost, and a list of what can come next in a command.
@@ -72,7 +73,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Soft Landing, Bouncy Beds, Free Trapdoors, Trapdoors on Ladders, and Editing Signs: newer uses of hay bales, beds, trapdoors, and signs.
 - Placing Without Support and Attaching to Glass: fence gates, pumpkins, flower pots, and beds in the air, and torches, levers, rails, and the like on every whole face.
 - Chests Side by Side: chests that you put next to each other while sneaking stay apart, also next to a large one.
+- Waterlogged Blocks: slabs, stairs, fences, signs, chests, and similar blocks can have water in them, which flows out of them.
 - Locate Command and Tick Command: `/locate structure` finds villages, strongholds, and other structures, and `/tick` freezes the world, moves it step by step, and changes its speed.
+- Newer commands: `/execute` with `as`, `if`, `store`, and the rest, selectors such as `@s` and `@e[distance=..5]`, `^ ^ ^1`, `/effect give`, `/experience`, blocks like `wool[color=red]`, and `/data`, `/item`, `/tag`, `/attribute`, `/damage`, `/ride`, `/rotate`, `/spectate`, `/swing`, `/fillbiome`, `/forceload`, `/place`, `/team`, `/teammsg`, `/bossbar`, `/stopsound`, and `/stopwatch`. Commands in 1.8.9's form go on to work.
+- Functions: files with commands in the world's `datapacks` folder, with `/function`, `/schedule`, `/return`, and `/random`.
 - Glowing Entities and Levitation and Slow Falling: three newer status effects, the first of which shows through walls.
 - Mending, Sweeping Edge, and Walking Enchantments (Frost Walker, Soul Speed, and Swift Sneak): newer enchantments. Players without the mod can still join and only miss their names.
 - Curses: armor that cannot be taken off, and items that are gone when their owner dies.

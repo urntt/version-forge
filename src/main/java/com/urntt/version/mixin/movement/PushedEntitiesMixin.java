@@ -31,7 +31,7 @@ public abstract class PushedEntitiesMixin {
 
 	@ModifyArg(method = "collideWithNearbyEntities", index = 2, at = @At(value = "INVOKE", target = SEARCH))
 	private Predicate<? super Entity> version$pushable(final Predicate<? super Entity> pushable) {
-		return this.version$isNewer() ? Predicates.and(pushable, EntityPush::isPushable) : pushable;
+		return this.version$isNewer() ? Predicates.and(pushable, other -> EntityPush.isPushableBy((Entity) (Object) this, other)) : pushable;
 	}
 
 	@Unique

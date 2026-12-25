@@ -2,6 +2,7 @@ package com.urntt.version.mixin.client.movement;
 
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.LocalPlayerPusher;
+import com.urntt.version.client.entity.TeamCollisions;
 import com.urntt.version.entity.EntityPush;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
@@ -38,7 +39,8 @@ public abstract class LocalPlayerPushMixin implements LocalPlayerPusher {
 		Entity self = (Entity) (Object) this;
 		EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
 		if (player == null || self == player || VersionRules.client(Features.ENTITY_PUSH) != GameVersion.V26_4_1
-				|| !player.getEntityBoundingBox().intersectsWith(self.getEntityBoundingBox()) || !EntityPush.isPushable(player)) {
+				|| !player.getEntityBoundingBox().intersectsWith(self.getEntityBoundingBox()) || !EntityPush.isPushable(player)
+				|| !TeamCollisions.allow(self, player)) {
 			return;
 		}
 		double motionX = self.motionX;

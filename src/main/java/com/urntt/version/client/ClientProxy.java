@@ -19,6 +19,7 @@ import com.urntt.version.client.compat.oneconfig.OneConfigIntegration;
 import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.debug.DebugKeys;
+import com.urntt.version.client.entity.TeamCollisions;
 import com.urntt.version.client.hand.OwnHands;
 import com.urntt.version.client.hud.BossBars;
 import com.urntt.version.client.hud.GuiScales;
@@ -132,6 +133,11 @@ public final class ClientProxy extends CommonProxy {
 	@Override
 	public boolean isServers(final Feature feature, final GameVersion version) {
 		return controller.hasServerMod() && controller.isServers(feature, version);
+	}
+
+	@Override
+	public boolean allowsPush(final Entity pusher, final Entity other) {
+		return TeamCollisions.allow(pusher, other);
 	}
 
 	@Override

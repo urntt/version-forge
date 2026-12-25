@@ -1,6 +1,8 @@
 package com.urntt.version.client.hand;
 
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.creative.CreativePages;
+import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.hand.Offhand;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
@@ -30,14 +32,14 @@ public final class OffhandKeys {
 			clickSlot.click(Offhand.SLOT, Offhand.SWAP_MODE);
 			return true;
 		}
-		CreativeTabs tab = CreativeTabs.creativeTabArray[((GuiContainerCreative) screen).getSelectedTabIndex()];
+		CreativeTabs tab = CreativePages.tabs()[((GuiContainerCreative) screen).getSelectedTabIndex()];
 		if (tab.hasSearchBar()) {
 			// The key types a letter.
 			return false;
 		}
 		if (tab == CreativeTabs.tabInventory || slot.inventory == player.inventory) {
 			clickSlot.click(Offhand.SLOT, Offhand.SWAP_MODE);
-		} else if (slot.getHasStack()) {
+		} else if (slot.getHasStack() && !SavedHotbars.isHint(slot.getStack())) {
 			ItemStack stack = slot.getStack().copy();
 			stack.stackSize = stack.getMaxStackSize();
 			Offhand.set(player, stack);

@@ -10,6 +10,30 @@ import com.urntt.version.command.LocateCommand;
 import com.urntt.version.command.ReloadCommand;
 import com.urntt.version.command.TickCommand;
 import com.urntt.version.command.VersionCommand;
+import com.urntt.version.command.data.DataCommand;
+import com.urntt.version.command.data.ItemCommand;
+import com.urntt.version.command.data.TagCommand;
+import com.urntt.version.command.entity.AttributeCommand;
+import com.urntt.version.command.entity.DamageCommand;
+import com.urntt.version.command.entity.RideCommand;
+import com.urntt.version.command.entity.RotateCommand;
+import com.urntt.version.command.entity.SpectateCommand;
+import com.urntt.version.command.entity.SwingCommand;
+import com.urntt.version.command.form.ExperienceCommand;
+import com.urntt.version.command.function.FunctionCommand;
+import com.urntt.version.command.function.Functions;
+import com.urntt.version.command.function.RandomCommand;
+import com.urntt.version.command.function.ReturnCommand;
+import com.urntt.version.command.function.ScheduleCommand;
+import com.urntt.version.command.show.BossBarCommand;
+import com.urntt.version.command.show.StopSoundCommand;
+import com.urntt.version.command.show.StopwatchCommand;
+import com.urntt.version.command.team.TeamCommand;
+import com.urntt.version.command.team.TeamMessageCommand;
+import com.urntt.version.command.world.FillBiomeCommand;
+import com.urntt.version.command.world.ForceLoadCommand;
+import com.urntt.version.command.world.ForcedChunks;
+import com.urntt.version.command.world.PlaceCommand;
 import com.urntt.version.effect.EffectEvents;
 import com.urntt.version.effect.NewerEffect;
 import com.urntt.version.enchantment.EnchantmentEvents;
@@ -26,6 +50,7 @@ import com.urntt.version.server.ServerRules;
 import com.urntt.version.survival.WorldRuleEvents;
 import com.urntt.version.tick.TickEvents;
 import com.urntt.version.tick.Ticks;
+import com.urntt.version.water.WaterEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -57,6 +82,9 @@ public final class VersionMod {
 	@SidedProxy(clientSide = "com.urntt.version.client.ClientProxy", serverSide = "com.urntt.version.CommonProxy")
 	public static CommonProxy proxy;
 
+	@Mod.Instance(MOD_ID)
+	public static VersionMod instance;
+
 	@Mod.EventHandler
 	public void preInit(final FMLPreInitializationEvent event) {
 		MinecraftForge.EVENT_BUS.register(new VersionNetworking());
@@ -71,6 +99,8 @@ public final class VersionMod {
 		MinecraftForge.EVENT_BUS.register(new AdvancementEvents());
 		MinecraftForge.EVENT_BUS.register(new PotionEvents());
 		MinecraftForge.EVENT_BUS.register(new ChestPairEvents());
+		MinecraftForge.EVENT_BUS.register(new WaterEvents());
+		ForcedChunks.register(this);
 		ClientMessages.register();
 		NewerEffect.register();
 		PotionCloud.register();
@@ -100,6 +130,7 @@ public final class VersionMod {
 		ServerRules.start(event.getServer());
 		Ticks.startServer();
 		Advancements.clear();
+		Functions.clear();
 	}
 
 	@Mod.EventHandler
@@ -109,6 +140,28 @@ public final class VersionMod {
 		event.registerServerCommand(new TickCommand());
 		event.registerServerCommand(new AdvancementCommand());
 		event.registerServerCommand(new ReloadCommand());
+		event.registerServerCommand(new DataCommand());
+		event.registerServerCommand(new ItemCommand());
+		event.registerServerCommand(new TagCommand());
+		event.registerServerCommand(new AttributeCommand());
+		event.registerServerCommand(new DamageCommand());
+		event.registerServerCommand(new RideCommand());
+		event.registerServerCommand(new RotateCommand());
+		event.registerServerCommand(new SpectateCommand());
+		event.registerServerCommand(new SwingCommand());
+		event.registerServerCommand(new FillBiomeCommand());
+		event.registerServerCommand(new ForceLoadCommand());
+		event.registerServerCommand(new PlaceCommand());
+		event.registerServerCommand(new FunctionCommand());
+		event.registerServerCommand(new RandomCommand());
+		event.registerServerCommand(new ReturnCommand());
+		event.registerServerCommand(new ScheduleCommand());
+		event.registerServerCommand(new TeamCommand());
+		event.registerServerCommand(new TeamMessageCommand());
+		event.registerServerCommand(new BossBarCommand());
+		event.registerServerCommand(new StopSoundCommand());
+		event.registerServerCommand(new StopwatchCommand());
+		event.registerServerCommand(new ExperienceCommand());
 	}
 
 	@Mod.EventHandler

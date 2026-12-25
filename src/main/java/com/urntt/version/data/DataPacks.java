@@ -109,10 +109,15 @@ public final class DataPacks {
 
 	/** What the file at {@code path} is called, or null if it is something else. Until 1.20, the folder's name was a plural. */
 	static ResourceLocation name(final String path, final String kind, final String suffix) {
-		String[] parts = path.split("/", 4);
-		if (parts.length < 4 || !parts[0].equals(DATA) || !(parts[2].equals(kind) || parts[2].equals(kind + "s")) || !path.endsWith(suffix)) {
+		String[] parts = path.split("/", 3);
+		if (parts.length < 3 || !parts[0].equals(DATA) || !path.endsWith(suffix)) {
 			return null;
 		}
-		return new ResourceLocation(parts[1], parts[3].substring(0, parts[3].length() - suffix.length()));
+		for (String folder : new String[] {kind + "/", kind + "s/"}) {
+			if (parts[2].startsWith(folder)) {
+				return new ResourceLocation(parts[1], parts[2].substring(folder.length(), parts[2].length() - suffix.length()));
+			}
+		}
+		return null;
 	}
 }

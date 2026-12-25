@@ -545,6 +545,79 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Screen.** `AdvancementsScreen` has 26.4.1's window and tabs, and `Toasts` its messages. The key is L, as in 26.4.1, but it is left to other bindings that use it. The button for achievements in the game menu opens the screen, too.
 - **Measured.** Every advancement that comes with the mod by doing what it asks for, and each trigger with a data pack; that others do not count; the window, the tabs, the texts, and the messages with their places; every form of `/advancement`; packs that replace, hide, or do not work; and that the file is read again. The places in the trees equal those of 26.4.1's own code in 20000 random trees.
 
+### Execute Subcommands (`execute_command`, server rule)
+
+- **1.8.9** (`CommandExecuteAt`): `/execute <entity> <x> <y> <z> [detect <x> <y> <z> <block> <data>] <command>`. 1.7.10 does not have the command.
+- **26.4.1** (`ExecuteCommand`, since 1.13): `align`, `anchored`, `as`, `at`, `facing`, `if`, `in`, `on`, `positioned`, `rotated`, `run`, `store`, `summon`, and `unless` in any order. Each may run what follows for several entities, or for none. Conditions at the end answer with a number, and `store` puts the result of a command into a score, some data, or a boss bar.
+- **Here.** `CommandSource` is a sender with an entity, a place, a view, and a world of its own, so 1.8.9's commands and those of other mods run after `run` without knowing. `/tp` then counts `~` from that place and reaches other dimensions, as in 26.4.1. A first word that is none of the ones above is 1.8.9's form, so command blocks keep working; a player with such a name needs a selector. Selectors with `@s` work in every command while this is 26.4.1's.
+- **Differences.** There is no `if predicate`. `if items` and the like know 1.8.9's items by name, but no groups of them. A command runs at most 65536 times.
+- **Measured.** Each condition, step, and form of `store` in a world, where 1.8.9's `/setblock` and `/summon` act after them, and the answers.
+
+### Newer Target Selectors (`target_selectors`, server rule)
+
+- **1.8.9** (`PlayerSelector`): `@p`, `@a`, `@r`, and `@e` with `r`, `rm`, `c`, `l`, `lm`, `m`, `score_<name>`, `rx`, `ry`, `x`, `y`, `z`, `dx`, `dy`, `dz`, `team`, `name`, and `type`. 1.7.10 has no `@e`.
+- **26.4.1** (`EntitySelectorParser`, `EntitySelectorOptions`, since 1.13; `@n` since 1.21): also `@s` and `@n`, and the options `advancements`, `distance`, `gamemode`, `level`, `limit`, `nbt`, `scores`, `sort`, `tag`, `x_rotation`, and `y_rotation`. Values can be ranges, quoted, or negated.
+- **Here.** `Selector` reads those that 1.8.9 does not understand, for every command, sign, and book that takes a selector. All others are left to 1.8.9. Names of entities are 26.4.1's or 1.8.9's. A mistake is told in red.
+- **Measured.** Which of a player, two pigs, and a sheep each option finds with 1.8.9's `/testfor`, and the mistakes.
+
+### Coordinates with ^ (`local_coordinates`, server rule)
+
+- **1.8.9** (`CommandBase.parseCoordinate`): numbers, and `~` with or without one. 1.7.10 does the same.
+- **26.4.1** (`LocalCoordinates`, since 1.13): `^left ^up ^forward` counts from the feet, or the eyes with `anchored eyes`, along the view of whoever runs the command.
+- **Here.** `VanillaArguments` turns three such words in a row into numbers before one of the 14 commands of 1.8.9 that take a place sees them. It leaves the older form of `/execute` alone. All newer commands of this mod understand them, too.
+- **Measured.** Where `/setblock` and `/tp` act for a player who looks to the west.
+
+### Newer Command Forms (`command_forms`, server rule)
+
+- **1.8.9** (`CommandEffect`, `CommandXP`, `CommandBase.getBlockByText`): `/effect <player> <effect> [<seconds>] [<level>]`, `/xp <number>[L] [<player>]`, and blocks as a name with a number after it. 1.7.10 does the same.
+- **26.4.1** (since 1.13): `/effect give` and `clear`, `/experience add`, `set`, and `query` with points or levels, and blocks with properties and data, such as `chest[facing=west]{CustomName:"Box"}`. `/fill` also has `outline`, `hollow`, `strict`, and any block to replace.
+- **Here.** `NewerForms` runs a command if its words are of a newer form, and 1.8.9 the rest. Properties and values are those of 1.8.9's blocks. An infinite effect lasts 2147483647 ticks, more than three years.
+- **Measured.** The effect that a player gets; levels and points after each form; the blocks that `/setblock`, `/fill`, and `/clone` place and `/testforblock` finds; the older forms next to them.
+
+### Data, Item, and Tag Commands (`data_commands`, server rule)
+
+- **1.8.9**: `/entitydata` and `/blockdata` merge data, `/replaceitem` puts an item into a slot, and nothing reads a single value. 1.7.10 does not have them.
+- **26.4.1** (`DataCommands`, `ItemCommands`, `TagCommand`, since 1.13): `/data get`, `merge`, `modify`, and `remove` for blocks, entities, and storages, by paths such as `Items[{Slot:0b}].Count`. `/item` replaces, fills, or overrides slots, also with what another slot has. `/tag` gives entities words that selectors find.
+- **Here.** The data are those that 1.8.9 saves. Storages are in the world's files (`data/version_command_storage.dat`), and an entity's tags in its data (`Tags`), as in newer versions. `/item` takes a number and a value after the item like `/give`.
+- **Differences.** There are no item modifiers, no arrays of longs, and no lists of mixed values, which 1.8.9 cannot save.
+- **Measured.** Every action on an entity, a block, and a storage with the values that are left, and the items in the slots.
+
+### Entity Commands (`entity_commands`, server rule)
+
+- **1.8.9**: there are none of them. 1.7.10 does not have them either.
+- **26.4.1** (`AttributeCommand`, `DamageCommand`, `RideCommand`, `RotateCommand`, `SpectateCommand`, `SwingCommand`, since 1.15): `/attribute` reads and changes attributes and their modifiers, `/damage` hurts with a kind of damage, `/ride` lets entities ride and get off, `/rotate` turns them, `/spectate` shows a spectator what an entity sees, and `/swing` swings an arm.
+- **Here.** Attributes and kinds of damage are those of 1.8.9 by their newer names. A modifier's name becomes its UUID (`UUID.nameUUIDFromBytes`). Only a newer boat takes a second passenger, and 1.8.9 has only one kind of swing.
+- **Measured.** The values, the health, who rides what, the view of a pig and of the client, and the answers.
+
+### World Commands (`world_commands`, server rule)
+
+- **1.8.9**: there are none of them. 1.7.10 does not have them either.
+- **26.4.1** (`FillBiomeCommand`, `ForceLoadCommand`, `PlaceCommand`, since 1.13): `/fillbiome` changes the biomes of up to 32768 blocks, `/forceload` keeps up to 256 chunks at once loaded, and `/place` puts a feature or a structure into the world.
+- **Here.** 1.8.9 has one biome for a whole column, so `/fillbiome` counts columns and ignores the height. Clients with the mod see the change at once (`version:biomes`), others when they get the chunk again. `ForcedChunks` uses Forge's chunk tickets, so Forge's own limits apply. `PlacedFeatures` maps 26.4.1's names to what 1.8.9 generates, and structures are the ones that `/locate` knows.
+- **Measured.** The biomes on the client; that an item falls in a chunk far away from all players, that the chunk is loaded again with the world, and that it goes once nothing keeps it; a tree and a pyramid.
+
+### Functions (`function_commands`, server rule)
+
+- **1.8.9**: commands are only in command blocks. 1.7.10 does the same.
+- **26.4.1** (`ServerFunctionManager`, `CommandFunction`, `ScheduleCommand`, `ReturnCommand`, `RandomCommand`, since 1.12): `data/<namespace>/function/<name>.mcfunction` in a data pack holds commands, one in each line. `/function` runs them, also with values for the gaps `$(name)` in lines that start with `$`, or the functions of a group (`tags/function`). Those of `minecraft:load` and `minecraft:tick` run by themselves. `/schedule` runs them later, `/return` ends one with a number, and `/random` draws numbers.
+- **Here.** `DataPacks` reads the files; the older folder `functions` works, too, and `/reload` reads them again. Any command of 1.8.9 or a mod can stand in them. They run as administrators of level 2 without messages. A function runs at most 65536 commands (`maxCommandChainLength`'s default), and at most 400 can wait for each other.
+- **Differences.** `/random` draws other numbers from the same sequence than 26.4.1.
+- **Measured.** What is left in scores after functions with comments, long lines, gaps, `/return`, and themselves in them; groups; the ones for each tick and for loading; schedules by the tick; and sequences that start again.
+
+### Team Commands (`team_commands`, server rule)
+
+- **1.8.9** (`CommandScoreboard`): `/scoreboard teams`. 1.7.10 does the same with fewer options.
+- **26.4.1** (`TeamCommand`, `TeamMsgCommand`, since 1.13): `/team` also has names and prefixes as texts and a collision rule: `always`, `never`, `pushOwnTeam` (pushes those of other teams only), and `pushOtherTeams` (the other way round), the last two of which the game itself mixes up. `/teammsg` and `/tm` talk to the own team.
+- **Here.** The same teams as 1.8.9's, so both commands go together. 1.8.9 sends 16 characters of a name, a prefix, or a suffix, and 32 of a display name, colors included; longer ones are refused, since clients would lose the connection. What 1.8.9 does not save is in the same file (`scoreboard.dat`). The collision rule works with Entity Pushing of 26.4.1 (`CollisionRule`), and clients with the mod know it (`version:collisions`).
+- **Measured.** Every option and answer, the player's name on the client, the options after loading the world again, and which of two pigs and a player push each other with each rule.
+
+### Boss Bar and Sound Commands (`display_commands`, server rule)
+
+- **1.8.9**: there are none of them. 1.7.10 does not have them either.
+- **26.4.1** (`BossBarCommands`, `StopSoundCommand`, `StopwatchCommand`; since 1.13, 1.9.3, and 1.21.11): `/bossbar` makes bars with a name, a color, a style, a value, and players who see them. `/stopsound` ends sounds by their name and source, and `/stopwatch` measures real time.
+- **Here.** The bars are in the world's files (`data/version_boss_bars.dat`), and clients with the mod draw them (`version:boss_bars`) below those of real bosses. Without the mod, nobody sees them or hears a sound end. Sounds and sources are 1.8.9's.
+- **Measured.** The answers; the bars on the client with their parts and widths, with both versions of [Boss Bars](#boss-bars-boss_bars-display); after joining again; and which of three waiting sounds are left.
+
 ### Offhand (`offhand`, server rule)
 
 - **1.8.9**: a player holds one item. 1.7.10 does the same.
@@ -732,6 +805,14 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (`ChestBlock.getStateForPlacement`, since 1.13): a chest has a type, single, left, or right. One that a player puts next to a single one that looks the same way goes together with it. One put there while sneaking stays single, unless the click was at the side of a single chest, which it then joins.
 - **Here.** 1.8.9's chests have no state for that, so `ChestPairs` keeps the direction of the other half in the block entity (`VersionPartner` in the world's files) and tells clients with the mod (`version:chests`). Chests about which nothing is saved, such as those that commands and the world's generation make, go together as in 1.8.9 once they are looked at. The order of the slots stays 1.8.9's. Players without the mod see chests next to each other as large ones. With 1.8.9 again, all of them go together, and nothing is lost.
 - **Measured.** Chests put next to each other with and without sneaking, in front of each other, at the side of another one, and next to a large one; what is left when a half is broken, and that three in a row stay as they are when the world is loaded again. All on both sides.
+
+### Waterlogged Blocks (`waterlogging`, server rule)
+
+- **1.8.9**: a block is water or something else. What a player puts into water takes its place, and flowing water washes rails away. 1.7.10 does the same.
+- **26.4.1** (`SimpleWaterloggedBlock`, `FlowingFluid`, `BucketItem`, since 1.13): single slabs, stairs, fences, walls, panes and bars, ladders, trapdoors, signs, all chests, rails, leaves, and barriers can have a source of water in them, but nothing that flows. One that a player puts into a source keeps it, and a bucket pours it in or takes it out; only sneaking players pour it next to the block. The water flows out where the shapes of the two blocks leave something of their common side open, and it stays when the block is broken. Pistons take it away. Such a block does not burn, and explosions do not break it.
+- **Here.** 1.8.9's states have no room for the property, so `WateredChunk` keeps the places of a chunk (`VersionWater` and `VersionFlowingWater` in the world's files), and clients with the mod are told (`version:water`). `Waterlogging.fluidAt` answers those who look for water: what entities and the camera are in, sponges, farmland, sugar cane, lily pads, bottles, lava, bubbles, boats, and this mod's own movement. `WaterFlow` and `WaterTicks` let the water flow out with 1.8.9's rules for a source, and `WaterFlowMixin` lets other water flow on next to it. The chunk draws it into the layer of other water.
+- **Differences.** Water in blocks does not take light away, and mobs do not plan their way around it. Players without the mod see the blocks dry, so their own movement in them is that of dry blocks. With 1.8.9 again, the places are kept, but there is no water in them. Blocks with water on newer servers through ViaForge look dry, as without the mod.
+- **Measured.** Which of 21 kinds of blocks keep the water of a source; between which of 51 pairs of blocks water passes, compared with `FlowingFluid.canPassThroughWall`; how far the water of a slab, stairs, a chest, and a fence flows, and that it dries up; new sources between two in slabs; buckets, bottles, and dispensers; a player, a falling pig, and a boat in it; the blocks around it, fire, and an explosion; what is left of it; which sides of it the chunk draws; and that it is saved.
 
 ### Aiming at Crops (`crop_outline`, client feel)
 
@@ -1049,6 +1130,14 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **Here.** `SavedHotbars` keeps them in `config/version-hotbars.nbt`, because the newer game could not read 1.8.9's items in its own `hotbar.nbt`. 1.8.9 gives a key to the last key binding that uses it, so the mod's two come first in the list and look at the keys themselves.
 - **Measured.** The items on both sides after loading a hotbar in another world, and that survival players get nothing.
 
+### Creative Tabs (`creative_tabs`, display)
+
+- **1.8.9** (`CreativeTabs`, `GuiContainerCreative`): ten pages, each in the order of the items' numbers. 1.7.10 does the same.
+- **26.4.1** (`CreativeModeTabs`, since 1.19.3): ten other pages in an order that puts what belongs together side by side, and a page for operators.
+- **Here.** `creative_tabs.json` lists 26.4.1's order for everything that 1.8.9 has. What 1.8.9 has but the list does not, such as items that other mods put on vanilla's pages, goes to the end of the page that replaces theirs. Pages of other mods are on further screens, where Search, Inventory, and the pages for saved hotbars and operators stay. The tabs are cut out of 1.8.9's picture, as narrow as 26.4.1's. Saved hotbars have a page with [Saved Hotbars](#saved-hotbars-saved_hotbars-display) of 26.4.1.
+- **Differences.** Colored beds and rockets with a flight time do not exist in 1.8.9 or are only one item there.
+- **Measured.** The names and places of the tabs, that a click hits what is drawn, that no item of 1.8.9's pages is missing and which are added, the order of each page, the search, the saved hotbars, and pages of another mod.
+
 ### Pick Block From Inventory (`pick_inventory`, client feel)
 
 - **1.8.9** (`ForgeHooks.onPickBlock`, vanilla's `InventoryPlayer.setCurrentItem`): in survival mode, only an item in the hotbar is selected. 1.7.10 does the same.
@@ -1090,15 +1179,15 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand, Boats, Lingering Potions, Tipped Arrows |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand, Boats, Lingering Potions, Tipped Arrows, Boss Bar and Sound Commands |
 | 1.10 | Farmland Shape |
 | 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command, Curses |
 | 1.11.1 | Sweeping Edge |
-| 1.12 | Soft Landing, Bouncy Beds, Recipe Book, Advancements |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side |
+| 1.12 | Soft Landing, Bouncy Beds, Recipe Book, Advancements, Functions |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side, Waterlogged Blocks, Execute Subcommands, Newer Target Selectors, Coordinates with ^, Newer Command Forms, Data, Item, and Tag Commands, World Commands, Team Commands |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water, Trade List |
 | 1.14.2 | Sprint: Slow Input |
-| 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point |
+| 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point, Entity Commands |
 | 1.16 | Shallow Lava, Lava Currents, Knockback |
 | 1.17 | Experience Orb Merging |
 | 1.18 | Sprint: Walls, Monster Spawn Light |
@@ -1130,6 +1219,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 - **Subtitles** (`showSubtitles`). 26.4.1 (`SubtitleOverlay`) lists the sounds of the last 3 seconds that the player is near enough to hear, one line for each name, and fades them. An arrow points to the last one unless it is within 60 degrees of the view. 1.8.9 has no names for sounds, so `assets/version/subtitles.json` gives each of them one of the mod's own. Another mod names its sounds with translations: `subtitles.<mod id>.<sound>`. 1.8.9 plays the same sound for placing and breaking a block, which have one name here, and the sound of steps at half the pitch for hitting one.
 - **Chat Drafts** (`saveChatDrafts`). 26.4.1 (`ChatScreen`, `ChatComponent.Draft`) shows the last unsent message in gray and italics when the chat opens, deletes all of it with one press of Backspace, and forgets it once a message is sent or the field is empty. The key for commands only restores commands. 26.4.1 also keeps the message without the option when something else closes the chat, such as dying; 1.8.9 does not, and neither does this mod.
 - **Toggle Sneak, Attack, and Use** (`toggleCrouch`, `toggleAttack`, `toggleUse`). In 26.4.1 (`ToggleKeyMapping`) each press flips the state and releasing the key does nothing. A screen releases the keys; when it closes, sneaking and attacking go on if they are bound to the keyboard and were on, using does not. Respawning turns them off. `ToggledKeys` does the same.
+- **Operator Items Tab** (`operatorItemsTab`). 26.4.1 shows the page with command blocks, barriers, and the like to operators in creative mode who have turned the option on. 1.8.9's client cannot know its permissions on a server, so the option alone decides. It shows the command block, the minecart with one, and the barrier, also next to 1.8.9's pages.
 - **Left Main Hand** (`mainHand`). 26.4.1 draws the main hand on the left, both for the player and, because clients tell the server (`ServerboundClientInformationPacket`), for everyone else. Attacks and clicks stay the same. `OwnHands` tells the server with `OffhandPayload`, which passes it on with `HandsPayload`. It works without Offhand too.
 - **Auto-Jump** (`autoJump`). 26.4.1 (`LocalPlayer.updateAutoJump`) looks ahead after every move of a player on the ground: if something within the next 7 ticks of walking is higher than half a block and not higher than a jump, including Jump Boost, and there is room above it and the player, the player jumps in the next tick. `AutoJump` does the same. 26.4.1 does not jump from honey, which 1.8.9 does not have.
 

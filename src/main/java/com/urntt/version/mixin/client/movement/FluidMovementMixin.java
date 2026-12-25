@@ -9,6 +9,7 @@ import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.FluidContact;
 import com.urntt.version.movement.FluidSinker;
 import com.urntt.version.movement.PosedPlayer;
+import com.urntt.version.water.Waterlogging;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.BlockPos;
@@ -71,7 +72,7 @@ public abstract class FluidMovementMixin implements FluidSinker {
 		}
 		double look = self.getLookVec().yCoord;
 		BlockPos above = new BlockPos(self.posX, self.posY + SURFACE_HEIGHT, self.posZ);
-		if (look <= 0.0 || this.isJumping || self.worldObj.getBlockState(above).getBlock().getMaterial().isLiquid()) {
+		if (look <= 0.0 || this.isJumping || Waterlogging.fluidAt(self.worldObj, above).getBlock().getMaterial().isLiquid()) {
 			self.motionY += (look - self.motionY) * (look < STEEP_LOOK ? DIVING : SWIMMING);
 		}
 	}

@@ -929,6 +929,78 @@
 			"offset": 14091532,
 			"compressed": 135
 		},
+		"textures/gui/sprites/boss_bar/blue_background.png": {
+			"sha1": "e2d62912c27ccf251fd5851f67e81a34f244777d",
+			"size": 137,
+			"offset": 14092081,
+			"compressed": 130
+		},
+		"textures/gui/sprites/boss_bar/blue_progress.png": {
+			"sha1": "b51d41c31962fc64634cb9b8ad1747a63e2eb536",
+			"size": 157,
+			"offset": 14092321,
+			"compressed": 158
+		},
+		"textures/gui/sprites/boss_bar/green_background.png": {
+			"sha1": "638b14900f572e59276bbf0afd80ec609408afd4",
+			"size": 137,
+			"offset": 14092592,
+			"compressed": 131
+		},
+		"textures/gui/sprites/boss_bar/green_progress.png": {
+			"sha1": "2eadb4e1c53e9b7ceb6993a2ddeab938861a23fb",
+			"size": 156,
+			"offset": 14092834,
+			"compressed": 157
+		},
+		"textures/gui/sprites/boss_bar/notched_10_background.png": {
+			"sha1": "d24f58e2bb93ff906cac7e7d99c36e7ea96380f1",
+			"size": 116,
+			"offset": 14093109,
+			"compressed": 114
+		},
+		"textures/gui/sprites/boss_bar/notched_10_progress.png": {
+			"sha1": "d24f58e2bb93ff906cac7e7d99c36e7ea96380f1",
+			"size": 116,
+			"offset": 14093339,
+			"compressed": 114
+		},
+		"textures/gui/sprites/boss_bar/notched_12_background.png": {
+			"sha1": "8a28f55c7fff6571f43494d79adc226ec546f2a6",
+			"size": 111,
+			"offset": 14093571,
+			"compressed": 109
+		},
+		"textures/gui/sprites/boss_bar/notched_12_progress.png": {
+			"sha1": "8a28f55c7fff6571f43494d79adc226ec546f2a6",
+			"size": 111,
+			"offset": 14093796,
+			"compressed": 109
+		},
+		"textures/gui/sprites/boss_bar/notched_20_background.png": {
+			"sha1": "46487e44153e70078702104a302050b3e72fee8e",
+			"size": 105,
+			"offset": 14094023,
+			"compressed": 102
+		},
+		"textures/gui/sprites/boss_bar/notched_20_progress.png": {
+			"sha1": "46487e44153e70078702104a302050b3e72fee8e",
+			"size": 105,
+			"offset": 14094241,
+			"compressed": 102
+		},
+		"textures/gui/sprites/boss_bar/notched_6_background.png": {
+			"sha1": "9602b5d52e32ef103b1f8098fd7f0b4003abcd93",
+			"size": 116,
+			"offset": 14094460,
+			"compressed": 115
+		},
+		"textures/gui/sprites/boss_bar/notched_6_progress.png": {
+			"sha1": "9602b5d52e32ef103b1f8098fd7f0b4003abcd93",
+			"size": 116,
+			"offset": 14094690,
+			"compressed": 115
+		},
 		"textures/gui/sprites/boss_bar/pink_background.png": {
 			"sha1": "1b0a04eb0ee057c924e28d2c75ba28011883d76a",
 			"size": 137,
@@ -952,6 +1024,42 @@
 			"size": 162,
 			"offset": 14095671,
 			"compressed": 156
+		},
+		"textures/gui/sprites/boss_bar/red_background.png": {
+			"sha1": "81131e076bfecbadbb257fccd32da0fb2f4d5d13",
+			"size": 137,
+			"offset": 14095938,
+			"compressed": 130
+		},
+		"textures/gui/sprites/boss_bar/red_progress.png": {
+			"sha1": "30ea6a6c457e003b5b932a725af4b0da828099ea",
+			"size": 157,
+			"offset": 14096177,
+			"compressed": 155
+		},
+		"textures/gui/sprites/boss_bar/white_background.png": {
+			"sha1": "fa3e896755bfdac917058723af8f6997016c087a",
+			"size": 112,
+			"offset": 14096445,
+			"compressed": 107
+		},
+		"textures/gui/sprites/boss_bar/white_progress.png": {
+			"sha1": "8312630c9b6624d0c1987f0ba4fd58782186fe1e",
+			"size": 124,
+			"offset": 14096663,
+			"compressed": 121
+		},
+		"textures/gui/sprites/boss_bar/yellow_background.png": {
+			"sha1": "5b529db98a5af56b3e6ca7bd60c93617c3b290c0",
+			"size": 137,
+			"offset": 14096898,
+			"compressed": 130
+		},
+		"textures/gui/sprites/boss_bar/yellow_progress.png": {
+			"sha1": "b470efa80d24457b4bf68511729a249163b7a612",
+			"size": 158,
+			"offset": 14097140,
+			"compressed": 158
 		},
 		"textures/gui/sprites/container/inventory/effect_background.png": {
 			"sha1": "ff53ade46c4c19d91f07f3497ef2030b8c88a2a7",

@@ -12,14 +12,14 @@ public abstract class NewerCommand extends CommandBase {
 	private final String name;
 	private final int permissionLevel;
 
-	NewerCommand(final Feature feature, final String name, final int permissionLevel) {
+	protected NewerCommand(final Feature feature, final String name, final int permissionLevel) {
 		this.feature = feature;
 		this.name = name;
 		this.permissionLevel = permissionLevel;
 	}
 
 	/** Whether the server has the command. */
-	public final boolean exists() {
+	public boolean exists() {
 		return VersionRules.server(this.feature) == GameVersion.V26_4_1;
 	}
 
