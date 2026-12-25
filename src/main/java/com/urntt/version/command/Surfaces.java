@@ -1,5 +1,6 @@
 package com.urntt.version.command;
 
+import com.urntt.version.world.WorldHeights;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Predicate;
@@ -10,7 +11,6 @@ import net.minecraft.world.World;
 
 /** What counts as the top of the world, for {@code /execute positioned over}. */
 final class Surfaces {
-	private static final int HIGHEST = 255;
 	private static final Map<String, Predicate<Block>> KINDS = new LinkedHashMap<>();
 
 	static {
@@ -28,14 +28,15 @@ final class Surfaces {
 		return KINDS.keySet().toArray(new String[0]);
 	}
 
-	/** The first free height above the highest block that counts, 0 if there is none. */
+	/** The first free height above the highest block that counts, or the lowest one of the world if there is none. */
 	static int height(final World world, final BlockPos column, final String kind) {
 		Predicate<Block> counts = KINDS.get(kind);
-		for (int y = HIGHEST; y >= 0; y--) {
+		int bottom = WorldHeights.bottom(world);
+		for (int y = WorldHeights.top(world) - 1; y >= bottom; y--) {
 			if (counts.test(world.getBlockState(new BlockPos(column.getX(), y, column.getZ())).getBlock())) {
 				return y + 1;
 			}
 		}
-		return 0;
+		return bottom;
 	}
 }

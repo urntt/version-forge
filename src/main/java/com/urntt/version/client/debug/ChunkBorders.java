@@ -1,11 +1,13 @@
 package com.urntt.version.client.debug;
 
+import com.urntt.version.world.WorldHeights;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.BlockPos;
+import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
 
 /** The borders of the chunk the camera is in and of its neighbors, as 26.4.1 draws them ({@code ChunkBorderRenderer}). */
@@ -13,7 +15,6 @@ final class ChunkBorders {
 	private static final float THICK = 4.0F;
 	private static final float THIN = 1.0F;
 	private static final int SIZE = 16;
-	private static final int HEIGHT = 256;
 	/** The thin lines are two blocks apart, and every second one has the other color. */
 	private static final int STEP = 2;
 	private static final int NEIGHBORS = 0x80FF0000;
@@ -24,7 +25,12 @@ final class ChunkBorders {
 
 	private final WorldRenderer buffer = Tessellator.getInstance().getWorldRenderer();
 
-	private ChunkBorders() {
+	private final int bottom;
+	private final int top;
+
+	private ChunkBorders(final World world) {
+		this.bottom = WorldHeights.bottom(world);
+		this.top = WorldHeights.top(world);
 	}
 
 	/** Draws the borders after the world. */
@@ -41,7 +47,7 @@ final class ChunkBorders {
 		GlStateManager.disableLighting();
 		GlStateManager.enableBlend();
 		GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
-		new ChunkBorders().drawLines(y);
+		new ChunkBorders(camera.worldObj).drawLines(y);
 		GL11.glLineWidth(1.0F);
 		GlStateManager.disableBlend();
 		GlStateManager.enableTexture2D();
@@ -60,7 +66,7 @@ final class ChunkBorders {
 				this.pillar(x, z, BLUE);
 			}
 		}
-		for (int y = 0; y <= HEIGHT; y += SIZE) {
+		for (int y = this.bottom; y <= this.top; y += SIZE) {
 			this.ring(y, BLUE);
 		}
 		end(THICK);
@@ -73,7 +79,7 @@ final class ChunkBorders {
 			this.pillar(0, i, color);
 			this.pillar(SIZE, i, color);
 		}
-		for (int y = 0; y <= HEIGHT; y += STEP) {
+		for (int y = this.bottom; y <= this.top; y += STEP) {
 			this.ring(y, y % (SIZE / 2) == 0 ? CYAN : YELLOW);
 		}
 		end(THIN);
@@ -103,7 +109,7 @@ final class ChunkBorders {
 
 	/** From the bottom of the world to its top. */
 	private void pillar(final int x, final int z, final int color) {
-		this.line(x, 0, z, x, HEIGHT, z, color);
+		this.line(x, this.bottom, z, x, this.top, z, color);
 	}
 
 	/** Around the chunk. */

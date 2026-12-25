@@ -2,10 +2,12 @@ package com.urntt.version.command.parse;
 
 import com.urntt.version.command.CommandSource;
 import com.urntt.version.command.Replies;
+import com.urntt.version.world.WorldHeights;
 import net.minecraft.command.CommandException;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.World;
 
 /** Three coordinates of a newer command: {@code 1 2 3}, {@code ~ ~1 ~}, or {@code ^left ^up ^forward}. */
 public final class Coordinates {
@@ -14,7 +16,6 @@ public final class Coordinates {
 	private static final double CENTER = 0.5;
 	private static final float RADIANS = (float) (Math.PI / 180.0);
 	private static final float QUARTER_TURN = 90.0F;
-	private static final int HIGHEST = 256;
 	private static final int FARTHEST = 30000000;
 
 	private final Axis x;
@@ -70,10 +71,11 @@ public final class Coordinates {
 	/** A block that is in the world and loaded. */
 	public BlockPos loadedAt(final CommandSource source) throws CommandException {
 		BlockPos pos = this.blockAt(source);
-		if (pos.getY() < 0 || pos.getY() >= HIGHEST || Math.abs(pos.getX()) > FARTHEST || Math.abs(pos.getZ()) > FARTHEST) {
+		World world = source.getEntityWorld();
+		if (pos.getY() < WorldHeights.bottom(world) || pos.getY() >= WorldHeights.top(world) || Math.abs(pos.getX()) > FARTHEST || Math.abs(pos.getZ()) > FARTHEST) {
 			throw Replies.failure(source, "commands.version.out_of_world");
 		}
-		if (!source.getEntityWorld().isBlockLoaded(pos)) {
+		if (!world.isBlockLoaded(pos)) {
 			throw Replies.failure(source, "commands.version.not_loaded");
 		}
 		return pos;

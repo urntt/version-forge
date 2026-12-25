@@ -7,6 +7,7 @@ import com.urntt.version.command.Structure;
 import com.urntt.version.command.parse.CommandReader;
 import com.urntt.version.command.parse.Coordinates;
 import com.urntt.version.feature.Features;
+import com.urntt.version.world.WorldHeights;
 import java.util.Optional;
 import net.minecraft.command.CommandException;
 import net.minecraft.util.BlockPos;
@@ -18,7 +19,6 @@ import net.minecraft.world.gen.structure.StructureStart;
 public final class PlaceCommand extends ReadCommand {
 	private static final int OPERATOR = 2;
 	private static final int CHUNK = 15;
-	private static final int TOP = 255;
 
 	public PlaceCommand() {
 		super(Features.WORLD_COMMANDS, "place", OPERATOR);
@@ -69,7 +69,7 @@ public final class PlaceCommand extends ReadCommand {
 		for (int x = box.minX >> 4; x <= box.maxX >> 4; x++) {
 			for (int z = box.minZ >> 4; z <= box.maxZ >> 4; z++) {
 				plan.generateStructure(world, world.rand,
-						new StructureBoundingBox(x << 4, 0, z << 4, (x << 4) + CHUNK, TOP, (z << 4) + CHUNK));
+						new StructureBoundingBox(x << 4, WorldHeights.bottom(world), z << 4, (x << 4) + CHUNK, WorldHeights.top(world) - 1, (z << 4) + CHUNK));
 			}
 		}
 	}
