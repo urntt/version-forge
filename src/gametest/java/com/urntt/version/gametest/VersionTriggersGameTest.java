@@ -21,6 +21,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -656,7 +657,10 @@ final class VersionTriggersGameTest implements ClientGameTest {
 		expect(context, "adventure/adventuring_time", "", server -> {
 			byte[] biomes = world(server).getChunkFromBlockCoords(player(server).getPosition()).getBiomeArray();
 			byte[] before = biomes.clone();
-			for (BiomeGenBase biome : BiomeGenBase.explorationBiomesList) {
+			// The list has another order each time. The player has been in the plains of this world already.
+			List<BiomeGenBase> places = new ArrayList<>(BiomeGenBase.explorationBiomesList);
+			Collections.swap(places, 0, places.indexOf(BiomeGenBase.plains));
+			for (BiomeGenBase biome : places) {
 				check(!own(server).isDone(get("adventure/adventuring_time")), "each biome should be needed, before " + biome.biomeName);
 				Arrays.fill(biomes, (byte) biome.biomeID);
 				look(player(server));

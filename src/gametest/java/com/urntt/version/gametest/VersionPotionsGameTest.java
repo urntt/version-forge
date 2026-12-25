@@ -72,7 +72,8 @@ final class VersionPotionsGameTest implements ClientGameTest {
 	private static final int COUNTED_TICKS = 10;
 	private static final int DRYING_TICKS = 600;
 	/** How far particles move by themselves. */
-	private static final double DRIFT = 0.4;
+	/** How far a particle moves at most in a tick. */
+	private static final double DRIFT = 0.18;
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -358,7 +359,7 @@ final class VersionPotionsGameTest implements ClientGameTest {
 				LOGGER.info("In {}, a cloud has {} particles in {}, as far as {}", colors.id(), particles.size(), colors(particles), farthest);
 				check(colors(particles).matches((isNewer ? "33EBFF" : "7CAFC6") + "( FFFFFF)?"), "the cloud should have the potion's color, not "
 						+ colors(particles));
-				check(farthest > 2.0 && farthest <= 3.0 + DRIFT, "the cloud should reach 3 blocks, not " + farthest);
+				check(farthest > 2.0 && reach(particles) <= 3.001, "the cloud should reach 3 blocks, not " + farthest);
 				check(client.theWorld.loadedEntityList.stream().noneMatch(entity -> entity.getEntityId() == id), "the client should not know the entity");
 			});
 			clearParticles(context);
@@ -384,7 +385,7 @@ final class VersionPotionsGameTest implements ClientGameTest {
 		context.runOnClient(client -> {
 			double farthest = spells(client).stream().mapToDouble(VersionPotionsGameTest::distance).max().orElse(0.0);
 			LOGGER.info("A cloud that waits reaches {} with {}", farthest, colors(spells(client)));
-			check(farthest <= 0.2 + DRIFT, "a cloud that waits should be small, not " + farthest);
+			check(reach(spells(client)) <= 0.201, "a cloud that waits should be small, not " + farthest);
 			check(colors(spells(client)).equals("7CAFC6 FFFFFF"), "a cloud that waits should also be white, not " + colors(spells(client)));
 		});
 		context.runOnServer(server -> world(server).getEntityByID(waiting).setDead());
@@ -392,6 +393,14 @@ final class VersionPotionsGameTest implements ClientGameTest {
 		clearParticles(context);
 		checkOthers(context);
 		Settings.choose(context, Features.LINGERING_POTIONS, GameVersion.VANILLA);
+	}
+
+	/** The distance from the middle where the farthest of the {@code particles} can have appeared at the least. */
+	private static double reach(final List<EntityFX> particles) {
+		return particles.stream().mapToDouble(particle -> {
+			int age = (Integer) Internals.get(particle, EntityFX.class, "particleAge");
+			return distance(particle) - DRIFT * Math.max(age - 1, 0);
+		}).max().orElse(0.0);
 	}
 
 	private static double distance(final EntityFX particle) {
@@ -407,7 +416,7 @@ final class VersionPotionsGameTest implements ClientGameTest {
 			double farthest = spells(client).stream().mapToDouble(VersionPotionsGameTest::distance).max().orElse(0.0);
 			LOGGER.info("Without the mod, a cloud has {} particles in {}, as far as {}", spells(client).size(), colors(spells(client)), farthest);
 			check(colors(spells(client)).equals("7CAFC6"), "the particles without the mod should have the potion's color, not " + colors(spells(client)));
-			check(farthest > 1.5 && farthest <= 3.0 + DRIFT, "the particles without the mod should reach 3 blocks, not " + farthest);
+			check(farthest > 1.5 && reach(spells(client)) <= 3.001, "the particles without the mod should reach 3 blocks, not " + farthest);
 		});
 		context.runOnServer(server -> world(server).getEntityByID(id).setDead());
 		accept(context, CloudPayload.CHANNEL, true);

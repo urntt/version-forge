@@ -162,6 +162,8 @@ final class VersionScreensGameTest implements ClientGameTest {
 	}
 
 	private static void openTrades(final ClientGameTestContext context) {
+		// A server that hears of the last window's end only after this one is open closes this one.
+		GameRuleValues.waitForAnswer(context, 2);
 		context.runOnServer(server -> {
 			EntityVillager villager = new EntityVillager(world(server));
 			villager.setPosition(0.5, GROUND, 3.5);
@@ -191,7 +193,7 @@ final class VersionScreensGameTest implements ClientGameTest {
 
 	private static void clickTrade(final ClientGameTestContext context, final int left, final int top, final int row) {
 		FakeMouse.click(context, left + 60, top + 18 + row * 20 + 10);
-		GameRuleValues.waitForServer(context, 3);
+		GameRuleValues.waitForAnswer(context, 3);
 	}
 
 	private static ItemStack named(final ItemStack stack, final String name) {
