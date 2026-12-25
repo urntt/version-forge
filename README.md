@@ -13,6 +13,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 - Every feature can be set on its own to the behavior of 1.8.9 or of 26.4.1, some also to that of 1.7.10, and presets set all of them at once. [docs/behavior.md](docs/behavior.md) describes each one.
 - Everything starts on 1.8.9's own behavior, so installing the mod changes nothing until you choose.
 - The mod works on its own in singleplayer and on servers. Servers can install it too: they then apply the server-side rules to every player and suggest their settings to players who have the mod, who can follow or decline each suggestion.
+- The mod works together with [OptiFine](https://optifine.net/), tested with HD U M5. OptiFine lets your clicks aim where the camera looks by itself, so Targeting Delay then changes nothing.
 
 ## Risks
 
@@ -373,6 +374,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - 一切默认都是 1.8.9 原本的行为，所以在你选择之前，安装本模组不会改变任何东西。
 - 模组在单人游戏和服务器上都能单独使用。服务器也可以安装：这时服务端的规则对所有玩家生效，并把服务器的设置建议给装了本模组的玩家，玩家可以逐项跟随或拒绝。
 
+- 模组可以和 [OptiFine](https://optifine.net/) 一起使用，已用 HD U M5 测试。OptiFine 本身就让点击瞄准镜头看着的方向，所以这时“选目标延迟”选哪个版本都一样。
 ## 风险
 
 **在多人游戏中使用之前，请先阅读这一节。**

@@ -69,17 +69,25 @@ public final class Waterlogging {
 
 	/** Whether there is water in the block at {@code pos}, which is something else. */
 	public static boolean isIn(final IBlockAccess access, final BlockPos pos) {
-		World world = world(access);
+		return isIn(world(access), access, pos);
+	}
+
+	private static boolean isIn(final World world, final IBlockAccess access, final BlockPos pos) {
 		return world != null && canHold(access.getBlockState(pos)) && isNoted(world.getChunkFromBlockCoords(pos), pos) && isNewer(world);
 	}
 
 	/** The state of the block at {@code pos} for whoever looks for water: that of a source if there is water in it. */
 	public static IBlockState fluidAt(final IBlockAccess access, final BlockPos pos) {
+		return fluidAt(world(access), access, pos);
+	}
+
+	/** The same for an {@code access} that nobody else has to know, which shows the blocks of {@code world}. */
+	public static IBlockState fluidAt(final World world, final IBlockAccess access, final BlockPos pos) {
 		IBlockState state = access.getBlockState(pos);
 		if (!canHold(state)) {
 			return state;
 		}
-		return isIn(access, pos) ? WATER : state;
+		return isIn(world, access, pos) ? WATER : state;
 	}
 
 	/** Whether there is a source of water at {@code pos}, in a block or not. */

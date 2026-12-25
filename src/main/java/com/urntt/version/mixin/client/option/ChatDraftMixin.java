@@ -2,7 +2,9 @@ package com.urntt.version.mixin.client.option;
 
 import com.urntt.version.client.option.ChatDrafts;
 import com.urntt.version.client.option.DraftField;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiChat;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
 import org.lwjgl.input.Keyboard;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,10 +27,24 @@ public abstract class ChatDraftMixin {
 	private String version$draft = "";
 	@Unique
 	private boolean version$wasSent;
+	@Unique
+	private boolean version$isReplacement;
+
+	/** OptiFine replaces the chat that opens with one of its own, which starts with the same text. */
+	@Inject(method = "<init>(Ljava/lang/String;)V", at = @At("RETURN"))
+	private void version$takeOver(final String text, final CallbackInfo ci) {
+		GuiScreen open = Minecraft.getMinecraft().currentScreen;
+		if (open instanceof GuiChat) {
+			this.version$isReplacement = true;
+			this.version$draft = ((ChatDraftMixin) (Object) open).version$draft;
+		}
+	}
 
 	@Inject(method = "initGui", at = @At("RETURN"))
 	private void version$showDraft(final CallbackInfo ci) {
-		if (ChatDrafts.isPlain(this.defaultInputFieldText)) {
+		if (this.version$isReplacement) {
+			this.version$mark();
+		} else if (ChatDrafts.isPlain(this.defaultInputFieldText)) {
 			this.version$draft = ChatDrafts.find(this.defaultInputFieldText);
 			if (!this.version$draft.isEmpty()) {
 				this.inputField.setText(this.version$draft);

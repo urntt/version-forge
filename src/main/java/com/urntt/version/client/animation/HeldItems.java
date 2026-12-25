@@ -159,27 +159,22 @@ public final class HeldItems {
 	private HeldItems() {
 	}
 
-	/**
-	 * Applies the transform of {@code model} for {@code view}, or the one that the version chosen for held items has instead.
-	 *
-	 * @return the model to draw
-	 */
-	public static IBakedModel place(final ItemStack stack, final IBakedModel model, final TransformType view) {
+	/** {@code model}, but in the place for {@code view} that the version chosen for held items has instead of the model's own. */
+	public static IBakedModel placed(final ItemStack stack, final IBakedModel model, final TransformType view) {
 		List<Rule> rules = rules(view);
 		if (!rules.isEmpty()) {
 			ModelPlace vanilla = ModelPlace.of(model, view);
 			for (Rule rule : rules) {
 				if (vanilla.is(rule.vanilla) && rule.items.test(stack)) {
-					ForgeHooksClient.multiplyCurrentGlMatrix(rule.place);
-					return vanilla.model;
+					return new PlacedModel(vanilla.model, rule.place);
 				}
 			}
 		}
-		return ForgeHooksClient.handleCameraTransforms(model, view);
+		return model;
 	}
 
 	/**
-	 * Undoes the mirroring of what a left hand holds, after {@link #place}. The newer game then holds most items like in the
+	 * Undoes the mirroring of what a left hand holds, once the item is in its place. The newer game then holds most items like in the
 	 * right hand, seen in a mirror, but turns some around, so that a sword still points forwards.
 	 */
 	public static void unmirror(final ItemStack stack, final IBakedModel model, final TransformType view) {

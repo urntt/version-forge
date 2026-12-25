@@ -30,8 +30,6 @@ public final class PotionItems {
 	public static final String TIP = "VersionPotion";
 	/** Where vanilla looks for the effects of a potion that is none of its own. */
 	public static final String CUSTOM_EFFECTS = "CustomPotionEffects";
-	/** Blue, as water. */
-	public static final int WATER_COLOR = PotionHelper.calcPotionLiquidColor(null);
 	/** What 26.4.1 leaves of the time that the potion lasts when someone drinks it. */
 	private static final float LINGERING_PART = 0.25F;
 	private static final float TIP_PART = 0.125F;
@@ -131,10 +129,15 @@ public final class PotionItems {
 		return effects;
 	}
 
+	/** Blue, or what a resource pack makes of it with OptiFine, which cannot tell before the game has read its settings. */
+	public static int waterColor() {
+		return PotionHelper.calcPotionLiquidColor(null);
+	}
+
 	/** The color that 1.8.9 gives a potion with {@code effects}. Clients draw it as they like. */
 	public static int color(final List<PotionEffect> effects) {
 		int color = PotionHelper.calcPotionLiquidColor(effects);
-		return color == 0 ? WATER_COLOR : color;
+		return color == 0 ? waterColor() : color;
 	}
 
 	/** The arrow that {@code player} shoots next, or {@code null}: the one that vanilla then takes away. */

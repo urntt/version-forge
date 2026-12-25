@@ -45,7 +45,7 @@ public abstract class DrawnWaterMixin {
 			chunk.setLayerStarted(EnumWorldBlockLayer.TRANSLUCENT);
 			this.preRenderBlocks(renderer, this.getPosition());
 		}
-		WaterView view = new WaterView(new ChunkCache(this.world, this.getPosition().add(-1, -1, -1), this.getPosition().add(16, 16, 16), 1));
+		WaterView view = new WaterView(this.world, new ChunkCache(this.world, this.getPosition().add(-1, -1, -1), this.getPosition().add(16, 16, 16), 1));
 		for (BlockPos pos : places) {
 			if (Minecraft.getMinecraft().getBlockRendererDispatcher().renderBlock(Blocks.water.getDefaultState(), pos, view, renderer)) {
 				((CompiledChunkInvoker) chunk).version$setLayerUsed(EnumWorldBlockLayer.TRANSLUCENT);

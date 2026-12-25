@@ -26,9 +26,12 @@ public final class WaterView implements IBlockAccess {
 	private static World world;
 	private static boolean isDrawn;
 
+	private final World seen;
 	private final IBlockAccess blocks;
 
-	public WaterView(final IBlockAccess blocks) {
+	/** Shows the blocks of {@code seen} as {@code blocks} does, which may be another mod's. OptiFine draws chunks with one of its own. */
+	public WaterView(final World seen, final IBlockAccess blocks) {
+		this.seen = seen;
 		this.blocks = blocks;
 	}
 
@@ -62,7 +65,7 @@ public final class WaterView implements IBlockAccess {
 		for (int chunkX = pos.getX() - 1 >> 4; chunkX <= pos.getX() + 1 >> 4; chunkX++) {
 			for (int chunkZ = pos.getZ() - 1 >> 4; chunkZ <= pos.getZ() + 1 >> 4; chunkZ++) {
 				if (((WateredChunk) world.getChunkFromChunkCoords(chunkX, chunkZ)).version$water().length > 0) {
-					return new WaterView(blocks);
+					return new WaterView(world, blocks);
 				}
 			}
 		}
@@ -91,7 +94,7 @@ public final class WaterView implements IBlockAccess {
 
 	@Override
 	public IBlockState getBlockState(final BlockPos pos) {
-		return Waterlogging.fluidAt(this.blocks, pos);
+		return Waterlogging.fluidAt(this.seen, this.blocks, pos);
 	}
 
 	@Override

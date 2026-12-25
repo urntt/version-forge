@@ -7,6 +7,7 @@ import com.urntt.version.client.hand.OneHandedMap;
 import com.urntt.version.hand.Offhand;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
@@ -20,6 +21,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Group;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -151,15 +153,32 @@ public abstract class OffhandViewMixin {
 		}
 	}
 
+	@Group(name = "version$swing", min = 1, max = 1)
 	@Redirect(method = "renderItemInFirstPerson",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/AbstractClientPlayer;getSwingProgress(F)F"))
 	private float version$getSwing(final AbstractClientPlayer player, final float partialTicks) {
 		return DrawnHand.swing(player, partialTicks);
 	}
 
+	/** Older versions of OptiFine know that it is the player at this computer. */
+	@Group(name = "version$swing", min = 1, max = 1)
+	@Redirect(method = "renderItemInFirstPerson",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;getSwingProgress(F)F"))
+	private float version$getSwing(final EntityPlayerSP player, final float partialTicks) {
+		return DrawnHand.swing(player, partialTicks);
+	}
+
+	@Group(name = "version$useCount", min = 1, max = 1)
 	@Redirect(method = "renderItemInFirstPerson",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/AbstractClientPlayer;getItemInUseCount()I"))
 	private int version$getUseCount(final AbstractClientPlayer player) {
+		return DrawnHand.useCount(player);
+	}
+
+	@Group(name = "version$useCount", min = 1, max = 1)
+	@Redirect(method = "renderItemInFirstPerson",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;getItemInUseCount()I"))
+	private int version$getUseCount(final EntityPlayerSP player) {
 		return DrawnHand.useCount(player);
 	}
 

@@ -63,7 +63,7 @@ public final class PotionCloud extends Entity {
 	private int durationOnUse;
 	private int waitTime = DEFAULT_WAIT;
 	private int reapplicationDelay = DEFAULT_WAIT;
-	private int color = PotionItems.WATER_COLOR;
+	private int color = PotionItems.waterColor();
 	private UUID ownerId;
 	private boolean hasChanged = true;
 

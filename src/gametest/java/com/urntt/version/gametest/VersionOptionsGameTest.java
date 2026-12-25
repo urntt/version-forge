@@ -234,6 +234,25 @@ final class VersionOptionsGameTest implements ClientGameTest {
 			check(texts(client).contains("draft"), "a draft that is edited back should look like any message, but was " + texts(client));
 		});
 		context.setScreen(() -> null);
+		context.setScreen(GuiChat::new);
+		context.runOnClient(client -> {
+			replaceChat(client);
+			check(texts(client).contains("\u00a77\u00a7odraft"), "a draft in another chat should be gray and italic, but was " + texts(client));
+			type(client, "", Keyboard.KEY_BACK);
+			check(field(client).getText().isEmpty(), "a draft in another chat should go at once, but left " + field(client).getText());
+		});
+		context.setScreen(() -> null);
+		context.setScreen(() -> new GuiChat("/"));
+		context.runOnClient(client -> {
+			replaceChat(client);
+			check(texts(client).contains("/"), "a command in another chat should look like any message, but was " + texts(client));
+		});
+		context.setScreen(() -> null);
+	}
+
+	/** OptiFine does this with every chat that opens. */
+	private static void replaceChat(final Minecraft client) {
+		client.displayGuiScreen(new GuiChat(field(client).getText()));
 	}
 
 	private static List<String> texts(final Minecraft client) {

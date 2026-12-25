@@ -258,7 +258,7 @@ A server without the mod still moves every player as a standing one: it puts bac
 
 - **1.8.9** (`EntityRenderer.getMouseOver`, `EntityLivingBase.getLook`): the block and the entity the player aims at are looked for along the yaw of the head, which follows the player's in each tick. The camera turns with the player's own yaw, which the mouse changes in every frame. So for the rest of the tick after a quick turn, a click still hits what the player turned away from. Only turns to the sides lag: the pitch is the same for both.
 - **26.4.1** (`Entity.getViewVector`, `LocalPlayer.getViewYRot`), since 1.11: along the camera. 1.7.10 does the same, because it did not have a yaw of the head there.
-- **Here.** `EntityRendererMixin` changes where entities are looked for and `TargetedBlockMixin` where blocks are, both only for the local player's target. The server does not check it in any version.
+- **Here.** `EntityRendererMixin` changes where entities are looked for and `TargetedBlockMixin` where blocks are, both only for the local player's target. The server does not check it in any version. OptiFine lets 1.8.9 aim along the camera by itself (`AbstractClientPlayer.getLook`), so with it all versions do the same.
 - **Measured.** What the player aims at right after turning by 90 degrees away from a block and from another player, and that all versions agree a tick later.
 
 ### Raw Mouse Input (`mouse_input`, display)

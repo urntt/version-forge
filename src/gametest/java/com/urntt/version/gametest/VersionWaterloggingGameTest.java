@@ -8,12 +8,14 @@ import static com.urntt.version.gametest.GameRuleValues.waitForServer;
 import static com.urntt.version.gametest.GameRuleValues.world;
 import static com.urntt.version.gametest.VersionDamageGameTest.compare;
 
+import com.urntt.version.client.water.WaterView;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.gamerule.NewerGameRule;
 import com.urntt.version.water.WaterFlow;
 import com.urntt.version.water.WaterTicks;
 import com.urntt.version.water.Waterlogging;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -45,6 +47,7 @@ import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** Blocks with water in them. */
@@ -529,9 +532,17 @@ public final class VersionWaterloggingGameTest implements ClientGameTest {
 		pourAlone(context, BASE.west());
 		pourAlone(context, BASE.east());
 		drawn(context, BASE);
+		check(context.computeOnClient(client -> WaterView.around(otherView(client.theWorld), BASE).getBlockState(BASE.west()).getBlock() == Blocks.water),
+				"water next to a slab should know of the water in it when another mod shows the blocks");
 		context.tryTakeScreenshot("version-waterlogging");
 		Settings.choose(context, Features.WATERLOGGING, GameVersion.VANILLA);
 		clear(context);
+	}
+
+	/** A view of the world that only its owner knows, as OptiFine has one. */
+	private static IBlockAccess otherView(final World world) {
+		return (IBlockAccess) Proxy.newProxyInstance(IBlockAccess.class.getClassLoader(), new Class<?>[] {IBlockAccess.class},
+				(view, method, arguments) -> method.invoke(world, arguments));
 	}
 
 	private static String drawn(final ClientGameTestContext context, final BlockPos pos) {
