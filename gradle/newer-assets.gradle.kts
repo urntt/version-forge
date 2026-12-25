@@ -71,8 +71,8 @@ tasks.register("updateNewerAssets") {
         val events = sortedMapOf<String, Any>()
         val files = sortedMapOf<String, Any>()
         @Suppress("UNCHECKED_CAST")
-        for (needed in json(folder.file("features.json").asFile.readBytes()).values as Collection<Map<String, List<String>>>) {
-            for (event in needed["sounds"].orEmpty()) {
+        for (needed in json(folder.file("features.json").asFile.readBytes()).values as Collection<Map<String, Any>>) {
+            for (event in needed["sounds"] as List<String>? ?: emptyList()) {
                 val sounds = allSounds.obj(event).getValue("sounds") as List<Any>
                 events[event] = sounds
                 for (sound in sounds) {
@@ -81,7 +81,8 @@ tasks.register("updateNewerAssets") {
                     files["sounds/$name.ogg"] = linkedMapOf("sha1" to file["hash"], "size" to file["size"])
                 }
             }
-            for (texture in needed["textures"].orEmpty()) {
+            val replacements = needed["replaces"] as Map<String, String>? ?: emptyMap()
+            for (texture in (needed["textures"] as List<String>? ?: emptyList()) + replacements.values) {
                 val entry = jar.entries.getValue("assets/minecraft/textures/$texture.png")
                 files["textures/$texture.png"] = linkedMapOf("sha1" to sha1(jar.read(entry)), "size" to entry.size,
                     "offset" to entry.offset, "compressed" to entry.compressed)

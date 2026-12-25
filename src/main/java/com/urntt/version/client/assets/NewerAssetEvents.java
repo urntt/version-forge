@@ -9,10 +9,13 @@ import com.urntt.version.gamerule.NewerGameRule;
 import com.urntt.version.mixin.client.assets.MinecraftAccessor;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.resources.IResourcePack;
 import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
@@ -20,12 +23,14 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 public final class NewerAssetEvents {
 	private final Minecraft minecraft;
 	private final NewerAssets assets;
+	private final BlockItemTextures blockItemTextures;
 	/** Whether the title screen has been drawn since the game started. */
 	private boolean titleDrawn;
 
-	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets) {
+	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets, final BlockItemTextures blockItemTextures) {
 		this.minecraft = minecraft;
 		this.assets = assets;
+		this.blockItemTextures = blockItemTextures;
 	}
 
 	/** Looks for the files and adds them to the game's resources, before it loads them for the first time. */
@@ -39,8 +44,14 @@ public final class NewerAssetEvents {
 				new MojangServer(files.clientUrl(), files.objectsUrl(), minecraft.getProxy()), user -> isUsed(controller, user));
 		assets.findLocally();
 		// After the mods' own packs, which it goes over, and before those the player chooses.
-		((MinecraftAccessor) minecraft).version$defaultResourcePacks().add(new NewerAssetPack(assets));
-		return new NewerAssetEvents(minecraft, assets);
+		List<IResourcePack> packs = ((MinecraftAccessor) minecraft).version$defaultResourcePacks();
+		packs.add(new NewerAssetPack(assets));
+		// The first one has the game's own.
+		BlockItemTextures blockItemTextures = new BlockItemTextures(minecraft, assets, packs.get(0),
+				() -> isUsed(controller, Features.BLOCK_ITEM_TEXTURES.id()));
+		packs.add(blockItemTextures.pack());
+		MinecraftForge.EVENT_BUS.register(blockItemTextures);
+		return new NewerAssetEvents(minecraft, assets, blockItemTextures);
 	}
 
 	/**
@@ -67,6 +78,11 @@ public final class NewerAssetEvents {
 	/** The screen about the files, which the settings open whether or not a feature needs them. */
 	public GuiScreen screen(final GuiScreen next) {
 		return new NewerAssetsScreen(next, this.assets);
+	}
+
+	/** The look of the blocks and items that 1.8.9 has itself. */
+	public BlockItemTextures blockItemTextures() {
+		return this.blockItemTextures;
 	}
 
 	/** The files themselves, for the game test. */

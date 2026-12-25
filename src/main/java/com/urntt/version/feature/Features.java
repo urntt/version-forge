@@ -597,6 +597,12 @@ public final class Features {
 	public static final Feature POTION_COLORS = Feature.display("potion_colors", Category.ANIMATIONS);
 
 	/**
+	 * The textures of the blocks and items that 1.8.9 has: its own, or those that the newer release draws the same blocks
+	 * and items with, most of which are from 1.14.
+	 */
+	public static final Feature BLOCK_ITEM_TEXTURES = Feature.display("block_item_textures", Category.ANIMATIONS);
+
+	/**
 	 * Whether the first-person swing shows while the player blocks, eats, drinks, or draws a bow: in 1.7.10 the item
 	 * turned with the swing in its pose, the look of block-hitting; 1.8 kept the pose still, as now.
 	 */
@@ -749,7 +755,7 @@ public final class Features {
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS, WATERLOGGING, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
 			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
-			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS,
+			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, BLOCK_ITEM_TEXTURES,
 			SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,

@@ -46,7 +46,7 @@ public final class EntityNames {
 				"MinecartHopper", "hopper_minecart", "MinecartSpawner", "spawner_minecart", "MinecartCommandBlock", "command_block_minecart",
 				"PigZombie", "zombified_piglin", "CaveSpider", "cave_spider", "LavaSlime", "magma_cube", "EnderDragon", "ender_dragon",
 				"WitherBoss", "wither", "MushroomCow", "mooshroom", "SnowMan", "snow_golem", "Ozelot", "ocelot", "VillagerGolem", "iron_golem",
-				"EnderCrystal", "end_crystal"};
+				"EnderCrystal", "end_crystal", "EntityHorse", "horse"};
 		for (int index = 0; index < names.length; index += 2) {
 			NEWER.put(names[index], names[index + 1]);
 		}
@@ -156,7 +156,8 @@ public final class EntityNames {
 		return horse;
 	}
 
-	private static String newer(final String name) {
+	/** The newer name of what 1.8.9 calls {@code name}. */
+	public static String newer(final String name) {
 		return NEWER.getOrDefault(name, name.toLowerCase(Locale.ROOT));
 	}
 

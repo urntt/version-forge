@@ -3,6 +3,7 @@ package com.urntt.version.client.assets;
 import com.urntt.version.VersionMod;
 import java.io.IOException;
 import java.util.Collection;
+import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -14,15 +15,15 @@ import org.apache.logging.log4j.Logger;
  * download that fails or is canceled goes on with the rest the next time.
  */
 public final class Download {
-	/** Gets a file and saves it. */
+	/** Gets some files and saves them. */
 	interface Task {
-		void run(NewerFile file) throws IOException;
+		void run(List<NewerFile> files) throws IOException;
 	}
 
 	private static final Logger LOGGER = LogManager.getLogger(VersionMod.MOD_ID);
 	private static final int THREADS = 4;
 
-	private final Queue<NewerFile> left;
+	private final Queue<List<NewerFile>> left;
 	private final int total;
 	private final Task task;
 	private final AtomicInteger done = new AtomicInteger();
@@ -30,13 +31,14 @@ public final class Download {
 	private volatile boolean stopped;
 	private volatile IOException error;
 
-	private Download(final Collection<NewerFile> files, final Task task) {
+	private Download(final Collection<List<NewerFile>> files, final Task task) {
 		this.left = new ConcurrentLinkedQueue<>(files);
-		this.total = files.size();
+		this.total = files.stream().mapToInt(List::size).sum();
 		this.task = task;
 	}
 
-	static Download start(final Collection<NewerFile> files, final Task task) {
+	/** @param files those that are best downloaded together in one list each */
+	static Download start(final Collection<List<NewerFile>> files, final Task task) {
 		Download download = new Download(files, task);
 		for (int i = 1; i <= THREADS; i++) {
 			Thread thread = new Thread(download::work, "Newer files download " + i);
@@ -48,10 +50,10 @@ public final class Download {
 
 	private void work() {
 		try {
-			NewerFile file;
-			while (!this.stopped && (file = this.left.poll()) != null) {
-				this.task.run(file);
-				this.done.incrementAndGet();
+			List<NewerFile> files;
+			while (!this.stopped && (files = this.left.poll()) != null) {
+				this.task.run(files);
+				this.done.addAndGet(files.size());
 			}
 		} catch (IOException e) {
 			LOGGER.warn("Could not download the newer sounds and textures", e);

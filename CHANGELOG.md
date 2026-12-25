@@ -82,6 +82,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Curses: armor that cannot be taken off, and items that are gone when their owner dies.
 - Lingering Potions and Tipped Arrows: splash potions that leave a cloud, and arrows that carry a potion.
 - Potion Glint and Potion Colors: whether potions shimmer, and their newer, brighter colors.
+- Block and Item Textures: the newer look of the blocks and items that 1.8.9 already has.
 - Chat Length, Pick Block From Inventory, and Armor Swapping: longer messages, and items that swap places without opening the inventory.
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.

@@ -77,9 +77,16 @@ class NewerFilesTest {
 		}
 	}
 
+	/** Blocks and items keep the textures they have without the files. */
 	@Test
-	void everyTextureHasADrawingOfTheMod() {
-		for (NewerFile file : this.files.all()) {
+	void everyOtherTextureHasADrawingOfTheMod() {
+		Set<NewerFile> textures = new HashSet<>();
+		for (String user : this.files.users()) {
+			if (!user.equals(Features.BLOCK_ITEM_TEXTURES.id())) {
+				textures.addAll(this.files.neededBy(user));
+			}
+		}
+		for (NewerFile file : textures) {
 			assertTrue(!file.isInJar() || NewerFilesTest.class.getResource("/assets/version/" + file.path()) != null, file.path());
 		}
 	}

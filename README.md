@@ -8,7 +8,7 @@ A Forge mod for Minecraft: Java Edition 1.8.9 that lets you choose, for each par
 
 This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/urntt/version), which brings the feel of 1.8.9 and 1.7.10 to the latest Minecraft release on Fabric. This mod goes the other way: it brings newer behavior to 1.8.9.
 
-**This mod is in early development.** It has its first features and the newer game rules, and there is no release to download yet.
+**This mod is in development.** There is no release to download yet.
 
 - Every feature can be set on its own to the behavior of 1.8.9 or of 26.4.1, some also to that of 1.7.10, and presets set all of them at once. [docs/behavior.md](docs/behavior.md) describes each one.
 - Everything starts on 1.8.9's own behavior, so installing the mod changes nothing until you choose.
@@ -19,7 +19,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 
 **Read this before using the mod in multiplayer.**
 
-- **Anti-cheat.** Many features, most of them still planned, change how your player moves, when your attacks happen, which entities your hits reach, or how you collide with blocks. Servers that run anti-cheat systems expect a 1.8.9 client to move like 1.8.9. They may detect the difference and set your movement back, kick you, or ban you, and some features give an advantage that breaks a server's rules. The mod does not try to hide itself from or bypass any anti-cheat. Check each server's rules first, and use it in multiplayer at your own risk.
+- **Anti-cheat.** Many features change how your player moves, when your attacks happen, which entities your hits reach, or how you collide with blocks. Servers that run anti-cheat systems expect a 1.8.9 client to move like 1.8.9. They may detect the difference and set your movement back, kick you, or ban you, and some features give an advantage that breaks a server's rules. The mod does not try to hide itself from or bypass any anti-cheat. Check each server's rules first, and use it in multiplayer at your own risk.
 - **Disabled on servers by default.** On servers without the mod, every feature that changes movement, timing, hit detection, or server-side rules stays off until you allow the server in the multiplayer settings. Features that only change what you see or hear are not limited. In OneConfig mode, the mod is off until you turn it on there, and then applies on every server.
 - **Disagreeing with the server.** If you choose a different version than the server uses, or decline a server's suggestion, your game and the server work by different rules. Expect rubber-banding, blocks that reappear, hits that do not count, or getting stuck.
 - **Server-side rules affect everyone.** On a server or in a world where the server-side features are on, they change the rules for every player and every mob.
@@ -167,6 +167,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Enchantment Glint | Display | Two layers of upright stripes move quickly against each other over enchanted items and armor. | One slow pattern of crossed stripes. | The stripes are wide and dim on held items, and bright in screens. |
 | Potion Glint | Display | Those with an effect do. | Only enchanted ones do. | As 1.8.9. |
 | Potion Colors | Display | The older colors, some of which are hard to tell apart. | Brighter colors that differ more. | As 1.8.9. |
+| Block and Item Textures | Display | Its own textures. | The textures drawn anew for 1.14 and later. Chests, signs, beds, and armor change with them, and spawn eggs look like their mobs. | As 1.8.9. |
 | Swing While Using Items | Display | The pose for blocking, eating, or drawing a bow stays still. | As 1.8.9. | The first-person swing turns the item in that pose. |
 | Item Pickup | Display | An item that is picked up flies to half a block above the feet. | It flies to the middle of the body, 0.81 blocks above your feet. | An item you pick up flies to 1.12 blocks above your feet, but one that others pick up to half a block below their feet. |
 | Thrown Items | Display | Snowballs, ender pearls, potions, and other thrown items are 1/8 of a block lower and mirrored. | They look as in your inventory. | As 26.4.1. |
@@ -246,11 +247,11 @@ The mod's own settings are saved to `config/version.json` as soon as you change 
 
 ## Newer Sounds and Textures
 
-Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, Trade List, Recipe Book, Advancements, Offhand, Boats, Glowing Entities, Levitation and Slow Falling, Walking Enchantments, Lingering Potions, Tipped Arrows, the option Distortion Effects, and the game rule `locatorBar` use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
+Attack Sounds, Armor Sounds, Air Bubbles, Sweeping, Attack Cooldown, Enchantment Glint, Effect Icons on the HUD, Effect List in the Inventory, Boss Bars, Game Mode Switcher, Trade List, Recipe Book, Advancements, Offhand, Boats, Glowing Entities, Levitation and Slow Falling, Walking Enchantments, Lingering Potions, Tipped Arrows, Block and Item Textures, the option Distortion Effects, and the game rule `locatorBar` use sounds and textures of 26.4.1 that 1.8.9 does not have. They belong to Mojang, so the mod does not contain them. It gets them like this:
 
 1. If a launcher has installed Minecraft 26.4.1 on your computer, the mod copies the files from there when the game starts. This works with the official launcher, and with others that keep their files in the same way next to the game's own.
-2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than one megabyte; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
-3. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod. Everything else works the same.
+2. Otherwise, the mod asks whether it may download them from Mojang's servers, as soon as you use one of these features. That is less than two megabytes; the whole game is not downloaded. You are asked once, and you can open the same screen from the settings at any time.
+3. Without the files, you hear similar sounds of 1.8.9 and see simple textures drawn for this mod, and blocks and items keep the look of 1.8.9. Everything else works the same.
 
 The files are kept in `newer-assets` in the game's folder. Delete that folder to remove them and to be asked again. Servers do not need any of this.
 
@@ -368,18 +369,18 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 这是 [version](https://github.com/urntt/version) 的 Minecraft 1.8.9 Forge 版。原模组把 1.8.9 和 1.7.10 的手感带到最新版 Minecraft（Fabric），这个模组则反过来，把更新版本的行为带到 1.8.9。
 
-**这个模组还在开发初期。** 目前有最初的一批功能和新版的游戏规则，还没有可以下载的版本。
+**这个模组还在开发中。** 目前没有可以下载的版本。
 
 - 每项功能都可以单独设成 1.8.9 或 26.4.1 的行为，有些还可以设成 1.7.10 的，也可以用预设一次设置所有功能。[docs/behavior.md](docs/behavior.md)（英文）说明了每一项。
 - 一切默认都是 1.8.9 原本的行为，所以在你选择之前，安装本模组不会改变任何东西。
 - 模组在单人游戏和服务器上都能单独使用。服务器也可以安装：这时服务端的规则对所有玩家生效，并把服务器的设置建议给装了本模组的玩家，玩家可以逐项跟随或拒绝。
-
 - 模组可以和 [OptiFine](https://optifine.net/) 一起使用，已用 HD U M5 测试。OptiFine 本身就让点击瞄准镜头看着的方向，所以这时“选目标延迟”选哪个版本都一样。
+
 ## 风险
 
 **在多人游戏中使用之前，请先阅读这一节。**
 
-- **反作弊。** 很多功能（大部分还在计划中）会改变玩家的移动、攻击的时机、能打到哪些实体，或者和方块的碰撞。装有反作弊系统的服务器会按 1.8.9 的规则检查 1.8.9 客户端的移动，可能因此发现差异，把你拉回原位、踢出或封禁；有些功能还会带来优势，违反服务器的规则。本模组不会尝试隐藏自己，也不会绕过任何反作弊。请先查看服务器的规则，在多人游戏中使用的风险由你自己承担。
+- **反作弊。** 很多功能会改变玩家的移动、攻击的时机、能打到哪些实体，或者和方块的碰撞。装有反作弊系统的服务器会按 1.8.9 的规则检查 1.8.9 客户端的移动，可能因此发现差异，把你拉回原位、踢出或封禁；有些功能还会带来优势，违反服务器的规则。本模组不会尝试隐藏自己，也不会绕过任何反作弊。请先查看服务器的规则，在多人游戏中使用的风险由你自己承担。
 - **在服务器上默认关闭。** 在没装本模组的服务器上，会改变移动、时机、命中判定或服务端规则的功能，在你到多人游戏设置里允许这个服务器之前都不会生效。只改变画面或声音的功能不受限制。在 OneConfig 模式下，模组默认关闭，你在 OneConfig 里打开后会在所有服务器上生效。
 - **和服务器不一致。** 如果你选的版本和服务器不同，或者拒绝了服务器的建议，你的游戏和服务器就按不同的规则运行，可能会被拉回、方块重新出现、打击不算数，或者卡住。
 - **服务端规则影响所有人。** 在开启了服务端功能的服务器或世界里，它们会改变所有玩家和所有生物的规则。
@@ -527,6 +528,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 附魔光效 | 显示 | 附魔物品和盔甲上有两层竖条纹，朝不同方向快速移动。 | 一层缓慢移动的交叉条纹。 | 条纹在手里又宽又暗，在界面里很亮。 |
 | 药水光效 | 显示 | 有效果的药水都会。 | 只有附魔的药水才会。 | 和 1.8.9 一样。 |
 | 药水颜色 | 显示 | 旧的颜色，有些不容易分清。 | 更鲜艳，彼此更容易分清。 | 和 1.8.9 一样。 |
+| 方块和物品材质 | 显示 | 自己的材质。 | 1.14 起重新绘制的材质。箱子、告示牌、床和盔甲也会一起变，刷怪蛋看起来像对应的生物。 | 和 1.8.9 一样。 |
 | 使用物品时挥手 | 显示 | 格挡、吃喝或拉弓时，姿势保持不动。 | 和 1.8.9 一样。 | 第一人称的挥手会让物品在这个姿势里转动。 |
 | 捡起物品 | 显示 | 捡起的物品飞向脚上方 0.5 格处。 | 飞向身体中间，你自己是脚上方 0.81 格。 | 自己捡起的物品飞向脚上方 1.12 格处，别人捡起的飞向对方脚下 0.5 格处。 |
 | 扔出的物品 | 显示 | 雪球、末影珍珠、药水等扔出的物品低 1/8 格，并且左右相反。 | 和物品栏里的样子一样。 | 和 26.4.1 一样。 |
@@ -606,11 +608,11 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 新版音效和材质
 
-攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器、交易列表、配方书、进度、副手、船、发光效果、飘浮和缓降、行走类附魔、滞留药水、药箭、“屏幕扭曲效果”选项，以及游戏规则 `locatorBar` 会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
+攻击音效、盔甲穿戴音效、氧气泡、横扫、攻击冷却、附魔光效、HUD 上的效果图标、物品栏里的效果列表、Boss 血条、游戏模式切换器、交易列表、配方书、进度、副手、船、发光效果、飘浮和缓降、行走类附魔、滞留药水、药箭、方块和物品材质、“屏幕扭曲效果”选项，以及游戏规则 `locatorBar` 会用到 26.4.1 的音效和材质，1.8.9 里没有它们。它们属于 Mojang，所以本模组不自带，而是这样获取：
 
 1. 如果启动器已经在你的电脑上安装了 Minecraft 26.4.1，模组会在游戏启动时从那里复制这些文件。官方启动器可以，用同样方式把文件放在游戏旁边的其他启动器也可以。
-2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共不到 1 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
-3. 没有这些文件时，会播放 1.8.9 里相近的音效，显示为本模组画的简单材质，其他一切不变。
+2. 否则，在你使用其中某项功能时，模组会询问能不能从 Mojang 的服务器下载它们。一共不到 2 MB，不会下载整个游戏。只会问一次，之后随时可以从设置里打开同一个界面。
+3. 没有这些文件时，会播放 1.8.9 里相近的音效，显示为本模组画的简单材质，方块和物品保持 1.8.9 的样子，其他一切不变。
 
 这些文件保存在游戏文件夹的 `newer-assets` 里。删除这个文件夹就会移除它们，并且会重新询问。服务器不需要这些文件。
 

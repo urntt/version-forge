@@ -16,6 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 /**
  * Which sounds and textures of the newer Minecraft release the features use. The mod does not contain them, because
@@ -26,10 +27,13 @@ public final class NewerFiles {
 	private static final String FOLDER = "/assets/version/newer_assets/";
 	private static final String SOUNDS = "sounds";
 	private static final String TEXTURES = "textures";
+	/** The textures of 1.8.9 that a feature shows as the newer release has them, with their newer names. */
+	private static final String REPLACES = "replaces";
 
 	private final JsonObject source;
 	private final Map<String, NewerFile> files = new LinkedHashMap<>();
 	private final Map<String, Set<NewerFile>> filesByUser = new HashMap<>();
+	private final Map<String, String> replacements = new TreeMap<>();
 
 	NewerFiles(final JsonObject features, final JsonObject source) {
 		this.source = source;
@@ -39,7 +43,11 @@ public final class NewerFiles {
 					file.has("offset") ? file.get("offset").getAsInt() : 0, file.has("compressed") ? file.get("compressed").getAsInt() : 0));
 		}
 		for (Map.Entry<String, JsonElement> feature : features.entrySet()) {
-			this.filesByUser.put(feature.getKey(), this.filesOf(feature.getValue().getAsJsonObject()));
+			JsonObject names = feature.getValue().getAsJsonObject();
+			if (names.has(REPLACES)) {
+				names.getAsJsonObject(REPLACES).entrySet().forEach(old -> this.replacements.put(old.getKey(), old.getValue().getAsString()));
+			}
+			this.filesByUser.put(feature.getKey(), this.filesOf(names));
 		}
 	}
 
@@ -97,10 +105,25 @@ public final class NewerFiles {
 		}
 		if (names.has(TEXTURES)) {
 			for (JsonElement texture : names.getAsJsonArray(TEXTURES)) {
-				needed.add(this.files.get(TEXTURES + "/" + texture.getAsString() + ".png"));
+				needed.add(this.texture(texture.getAsString()));
+			}
+		}
+		if (names.has(REPLACES)) {
+			for (Map.Entry<String, JsonElement> old : names.getAsJsonObject(REPLACES).entrySet()) {
+				needed.add(this.texture(old.getValue().getAsString()));
 			}
 		}
 		return Collections.unmodifiableSet(needed);
+	}
+
+	/** The newer release's texture with this name, or {@code null} if no feature uses it. */
+	NewerFile texture(final String name) {
+		return this.files.get(TEXTURES + "/" + name + ".png");
+	}
+
+	/** The newer names of the textures that take the place of 1.8.9's as they are, by the names in 1.8.9. */
+	Map<String, String> replacements() {
+		return Collections.unmodifiableMap(this.replacements);
 	}
 
 	/** The names of the sound events with the newer release's choice of sounds, as its {@code sounds.json} lists them. */

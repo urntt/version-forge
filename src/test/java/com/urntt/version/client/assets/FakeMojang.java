@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
@@ -28,7 +29,13 @@ final class FakeMojang implements AutoCloseable {
 	static final byte[] FIRST_SOUND = bytes("the first sound");
 	static final byte[] SECOND_SOUND = bytes("the second sound, which is longer");
 	static final byte[] TEXTURE = bytes("a texture, a texture, a texture, a texture");
+	static final byte[] NEAR_TEXTURE = bytes("the texture right behind it");
+	static final byte[] FAR_TEXTURE = bytes("a texture further away");
+	/** Textures that no feature uses, one close to the one that Air Bubbles use and one not. */
+	static final String NEAR = "gui/sprites/hud/air_empty_too";
+	static final String FAR = "gui/sprites/hud/zombie";
 	private static final String TEXTURE_NAME = "gui/sprites/hud/air_empty";
+	private static final int DISTANCE = 3000;
 
 	final byte[] jar = jar();
 	/** The paths and ranges that were asked for, in order. */
@@ -67,7 +74,7 @@ final class FakeMojang implements AutoCloseable {
 		files.add("sounds/entity/player/attack/crit1.ogg", file(FIRST_SOUND));
 		files.add("sounds/entity/player/attack/crit2.ogg", file(SECOND_SOUND));
 		JsonObject texture = file(TEXTURE);
-		int[] place = this.placeInJar();
+		int[] place = this.placeInJar(TEXTURE_NAME);
 		texture.addProperty("offset", place[0]);
 		texture.addProperty("compressed", place[1]);
 		files.add("textures/" + TEXTURE_NAME + ".png", texture);
@@ -83,6 +90,12 @@ final class FakeMojang implements AutoCloseable {
 		features.add("attack_sounds", names("sounds", EVENT));
 		features.add("air_bubbles", names("textures", TEXTURE_NAME));
 		return new NewerFiles(features, source);
+	}
+
+	/** One of the textures in the jar. */
+	NewerFile texture(final String name, final byte[] content) {
+		int[] place = this.placeInJar(name);
+		return new NewerFile("textures/" + name + ".png", Hashes.sha1(content), content.length, place[0], place[1]);
 	}
 
 	private static JsonObject names(final String kind, final String name) {
@@ -107,6 +120,14 @@ final class FakeMojang implements AutoCloseable {
 			zip.write(bytes("not wanted"));
 			zip.putNextEntry(new ZipEntry("assets/minecraft/textures/" + TEXTURE_NAME + ".png"));
 			zip.write(TEXTURE);
+			zip.putNextEntry(new ZipEntry("assets/minecraft/textures/" + NEAR + ".png"));
+			zip.write(NEAR_TEXTURE);
+			zip.putNextEntry(new ZipEntry("something/large.bin"));
+			byte[] large = new byte[DISTANCE];
+			new Random(0).nextBytes(large);
+			zip.write(large);
+			zip.putNextEntry(new ZipEntry("assets/minecraft/textures/" + FAR + ".png"));
+			zip.write(FAR_TEXTURE);
 		} catch (IOException e) {
 			throw new AssertionError(e);
 		}
@@ -114,8 +135,8 @@ final class FakeMojang implements AutoCloseable {
 	}
 
 	/** Finds the texture's compressed bytes in the jar as {@code updateNewerAssets} does: behind the entry's header. */
-	private int[] placeInJar() {
-		String name = "assets/minecraft/textures/" + TEXTURE_NAME + ".png";
+	private int[] placeInJar(final String texture) {
+		String name = "assets/minecraft/textures/" + texture + ".png";
 		String text = new String(this.jar, StandardCharsets.ISO_8859_1);
 		int start = text.indexOf(name) + name.length();
 		int compressed;
@@ -150,7 +171,7 @@ final class FakeMojang implements AutoCloseable {
 		}
 		if (content != null && this.damaged) {
 			content = content.clone();
-			content[content.length / 2] ^= 1;
+			content[1] ^= 1;
 		}
 		exchange.sendResponseHeaders(answer, content == null ? -1 : content.length);
 		if (content != null) {

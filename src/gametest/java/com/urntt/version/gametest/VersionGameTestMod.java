@@ -27,7 +27,7 @@ public final class VersionGameTestMod {
 	private static final String SELECTION_PROPERTY = "version.gametests";
 	private static final Pattern PART = Pattern.compile("([1-9]\\d*)/([1-9]\\d*)");
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionOneConfigGameTest(),
-			new VersionClientGameTest(), new VersionAssetsGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
+			new VersionClientGameTest(), new VersionAssetsGameTest(), new VersionTexturesGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
 			new VersionSprintGameTest(), new VersionFluidGameTest(), new VersionTouchedBlocksGameTest(),
 			new VersionPoseGameTest(), new VersionPoseLooksGameTest(), new VersionCameraGameTest(),
 			new VersionAimGameTest(), new VersionEntitiesGameTest(),

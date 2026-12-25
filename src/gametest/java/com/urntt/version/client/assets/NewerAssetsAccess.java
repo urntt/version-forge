@@ -6,6 +6,10 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
@@ -53,6 +57,49 @@ public final class NewerAssetsAccess {
 			paths.add(file.path());
 		}
 		return paths;
+	}
+
+	/** Starts to download what is missing, without asking. */
+	public static void startDownload() {
+		assets().startDownload();
+	}
+
+	public static boolean isDownloadOver() {
+		return assets().startDownload().isOver();
+	}
+
+	/** Whether the newer textures of blocks and items are in use. */
+	public static boolean areNewerTexturesActive() {
+		return ClientProxy.newerAssets().blockItemTextures().isActive();
+	}
+
+	/** 1.8.9's names of the textures that change with the newer release's. */
+	public static Set<String> replacedTextures() {
+		Set<String> names = new TreeSet<>(assets().files().replacements().keySet());
+		names.addAll(RebuiltTextures.all().keySet());
+		return names;
+	}
+
+	/** The files that take the place of 1.8.9's textures as they are, by the names in 1.8.9. */
+	public static Map<String, byte[]> replacements() {
+		Map<String, byte[]> files = new TreeMap<>();
+		assets().files().replacements().forEach((name, newer) -> files.put(name, texture(newer)));
+		return files;
+	}
+
+	/** Whether the file that takes the place of 1.8.9's texture {@code name} is there. */
+	public static boolean isThere(final String name) {
+		String newer = assets().files().replacements().get(name);
+		return newer != null && assets().has(assets().files().texture(newer));
+	}
+
+	/** The newer release's texture {@code name}, as the mod reads it. */
+	public static byte[] texture(final String name) {
+		try {
+			return GrayTextures.convert(Files.readAllBytes(assets().pathOf(assets().files().texture(name))));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 
 	/** The files each event of the newer release's sounds chooses from. */
