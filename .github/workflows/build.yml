@@ -6,15 +6,16 @@ on: [pull_request, push]
 
 jobs:
   build:
-    name: build ${{ matrix.variant }}
+    name: build ${{ matrix.variant }}, part ${{ matrix.part }}
     runs-on: ubuntu-24.04
     strategy:
       # A failure with one optional mod says nothing about the others, so let every variant finish.
       fail-fast: false
+      # Each job builds the mod and runs a third of the client game tests, which take 40 minutes together.
       matrix:
+        variant: [without extra mods, with ViaForge, with OneConfig]
+        part: [1, 2, 3]
         include:
-          - variant: without extra mods
-            arguments: ''
           - variant: with ViaForge
             arguments: -PviaForgeRuntime=true
           - variant: with OneConfig
@@ -52,9 +53,9 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
-      # The jar is the same in every variant.
+      # The jar is the same in every job.
       - name: capture build artifacts
-        if: matrix.arguments == ''
+        if: matrix.variant == 'without extra mods' && matrix.part == 1
         uses: actions/upload-artifact@v7
         with:
           name: Artifacts
@@ -65,12 +66,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri x11-xserver-utils
       - name: run client game tests
         timeout-minutes: 30
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest ${{ matrix.arguments }}
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest -PgameTests=${{ matrix.part }}/3 ${{ matrix.arguments }}
       - name: capture client game test screenshots and server logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Client game test results ${{ matrix.variant }}
+          name: Client game test results ${{ matrix.variant }}, part ${{ matrix.part }}
           path: |
             build/run/clientGameTest/screenshots/
             build/run/clientGameTest/server-*/server.log

@@ -7,6 +7,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
@@ -21,8 +23,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 @Mod(modid = "version_gametest", name = "version client game tests", version = "test", clientSideOnly = true,
 		acceptableRemoteVersions = "*")
 public final class VersionGameTestMod {
-	/** Names the classes of the tests to run, separated by commas; without it, all of them run. */
+	/** Names the classes of the tests to run, separated by commas, or one of several equal parts, such as {@code 1/2}; without it, all of them run. */
 	private static final String SELECTION_PROPERTY = "version.gametests";
+	private static final Pattern PART = Pattern.compile("([1-9]\\d*)/([1-9]\\d*)");
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionOneConfigGameTest(),
 			new VersionClientGameTest(), new VersionAssetsGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
 			new VersionSprintGameTest(), new VersionFluidGameTest(), new VersionTouchedBlocksGameTest(),
@@ -106,6 +109,13 @@ public final class VersionGameTestMod {
 			return TESTS;
 		}
 		List<ClientGameTest> selected = new ArrayList<>();
+		Matcher part = PART.matcher(selection);
+		if (part.matches()) {
+			for (int test = Integer.parseInt(part.group(1)) - 1; test < TESTS.size(); test += Integer.parseInt(part.group(2))) {
+				selected.add(TESTS.get(test));
+			}
+			return selected;
+		}
 		for (String name : selection.split(",")) {
 			int before = selected.size();
 			for (ClientGameTest test : TESTS) {
