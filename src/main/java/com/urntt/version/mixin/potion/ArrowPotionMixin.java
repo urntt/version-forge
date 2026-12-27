@@ -3,9 +3,9 @@ package com.urntt.version.mixin.potion;
 import com.urntt.version.VersionRules;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
-import com.urntt.version.potion.CarriesPotion;
 import com.urntt.version.potion.PotionEvents;
 import com.urntt.version.potion.PotionItems;
+import com.urntt.version.potion.TippedArrow;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.projectile.EntityArrow;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** {@link Features#TIPPED_ARROWS}: arrows that carry a potion ({@code Arrow}). */
 @Mixin(EntityArrow.class)
-public abstract class ArrowPotionMixin extends Entity implements CarriesPotion {
+public abstract class ArrowPotionMixin extends Entity implements TippedArrow {
 	@Unique
 	private static final String version$SAVED = "VersionPotion";
 	/** How long the potion lasts on an arrow that sticks in a block. */
@@ -61,8 +61,13 @@ public abstract class ArrowPotionMixin extends Entity implements CarriesPotion {
 
 	/** Where vanilla tells that the arrow has hurt a living entity. */
 	@Redirect(method = "onUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;setArrowCountInEntity(I)V"))
-	private void version$affect(final EntityLivingBase victim, final int arrows) {
+	private void version$onHurt(final EntityLivingBase victim, final int arrows) {
 		victim.setArrowCountInEntity(arrows);
+		this.version$affect(victim);
+	}
+
+	@Override
+	public void version$affect(final EntityLivingBase victim) {
 		if (this.version$isTipped()) {
 			for (PotionEffect effect : PotionItems.effects(this.version$potion)) {
 				victim.addPotionEffect(effect);

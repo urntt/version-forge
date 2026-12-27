@@ -2,7 +2,6 @@ package com.urntt.version.client.hud;
 
 import com.google.common.collect.ComparisonChain;
 import com.google.common.collect.Ordering;
-import com.urntt.version.effect.NewerEffect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.GlStateManager;
@@ -40,9 +39,10 @@ public final class ActiveEffects {
 
 	/** Draws the picture of {@code potion}, if it has one. */
 	public static void drawIcon(final Potion potion, final int x, final int y, final float alpha) {
-		if (potion instanceof NewerEffect) {
+		ResourceLocation own = EffectPictures.of(potion);
+		if (own != null) {
 			GlStateManager.color(1.0F, 1.0F, 1.0F, alpha);
-			Minecraft.getMinecraft().getTextureManager().bindTexture(((NewerEffect) potion).icon());
+			Minecraft.getMinecraft().getTextureManager().bindTexture(own);
 			Gui.drawModalRectWithCustomSizedTexture(x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
 			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 			return;

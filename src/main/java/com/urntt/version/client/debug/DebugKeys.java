@@ -51,15 +51,11 @@ public final class DebugKeys {
 	/** The last time the player was told about the crash. */
 	private long crashToldTime;
 	private WorldSettings.GameType mode;
+	/** The mode the player had before the one they have, or {@code null} if it never changed. */
 	private WorldSettings.GameType previousMode;
 
 	public static boolean isNewer(final Feature feature) {
 		return VersionRules.client(feature) == GameVersion.V26_4_1;
-	}
-
-	/** The mode the player had before the one they have, or {@code null} if it never changed. */
-	WorldSettings.GameType previousMode() {
-		return this.previousMode;
 	}
 
 	/** Fired after the game has handled a key itself, and only while no screen is open. */
@@ -125,10 +121,18 @@ public final class DebugKeys {
 			// In 1.8.9, F4 also turns off how a spectated mob sees the world, each time it is pressed.
 			this.minecraft.entityRenderer.switchUseShader();
 			if (this.mayChangeMode()) {
-				this.minecraft.displayGuiScreen(new ModeSwitcherScreen(this.previousMode));
+				this.minecraft.displayGuiScreen(new ModeSwitcherScreen(this, this.previousMode));
 			} else {
 				this.tell(DebugTexts.NO_MODE_PERMISSION);
 			}
+			return true;
+		}
+		if (key == Keyboard.KEY_N && isNewer(Features.MODE_SWITCHER)) {
+			this.spectate();
+			return true;
+		}
+		if (key == Keyboard.KEY_Q && isNewer(Features.DEBUG_KEYS)) {
+			this.tellHelp();
 			return true;
 		}
 		if (!isNewer(Features.DEBUG_KEYS) || this.isReduced()) {
@@ -148,6 +152,31 @@ public final class DebugKeys {
 				return true;
 			default:
 				return false;
+		}
+	}
+
+	/** Lets the player spectate, or do again what they did before. */
+	private void spectate() {
+		if (!this.mayChangeMode()) {
+			this.tell(DebugTexts.NO_MODE_PERMISSION);
+		} else if (this.minecraft.playerController.getCurrentGameType() != WorldSettings.GameType.SPECTATOR) {
+			this.changeMode(WorldSettings.GameType.SPECTATOR);
+		} else {
+			this.changeMode(this.previousMode == null ? WorldSettings.GameType.CREATIVE : this.previousMode);
+		}
+	}
+
+	/** The server decides whether the player may. */
+	void changeMode(final WorldSettings.GameType mode) {
+		this.minecraft.thePlayer.sendChatMessage("/gamemode " + mode.getName());
+	}
+
+	private void tellHelp() {
+		this.tell(DebugTexts.HELP);
+		for (DebugHelp line : DebugHelp.values()) {
+			if (line.works(this.isReduced())) {
+				this.minecraft.ingameGUI.getChatGUI().printChatMessage(new ChatComponentTranslation(line.textKey(), line.keys()));
+			}
 		}
 	}
 

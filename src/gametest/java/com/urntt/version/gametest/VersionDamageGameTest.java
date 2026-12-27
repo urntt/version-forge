@@ -20,13 +20,16 @@ import java.util.UUID;
 import java.util.function.Function;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
 import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -92,6 +95,10 @@ final class VersionDamageGameTest implements ClientGameTest {
 				"true true 5.5", "false false 10");
 		compare(context, Features.ROD_HIT, "what a bobber does to a zombie and to a player", VersionDamageGameTest::bobber,
 				"hooked hurt pushed, passed", "hooked, hooked");
+		compare(context, Features.HOOK_ITEMS, "what a bobber does to a dropped item, and what reeling in does", VersionDamageGameTest::bobberOnItem,
+				"passed", "hooked, pulled straight, for 3");
+		compare(context, Features.PUNCH_RESISTANCE, "the push of Punch II for those who resist none, half, and all of it", VersionDamageGameTest::punch,
+				"1.2 0.1, 1.2 0.1, 1.2 0.1", "1.2 0.1, 0.6 0.1, 0 0");
 		context.leaveWorld();
 	}
 
@@ -341,21 +348,79 @@ final class VersionDamageGameTest implements ClientGameTest {
 		});
 	}
 
-	private static String bobberHits(final WorldServer world, final EntityLivingBase target) {
+	private static String bobberOnItem(final ClientGameTestContext context) {
+		return context.computeOnServer(server -> {
+			WorldServer world = world(server);
+			EntityItem item = new EntityItem(world, player(server).posX + 5.0, player(server).posY, player(server).posZ, new ItemStack(Items.apple));
+			world.spawnEntityInWorld(item);
+			EntityFishHook bobber = cast(world, item);
+			// Its box is a quarter of a block high.
+			bobber.setPosition(bobber.posX, item.posY + 0.1, bobber.posZ);
+			fly(bobber);
+			String result = "passed";
+			if (bobber.caughtEntity == item) {
+				item.motionX = 0.0;
+				item.motionY = 0.0;
+				item.motionZ = 0.0;
+				double x = (bobber.angler.posX - bobber.posX) * 0.1;
+				double y = (bobber.angler.posY - bobber.posY) * 0.1;
+				int cost = bobber.handleHookRetraction();
+				check(x < 0.0, "the angler should be to the west");
+				result = "hooked, pulled " + (item.motionX == x && item.motionY == y ? "straight" : item.motionX + " " + item.motionY) + ", for " + cost;
+			}
+			bobber.setDead();
+			world.removeEntity(item);
+			return result;
+		});
+	}
+
+	/** Lets an arrow hit zombies that have just been hurt, which only leaves what the enchantment does. */
+	private static String punch(final ClientGameTestContext context) {
+		return context.computeOnServer(server -> {
+			List<String> pushes = new ArrayList<>();
+			for (double resistance : new double[] {0.0, 0.5, 1.0}) {
+				WorldServer world = world(server);
+				EntityZombie zombie = spawn(server, new EntityZombie(world));
+				zombie.setPosition(zombie.posX + 5.0, zombie.posY, zombie.posZ);
+				zombie.getEntityAttribute(SharedMonsterAttributes.knockbackResistance).setBaseValue(resistance);
+				zombie.hurtResistantTime = zombie.maxHurtResistantTime;
+				EntityArrow arrow = new EntityArrow(world, zombie.posX - 1.0, zombie.posY + 1.0, zombie.posZ);
+				arrow.motionX = 1.0;
+				arrow.setKnockbackStrength(2);
+				float health = zombie.getHealth();
+				arrow.onUpdate();
+				check(zombie.getHealth() < health, "the arrow should hit");
+				pushes.add(format(zombie.motionX) + " " + format(zombie.motionY));
+				world.removeEntity(zombie);
+			}
+			return String.join(", ", pushes);
+		});
+	}
+
+	private static EntityFishHook cast(final WorldServer world, final Entity target) {
 		FakePlayer angler = new FakePlayer(world, new GameProfile(new UUID(0L, 2L), "Angler"));
 		angler.setPosition(target.posX - 2.0, target.posY, target.posZ);
 		angler.inventory.mainInventory[angler.inventory.currentItem] = new ItemStack(Items.fishing_rod);
 		EntityFishHook bobber = new EntityFishHook(world, angler);
 		bobber.setPosition(target.posX - 1.0, target.posY + 1.0, target.posZ);
+		return bobber;
+	}
+
+	private static void fly(final EntityFishHook bobber) {
 		bobber.motionX = 0.5;
 		bobber.motionY = 0.0;
 		bobber.motionZ = 0.0;
-		target.motionX = 0.0;
-		target.hurtTime = 0;
-		target.hurtResistantTime = 0;
 		for (int tick = 0; tick < BOBBER_TICKS && bobber.caughtEntity == null; tick++) {
 			bobber.onUpdate();
 		}
+	}
+
+	private static String bobberHits(final WorldServer world, final EntityLivingBase target) {
+		EntityFishHook bobber = cast(world, target);
+		target.motionX = 0.0;
+		target.hurtTime = 0;
+		target.hurtResistantTime = 0;
+		fly(bobber);
 		String result = bobber.caughtEntity == target ? "hooked" : "passed";
 		return result + (target.hurtTime > 0 ? " hurt" : "") + (target.motionX > 0.0 ? " pushed" : "");
 	}

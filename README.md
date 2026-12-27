@@ -48,6 +48,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Swimming and Crawling | Server rule | You never swim or crawl: you stay standing when you sprint under water or end up in a gap one block high. | Sprinting under water makes you swim, and you crawl where you fit neither standing nor sneaking. | As 1.8.9. |
 | Sprint-Flying | Client feel | Sprinting makes you fly twice as fast. | As 1.8.9. | Sprinting does not make you fly faster. |
 | Water Sinking | Client feel | You sink four times as fast, up to 0.1 blocks per tick. | You sink up to 0.025 blocks per tick, and not at all while sprinting. | As 1.8.9. |
+| Diving | Client feel | The sneak key does nothing in water; you only sink. | It pulls you down, as strongly as the jump key pulls you up. | As 1.8.9. |
 | Sprinting in Water | Client feel | The water slows you as much as when walking, so sprinting does not make you faster in water. | The water slows you less while sprinting, which almost doubles your speed in water. | As 1.8.9. |
 | Water Currents | Client feel | Flowing water always pushes you with its full strength along the flow. | It pushes you less where it is shallower than 0.4 blocks or where the flows you touch disagree, for example at the edge of a current. | As 1.8.9. |
 | Ladders in Water | Client feel | Walking into a ladder in water does not climb it. | It climbs as on land. | As 1.8.9. |
@@ -74,7 +75,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Mob Movement | Client feel | Mobs only follow the server. | As 1.8.9. | Your game moves mobs by their speed itself, so they fly off at once when they are hit, and the server corrects them. |
 | Movement of Others | Client feel | Players and mobs move straight to the newest position from the server, in 3 ticks, so stops, turns, and jumps look different. | They follow every position the server sent, one after the other, players in 2 ticks. | As 1.8.9. |
 | Hand Dip | Display | Your hand stays up after a swing. | It dips, and rises again as your attack charges. | As 1.8.9. |
-| Attack Cooldown | Server rule | Every hit deals full damage, however quickly you click. | A hit deals less damage, down to a fifth, until your attack has charged: 0.25 seconds with an empty hand, about 0.6 with a sword, and 1 with a diamond axe. A bar below the crosshair shows how far it has charged. | As 1.8.9. |
+| Attack Cooldown | Server rule | Every hit deals full damage, however quickly you click. | A hit deals less damage, down to a fifth, until your attack has charged: 0.25 seconds with an empty hand, about 0.6 with a sword, and 1 with a diamond axe. A bar below the crosshair, or a sword next to the hotbar, shows how far it has charged. | As 1.8.9. |
 | Sweeping | Server rule | A sword's hit only hurts its target. | On the ground, unless you sprint, a sword's hit also hurts those within a block of the target by 1 and knocks them back. | As 1.8.9. |
 | Critical Hits | Server rule | A falling hit is critical even while you sprint. | Not while you sprint, and only with a charged attack. | As 1.8.9. |
 | Knockback | Server rule | Hits push their target up in the air too; knockback resistance is a chance to ignore a push; sprinting and the Knockback enchantment add their push on top, with a little lift. | Hits only lift a target on the ground; resistance weakens every push; the further push of sprinting needs a charged attack. | As 1.8.9, but a player who is hit keeps the speed on the server, so the hits of a combo add up and push further. |
@@ -88,6 +89,8 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Enchanted Golden Apple | Server rule | Regeneration V for 30 seconds and Absorption I, plus Resistance and Fire Resistance. | Regeneration II for 20 seconds and Absorption IV, plus the same. | As 1.8.9. |
 | Sword Blocking | Server rule | Using a sword blocks: you take about half the damage, before armor. | Swords cannot block. Servers do not hear of your right-clicks with a sword then, so what they or other mods bind to those does not work either. | As 1.8.9. |
 | Fishing Rod Hits | Server rule | A bobber hurts the mob it hits by 0, which knocks it back, and then hooks it. Players ignore damage of 0, so they are neither pushed nor hooked, as in vanilla 1.8.9. | The bobber only hooks what it hits. | As 1.8.9. |
+| Fishing for Items | Server rule | A bobber flies through dropped items. | It hooks them, and reeling in pulls them to you. | As 1.8.9. |
+| Punch Resistance | Server rule | An arrow from a bow with Punch pushes everyone equally far. | It pushes those who resist knockback less, and iron golems not at all. | As 1.8.9. |
 | Falling Through Water | Server rule | Water takes away your fall if you are in it when a tick ends, so a fast fall through a thin layer of it can still hurt. | Water you pass through within a tick takes it away too. | As 1.8.9. |
 | Fall Damage | Server rule | The way you fall in the tick you land in does not count, and the damage is rounded up. | The whole fall counts, and the damage is rounded down. | As 1.8.9. |
 | Air Refill | Server rule | Above the water, you get all of your air back at once. | You get it back bit by bit, all of it within 3.75 seconds, and under water too with Water Breathing. | As 1.8.9. |
@@ -97,6 +100,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Ender Pearl Cooldown | Server rule | At once. In creative mode you cannot throw any. | After one second, which a bar on the item shows. Creative mode can throw them too. | As 1.8.9. |
 | Soft Landing | Server rule | No, landing on them hurts like any block. | Hay bales take away 80% of the damage, and beds halve the height you fell. | As 1.8.9. |
 | Bouncy Beds | Server rule | No. | Yes, lower than slime blocks do, unless you sneak. | As 1.8.9. |
+| Slime Block Bounces | Server rule | You bounce as fast as you fell. Dropped items stay on slime blocks. | You bounce a little higher, by where in the tick you landed. Dropped items bounce too. | As 1.8.9; there are no slime blocks. |
 | Bed Respawn Point | Server rule | Once you have slept in it. | As soon as you click it, by day too. | As 1.8.9. |
 | Monster Spawn Light | Server rule | At most light level 7, so torches protect a small area. | No light from blocks at all, except in the Nether. A torch protects everything it lights. | As 1.8.9. |
 | Experience Orb Merging | Server rule | No, each stays an entity of its own, and many of them slow the game down. | Orbs of the same value merge. You still collect them one by one. | As 1.8.9. |
@@ -146,6 +150,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Aiming at Fences and Walls | Client feel | One box around every connection, so your crosshair also hits the empty corners between them. | Only the post and the parts it connects with. | As 1.8.9. |
 | Aiming at Redstone Wire | Client feel | Your crosshair hits redstone wire anywhere on the floor of its block. | Only in the middle and on the sides it connects to. | As 1.8.9. |
 | Aiming at Small Blocks | Client feel | Flowers are hit in the middle of the block, even if they are drawn beside it; torches, saplings, levers, tripwire hooks, vines on several sides, and rails on slopes in a bigger box. | Closer to how they look. | As 1.8.9. |
+| Aiming With Full Buckets | Server rule | A full bucket ignores blocks you can walk through, so it pours behind grass and flowers. | It aims at what your crosshair is on, so it pours next to or on top of them. | As 1.8.9. |
 | Outline of Stairs | Display | The outline goes around the whole block, although you aim at the steps. | It follows the steps. | As 1.8.9. |
 | Mining While Using Items | Client feel | Mining stops while you use an item, and you cannot use one while mining. | As 1.8.9. | Holding attack keeps breaking blocks while you block, eat, or draw a bow, swinging your arm, and you can start to use an item while mining. |
 | Spawner Mob | Display | A spawner draws every mob at the same size, lower in the cage. | Large mobs are shrunk to fit. | As 1.8.9. |
@@ -167,6 +172,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Enchantment Glint | Display | Two layers of upright stripes move quickly against each other over enchanted items and armor. | One slow pattern of crossed stripes. | The stripes are wide and dim on held items, and bright in screens. |
 | Potion Glint | Display | Those with an effect do. | Only enchanted ones do. | As 1.8.9. |
 | Potion Colors | Display | The older colors, some of which are hard to tell apart. | Brighter colors that differ more. | As 1.8.9. |
+| Particles of Several Effects | Display | All particles have one color, mixed from those of the effects. | Each particle has the color of one of the effects, and there are half as many. What others have is only known for sure in singleplayer and on servers with this mod. | As 1.8.9. |
 | Block and Item Textures | Display | Its own textures. | The textures drawn anew for 1.14 and later. Chests, signs, beds, and armor change with them, and spawn eggs look like their mobs. | As 1.8.9. |
 | Swing While Using Items | Display | The pose for blocking, eating, or drawing a bow stays still. | As 1.8.9. | The first-person swing turns the item in that pose. |
 | Item Pickup | Display | An item that is picked up flies to half a block above the feet. | It flies to the middle of the body, 0.81 blocks above your feet. | An item you pick up flies to 1.12 blocks above your feet, but one that others pick up to half a block below their feet. |
@@ -186,12 +192,12 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 | Player List | Display | The list you see while you hold its key (Tab) shows only the players who are there, with their heads, and the server's header and footer. | As 1.8.9. | A grid with a slot for every player the server has room for, without heads, a header, or a footer. |
 | Boss Bars | Display | One bar for all bosses, the health of the one drawn last. | One bar for each boss nearby, one below the other, purple for withers. | As 1.8.9. |
 | GUI Scales | Display | Small, normal, large, and auto. Languages like Chinese only have even sizes. | Auto and every size that fits on the screen, as a number, in every language. | As 1.8.9. |
-| Debug Keys | Display | No chunk borders and nothing to copy. F3 shows the debug screen when pressed. | F3+G shows chunk borders, F3+C copies your location as a command, F3+I the block or entity you look at. F3 alone works when released. | As 1.8.9. |
-| Game Mode Switcher | Display | There is only the command /gamemode. | Hold F3 and press F4 to go through the modes, or use the mouse. Release F3 to get the mode. | As 1.8.9. |
+| Debug Keys | Display | No chunk borders and nothing to copy. F3 shows the debug screen when pressed. | F3+G shows chunk borders, F3+C copies your location as a command, F3+I the block or entity you look at, and F3+Q lists what works, as in 1.12 to 1.20. F3 alone works when released. | As 1.8.9. |
+| Game Mode Switcher | Display | There is only the command /gamemode. | Hold F3 and press F4 to go through the modes, or use the mouse. Release F3 to get the mode. F3+N switches to spectating and back. | As 1.8.9. |
 | Saved Hotbars | Display | Hotbars cannot be saved. | Hold C and press a number to save the hotbar, hold X and press it to load it. The keys can be changed in the controls. | As 1.8.9. |
 | Creative Tabs | Display | Building blocks, decorations, redstone, transportation, and so on. | Building blocks, colored blocks, natural blocks, and so on, in 26.4.1's order. Saved hotbars have a page if Saved Hotbars is 26.4.1's, and tooltips name an item's pages. | As 1.8.9. |
-| Trade List | Client feel | The arrows go through the trades one by one, and you put in the items yourself. | Click a trade in the list to select it. What it costs is put in for you, with the clicks you would need for it. | As 1.8.9. |
-| Recipe Book | Client feel | There is no such book. | A button opens the book. You can search it, and a click on a recipe puts what it takes into the grid, with the clicks you would need for it. All recipes are known from the start. | As 1.8.9. |
+| Trade List | Client feel | The arrows go through the trades one by one, and you put in the items yourself. | Click a trade in the list to select it. What it costs is put in for you, with the clicks you would need for it. A key (R) does so again. | As 1.8.9. |
+| Recipe Book | Client feel | There is no such book. | A button opens the book. You can search it, and a click on a recipe puts what it takes into the grid, with the clicks you would need for it. A key (R) does so again. All recipes are known from the start. | As 1.8.9. |
 | Command Hints | Display | The Tab key asks for the words that fit. | The list opens by itself once you pause. Up and Down select, Tab or a click fills in, Escape closes it. | As 1.8.9. |
 | Pick Block From Inventory | Client feel | It only selects a block that is in your hotbar. | If the block is in the rest of your inventory, it swaps it into your hand. | As 1.8.9. |
 | Armor Swapping | Client feel | Nothing. You have to take off the other piece first. | It swaps the two. | As 1.8.9. |
@@ -202,15 +208,17 @@ The kinds decide where a feature works:
 - **Client feel** features change how your player moves or when your input counts. On servers without the mod, the multiplayer mode decides whether they may work; servers with the mod suggest a version.
 - **Server rule** features are computed by the server. They work in singleplayer, in worlds you open to LAN, and on servers with the mod; there, the server decides, and your game follows it.
 
-## Options of 26.4.1
+## Options
 
-The menus of 26.4.1 have options that 1.8.9 lacks. They are in a section of their own in the mod's settings, and start at the values at which 1.8.9 behaves. Presets leave them alone; they apply while the main toggle is on.
+The menus of 26.4.1 have options that 1.8.9 lacks. They and Swing on Clicks, which no version of the game has, are in a section of their own in the mod's settings, and start at the values at which 1.8.9 behaves. Presets leave them alone; they apply while the main toggle is on.
 
 | Option | What it does |
 | --- | --- |
 | FOV Effects | How much sprinting, flying, speed, drawing a bow, water, and dying change the field of view. 1.8.9: 100%. |
 | Distortion Effects | How much nausea and Nether portals distort the view. Below 100%, a green light at the edges of the screen shows nausea. 1.8.9: 100%. |
 | Glint Speed, Glint Strength | How fast and how bright the enchantment glint is, while Enchantment Glint is 26.4.1's. |
+| Attack Indicator | Where a bar or a sword shows how far your attack has charged, while Attack Cooldown is 26.4.1's: below the crosshair, next to the hotbar, or nowhere. |
+| Swing on Clicks | Clicks while you block, eat, or draw a bow swing your arm too, on your screen only: they hit nothing, and the server is not told. Needs 1.7.10's Swing While Using Items. |
 | Biome Blend | How many blocks around the colors of grass, leaves, and water are mixed from. 1.8.9: 3x3, up to 15x15. |
 | Bold Outline | A bright line with a black border around the block you aim at. |
 | Subtitles | The names of the sounds around you in the bottom right corner, with an arrow to those that are not in front of you. Works with the volume at zero. Sounds of other mods have no names unless those mods bring them. |
@@ -229,6 +237,7 @@ The mod adds these key bindings in **Options → Controls**; the first two are u
 - **Open version Settings** opens the configuration screen. **Mods → version → Config** opens it too.
 - **Save Hotbar** (C) and **Load Hotbar** (X) work together with a number key in creative mode while Saved Hotbars is 26.4.1's. They do not take the key away from another binding that uses it too.
 - **Swap Item With Offhand** (F) lets the hands change their items while Offhand is 26.4.1's on the server, and swaps a slot with the offhand if the cursor is on one. It leaves the key to other bindings too.
+- **Repeat Last Recipe or Trade** (R) puts in what the recipe or trade you chose last takes once more, while Recipe Book or Trade List is 26.4.1's and that window is open. It leaves the key to other bindings too.
 - **Advancements** (L) opens the advancements while they are 26.4.1's on the server, and also leaves the key to other bindings.
 
 The configuration screen, from top to bottom:
@@ -237,7 +246,7 @@ The configuration screen, from top to bottom:
 - **Presets.** **All 26.4.1**, **All 1.8.9**, and **All 1.7.10** set every feature at once. You can still change each one afterwards.
 - **version.** The main toggle, the same one the toggle key switches.
 - **One section per category**, with a button per feature that chooses its version. Its tooltip explains the feature, how the chosen version behaves, and its kind. Next to client feel and server rule features, **Follow Server** decides whether a server with the mod chooses the version for you (on by default). Turn it off to keep your own choice, even though your game and the server then disagree.
-- **Options of 26.4.1.** The [options](#options-of-2641) that 1.8.9 lacks, as switches and sliders.
+- **Options.** The [options](#options) that 1.8.9 lacks, as switches, lists, and sliders.
 - **Newer Sounds and Textures.** How many of them are there; the button opens the screen described [below](#newer-sounds-and-textures).
 - **Defaults**, **Reset to Default**, and **Multiplayer**, as in the author's other mods: the state of the main toggle a reset restores in singleplayer and on servers, whether every world or the first world after restarting the game starts from it, and the **Multiplayer Mode** (**Disabled** by default, **Whitelist**, or **Blacklist**) with its **Server List**, which decides on which servers without the mod the client feel and server rule features may work.
 
@@ -409,6 +418,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 游泳和爬行 | 服务端规则 | 不会游泳也不会爬行：在水下疾跑，或者被卡在一格高的空隙里时，你仍然站着。 | 在水下疾跑会游泳，站着和潜行都容不下时会爬行。 | 和 1.8.9 一样。 |
 | 疾跑飞行 | 客户端手感 | 飞行时疾跑快一倍。 | 和 1.8.9 一样。 | 飞行时疾跑不会更快。 |
 | 水中下沉 | 客户端手感 | 下沉快 4 倍，最快每刻 0.1 格。 | 最快每刻下沉 0.025 格，疾跑时不下沉。 | 和 1.8.9 一样。 |
+| 水中下潜 | 客户端手感 | 在水里按潜行键没有作用，只能自己慢慢下沉。 | 会往下潜，力度和按跳跃键上浮一样。 | 和 1.8.9 一样。 |
 | 水中疾跑 | 客户端手感 | 水的阻力和走路时一样，所以在水里疾跑不会更快。 | 疾跑时水的阻力更小，在水里的速度几乎翻倍。 | 和 1.8.9 一样。 |
 | 水流推力 | 客户端手感 | 流动的水总是沿水流方向用全力推你。 | 水浅于 0.4 格，或者碰到的几股水流方向不一致（比如在水流边缘）时，推得更弱。 | 和 1.8.9 一样。 |
 | 水中爬梯子 | 客户端手感 | 在水里走向梯子不会往上爬。 | 和在陆地上一样能爬。 | 和 1.8.9 一样。 |
@@ -435,7 +445,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 生物的移动 | 客户端手感 | 生物只跟随服务器。 | 和 1.8.9 一样。 | 你的游戏自己按速度移动生物，所以生物被打中后马上飞出去，再由服务器纠正。 |
 | 其他人的移动 | 客户端手感 | 玩家和生物直线走向服务器发来的最新位置，3 刻走完，所以急停、变向和跳跃看起来不同。 | 依次走过服务器发来的每一个位置，玩家 2 刻走完。 | 和 1.8.9 一样。 |
 | 挥手后手臂下沉 | 显示 | 挥手后手一直举着。 | 会往下沉，随着攻击蓄力再抬起。 | 和 1.8.9 一样。 |
-| 攻击冷却 | 服务端规则 | 不管点得多快，每一下都是满伤害。 | 蓄力没满时伤害更低，最低五分之一。蓄满要的时间：空手 0.25 秒，剑约 0.6 秒，钻石斧 1 秒。准星下方有一条蓄力条。 | 和 1.8.9 一样。 |
+| 攻击冷却 | 服务端规则 | 不管点得多快，每一下都是满伤害。 | 蓄力没满时伤害更低，最低五分之一。蓄满要的时间：空手 0.25 秒，剑约 0.6 秒，钻石斧 1 秒。准星下方的蓄力条或快捷栏旁的剑会显示进度。 | 和 1.8.9 一样。 |
 | 横扫 | 服务端规则 | 剑只伤到目标。 | 在地面上且没有疾跑时，剑还会对目标旁边一格内的生物造成 1 点伤害并把它们击退。 | 和 1.8.9 一样。 |
 | 暴击 | 服务端规则 | 疾跑时下落攻击也能暴击。 | 疾跑时不能暴击，而且要满蓄力。 | 和 1.8.9 一样。 |
 | 击退 | 服务端规则 | 在空中被打也会往上飞；击退抗性是完全不被击退的概率；疾跑和击退附魔的额外击退直接叠加，还会往上推一点。 | 只有在地面上才会往上推；击退抗性按比例减弱每次击退；疾跑的额外击退要满蓄力。 | 和 1.8.9 一样，但被击中的玩家在服务器上会保留速度，所以连击的几下会叠加，推得更远。 |
@@ -449,6 +459,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 附魔金苹果 | 服务端规则 | 再生 V 30 秒、伤害吸收 I，另有抗性提升和抗火。 | 再生 II 20 秒、伤害吸收 IV，另有同样的抗性提升和抗火。 | 和 1.8.9 一样。 |
 | 剑格挡 | 服务端规则 | 使用剑会格挡：受到的伤害在算护甲前约减半。 | 剑不能格挡。这时服务器收不到你用剑的右键点击，所以服务器或其他模组绑在剑右键上的功能也用不了。 | 和 1.8.9 一样。 |
 | 钓竿击中 | 服务端规则 | 浮漂打中生物时造成 0 伤害，会把它击退，然后钩住。玩家会忽略 0 伤害，所以不会被击退也不会被钩住，和原版 1.8.9 一样。 | 浮漂只钩住打中的东西。 | 和 1.8.9 一样。 |
+| 钓起掉落物 | 服务端规则 | 浮漂会直接穿过掉落物。 | 会钩住，收竿时把它拉向你。 | 和 1.8.9 一样。 |
+| 冲击与击退抗性 | 服务端规则 | 冲击附魔的箭把谁都推得一样远。 | 目标的击退抗性越高推得越近，铁傀儡完全推不动。 | 和 1.8.9 一样。 |
 | 穿过水的摔落 | 服务端规则 | 一刻结束时在水里才会抵消摔落，所以快速穿过一层薄水后落地仍可能受伤。 | 一刻之内穿过的水也会抵消。 | 和 1.8.9 一样。 |
 | 摔落伤害 | 服务端规则 | 落地那一刻下落的距离不算，伤害向上取整。 | 全部距离都算，伤害向下取整。 | 和 1.8.9 一样。 |
 | 氧气恢复 | 服务端规则 | 离开水后，氧气立刻全部恢复。 | 氧气逐渐恢复，全部恢复最多需要 3.75 秒；有水下呼吸效果时，在水里也会恢复。 | 和 1.8.9 一样。 |
@@ -458,6 +470,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 末影珍珠冷却 | 服务端规则 | 马上可以。创造模式扔不出去。 | 一秒后，物品上有遮罩显示还剩多久。创造模式也能扔。 | 和 1.8.9 一样。 |
 | 缓冲落地 | 服务端规则 | 不能，和落在别的方块上一样疼。 | 干草块减少 80% 的伤害，床让摔落高度减半。 | 和 1.8.9 一样。 |
 | 床的弹跳 | 服务端规则 | 不会。 | 会，比黏液块弹得低。潜行时不会弹。 | 和 1.8.9 一样。 |
+| 黏液块的弹跳 | 服务端规则 | 按落下的速度弹起，掉落物不会弹。 | 按这一刻里落地的时机计算，弹得稍高一点。掉落物也会弹。 | 和 1.8.9 一样；没有黏液块。 |
 | 床的重生点 | 服务端规则 | 在床上睡过之后。 | 右键点一下床就会设好，白天也可以。 | 和 1.8.9 一样。 |
 | 怪物生成亮度 | 服务端规则 | 亮度不超过 7，所以一根火把只能保护一小片。 | 完全没有方块的光(下界除外)，火把照到的地方都不会生成。 | 和 1.8.9 一样。 |
 | 经验球合并 | 服务端规则 | 不会，每个球都是单独的实体，太多时游戏会变卡。 | 数值相同的球会合并，捡的时候仍然一个一个地算。 | 和 1.8.9 一样。 |
@@ -507,6 +520,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 栅栏和墙的选取范围 | 客户端手感 | 一个长方体罩住所有连接，拐角处的空当也会被点到。 | 只有柱子和连出去的部分。 | 和 1.8.9 一样。 |
 | 红石线的选取范围 | 客户端手感 | 整格地面都能点到红石线。 | 只有中间和连出去的方向。 | 和 1.8.9 一样。 |
 | 小方块的选取范围 | 客户端手感 | 花的范围固定在格子中间，和画出来的位置对不上；火把、树苗、拉杆、绊线钩、连着几面的藤蔓和上坡铁轨大一圈。 | 更贴近看起来的样子。 | 和 1.8.9 一样。 |
+| 装满的桶的瞄准 | 服务端规则 | 装满的桶不理会能穿过去的方块，所以会倒在草和花的后面。 | 准星指着什么就是什么，所以会倒在草和花的旁边或上面。 | 和 1.8.9 一样。 |
 | 楼梯的选中框 | 显示 | 线框画成一整格，但能点到的范围仍是台阶的形状。 | 沿着台阶的形状画。 | 和 1.8.9 一样。 |
 | 使用物品时挖掘 | 客户端手感 | 使用物品时挖掘会停下，挖掘时也不能使用物品。 | 和 1.8.9 一样。 | 格挡、吃喝或拉弓时按住攻击键会继续挖掘，同时挥手；挖掘时也能开始使用物品。 |
 | 刷怪笼里的生物 | 显示 | 刷怪笼里所有生物一样大，位置更低。 | 大生物会缩小到放得下。 | 和 1.8.9 一样。 |
@@ -528,6 +542,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 附魔光效 | 显示 | 附魔物品和盔甲上有两层竖条纹，朝不同方向快速移动。 | 一层缓慢移动的交叉条纹。 | 条纹在手里又宽又暗，在界面里很亮。 |
 | 药水光效 | 显示 | 有效果的药水都会。 | 只有附魔的药水才会。 | 和 1.8.9 一样。 |
 | 药水颜色 | 显示 | 旧的颜色，有些不容易分清。 | 更鲜艳，彼此更容易分清。 | 和 1.8.9 一样。 |
+| 多种效果的粒子 | 显示 | 粒子都是一种颜色，由各效果的颜色混合而成。 | 每个粒子取其中一种效果的颜色，数量减半。别人有哪些效果，只有单人游戏和装了本模组的服务器上才能准确知道。 | 和 1.8.9 一样。 |
 | 方块和物品材质 | 显示 | 自己的材质。 | 1.14 起重新绘制的材质。箱子、告示牌、床和盔甲也会一起变，刷怪蛋看起来像对应的生物。 | 和 1.8.9 一样。 |
 | 使用物品时挥手 | 显示 | 格挡、吃喝或拉弓时，姿势保持不动。 | 和 1.8.9 一样。 | 第一人称的挥手会让物品在这个姿势里转动。 |
 | 捡起物品 | 显示 | 捡起的物品飞向脚上方 0.5 格处。 | 飞向身体中间，你自己是脚上方 0.81 格。 | 自己捡起的物品飞向脚上方 1.12 格处，别人捡起的飞向对方脚下 0.5 格处。 |
@@ -547,12 +562,12 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 玩家列表 | 显示 | 按住 Tab 时，只列出在线的玩家，带头像，以及服务器的页眉和页脚。 | 和 1.8.9 一样。 | 按服务器的最大人数画满格子，没有头像、页眉和页脚。 |
 | Boss 血条 | 显示 | 所有 Boss 共用一条，显示最后画出的那个的生命。 | 附近每个 Boss 各一条，从上往下排，凋灵的是紫色。 | 和 1.8.9 一样。 |
 | 界面尺寸 | 显示 | 小、普通、大和自动。中文只有双数的大小。 | 自动，以及屏幕放得下的每一种大小，用数字表示，中文也有单数的。 | 和 1.8.9 一样。 |
-| F3 快捷键 | 显示 | 没有区块边界，也不能复制。按下 F3 就打开调试界面。 | F3+G 显示区块边界，F3+C 把坐标复制成命令，F3+I 复制所看的方块或生物。单按 F3 时松开才生效。 | 和 1.8.9 一样。 |
-| 游戏模式切换器 | 显示 | 只有 /gamemode 命令。 | 按住 F3，按 F4 依次选择，也可以用鼠标选，松开 F3 后切换。 | 和 1.8.9 一样。 |
+| F3 快捷键 | 显示 | 没有区块边界，也不能复制。按下 F3 就打开调试界面。 | F3+G 显示区块边界，F3+C 把坐标复制成命令，F3+I 复制所看的方块或生物，F3+Q 列出能用的组合（和 1.12 到 1.20 一样）。单按 F3 时松开才生效。 | 和 1.8.9 一样。 |
+| 游戏模式切换器 | 显示 | 只有 /gamemode 命令。 | 按住 F3，按 F4 依次选择，也可以用鼠标选，松开 F3 后切换。F3+N 切换到旁观模式，再按切回来。 | 和 1.8.9 一样。 |
 | 保存快捷栏 | 显示 | 不能保存。 | 按住 C 再按数字保存快捷栏，按住 X 再按数字取出。按键可以在“控制”里改。 | 和 1.8.9 一样。 |
 | 创造模式分类 | 显示 | 建筑方块、装饰性方块、红石、交通运输等。 | 建筑方块、染色方块、自然方块等，顺序也和 26.4.1 一样。“保存快捷栏”选 26.4.1 时多一页放保存好的快捷栏，物品提示里写着它在哪几页。 | 和 1.8.9 一样。 |
-| 交易列表 | 客户端手感 | 用箭头逐个翻看，物品要自己放。 | 点列表里的一笔就能选中，需要的物品会自动放进去，也就是替你依次点那些格子。 | 和 1.8.9 一样。 |
-| 配方书 | 客户端手感 | 没有这本书。 | 点按钮打开，可以搜索，点一下配方就会把材料摆进格子，也就是替你依次点那些格子。所有配方一开始就全部列出。 | 和 1.8.9 一样。 |
+| 交易列表 | 客户端手感 | 用箭头逐个翻看，物品要自己放。 | 点列表里的一笔就能选中，需要的物品会自动放进去，也就是替你依次点那些格子。按 R 键可以再来一次。 | 和 1.8.9 一样。 |
+| 配方书 | 客户端手感 | 没有这本书。 | 点按钮打开，可以搜索，点一下配方就会把材料摆进格子，也就是替你依次点那些格子。按 R 键可以再来一次。所有配方一开始就全部列出。 | 和 1.8.9 一样。 |
 | 命令提示 | 显示 | 按 Tab 才会给出能用的词。 | 停下输入后列表会自己出现。上下方向键选择，按 Tab 或点击填入，按 Esc 关闭。 | 和 1.8.9 一样。 |
 | 从背包选取方块 | 客户端手感 | 只能选中快捷栏里已有的方块。 | 方块在背包里时，会把它换到手上。 | 和 1.8.9 一样。 |
 | 盔甲交换 | 客户端手感 | 没有反应，要先脱下身上那件。 | 直接和身上那件交换。 | 和 1.8.9 一样。 |
@@ -563,15 +578,17 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **客户端手感**类功能改变玩家的移动方式或输入生效的时机。在没装本模组的服务器上，由多人游戏模式决定它们能否生效；装了本模组的服务器会建议一个版本。
 - **服务端规则**类功能由服务器计算。它们在单人游戏、你开放到局域网的世界和装了本模组的服务器上生效；在服务器上由服务器决定，你的游戏会跟随它。
 
-## 26.4.1 的选项
+## 选项
 
-26.4.1 的菜单里有一些 1.8.9 没有的选项。它们在本模组的设置里单独成一节，默认值和 1.8.9 的行为一样。预设不会改动它们；总开关开启时它们才生效。
+26.4.1 的菜单里有一些 1.8.9 没有的选项。它们和“点击时也挥手”（没有哪个版本有这一项）在本模组的设置里单独成一节，默认值和 1.8.9 的行为一样。预设不会改动它们；总开关开启时它们才生效。
 
 | 选项 | 作用 |
 | --- | --- |
 | 视场角效果 | 疾跑、飞行、速度、拉弓、水和死亡改变视野的程度。1.8.9：100%。 |
 | 屏幕扭曲效果 | 反胃和下界传送门扭曲画面的程度。低于 100% 时，屏幕边缘的绿光会表示反胃。1.8.9：100%。 |
 | 附魔光效速度、附魔光效强度 | 附魔光效移动的快慢和亮度，在“附魔光效”选 26.4.1 时有效。 |
+| 攻击指示器 | 在哪里显示攻击蓄力的进度：准星下方、快捷栏旁，或者不显示。在“攻击冷却”选 26.4.1 时有效。 |
+| 点击时也挥手 | 格挡、吃喝或拉弓时点击也会挥手，只显示在你自己的画面上：打不到任何东西，也不会告诉服务器。“使用物品时挥手”设为 1.7.10 时才有效。 |
 | 生物群系过渡 | 草、树叶和水的颜色按周围多少格混合。1.8.9：3×3，最大 15×15。 |
 | 醒目线框 | 瞄准的方块用带黑边的亮色线框。 |
 | 声音字幕 | 在右下角用文字显示周围的声音，不在前方的用箭头指出方向。音量为零时也有效。别的模组的声音没有名字，除非那个模组自带。 |
@@ -590,6 +607,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **打开 version 设置**会打开设置界面。也可以从 **Mods → version → Config** 打开。
 - **保存快捷栏**(C)和**加载快捷栏**(X)在创造模式里和数字键一起按，“保存快捷栏”选 26.4.1 时有效。别的功能也用这两个键时不会受影响。
 - **与副手交换物品**(F)让两只手互换物品，服务器上的“副手”是 26.4.1 时有效；在物品栏里指着一个格子按，会把那格的物品和副手互换。别的功能也用这个键时同样不受影响。
+- **重复上次的配方或交易**(R)把上次选的配方或交易需要的物品再放一次，“配方书”或“交易列表”是 26.4.1 并且开着那个界面时有效，同样不影响用这个键的别的功能。
 - **进度**(L)打开进度界面，服务器上的“进度”是 26.4.1 时有效，同样不影响用这个键的别的功能。
 
 设置界面从上到下依次是：
@@ -598,7 +616,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **预设。** **全部 26.4.1**、**全部 1.8.9** 和**全部 1.7.10** 会一次设置所有功能，之后仍可以逐项修改。
 - **version。** 总开关，就是切换键切换的那个设置。
 - **每个类别一节**，每项功能一个按钮，用来选择它的版本。按钮的提示会说明这项功能、所选版本的行为以及它的类别。客户端手感和服务端规则类功能旁边的**跟随服务器**决定是否由装了本模组的服务器替你选择版本（默认开启）。关闭后使用你自己的选择，即使你的游戏会和服务器不一致。
-- **26.4.1 的选项。** 1.8.9 没有的[选项](#2641-的选项)，是开关和滑块。
+- **选项。** 1.8.9 没有的[选项](#选项)，是开关、列表和滑块。
 - **新版音效和材质。** 显示已经有多少个；按钮会打开[下面](#新版音效和材质)说明的界面。
 - **默认值**、**重置为默认**和**多人游戏**，和作者的其他模组一样：重置时在单人游戏和服务器上恢复的总开关状态；是否每个世界都从默认状态开始，或者重新启动游戏后的第一个世界从默认状态开始；以及**多人游戏模式**（默认**禁用**，可选**白名单**或**黑名单**）和**服务器列表**，决定在哪些没装本模组的服务器上，客户端手感和服务端规则类功能可以生效。
 

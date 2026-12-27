@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockLadder;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.state.IBlockState;
@@ -38,6 +39,7 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.IAttribute;
 import net.minecraft.entity.item.EntityEnderPearl;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.EntityZombie;
@@ -80,6 +82,8 @@ final class VersionNewerRulesGameTest implements ClientGameTest {
 	/** Where nothing is around, far enough from the player and close enough to stay loaded. */
 	private static final BlockPos SITE = new BlockPos(40, 60, 40);
 	private static final BlockPos BED = new BlockPos(2, GROUND, 0);
+	private static final double BED_TOP = GROUND + 0.5625;
+	private static final double SLIME_TOP = GROUND + 1.0;
 	private static final BlockPos SIGN = new BlockPos(0, GROUND, 3);
 
 	@Override
@@ -94,6 +98,7 @@ final class VersionNewerRulesGameTest implements ClientGameTest {
 		checkTrapdoors(context);
 		checkTrapdoorLadder(context);
 		checkBedBounce(context);
+		checkSlimeBounce(context);
 		checkPicking(context);
 		checkArmorSwap(context);
 		checkChatLength(context);
@@ -373,19 +378,54 @@ final class VersionNewerRulesGameTest implements ClientGameTest {
 
 	private static void checkBedBounce(final ClientGameTestContext context) {
 		// What Entity.collideWithNormalFace of 26.4.1 makes of the speed after 5 blocks, moved tick by tick.
-		compare(context, Features.BED_BOUNCE, "how high a player bounces who falls 5 blocks onto a bed", test -> bounce(test, false), "0", "2.036");
-		compare(context, Features.BED_BOUNCE, "the same while sneaking", test -> bounce(test, true), "0", "0");
-		compare(context, Features.BED_BOUNCE, "how high a pig bounces", VersionNewerRulesGameTest::bouncePig, "0", "2.036");
-		context.runOnServer(server -> {
-			world(server).setBlockState(BED.south(), Blocks.air.getDefaultState(), 2);
-			world(server).setBlockState(BED, Blocks.air.getDefaultState(), 2);
-		});
-		context.runCommand("tp @a 0.5 " + GROUND + " 0.5");
-		context.waitFor("the player on the ground", client -> client.thePlayer.onGround);
+		compare(context, Features.BED_BOUNCE, "how high a player bounces who falls 5 blocks onto a bed", test -> bounce(test, BED_TOP, false), "0", "2.036");
+		compare(context, Features.BED_BOUNCE, "the same while sneaking", test -> bounce(test, BED_TOP, true), "0", "0");
+		compare(context, Features.BED_BOUNCE, "how high a pig bounces", test -> bouncePig(test, BED_TOP), "0", "2.036");
+		replaceBed(context, Blocks.air);
 	}
 
-	private static String bounce(final ClientGameTestContext context, final boolean sneaks) {
-		double top = GROUND + 0.5625;
+	/** Puts {@code block} where the bed was, and the player beside it. */
+	private static void replaceBed(final ClientGameTestContext context, final Block block) {
+		context.runCommand("tp @a 0.5 " + GROUND + " 0.5");
+		context.runOnServer(server -> {
+			world(server).setBlockState(BED.south(), block.getDefaultState(), 2);
+			world(server).setBlockState(BED, block.getDefaultState(), 2);
+		});
+		context.waitFor("the player on the ground, and the blocks", client -> client.thePlayer.onGround
+				&& client.theWorld.getBlockState(BED).getBlock() == block);
+	}
+
+	private static void checkSlimeBounce(final ClientGameTestContext context) {
+		replaceBed(context, Blocks.slime_block);
+		// What the bounces of both versions make of the speed after 5 blocks, calculated tick by tick.
+		compare(context, Features.SLIME_BOUNCE, "how high a player bounces who falls 5 blocks onto slime", test -> bounce(test, SLIME_TOP, false),
+				"3.529", "3.623");
+		compare(context, Features.SLIME_BOUNCE, "the same while sneaking", test -> bounce(test, SLIME_TOP, true), "0", "0");
+		compare(context, Features.SLIME_BOUNCE, "how high a pig bounces", test -> bouncePig(test, SLIME_TOP), "3.529", "3.623");
+		compare(context, Features.SLIME_BOUNCE, "how high a dropped item bounces that falls 5 blocks, 0.1, and 0.02",
+				test -> bounceItem(test, 5.0) + " " + bounceItem(test, 0.1) + " " + bounceItem(test, 0.02), "0 0 0", "2.119 0.048 0");
+		replaceBed(context, Blocks.air);
+	}
+
+	private static String bounceItem(final ClientGameTestContext context, final double height) {
+		return context.computeOnServer(server -> {
+			EntityItem item = new EntityItem(world(server), BED.getX() + 0.5, SLIME_TOP + height, 1.0, new ItemStack(Items.apple));
+			item.motionX = 0.0;
+			item.motionY = 0.0;
+			item.motionZ = 0.0;
+			boolean landed = false;
+			double highest = 0.0;
+			for (int tick = 0; tick < 60; tick++) {
+				item.onUpdate();
+				landed |= item.onGround;
+				highest = landed ? Math.max(highest, item.posY - SLIME_TOP) : 0.0;
+			}
+			check(landed, "the item should land on the slime");
+			return format(highest);
+		});
+	}
+
+	private static String bounce(final ClientGameTestContext context, final double top, final boolean sneaks) {
 		if (sneaks) {
 			context.holdKey(settings -> settings.keyBindSneak);
 		}
@@ -402,14 +442,13 @@ final class VersionNewerRulesGameTest implements ClientGameTest {
 		if (sneaks) {
 			context.releaseKey(settings -> settings.keyBindSneak);
 		}
-		check(landed, "the player should land on the bed");
+		check(landed, "the player should land there");
 		return format(highest);
 	}
 
 	/** Moved at once by the server, so that its ticks are not missed. */
-	private static String bouncePig(final ClientGameTestContext context) {
+	private static String bouncePig(final ClientGameTestContext context, final double top) {
 		return context.computeOnServer(server -> {
-			double top = GROUND + 0.5625;
 			EntityPig pig = pig(world(server), BED.getX() + 0.5, top + 5.0, 1.0);
 			boolean landed = false;
 			double highest = 0.0;
@@ -418,7 +457,7 @@ final class VersionNewerRulesGameTest implements ClientGameTest {
 				landed |= pig.onGround;
 				highest = landed ? Math.max(highest, pig.posY - top) : 0.0;
 			}
-			check(landed, "the pig should land on the bed");
+			check(landed, "the pig should land there");
 			return format(highest);
 		});
 	}

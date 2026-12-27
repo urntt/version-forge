@@ -1,8 +1,10 @@
 package com.urntt.version.client.potion;
 
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.effect.ShownEffects;
 import com.urntt.version.feature.Features;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +25,8 @@ public final class PotionColors {
 	private static final int LAST_EFFECT = Potion.saturation.id;
 	/** 26.4.1's colors ({@code MobEffects}) by 1.8.9's numbers; the others have stayed the same. */
 	private static final Map<Integer, Integer> NEWER = new HashMap<>();
-	/** 26.4.1's color for each that 1.8.9 mixes. */
-	private static Map<Integer, Integer> mixed;
+	/** The effects that 1.8.9 mixes each color from. */
+	private static Map<Integer, List<PotionEffect>> mixed;
 
 	static {
 		NEWER.put(Potion.moveSpeed.id, 0x33EBFF);
@@ -49,10 +51,29 @@ public final class PotionColors {
 		if (!ClientProxy.controller().draws(Features.POTION_COLORS)) {
 			return vanilla;
 		}
+		List<PotionEffect> parts = parts(vanilla);
+		return parts.isEmpty() ? vanilla : mix(parts, vanilla);
+	}
+
+	/** The numbers of the effects that 1.8.9 has mixed {@code vanilla} from, or none if they are not recognized. */
+	static int[] partsOf(final int vanilla) {
+		return ShownEffects.of(parts(vanilla));
+	}
+
+	/** The color of the effect with the number {@code id} alone, or {@code unknown} if there is none. */
+	static int of(final int id, final int unknown) {
+		if (id < 0 || id >= Potion.potionTypes.length || Potion.potionTypes[id] == null) {
+			return unknown;
+		}
+		int vanilla = Potion.potionTypes[id].getLiquidColor();
+		return ClientProxy.controller().draws(Features.POTION_COLORS) ? NEWER.getOrDefault(id, vanilla) : vanilla;
+	}
+
+	private static List<PotionEffect> parts(final int vanilla) {
 		if (mixed == null) {
 			mixed = mixAll();
 		}
-		return mixed.getOrDefault(vanilla, vanilla);
+		return mixed.getOrDefault(vanilla, Collections.emptyList());
 	}
 
 	/** What 26.4.1 mixes from {@code effects} ({@code PotionContents.getColorOptional}), or {@code none} if they do not show. */
@@ -74,8 +95,8 @@ public final class PotionColors {
 		return parts == 0 ? none : red / parts << 16 | green / parts << 8 | blue / parts;
 	}
 
-	private static Map<Integer, Integer> mixAll() {
-		Map<Integer, Integer> all = new HashMap<>();
+	private static Map<Integer, List<PotionEffect>> mixAll() {
+		Map<Integer, List<PotionEffect>> all = new HashMap<>();
 		for (int first = 1; first <= LAST_EFFECT; first++) {
 			for (int level = 0; level < LEVELS; level++) {
 				add(all, new PotionEffect(first, DURATION, level));
@@ -88,13 +109,21 @@ public final class PotionColors {
 				}
 			}
 		}
+		// An enchanted golden apple, whose first effect ends long before the others.
+		PotionEffect resistance = new PotionEffect(Potion.resistance.id, DURATION);
+		PotionEffect fireResistance = new PotionEffect(Potion.fireResistance.id, DURATION);
+		PotionEffect absorption = new PotionEffect(Potion.absorption.id, DURATION);
+		add(all, new PotionEffect(Potion.regeneration.id, DURATION, LEVELS - 1), resistance, fireResistance, absorption);
+		add(all, resistance, fireResistance, absorption);
+		// The potions of the turtle master that urntt/version-extra has.
+		add(all, new PotionEffect(Potion.moveSlowdown.id, DURATION, 3), new PotionEffect(Potion.resistance.id, DURATION, 2));
+		add(all, new PotionEffect(Potion.moveSlowdown.id, DURATION, 5), new PotionEffect(Potion.resistance.id, DURATION, 3));
 		return all;
 	}
 
 	/** What is mixed from fewer effects is more likely. */
-	private static void add(final Map<Integer, Integer> all, final PotionEffect... effects) {
+	private static void add(final Map<Integer, List<PotionEffect>> all, final PotionEffect... effects) {
 		List<PotionEffect> list = Arrays.asList(effects);
-		int vanilla = PotionHelper.calcPotionLiquidColor(list);
-		all.putIfAbsent(vanilla, mix(list, vanilla));
+		all.putIfAbsent(PotionHelper.calcPotionLiquidColor(list), list);
 	}
 }

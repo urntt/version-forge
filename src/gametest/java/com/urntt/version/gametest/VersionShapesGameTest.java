@@ -77,6 +77,7 @@ final class VersionShapesGameTest implements ClientGameTest {
 		checkInside(context, course);
 		checkArrow(context, course);
 		checkAim(context, course);
+		checkBucket(context, course);
 		checkFlowers(context, course);
 		choose(context, GameVersion.VANILLA);
 		context.runCommand("gamerule randomTickSpeed 3");
@@ -452,7 +453,36 @@ final class VersionShapesGameTest implements ClientGameTest {
 		}
 	}
 
-	/** What an item that looks for its block itself, such as a bucket, finds. */
+	/** Pours water while looking at grass from a height that a line goes through it to the ground right behind it. */
+	private static void checkBucket(final ClientGameTestContext context, final Course course) {
+		choose(context, GameVersion.VANILLA);
+		course.place(SPOT, Blocks.tallgrass.getStateFromMeta(1));
+		course.stand(SPOT_X, GROUND, SPOT_Z - 2.0, 0.0F);
+		VersionDamageGameTest.compare(context, Features.BUCKET_AIM, "where a bucket pours water that is used on grass, on both sides",
+				test -> test.computeOnServer(server -> poured(GameRuleValues.world(server), GameRuleValues.player(server))) + " "
+						+ test.computeOnClient(client -> poured(client.theWorld, client.thePlayer)), "1 1", "-1 -1");
+		course.place(SPOT, Blocks.air.getDefaultState());
+	}
+
+	/** How far behind the grass the water is, and takes it away again. */
+	private static String poured(final World world, final EntityPlayer player) {
+		float pitch = player.rotationPitch;
+		player.rotationPitch = (float) Math.toDegrees(Math.atan2(player.getEyeHeight(), 2.9));
+		player.prevRotationPitch = player.rotationPitch;
+		Items.water_bucket.onItemRightClick(new ItemStack(Items.water_bucket), world, player);
+		player.rotationPitch = pitch;
+		player.prevRotationPitch = pitch;
+		String found = "nowhere";
+		for (int z = -2; z <= 3; z++) {
+			BlockPos pos = SPOT.south(z);
+			if (world.getBlockState(pos).getBlock() == Blocks.flowing_water) {
+				found = Integer.toString(z);
+				world.setBlockState(pos, Blocks.air.getDefaultState(), 2);
+			}
+		}
+		return found;
+	}
+
 	/** Whether a boat that {@code player} uses is put on the wheat, and not on what is behind it. */
 	private static boolean placesBoat(final World world, final EntityPlayer player) {
 		Items.boat.onItemRightClick(new ItemStack(Items.boat), world, player);
@@ -464,6 +494,7 @@ final class VersionShapesGameTest implements ClientGameTest {
 		return isOn;
 	}
 
+	/** What an item that looks for its block itself, such as a bucket, finds. */
 	private static BlockPos itemTarget(final World world, final EntityPlayer player) {
 		try {
 			Method find = Item.class.getDeclaredMethod("getMovingObjectPositionFromPlayer", World.class, EntityPlayer.class, boolean.class);

@@ -11,21 +11,28 @@ import static com.urntt.version.gametest.VersionDamageGameTest.format;
 import static com.urntt.version.gametest.VersionDamageGameTest.hold;
 import static com.urntt.version.gametest.VersionDamageGameTest.spawn;
 
+import com.urntt.version.VersionMod;
 import com.urntt.version.client.hud.AttackIndicator;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.combat.AttackSpeeds;
 import com.urntt.version.combat.AttackStrength;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.ItemRenderer;
+import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -39,6 +46,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.GuiIngameForge;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
@@ -49,6 +57,7 @@ final class VersionCooldownGameTest implements ClientGameTest {
 	private static final float SOUTH = 0.0F;
 	private static final float NORTH = 180.0F;
 	/** Longer than any weapon needs to charge. */
+	private static final Method RENDER_HOTBAR = Internals.method(GuiIngame.class, "renderTooltip", ScaledResolution.class, float.class);
 	private static final int CHARGED_TICKS = 30;
 	/** Until a target that was hit can be hurt again, with a tick to spare on each side. */
 	/** The damage of a diamond axe that has charged. */
@@ -327,17 +336,74 @@ final class VersionCooldownGameTest implements ClientGameTest {
 		context.waitFor("the empty hand", client -> client.thePlayer.getHeldItem() == null);
 		compare(context, Features.ATTACK_COOLDOWN, "what is drawn once an empty hand has charged", test -> indicator(test, CHARGED_TICKS, true),
 				"nothing", "nothing");
+		hold(context, new ItemStack(Items.iron_sword));
+		context.waitFor("the sword", client -> client.thePlayer.getHeldItem() != null);
+		checkIndicatorPlaces(context);
 		context.runOnServer(server -> world(server).removeEntity(cow));
+	}
+
+	/** The option for where it is: off, below the crosshair, and next to the hotbar, on the main hand's side. */
+	private static void checkIndicatorPlaces(final ClientGameTestContext context) {
+		Settings.configure(context, config -> config.setOption(NewerOption.ATTACK_INDICATOR, 0));
+		compare(context, Features.ATTACK_COOLDOWN, "what is drawn below the crosshair with the indicator off", test -> indicator(test, 6, true),
+				"nothing", "nothing");
+		compare(context, Features.ATTACK_COOLDOWN, "what is drawn next to the hotbar then", test -> atHotbar(test, 6), "", "");
+		Settings.configure(context, config -> config.setOption(NewerOption.ATTACK_INDICATOR, 2));
+		compare(context, Features.ATTACK_COOLDOWN, "what is drawn below the crosshair with the indicator at the hotbar",
+				test -> indicator(test, 6, true), "nothing", "nothing");
+		// From 6 beside the hotbar's end, filled by 0, 9, and 16 of 18 pixels.
+		compare(context, Features.ATTACK_COOLDOWN, "what is drawn next to the hotbar after 0, 6, and 11 ticks, and once charged",
+				test -> atHotbar(test, 0) + ", " + atHotbar(test, 6) + ", " + atHotbar(test, 11) + ", " + atHotbar(test, CHARGED_TICKS), ", , , ",
+				"background 97 -20 18x18 progress 97 -2 18x0, background 97 -20 18x18 progress 97 -11 18x9, "
+						+ "background 97 -20 18x18 progress 97 -18 18x16, ");
+		Settings.configure(context, config -> config.setOption(NewerOption.MAIN_HAND, 1));
+		compare(context, Features.ATTACK_COOLDOWN, "the same for a left-handed player", test -> atHotbar(test, 6), "",
+				"background -113 -20 18x18 progress -113 -11 18x9");
+		Settings.configure(context, config -> {
+			config.setOption(NewerOption.MAIN_HAND, 0);
+			config.setOption(NewerOption.ATTACK_INDICATOR, 1);
+		});
+	}
+
+	/** The parts of the indicator that are drawn with the hotbar: from the middle and the bottom of the screen, and how large. */
+	private static String atHotbar(final ClientGameTestContext context, final int ticks) {
+		return context.computeOnClient(client -> {
+			charge(client, ticks);
+			ScaledResolution window = new ScaledResolution(client);
+			client.entityRenderer.setupOverlayRendering();
+			return DrawnVertices.batches(() -> Internals.call(RENDER_HOTBAR, client.ingameGUI, window, 1.0F)).stream().map(batch -> {
+				for (String part : new String[] {"background", "progress"}) {
+					ResourceLocation name = new ResourceLocation(VersionMod.MOD_ID, "textures/gui/sprites/hud/hotbar_attack_indicator_" + part + ".png");
+					ITextureObject texture = client.getTextureManager().getTexture(name);
+					if (texture != null && texture.getGlTextureId() == batch.state.texture) {
+						double left = batch.vertices.stream().mapToDouble(vertex -> vertex.x).min().orElse(0.0);
+						double top = batch.vertices.stream().mapToDouble(vertex -> vertex.y).min().orElse(0.0);
+						double right = batch.vertices.stream().mapToDouble(vertex -> vertex.x).max().orElse(0.0);
+						double bottom = batch.vertices.stream().mapToDouble(vertex -> vertex.y).max().orElse(0.0);
+						double firstRow = batch.vertices.stream().mapToDouble(vertex -> vertex.v).min().orElse(0.0) * 18.0;
+						check(Math.abs(firstRow - (top - window.getScaledHeight() + 20)) < 1.0E-3, "the picture should be uncovered, not moved");
+						return String.format(Locale.ROOT, "%s %.0f %.0f %.0fx%.0f", part, left - window.getScaledWidth() / 2,
+								top - window.getScaledHeight(), right - left, bottom - top);
+					}
+				}
+				return "";
+			}).filter(part -> !part.isEmpty()).collect(Collectors.joining(" "));
+		});
+	}
+
+	/** Lets the attack charge for this many ticks. */
+	private static void charge(final Minecraft client, final int ticks) {
+		AttackStrength strength = AttackStrength.of(client.thePlayer);
+		strength.tick(client.thePlayer);
+		strength.reset();
+		for (int tick = 0; tick < ticks; tick++) {
+			strength.tick(client.thePlayer);
+		}
 	}
 
 	private static String indicator(final ClientGameTestContext context, final int ticks, final boolean aiming) {
 		return context.computeOnClient(client -> {
-			AttackStrength strength = AttackStrength.of(client.thePlayer);
-			strength.tick(client.thePlayer);
-			strength.reset();
-			for (int tick = 0; tick < ticks; tick++) {
-				strength.tick(client.thePlayer);
-			}
+			charge(client, ticks);
 			Entity target = client.pointedEntity;
 			if (!aiming) {
 				client.pointedEntity = null;

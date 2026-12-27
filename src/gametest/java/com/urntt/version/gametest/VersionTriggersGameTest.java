@@ -150,7 +150,7 @@ final class VersionTriggersGameTest implements ClientGameTest {
 			}
 			action.accept(server);
 		});
-		context.waitTicks(NOTICE_TICKS);
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 		context.runOnServer(server -> {
 			List<String> missing = Arrays.stream(names.split(" ")).filter(name -> !own(server).isDone(get(name))).collect(Collectors.toList());
 			check(missing.isEmpty(), "this should be done: " + missing);
@@ -482,7 +482,7 @@ final class VersionTriggersGameTest implements ClientGameTest {
 			world(server).setBlockState(PLACE.west(2), bed.withProperty(BlockBed.PART, BlockBed.EnumPartType.HEAD), 2);
 			player(server).setPositionAndUpdate(1.5, GROUND, 2.5);
 		});
-		context.waitTicks(NOTICE_TICKS * 2);
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS * 2);
 		expect(context, "adventure/sleep_in_bed", "", server ->
 				check(player(server).trySleep(PLACE.west(2)) == EntityPlayer.EnumStatus.OK, "the player should sleep"));
 		context.runOnServer(server -> {
@@ -491,7 +491,7 @@ final class VersionTriggersGameTest implements ClientGameTest {
 			world(server).setBlockState(PLACE.west(2), Blocks.air.getDefaultState(), 2);
 			world(server).setBlockState(PLACE.west(3), Blocks.air.getDefaultState(), 2);
 		});
-		context.waitTicks(NOTICE_TICKS);
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 	}
 
 	private void checkEffects(final ClientGameTestContext context) {
@@ -537,7 +537,7 @@ final class VersionTriggersGameTest implements ClientGameTest {
 			}
 		});
 		context.runCommand("reload");
-		context.waitTicks(NOTICE_TICKS);
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 		context.runOnServer(server -> {
 			check(own(server).isDone(get("story/root")), "what is done should stay");
 			check(own(server).isDone(get("test:tick")), "each tick should count");
@@ -641,7 +641,7 @@ final class VersionTriggersGameTest implements ClientGameTest {
 		context.runOnClient(client -> client.thePlayer.respawnPlayer());
 		context.waitFor("the player to be back", client -> client.currentScreen == null && client.thePlayer.getHealth() > 0.0F);
 		context.runCommand("tp @p 0.5 " + GROUND + " 0.5");
-		context.waitTicks(NOTICE_TICKS);
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 	}
 
 	/** Lets the place of the player count, which otherwise happens once per second. */
@@ -705,9 +705,9 @@ final class VersionTriggersGameTest implements ClientGameTest {
 			trade(server, player(server));
 			player(server).setPositionAndUpdate(0.5, GROUND, 0.5);
 		});
-		context.waitTicks(NOTICE_TICKS);
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 		context.runCommand("tp @p 200 " + GROUND + " 0");
-		context.waitTicks(NOTICE_TICKS + 25);
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS + 25);
 		context.runOnServer(server -> check(own(server).isDone(get("test:location")), "the place should count"));
 		context.runOnServer(server -> LOGGER.info("The player is at {}", player(server).getPositionVector()));
 		this.checkFall(context);
@@ -729,7 +729,7 @@ final class VersionTriggersGameTest implements ClientGameTest {
 			context.holdKey(settings -> settings.keyBindSneak);
 			context.waitFor("the player on the ground", client -> client.thePlayer.onGround && client.thePlayer.posY < GROUND + 1);
 			context.releaseKey(settings -> settings.keyBindSneak);
-			context.waitTicks(NOTICE_TICKS);
+			GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 			context.runOnServer(server -> check(own(server).isDone(get("adventure/fall_from_world_height")) == (height > 255),
 					"only a fall from the top of the world should count, but it was from " + height));
 		}

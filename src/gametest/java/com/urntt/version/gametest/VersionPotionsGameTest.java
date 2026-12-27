@@ -8,6 +8,7 @@ import static com.urntt.version.gametest.GameRuleValues.waitForAnswer;
 import static com.urntt.version.gametest.GameRuleValues.world;
 import static com.urntt.version.gametest.VersionDamageGameTest.compare;
 
+import com.urntt.version.effect.ShownEffects;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.network.CloudPayload;
@@ -17,6 +18,7 @@ import com.urntt.version.potion.PotionCloud;
 import com.urntt.version.potion.PotionItems;
 import io.netty.util.AttributeKey;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -37,6 +39,7 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.player.EntityPlayer;
@@ -53,6 +56,7 @@ import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.potion.PotionHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
@@ -61,6 +65,8 @@ import net.minecraft.world.WorldServer;
 
 /** The colors and glint of potions, lingering potions, and tipped arrows. */
 final class VersionPotionsGameTest implements ClientGameTest {
+	/** What the data watcher calls the color of an entity's particles. */
+	private static final int MIXED_COLOR = 7;
 	private static final int SPLASH = 16384;
 	private static final int SPEED = 8194;
 	private static final int SPLASH_SPEED = 16386;
@@ -80,6 +86,7 @@ final class VersionPotionsGameTest implements ClientGameTest {
 		context.createWorld();
 		GameRuleValues.moveToOrigin(context);
 		checkLooks(context);
+		checkSeveralEffects(context);
 		checkLingeringItems(context);
 		checkClouds(context);
 		checkCloudOnClients(context);
@@ -114,6 +121,8 @@ final class VersionPotionsGameTest implements ClientGameTest {
 		// Half of each effect, and two parts of the stronger one.
 		compare(context, Features.POTION_COLORS, "the particles of a player with speed, with speed and strength, and with speed II and strength",
 				VersionPotionsGameTest::effectParticles, "7CAFC6, 876974, 83808F", "33EBFF, 99D97F, 77DFAA");
+		compare(context, Features.POTION_COLORS, "those of an enchanted golden apple, of what is left of it later, and of both potions of the turtle master",
+				VersionPotionsGameTest::knownMixtures, "B45F8E, 8B655D, 755B62, 735C64", "B65F9D, 916587, 8D82E6, 8D85E6");
 		compare(context, Features.POTION_GLINT, "whether water, a potion of swiftness, and an enchanted one glint",
 				unused -> context.computeOnClient(client -> {
 					ItemStack enchanted = potion(SPEED);
@@ -122,10 +131,91 @@ final class VersionPotionsGameTest implements ClientGameTest {
 				}), "false true true", "false false true");
 	}
 
+	/** The particles of the player and of a cow, what the server tells about the cow, and what the client does without it. */
+	private static void checkSeveralEffects(final ClientGameTestContext context) {
+		compare(context, Features.EFFECT_PARTICLES, "the particles of a player with speed and strength, and with a hidden jump boost",
+				test -> {
+					context.runOnServer(server -> {
+						addEffects(player(server), Potion.moveSpeed, Potion.damageBoost);
+						player(server).addPotionEffect(new PotionEffect(Potion.jump.id, 6000, 0, false, false));
+					});
+					waitForAnswer(context, 3);
+					String seen = context.computeOnClient(client -> manyParticles(client, client.thePlayer));
+					context.runOnServer(server -> player(server).clearActivePotions());
+					return seen;
+				}, "876974, 500", "7CAFC6 932423, 250");
+		EntityCow cow = context.computeOnServer(server -> {
+			EntityCow added = new EntityCow(world(server));
+			added.setNoAI(true);
+			added.setPosition(X + 3.0, GROUND, Z);
+			world(server).spawnEntityInWorld(added);
+			return added;
+		});
+		int id = cow.getEntityId();
+		context.waitFor("the cow", client -> client.theWorld.getEntityByID(id) != null);
+		compare(context, Features.EFFECT_PARTICLES, "those of a cow with one effect, with two, and with three", test -> cowParticles(test, cow, true),
+				"7CAFC6, 500; 876974, 500; 659B67, 500", "7CAFC6, 250; 7CAFC6 932423, 250; 22FF4C 7CAFC6 932423, 250");
+		// Two effects can be recognized by their mixed color, three cannot.
+		compare(context, Features.EFFECT_PARTICLES, "the same without the server's help", test -> cowParticles(test, cow, false),
+				"7CAFC6, 500; 876974, 500; 659B67, 500", "7CAFC6, 250; 7CAFC6 932423, 250; 659B67, 250");
+		// Whoever comes later gets to know it, too.
+		context.runOnServer(server -> {
+			addEffects(cow, Potion.moveSpeed, Potion.damageBoost, Potion.jump);
+			world(server).getEntityTracker().untrackEntity(cow);
+		});
+		context.waitFor("the cow gone", client -> client.theWorld.getEntityByID(id) == null);
+		context.runOnServer(server -> world(server).getEntityTracker().trackEntity(cow));
+		context.waitFor("the cow again", client -> client.theWorld.getEntityByID(id) != null);
+		waitForAnswer(context, 3);
+		check(context.computeOnClient(client -> ((ShownEffects) client.theWorld.getEntityByID(id)).version$shownEffects().length) == 3,
+				"a client that gets to know a cow should hear of its effects");
+		context.runOnServer(server -> world(server).removeEntity(cow));
+		clearParticles(context);
+	}
+
+	private static void addEffects(final EntityLivingBase entity, final Potion... effects) {
+		entity.clearActivePotions();
+		for (Potion effect : effects) {
+			entity.addPotionEffect(new PotionEffect(effect.id, 6000));
+		}
+	}
+
+	private static String cowParticles(final ClientGameTestContext context, final EntityCow cow, final boolean isTold) {
+		List<String> all = new ArrayList<>();
+		for (Potion[] effects : new Potion[][] {{Potion.moveSpeed}, {Potion.moveSpeed, Potion.damageBoost},
+				{Potion.moveSpeed, Potion.damageBoost, Potion.jump}}) {
+			context.runOnServer(server -> addEffects(cow, effects));
+			waitForAnswer(context, 3);
+			all.add(context.computeOnClient(client -> {
+				EntityLivingBase seen = (EntityLivingBase) client.theWorld.getEntityByID(cow.getEntityId());
+				if (!isTold) {
+					((ShownEffects) seen).version$setShownEffects(ShownEffects.NONE);
+				}
+				return manyParticles(client, seen);
+			}));
+		}
+		context.runOnServer(server -> cow.clearActivePotions());
+		waitForAnswer(context, 3);
+		return String.join("; ", all);
+	}
+
+	/** The colors of the particles of 1000 ticks, and about how many there are. */
+	private static String manyParticles(final Minecraft client, final EntityLivingBase entity) {
+		client.effectRenderer.clearEffects(client.theWorld);
+		for (int tick = 0; tick < 1000; tick++) {
+			GameRuleValues.call(entity, EntityLivingBase.class, "updatePotionEffects");
+		}
+		List<EntityFX> particles = spells(client);
+		client.effectRenderer.clearEffects(client.theWorld);
+		// More than five standard deviations are left of each number.
+		return colors(particles) + ", " + Math.round(particles.size() / 250.0) * 250;
+	}
+
 	private static String effectParticles(final ClientGameTestContext context) {
 		List<String> colors = new ArrayList<>();
 		int[][] all = {{0, -1}, {0, 0}, {1, 0}};
 		for (int[] levels : all) {
+			int before = context.computeOnClient(VersionPotionsGameTest::mixedColor);
 			context.runOnServer(server -> {
 				EntityPlayerMP player = player(server);
 				player.clearActivePotions();
@@ -134,7 +224,8 @@ final class VersionPotionsGameTest implements ClientGameTest {
 					player.addPotionEffect(new PotionEffect(Potion.damageBoost.id, 6000, levels[1]));
 				}
 			});
-			waitForAnswer(context, 3);
+			// The server mixes the color when the player's own packets make it update the player.
+			context.waitFor("the mixed color", client -> mixedColor(client) != before && mixedColor(client) != 0);
 			clearParticles(context);
 			colors.add(waitForSpells(context));
 		}
@@ -142,6 +233,31 @@ final class VersionPotionsGameTest implements ClientGameTest {
 		waitForAnswer(context, 3);
 		clearParticles(context);
 		return String.join(", ", colors);
+	}
+
+	/** The colors of the particles when a server tells the color that 1.8.9 mixes from more than two effects or from strong ones. */
+	private static String knownMixtures(final ClientGameTestContext context) {
+		PotionEffect resistance = new PotionEffect(Potion.resistance.id, 6000);
+		PotionEffect fireResistance = new PotionEffect(Potion.fireResistance.id, 6000);
+		PotionEffect absorption = new PotionEffect(Potion.absorption.id, 6000);
+		PotionEffect[][] mixtures = {{new PotionEffect(Potion.regeneration.id, 600, 4), resistance, fireResistance, absorption},
+				{resistance, fireResistance, absorption},
+				{new PotionEffect(Potion.moveSlowdown.id, 400, 3), new PotionEffect(Potion.resistance.id, 400, 2)},
+				{new PotionEffect(Potion.moveSlowdown.id, 400, 5), new PotionEffect(Potion.resistance.id, 400, 3)}};
+		return context.computeOnClient(client -> {
+			List<String> colors = new ArrayList<>();
+			for (PotionEffect[] mixture : mixtures) {
+				client.thePlayer.getDataWatcher().updateObject(MIXED_COLOR, PotionHelper.calcPotionLiquidColor(Arrays.asList(mixture)));
+				colors.add(manyParticles(client, client.thePlayer).split(",")[0]);
+			}
+			client.thePlayer.getDataWatcher().updateObject(MIXED_COLOR, 0);
+			return String.join(", ", colors);
+		});
+	}
+
+	/** The color of the player's particles as the server tells it. */
+	private static int mixedColor(final Minecraft client) {
+		return client.thePlayer.getDataWatcher().getWatchableObjectInt(MIXED_COLOR);
 	}
 
 	private static String waitForSpells(final ClientGameTestContext context) {

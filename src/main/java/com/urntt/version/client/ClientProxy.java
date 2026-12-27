@@ -73,6 +73,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final ClientAdvancements ADVANCEMENTS = new ClientAdvancements(TOASTS::add);
 
 	private static KeyBinding advancementsKey;
+	private static KeyBinding repeatKey;
 	private static SavedHotbars savedHotbars;
 	private static OwnHands ownHands;
 
@@ -100,6 +101,7 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new ScreenParts());
 		MinecraftForge.EVENT_BUS.register(SUBTITLES);
 		advancementsKey = SharedKeys.register("key.version.advancements", Keyboard.KEY_L, KEY_CATEGORY);
+		repeatKey = SharedKeys.register("key.version.repeat_recipe", Keyboard.KEY_R, KEY_CATEGORY);
 		MinecraftForge.EVENT_BUS.register(new AdvancementsMenu());
 		savedHotbars = new SavedHotbars(configDirectory, KEY_CATEGORY);
 		ownHands = new OwnHands(KEY_CATEGORY);
@@ -199,6 +201,11 @@ public final class ClientProxy extends CommonProxy {
 
 	public static KeyBinding advancementsKey() {
 		return advancementsKey;
+	}
+
+	/** Chooses the last recipe of the recipe book or the last trade of the list again. */
+	public static KeyBinding repeatKey() {
+		return repeatKey;
 	}
 
 	public static CinematicCamera cinematicCamera() {

@@ -1,5 +1,7 @@
 package com.urntt.version.combat;
 
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -24,6 +26,8 @@ public final class AttackSpeeds {
 	/** What each level of Haste adds and of Mining Fatigue takes away. */
 	private static final double EFFECT = 0.1;
 	private static final double TICKS_PER_SECOND = 20.0;
+	/** What {@link OtherEquipment} was told about the weapons of other mods. */
+	private static final Map<Item, Double> OTHERS = new HashMap<>();
 
 	private AttackSpeeds() {
 	}
@@ -40,13 +44,17 @@ public final class AttackSpeeds {
 		return speed <= 0.0 ? Double.POSITIVE_INFINITY : TICKS_PER_SECOND / speed;
 	}
 
+	static void add(final Item weapon, final double bonus) {
+		OTHERS.put(weapon, bonus);
+	}
+
 	public static boolean hasGivenAttributes(final ItemStack stack) {
 		return stack.hasTagCompound() && stack.getTagCompound().hasKey("AttributeModifiers");
 	}
 
 	/**
-	 * What {@code stack} changes about the speed of an empty hand. Weapons and tools of other mods are as fast as vanilla's.
-	 * Attributes that a command or a server gave an item replace all of its own, so its speed, too.
+	 * What {@code stack} changes about the speed of an empty hand. Weapons and tools of other mods are as fast as vanilla's
+	 * of the same kind. Attributes that a command or a server gave an item replace all of its own, so its speed, too.
 	 */
 	public static double bonus(final ItemStack stack) {
 		Item item = stack == null || hasGivenAttributes(stack) ? null : stack.getItem();
@@ -69,7 +77,7 @@ public final class AttackSpeeds {
 		if (item instanceof ItemHoe) {
 			return WOODEN_HOE + hoeMaterial((ItemHoe) item);
 		}
-		return 0.0;
+		return OTHERS.getOrDefault(item, 0.0);
 	}
 
 	/** Hoes only tell the name of their material; the ones of other mods are as fast as a diamond hoe. */

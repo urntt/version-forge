@@ -25,6 +25,10 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 /**
  * The settings OneConfig manages in OneConfig mode, and the mod's page in OneConfig 0.2.2, which is built from the
@@ -212,11 +216,17 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 			Section section = new Section(SettingKeys.SECTION_OPTIONS, null);
 			for (NewerOption option : NewerOption.values()) {
 				BoundOptions.Place place = section.place(option.nameKey(), option.descriptionKey());
-				section.add(option.isSwitch()
-						? new BoundOptions.Switch(place, () -> VersionOneConfig.this.options().get(option) == option.maximum(),
-								isOn -> VersionOneConfig.this.setOption(option, isOn ? option.maximum() : option.minimum()))
-						: new BoundOptions.Slider(place, option.minimum(), option.maximum(), () -> VersionOneConfig.this.options().get(option),
-								value -> VersionOneConfig.this.setOption(option, value)));
+				Supplier<Integer> getter = () -> VersionOneConfig.this.options().get(option);
+				Consumer<Integer> setter = value -> VersionOneConfig.this.setOption(option, value);
+				if (option.isSwitch()) {
+					section.add(new BoundOptions.Switch(place, () -> getter.get() == option.maximum(),
+							isOn -> setter.accept(isOn ? option.maximum() : option.minimum())));
+				} else if (option.valueKeys().isEmpty()) {
+					section.add(new BoundOptions.Slider(place, option.minimum(), option.maximum(), getter, setter));
+				} else {
+					section.add(new BoundOptions.Dropdown<>(place, IntStream.rangeClosed(option.minimum(), option.maximum()).boxed().collect(Collectors.toList()),
+							option.valueKeys().stream().map(this.english::text).toArray(String[]::new), getter, setter));
+				}
 			}
 		}
 

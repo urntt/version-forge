@@ -145,6 +145,13 @@ A server without the mod still moves every player as a standing one: it puts bac
 - **Here.** `FluidMovementMixin` replaces the constant for the local player.
 - **Measured.** The vertical speed after 15 ticks from rest in deep water: -0.0965 and -0.0241, and 0 while sprinting in 26.4.1.
 
+### Diving (`water_descend`, client feel)
+
+- **1.8.9** (`EntityPlayerSP.onLivingUpdate`): the sneak key does nothing in water. 1.7.10 does the same.
+- **26.4.1** (`LocalPlayer.aiStep`, `LivingEntity.goDownInWater`, since 1.13): it takes 0.04 from the vertical speed each tick, as the jump key adds 0.04, unless the player flies.
+- **Here.** `LocalPlayerWaterMixin`, for the local player. Swimming down by looking down belongs to Swimming and Crawling.
+- **Measured.** The vertical speed after 15 ticks of holding the key in deep water: -0.096 in 1.8.9, -0.251 in 26.4.1, both with 1.8.9's Water Sinking; and that a flying player descends as fast as before.
+
 ### Sprinting in Water (`water_sprint_drag`, client feel)
 
 - **1.8.9** (`EntityLivingBase.moveEntityWithHeading`): water leaves 0.8 of the horizontal speed in each tick, before Depth Strider. 1.7.10 does the same.
@@ -291,7 +298,7 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 
 - **1.8.9** (`EntityPlayer.attackTargetEntityWithCurrentItem`): every hit has its full damage. 1.7.10 does the same.
 - **26.4.1** (`Player.getAttackStrengthScale`, `baseDamageScaleFactor`), since 1.9: an attack charges for 20 ticks divided by the speed of the held item (4 attacks a second with an empty hand, 1.6 with a sword, 1.2 with a pickaxe, 1 with a shovel, 0.8 to 1 with an axe, 1 to 4 with a hoe; 10% more per level of Haste and less per level of Mining Fatigue). With the strength s, the weapon deals 0.2 + 0.8 · s² of its damage and an enchantment s of its own. Critical hits, sweeping, and the further push of sprinting need more than 0.9. Attacks, misses, dropping an item, and another item in the hand start it over, and mining does until it ends.
-- **Here.** `AttackStrength` counts it on both sides, `AttackSpeeds` has the speeds. 1.8.9's client tells of an attack's swing before the attack, where 26.4.1's tells of it afterwards, so a swing only starts the charge over at the end of the tick when no attack followed. The players that machines of other mods use hit at full strength. `AttackIndicator` draws the bar below the crosshair, which 26.4.1 has by default; its other place, next to the hotbar, is left out. The sound of a weak attack belongs to Attack Sounds.
+- **Here.** `AttackStrength` counts it on both sides, `AttackSpeeds` has the speeds. 1.8.9's client tells of an attack's swing before the attack, where 26.4.1's tells of it afterwards, so a swing only starts the charge over at the end of the tick when no attack followed. The players that machines of other mods use hit at full strength. `AttackIndicator` draws the bar below the crosshair or the sword next to the hotbar, by the [option](#options) Attack Indicator. The sound of a weak attack belongs to Attack Sounds.
 - **Measured.** Damage of an iron sword 0, 6, 11, and 12 ticks after an attack: 1.409, 2.914, 6.14, and 7 in 26.4.1, 7 each time in 1.8.9; with Sharpness IV 1.609, 5.514, 10.74, and 12. Also clicks on the client: after a hit, after a miss, and after mining.
 
 ### Hand Dip (`hand_dip`, display)
@@ -363,8 +370,22 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 ### Fishing Rod Hits (`rod_hit`, server rule)
 
 - **1.8.9** (`EntityFishHook.onUpdate`): a bobber hurts whom it hits by 0 and hooks them if that counted. Mobs are pushed by it. Players ignore a damage of 0, so nothing happens to them; the push known from servers is CraftBukkit's. 1.7.10 does the same.
-- **26.4.1** (`FishingHook.onHitEntity`), since 1.13: it hooks whom it hits, players too, and hurts nobody. It also hooks dropped items, which is not part of this.
+- **26.4.1** (`FishingHook.onHitEntity`), since 1.13: it hooks whom it hits, players too, and hurts nobody. Dropped items are Fishing for Items.
 - **Measured.** What a bobber does to a zombie and to another player.
+
+### Fishing for Items (`hook_items`, server rule)
+
+- **1.8.9** (`EntityFishHook.onUpdate`): a bobber passes everything that cannot be hit, such as dropped items. 1.7.10 does the same.
+- **26.4.1** (`FishingHook.canHitEntity`, `retrieve`, since 1.10): it hooks them. Reeling in gives them a tenth of the way to the angler as speed and costs the rod 3 durability.
+- **Here.** `FishHookMixin`. 1.8.9 pulls what is hooked a little further up, by the root of the distance; items are pulled as in 26.4.1, without it.
+- **Measured.** Whether a bobber hooks a dropped item, the item's speed after reeling in, and what it costs.
+
+### Punch Resistance (`punch_resistance`, server rule)
+
+- **1.8.9** (`EntityArrow.onUpdate`): an arrow with Punch adds 0.6 per level along its way and 0.1 upwards, whoever it hits. 1.7.10 does the same.
+- **26.4.1** (`AbstractArrow.doKnockback`, since 1.19): the target's knockback resistance takes its share of the 0.6, and with full resistance nothing is added.
+- **Here.** `ArrowMixin`. The push that every hit gives is Knockback.
+- **Measured.** The speed Punch II adds to zombies that have just been hurt and resist 0, 0.5, and all of it: 1.2, 0.6, and 0 in 26.4.1, 1.2 each in 1.8.9.
 
 ### Targeting Margin (`target_margin`, client feel)
 
@@ -483,8 +504,16 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 
 - **1.8.9** (`Block.onLanded`): beds stop a fall. 1.7.10 does the same.
 - **26.4.1** (`Entity.restituteMovementAfterCollisions`, since 1.12): a bed gives back 0.75 of the speed of a landing, and gravity and drag only count for the part of the tick before it. Sneaking players do not bounce.
-- **Here.** `BedBounce`, for players and mobs. A player's client moves them, so the client needs the mod too. Dropped items do not bounce, as they do not from slime blocks in 1.8.9.
+- **Here.** `BedBounce`, for players and mobs. A player's client moves them, so the client needs the mod too. Dropped items bounce too, at 0.8 of what a mob would.
 - **Measured.** After 5 blocks, a player and a pig bounce 2.036 blocks high, and a sneaking player does not.
+
+### Slime Block Bounces (`slime_bounce`, server rule)
+
+- **1.8.9** (`BlockSlime.onLanded`): the speed of a landing is turned around. Dropped items get it too, but `EntityItem.onUpdate` turns the speed of an item on the ground around once more and halves it, so they stay down. 1.7.10 has no slime blocks.
+- **26.4.1** (`Entity.restituteMovementAfterCollisions`, since 26.2): gravity and drag only count for the part of the tick before the landing, and what falls no faster than gravity makes it in one tick stays down. What is not alive keeps 0.8 of the speed, dropped items included.
+- **Here.** `Restitution` calculates it for slime blocks and beds. A player's client moves them, so the client needs the mod too.
+- **Different.** In 26.4.1, an item that does not move sideways only moves in every fourth tick on the ground, so it lies for up to three ticks and bounces less high. 1.8.9's items always move.
+- **Measured.** After 5 blocks, a player and a pig bounce 3.529 blocks high in 1.8.9 and 3.623 in 26.4.1, a dropped item 0 and 2.119. Nobody bounces while sneaking.
 
 ### Bed Respawn Point (`bed_spawn`, server rule)
 
@@ -839,6 +868,13 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (the shapes of each block), since 1.13: flowers where they are drawn, and all of them closer to how they look; rails on slopes 8/16 high.
 - **Measured.** The middle of a poppy's outline is where the poppy is drawn, at four places.
 
+### Aiming With Full Buckets (`bucket_aim`, server rule)
+
+- **1.8.9** (`ItemBucket.onItemRightClick`, `World.rayTraceBlocks`): a full bucket looks for its block again and ignores blocks without a collision box, so water ends up behind grass and flowers. 1.7.10 does the same.
+- **26.4.1** (`BucketItem.use`, `Item.getPlayerPOVHitResult`, since 1.13): it finds what the crosshair is on, and the water goes next to the side that was hit, or on top.
+- **Here.** `ItemAimMixin`, on both sides, since the client predicts it. Empty buckets find grass in both versions.
+- **Measured.** Where the water is after using a bucket on grass with solid ground behind it, on the server and the client: behind it in 1.8.9, before it in 26.4.1.
+
 ### Outline of Stairs (`stair_outline`, display)
 
 - **1.8.9** (`RenderGlobal.drawSelectionBox`): the outline goes around the whole block, although looks and collisions meet the steps. 1.7.10 does the same.
@@ -980,8 +1016,15 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 
 - **1.8.9** (`Potion.getLiquidColor`, `PotionHelper.calcPotionLiquidColor`): each effect has a color, and a potion, and the particles around whoever has several effects, have the average, in which each effect counts once per level. 1.7.10 does the same.
 - **26.4.1** (`MobEffects`, `PotionContents.getColorOptional`, since 1.19.4): 12 of the 23 effects have another color, such as cyan instead of gray blue for Speed.
-- **Here.** Servers only tell the color that they have mixed. `PotionColors` recognizes which effect with up to 5 levels, or which two with up to 2, it was mixed from, and draws the newer mix. Other colors stay as they are. Since 1.20.5, particles show the color of one effect at a time instead of the mix, which is left out here.
+- **Here.** Servers only tell the color that they have mixed. `PotionColors` recognizes which effect with up to 5 levels, or which two with up to 2, it was mixed from, and draws the newer mix. Other colors stay as they are. Whether particles show the mix at all is Particles of Several Effects.
 - **Measured.** The colors of potions and of the particles around a player with one and two effects.
+
+### Particles of Several Effects (`effect_particles`, display)
+
+- **1.8.9** (`EntityLivingBase.updatePotionEffects`): the server tells everyone the mix of the effects' colors, which all particles have. One appears in half of the ticks, a fifth of that if all effects come from beacons, and 1 of 15 for the invisible. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.tickEffects`, since 1.20.5): the server tells which effects show, and each particle has the color of one of them. One appears in a quarter of the ticks.
+- **Here.** `EffectsPayload` tells clients with the mod which effects someone shows. Without it, the client knows its own effects, which vanilla servers do tell, and recognizes a mix of two like Potion Colors does; other mixes stay as they are. With 26.4.1's Potion Colors, the particles have the newer colors.
+- **Measured.** The colors and the number of particles in 1000 ticks, around the player and around a cow with one, two, and three effects, with and without the server's help.
 
 ### Block and Item Textures (`block_item_textures`, display)
 
@@ -1122,15 +1165,15 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 
 - **1.8.9** (`Minecraft.runTick`): F3 shows the debug screen when it is pressed. Held F3 and C crash the game after 6 seconds, at the next key.
 - **26.4.1** (`KeyboardHandler`, `ChunkBorderRenderer`): F3 shows the debug screen when it is released, unless a combination was used. F3+G shows chunk borders. F3+C copies `/execute in … run tp @s …`, and held for 10 seconds it crashes the game, with a countdown in the chat. F3+I copies a `/setblock` or `/summon` command for what the player looks at, with the server's data, or with shift the client's. A combination's key does nothing else.
-- **Here.** `DebugKeys` hears of a key after the game has handled it, and takes back what F3 did until it is released. The commands are written the way 1.8.9 reads them, so the location comes without its dimension. Only the integrated server is asked for its data, because 1.8.9 has no packet for that; elsewhere the client's data is used. 26.4.1's other combinations are not part of the feature.
-- **Measured.** The debug screen after F3 alone and with other keys, the lines that are drawn, the commands, which the game then runs, and the chat while F3 and C are held for 6.5 seconds.
+- **Here.** `DebugKeys` hears of a key after the game has handled it, and takes back what F3 did until it is released. The commands are written the way 1.8.9 reads them, so the location comes without its dimension. Only the integrated server is asked for its data, because 1.8.9 has no packet for that; elsewhere the client's data is used. F3+Q lists what works in the chat, as in 1.12 to 1.20; 26.4.1 itself no longer has it, but still has its texts. The list only has what works at the moment, such as Game Mode Switcher's keys only with that feature, and nothing that reduced debug information takes away.
+- **Measured.** The debug screen after F3 alone and with other keys, the lines that are drawn, the commands, which the game then runs, the chat while F3 and C are held for 6.5 seconds, and which keys F3+Q lists.
 
 ### Game Mode Switcher (`mode_switcher`, display)
 
 - **1.8.9**: there is none.
-- **26.4.1** (`GameModeSwitcherScreen`): F3+F4 opens it. It starts with the mode the player had before, F4 goes on, the mouse selects a mode once it moves, and releasing F3 changes the mode.
-- **Here.** `ModeSwitcherScreen` sends `/gamemode`. 1.8.9's client does not know whether it may, except in its own world, where the screen does not open without permission. With this feature, too, F3 alone works when it is released.
-- **Measured.** The panel, slots, and names, the order of the modes, the mouse, and the mode on both sides afterwards.
+- **26.4.1** (`GameModeSwitcherScreen`): F3+F4 opens it. It starts with the mode the player had before, F4 goes on, the mouse selects a mode once it moves, and releasing F3 changes the mode. F3+N switches to spectating, and back to the mode before (`KeyboardHandler.handleDebugKeys`).
+- **Here.** `ModeSwitcherScreen` sends `/gamemode`. 1.8.9's client does not know whether it may, except in its own world, where the screen does not open without permission. With this feature, too, F3 alone works when it is released. Whoever has always been spectating gets to creative mode with F3+N, as in 26.4.1.
+- **Measured.** F3+N, the panel, slots, and names, the order of the modes, the mouse, and the mode on both sides afterwards.
 
 ### Saved Hotbars (`saved_hotbars`, display)
 
@@ -1165,15 +1208,15 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 
 - **1.8.9** (`GuiMerchant`): the window shows one trade at a time, and two arrows go through them. The player puts in the items. 1.7.10 does the same.
 - **26.4.1** (`MerchantScreen`, `MerchantMenu.tryMoveItems`, since 1.14): a list of all trades next to the slots, seven at a time, with a scroll bar. A click selects a trade; the server then puts what is in the payment slots back into the inventory and fills them with as much of the costs as fits.
-- **Here.** `TradeList` adds the list to the left of 1.8.9's window, which moves to the right if there is not enough room, and draws it from the edges and the background of the window's own texture. 1.8.9's message `MC|TrSel` selects the trade. Then the client clicks the slots like a player would (`playerController.windowClick`), so any server accepts it, which is why it counts as client feel. A newer server behind ViaForge fills the slots itself.
-- **Measured.** Which trades the list shows before and after scrolling, and what is in the slots after a click on the client and on the server: for two costs, damaged and named items, and a full hand; that a trade can be paid that way; and the place of the window with little room.
+- **Here.** `TradeList` adds the list to the left of 1.8.9's window, which moves to the right if there is not enough room, and draws it from the edges and the background of the window's own texture. 1.8.9's message `MC|TrSel` selects the trade. Then the client clicks the slots like a player would (`playerController.windowClick`), so any server accepts it, which is why it counts as client feel. A newer server behind ViaForge fills the slots itself. The key that repeats a recipe also repeats the trade chosen last (since 26.4, `AbstractContainerScreen.keyPressed`); held down, it counts once, because 1.8.9's windows do not repeat keys.
+- **Measured.** What the key does before and after a trade is chosen and with a full hand. Which trades the list shows before and after scrolling, and what is in the slots after a click on the client and on the server: for two costs, damaged and named items, and a full hand; that a trade can be paid that way; and the place of the window with little room.
 
 ### Recipe Book (`recipe_book`, client feel)
 
 - **1.8.9**: none. 1.7.10 does the same.
 - **26.4.1** (`RecipeBookComponent`, since 1.12): a button in the inventory and the crafting table opens a book to the left of the window, which moves to the right; on screens less than 379 wide, the book takes the window's place and closes after a click. It has five tabs, a search field, a button that leaves out what the player cannot craft, and pages of twenty. Recipes of one group share a place, and a right-click on it shows all of them. A click puts what the recipe takes into the grid, once more with each click, and as often as possible with Shift; worn, enchanted, and named items are left alone. If something is missing, the grid is emptied and shows the recipe. The server does the moving (`ServerPlaceRecipe`), and the book only lists recipes that the player has unlocked.
-- **Here.** `RecipeBook` is laid out the same and uses 1.8.9's recipes, all of them from the start, also those of other mods, except the ones that depend on what is put in, such as those of fireworks. `recipe_book.json` holds 26.4.1's order and groups for them; other mods' recipes come last in the tab that fits to their creative tab, as in 1.12. `GridFiller` moves the items with the clicks that a player would need (`playerController.windowClick`), so any server accepts it, which is why it counts as client feel. What was in the grid therefore goes where a shift-click puts it. Whether the book is open and filters is remembered in `config/version.json`, not by the server. While the book is open, 1.8.9's own list of status effects is hidden, as in 1.12. Furnaces have no book, there is no key that repeats a recipe, and fences, doors, and the like have the ingredients of 1.8.9.
-- **Measured.** What each tab, the search, and the filter list; the place of the window and the book; and the grid and the inventory on both sides after clicks on recipes: once, again, with Shift, with several kinds and stacks of an ingredient, with a full hand, a full inventory, and too few items; and the small screen.
+- **Here.** `RecipeBook` is laid out the same and uses 1.8.9's recipes, all of them from the start, also those of other mods, except the ones that depend on what is put in, such as those of fireworks. `recipe_book.json` holds 26.4.1's order and groups for them; other mods' recipes come last in the tab that fits to their creative tab, as in 1.12. `GridFiller` moves the items with the clicks that a player would need (`playerController.windowClick`), so any server accepts it, which is why it counts as client feel. What was in the grid therefore goes where a shift-click puts it. Whether the book is open and filters is remembered in `config/version.json`, not by the server. While the book is open, 1.8.9's own list of status effects is hidden, as in 1.12. The key R chooses the last recipe of this window again, with Shift as often as possible (since 26.4); held down, it counts once, because 1.8.9's windows do not repeat keys. Furnaces have no book, and fences, doors, and the like have the ingredients of 1.8.9.
+- **Measured.** What each tab, the search, and the filter list; the place of the window and the book; and the grid and the inventory on both sides after clicks on recipes: once, again, with Shift, with several kinds and stacks of an ingredient, with a full hand, a full inventory, and too few items; the key, also with Shift, as a mouse button, while searching, and in a new window; and the small screen.
 
 ### Command Hints (`command_hints`, display)
 
@@ -1189,11 +1232,11 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 | From | Newer behavior |
 | --- | --- |
 | 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand, Boats, Lingering Potions, Tipped Arrows, Boss Bar and Sound Commands |
-| 1.10 | Farmland Shape |
+| 1.10 | Farmland Shape, Fishing for Items |
 | 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command, Curses |
 | 1.11.1 | Sweeping Edge |
 | 1.12 | Soft Landing, Bouncy Beds, Recipe Book, Advancements, Functions |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side, Waterlogged Blocks, Execute Subcommands, Newer Target Selectors, Coordinates with ^, Newer Command Forms, Data, Item, and Tag Commands, World Commands, Team Commands |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side, Waterlogged Blocks, Execute Subcommands, Newer Target Selectors, Coordinates with ^, Newer Command Forms, Data, Item, and Tag Commands, World Commands, Team Commands, Diving, Aiming With Full Buckets |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water, Trade List |
 | 1.14.2 | Sprint: Slow Input |
 | 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point, Entity Commands |
@@ -1201,13 +1244,14 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 | 1.17 | Experience Orb Merging |
 | 1.18 | Sprint: Walls, Monster Spawn Light |
 | 1.18.2 | Position Updates |
-| 1.19 | Walking Enchantments |
+| 1.19 | Walking Enchantments, Punch Resistance |
 | 1.19.4 | Armor Swapping |
 | 1.20 | Editing Signs |
 | 1.20.3 | Tick Command |
-| 1.20.5 | Creative Reach |
+| 1.20.5 | Creative Reach, Particles of Several Effects |
 | 1.21 | Step-Up |
 | 1.21.5 | Sprint: Blindness and Water, Sprint: Double Tap, Blocks Along a Move, Fall Damage |
+| 26.2 | Slime Block Bounces |
 | 26.3 | Mining Fatigue |
 | 26.4 | Leaving Fluids, Falling Through Water |
 
@@ -1218,13 +1262,15 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 ## Options
 
-26.4.1 has options that 1.8.9 lacks. `NewerOption` lists them with the values at which the game behaves like 1.8.9 as defaults.
+26.4.1 has options that 1.8.9 lacks. `NewerOption` lists them, and one that no version has, with the values at which the game behaves like 1.8.9 as defaults.
 
 - **FOV Effects** (`fovEffectScale`). 26.4.1 (`AbstractClientPlayer.getFieldOfViewModifier`, `Camera.modifyFovBasedOnDeathOrFluid`) moves the modifier of the player's speed, flying, and bow from 1 towards its full value by the option's share, and the narrowing of water (60/70) and of dying the same way. 1.8.9 has them in full (`AbstractClientPlayer.getFovModifier`, `EntityRenderer.getFOVModifier`). `PlayerFovMixin` changes the modifier before Forge's event, so other mods still have the last word. 26.4.1's slider is quadratic, so its value at the same place of the slider differs; the percentages mean the same.
 - **Distortion Effects** (`screenEffectScale`). 26.4.1 (`GameRenderer`) multiplies the effect by the square of the option and then distorts the view as 1.8.9 does (`EntityRenderer.setupCameraTransform`). While the option is below 100 %, `Hud.extractConfusionOverlay` draws a green texture over the screen for nausea, not for portals: its strength is the effect times what the option lacks to 1, and it shrinks from twice the screen to the screen as it gets stronger. 1.8.9 counts nausea and portals with one number (`timeInPortal`), so `NauseaOverlay` appears whenever the player has the effect.
 - **Glint Speed and Glint Strength** (`glintSpeed`, `glintStrength`). `Glint` applies them to 26.4.1's glint, whose defaults are 50 % and 75 %. The glint of 1.8.9 and 1.7.10 has no options.
 - **Biome Blend** (`biomeBlendRadius`). 1.8.9 (`BiomeColorHelper.getColorAtPos`) mixes the colors of 3x3 blocks, which is 26.4.1's radius of 1; 26.4.1 allows 0 to 7 with a default of 2. `BiomeBlend` hands the radius to the threads that draw chunks and draws all chunks again when it changes. A new chunk also changes colors in its neighbors as far as the radius reaches, so `NewChunkMixin` draws those blocks again.
 - **Bold Outline** (`highContrastBlockOutline`). 26.4.1 (`LevelRenderer`) draws the outline twice: black and 7 pixels wide, then in the color 57ffe1 and as wide as usual there (2.5 pixels, more in windows wider than 1920). 1.8.9 draws one line of 2 pixels in black with an opacity of 0.4.
+- **Attack Indicator** (`attackIndicator`). 26.4.1 (`Hud.extractCrosshair`, `extractItemHotbar`) shows the charge of an attack below the crosshair, which is the default, as a sword of 18 pixels next to the hotbar on the main hand's side, which fills from the bottom, or not at all. At the hotbar it is there until the attack has charged, and nothing tells that the attack is ready. Only with 26.4.1's Attack Cooldown.
+- **Swing on Clicks.** No version of the game has it; urntt/version has it as a version of its own of Swing While Using Items. A click on the attack key while the player uses an item starts the swing, unless one has just begun. The game drops these clicks in every version, so nothing is hit, and the server hears nothing. Holding the key swings while mining, which belongs to Mining While Using Items. Only 1.7.10's Swing While Using Items shows a swing during the use.
 - **Subtitles** (`showSubtitles`). 26.4.1 (`SubtitleOverlay`) lists the sounds of the last 3 seconds that the player is near enough to hear, one line for each name, and fades them. An arrow points to the last one unless it is within 60 degrees of the view. 1.8.9 has no names for sounds, so `assets/version/subtitles.json` gives each of them one of the mod's own. Another mod names its sounds with translations: `subtitles.<mod id>.<sound>`. 1.8.9 plays the same sound for placing and breaking a block, which have one name here, and the sound of steps at half the pitch for hitting one.
 - **Chat Drafts** (`saveChatDrafts`). 26.4.1 (`ChatScreen`, `ChatComponent.Draft`) shows the last unsent message in gray and italics when the chat opens, deletes all of it with one press of Backspace, and forgets it once a message is sent or the field is empty. The key for commands only restores commands. 26.4.1 also keeps the message without the option when something else closes the chat, such as dying; 1.8.9 does not, and neither does this mod.
 - **Toggle Sneak, Attack, and Use** (`toggleCrouch`, `toggleAttack`, `toggleUse`). In 26.4.1 (`ToggleKeyMapping`) each press flips the state and releasing the key does nothing. A screen releases the keys; when it closes, sneaking and attacking go on if they are bound to the keyboard and were on, using does not. Respawning turns them off. `ToggledKeys` does the same.

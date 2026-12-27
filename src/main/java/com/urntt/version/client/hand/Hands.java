@@ -2,6 +2,7 @@ package com.urntt.version.client.hand;
 
 import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.hand.Offhand;
+import com.urntt.version.hand.TwoHandedItems;
 import com.urntt.version.hand.TwoHandedPlayer;
 import com.urntt.version.network.HandsPayload;
 import net.minecraft.client.Minecraft;
@@ -38,10 +39,24 @@ public final class Hands {
 		return ((TwoHandedPlayer) player).version$usesOffhand() != isLeftHanded(player);
 	}
 
-	/** Whether {@code player} sees that hand of theirs: a drawn bow hides the other ({@code evaluateWhichHandsToRender}). */
+	/**
+	 * Whether {@code player} sees that hand of theirs: a drawn bow hides the other, and so does a loaded crossbow
+	 * ({@code evaluateWhichHandsToRender}).
+	 */
 	public static boolean isInView(final EntityPlayer player, final boolean isOffhand) {
-		return player.getItemInUseCount() <= 0 || player.getItemInUse().getItemUseAction() != EnumAction.BOW
-				|| offhand(player) == null || ((TwoHandedPlayer) player).version$usesOffhand() == isOffhand;
+		ItemStack offhand = offhand(player);
+		if (offhand == null) {
+			return true;
+		}
+		if (player.getItemInUseCount() <= 0) {
+			return !isOffhand || !TwoHandedItems.isLoaded(player.inventory.getCurrentItem());
+		}
+		boolean usesOffhand = ((TwoHandedPlayer) player).version$usesOffhand();
+		ItemStack used = player.getItemInUse();
+		if (used.getItemUseAction() == EnumAction.BOW || TwoHandedItems.isOne(used)) {
+			return usesOffhand == isOffhand;
+		}
+		return !isOffhand || usesOffhand || !TwoHandedItems.isLoaded(offhand);
 	}
 
 	/** Whether a fishing line comes from the offhand: only if there is no rod in the main hand ({@code FishingHookRenderer.getHoldingArm}). */

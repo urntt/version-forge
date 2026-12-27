@@ -71,6 +71,7 @@ final class VersionToolsGameTest implements ClientGameTest {
 		checkChunkBorders(context);
 		checkCopies(context);
 		checkCrashKeys(context);
+		checkHelp(context);
 		checkModeSwitcher(context);
 		checkSavedHotbars(context);
 		checkSubtitles(context);
@@ -514,6 +515,41 @@ final class VersionToolsGameTest implements ClientGameTest {
 		}
 	}
 
+	/** The list of what F3 does: only what works right now. */
+	private static void checkHelp(final ClientGameTestContext context) {
+		forgetChat(context);
+		combine(context, Keyboard.KEY_Q);
+		check(help(context).isEmpty(), "1.8.9 has no list, but says " + help(context));
+		Settings.choose(context, Features.DEBUG_KEYS, GameVersion.V26_4_1);
+		combine(context, Keyboard.KEY_Q);
+		String withoutModes = help(context);
+		Settings.choose(context, Features.MODE_SWITCHER, GameVersion.V26_4_1);
+		forgetChat(context);
+		combine(context, Keyboard.KEY_Q);
+		String all = help(context);
+		context.runOnClient(client -> client.gameSettings.reducedDebugInfo = true);
+		forgetChat(context);
+		combine(context, Keyboard.KEY_Q);
+		String reduced = help(context);
+		context.runOnClient(client -> client.gameSettings.reducedDebugInfo = false);
+		LOGGER.info("F3 and Q list {}, without the game mode switcher {}, and with reduced debug info {}", all, withoutModes, reduced);
+		check(all.equals("A B C D F G H I N P Q T F4") && withoutModes.equals("A B C D F G H I P Q T") && reduced.equals("A B D F H N P Q T F4"),
+				"F3 and Q should list what works, but list " + all + ", " + withoutModes + ", and " + reduced);
+		Settings.choose(context, Features.MODE_SWITCHER, GameVersion.VANILLA);
+		Settings.choose(context, Features.DEBUG_KEYS, GameVersion.VANILLA);
+	}
+
+	/** The keys of the lines in the chat, the first line first. */
+	private static String help(final ClientGameTestContext context) {
+		return context.computeOnClient(client -> {
+			List<String> lines = ((List<?>) Internals.get(client.ingameGUI.getChatGUI(), GuiNewChat.class, "chatLines")).stream()
+					.map(line -> ((ChatLine) line).getChatComponent().getUnformattedText()).collect(Collectors.toList());
+			check(lines.isEmpty() || lines.get(lines.size() - 1).equals("[Debug]: Key bindings:"), "the list should have a title, but the chat has " + lines);
+			Collections.reverse(lines);
+			return lines.stream().skip(1).map(line -> line.replaceAll("^F3 \\+ (\\w+) = \\w.*$", "$1")).collect(Collectors.joining(" "));
+		});
+	}
+
 	// F3 and F4
 
 	private static void checkModeSwitcher(final ClientGameTestContext context) {
@@ -527,6 +563,8 @@ final class VersionToolsGameTest implements ClientGameTest {
 		combine(context, Keyboard.KEY_F4);
 		check(context.computeOnClient(client -> client.currentScreen == null), "the game mode switcher should not open without permission");
 		expectChat(context, "[Debug]: You may not change your game mode");
+		combine(context, Keyboard.KEY_N);
+		expectChat(context, "[Debug]: You may not change your game mode", "[Debug]: You may not change your game mode");
 		check(usesShader(context) == usesShader, "F3 and F4 should not change how a spectated mob sees");
 		context.runOnServer(server -> server.getConfigurationManager().setCommandsAllowedForAll(true));
 		context.runOnServer(server -> server.worldServers[0].getWorldInfo().setAllowCommands(true));
@@ -571,7 +609,24 @@ final class VersionToolsGameTest implements ClientGameTest {
 		FakeKeyboard.release(context, Keyboard.KEY_F3);
 		context.waitTicks(10);
 		waitForMode(context, WorldSettings.GameType.CREATIVE);
+
+		// To spectating and back, and to creative mode for someone who has always been spectating.
+		combine(context, Keyboard.KEY_N);
+		waitForMode(context, WorldSettings.GameType.SPECTATOR);
+		combine(context, Keyboard.KEY_N);
+		waitForMode(context, WorldSettings.GameType.CREATIVE);
+		context.runCommand("gamemode survival @p");
+		waitForMode(context, WorldSettings.GameType.SURVIVAL);
+		combine(context, Keyboard.KEY_N);
+		waitForMode(context, WorldSettings.GameType.SPECTATOR);
+		combine(context, Keyboard.KEY_N);
+		waitForMode(context, WorldSettings.GameType.SURVIVAL);
 		Settings.choose(context, Features.MODE_SWITCHER, GameVersion.VANILLA);
+		combine(context, Keyboard.KEY_N);
+		context.waitTicks(10);
+		waitForMode(context, WorldSettings.GameType.SURVIVAL);
+		context.runCommand("gamemode creative @p");
+		waitForMode(context, WorldSettings.GameType.CREATIVE);
 	}
 
 	private static void moveAway(final Minecraft client) {

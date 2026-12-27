@@ -15,6 +15,8 @@ public final class DebugTexts {
 	public static final String NO_MODE_PERMISSION = "debug.version.mode.no_permission";
 	/** With the name of the key. */
 	public static final String NEXT_MODE = "debug.version.mode.next";
+	/** The first line of what F3 and Q list. */
+	public static final String HELP = "debug.version.help";
 
 	private DebugTexts() {
 	}

@@ -16,10 +16,16 @@ public final class Texts {
 		return labelled(captionKey, I18n.format(value ? "options.on" : "options.off"));
 	}
 
-	/** Returns how a number of {@code option} is written: a percentage or "Off", or the blocks from one side to the other. */
+	/**
+	 * Returns how a number of {@code option} is written: a percentage or "Off", the blocks from one side to the other,
+	 * or the name that the value has.
+	 */
 	public static String optionValue(final NewerOption option, final int value) {
 		if (option.isPercentage()) {
 			return value == 0 ? I18n.format("options.off") : I18n.format(SettingKeys.PERCENT, value);
+		}
+		if (!option.valueKeys().isEmpty()) {
+			return I18n.format(option.valueKeys().get(value));
 		}
 		int width = 2 * value + 1;
 		return I18n.format(SettingKeys.SQUARE, width, width);

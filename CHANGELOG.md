@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Sneak Eye Height and Sneak Hitbox: how low your eyes and your head are while sneaking, and so which gaps you fit into.
 - Swimming and Crawling: whether you swim when you sprint under water and crawl in gaps one block high.
 - Sprint-Flying: whether sprinting makes you fly faster, which it did not in 1.7.10.
-- Water Sinking, Sprinting in Water, Water Currents, and Ladders in Water: how you move in water.
+- Water Sinking, Diving, Sprinting in Water, Water Currents, and Ladders in Water: how you move in water.
 - Shallow Lava and Lava Currents: how you move in lava.
 - Fluid Box, Jumping in Fluids, and Leaving Fluids: which water and lava touch you, whether you jump in shallow ones, and when a wall lifts you out.
 - Soul Sand and Blocks Along a Move: which soul sand slows you, and whether a fast move passes cobwebs and ladders by.
@@ -46,12 +46,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Delay After a Miss, Blocks Behind Entities, and Mob Movement: 1.7.10's clicks and mobs that fly off at once when hit.
 - Movement of Others and Position Precision: how your game follows players and mobs, and how exactly the server tells where they are.
 - Air Refill: whether your air comes back at once or bit by bit above the water.
-- Attack Cooldown and Hand Dip: whether attacks have to charge after each swing, with the newer indicator below the crosshair, and whether your hand shows it.
+- Attack Cooldown and Hand Dip: whether attacks have to charge after each swing, with the newer indicator below the crosshair or next to the hotbar, and whether your hand shows it.
 - Critical Hits, Attack Exhaustion, and Knockback: whether sprinting players land critical hits, what a hit costs, and how it pushes, the last also as in 1.7.10, where the hits of a combo add up.
 - Weapon Damage, Sharpness, and Strength and Weakness: how hard weapons, enchantments, and potions make you hit, which tooltips show.
 - Armor, Protection Enchantments, and Sword Blocking: how much armor and its enchantments protect, and whether swords block.
 - Natural Regeneration, Enchanted Golden Apple, and Food in Peaceful: how you heal and what the apple gives, the last as in 1.7.10.
 - Fishing Rod Hits and Arrows in Water: whether a bobber pushes mobs and hooks players, and how far arrows fly in water.
+- Fishing for Items and Punch Resistance: whether a bobber hooks dropped items, and how far Punch pushes iron golems and others who resist.
 - Fall Damage and Falling Through Water: how the damage of a fall is counted, and whether water you pass through takes it away.
 - Sweeping: whether sword hits also hurt mobs next to the target, with the newer particle.
 - Attack Sounds and Armor Sounds: the newer sounds of hitting and of putting on armor.
@@ -61,15 +62,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Hunger Bar in Vehicles, Crosshair in Third Person, and Chat Position: whether boats hide the hunger bar, whether the crosshair is drawn in third person, and how high the chat is.
 - Heart Flash and Player List: how your hearts flash when you are hurt and what the list of players looks like, also as in 1.7.10.
 - Boss Bars and GUI Scales: a bar for every boss, and every size of the interface that fits on the screen.
-- Debug Keys and Game Mode Switcher: F3+G shows chunk borders, F3+C and F3+I copy locations, blocks, and entities as commands, and F3+F4 opens a screen that changes your game mode.
+- Debug Keys and Game Mode Switcher: F3+G shows chunk borders, F3+C and F3+I copy locations, blocks, and entities as commands, F3+Q lists these keys, F3+F4 opens a screen that changes your game mode, and F3+N switches to spectating and back.
 - Saved Hotbars: nine hotbars for creative mode that you can use in every world.
 - Creative Tabs: the creative inventory with the pages and the order of 26.4.1, and an option for a page with command blocks and barriers.
 - Offhand: a second hand with its own slot. Other players with the mod see what it does.
 - Boats: rowed with two oars, faster, unbreakable by crashes, and with room for two.
 - Trade List and Command Hints: a list of a villager's trades that also puts in what they cost, and a list of what can come next in a command.
-- Recipe Book: a list of all recipes next to the inventory and the crafting table, which also puts in what they take.
+- Recipe Book: a list of all recipes next to the inventory and the crafting table, which also puts in what they take. The key R repeats the last recipe, or trade.
 - Advancements: 49 advancements in five trees instead of the achievements, for players with the mod. Data packs can add more. The key L opens them, and administrators have `/advancement` and `/reload`.
 - Ender Pearl Cooldown, Monster Spawn Light, Experience Orb Merging, and Bed Respawn Point: newer rules for pearls, monsters, experience, and beds.
+- Slime Block Bounces: how high you bounce, and whether dropped items do.
+- Aiming With Full Buckets: whether water lands behind grass and flowers or on them.
 - Soft Landing, Bouncy Beds, Free Trapdoors, Trapdoors on Ladders, and Editing Signs: newer uses of hay bales, beds, trapdoors, and signs.
 - Placing Without Support and Attaching to Glass: fence gates, pumpkins, flower pots, and beds in the air, and torches, levers, rails, and the like on every whole face.
 - Chests Side by Side: chests that you put next to each other while sneaking stay apart, also next to a large one.
@@ -81,11 +84,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Mending, Sweeping Edge, and Walking Enchantments (Frost Walker, Soul Speed, and Swift Sneak): newer enchantments. Players without the mod can still join and only miss their names.
 - Curses: armor that cannot be taken off, and items that are gone when their owner dies.
 - Lingering Potions and Tipped Arrows: splash potions that leave a cloud, and arrows that carry a potion.
-- Potion Glint and Potion Colors: whether potions shimmer, and their newer, brighter colors.
+- Potion Glint, Potion Colors, and Particles of Several Effects: whether potions shimmer, their newer, brighter colors, and whether particles mix them.
 - Block and Item Textures: the newer look of the blocks and items that 1.8.9 already has.
 - Chat Length, Pick Block From Inventory, and Armor Swapping: longer messages, and items that swap places without opening the inventory.
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.
 - With ViaForge, servers of other versions get what they expect: each feature follows the version of the server you join, unless you decline it.
-- Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Biome Blend, Bold Outline, Subtitles, Chat Drafts, Left Main Hand, Auto-Jump, and keys for sneaking, attacking, and using that switch instead of being held.
+- Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Attack Indicator, Biome Blend, Bold Outline, Subtitles, Chat Drafts, Left Main Hand, Auto-Jump, and keys for sneaking, attacking, and using that switch instead of being held.
+- Swing on Clicks: an option that swings your arm on your own screen when you click while blocking, eating, or drawing a bow.
 - 29 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, `doImmediateRespawn`, and `locatorBar`, which shows players with the mod where the others are. They start on 1.8.9's behavior.

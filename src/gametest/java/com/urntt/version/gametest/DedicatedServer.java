@@ -156,7 +156,7 @@ final class DedicatedServer implements AutoCloseable {
 
 	/** Waits for a line that contains {@code text}, from the line {@code from} on, and returns it. */
 	private String waitForOutput(final String text, final int from, final long timeoutMillis) {
-		long deadline = System.currentTimeMillis() + timeoutMillis;
+		long deadline = ClientGameTestContext.now() + timeoutMillis;
 		int next = from;
 		synchronized (this.output) {
 			while (true) {
@@ -165,7 +165,7 @@ final class DedicatedServer implements AutoCloseable {
 						return this.output.get(next);
 					}
 				}
-				long remaining = deadline - System.currentTimeMillis();
+				long remaining = deadline - ClientGameTestContext.now();
 				if (remaining <= 0 || !this.process.isAlive()) {
 					throw new AssertionError("the server did not print \"" + text + "\", its last lines were:\n"
 							+ String.join("\n", this.output.subList(Math.max(from, this.output.size() - 60), this.output.size())));

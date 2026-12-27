@@ -1,7 +1,6 @@
 package com.urntt.version.mixin.survival;
 
 import com.urntt.version.VersionRules;
-import com.urntt.version.entity.MoveStart;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.survival.BedBounce;
@@ -34,7 +33,7 @@ public abstract class SoftBlocksMixin {
 
 	@Inject(method = "onLanded", cancellable = true, at = @At("HEAD"))
 	private void version$bounce(final World world, final Entity entity, final CallbackInfo info) {
-		if ((Object) this instanceof BlockBed && BedBounce.bounce(entity, entity.posY - ((MoveStart) entity).version$startOfMoveY())) {
+		if ((Object) this instanceof BlockBed && BedBounce.bounce(entity)) {
 			info.cancel();
 		}
 	}

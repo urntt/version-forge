@@ -12,6 +12,7 @@ import com.urntt.version.client.entity.RemoteMovement;
 import com.urntt.version.client.entity.TeamCollisions;
 import com.urntt.version.client.hand.Hands;
 import com.urntt.version.client.potion.CarriedPotions;
+import com.urntt.version.client.potion.EffectParticles;
 import com.urntt.version.client.sound.StoppedSounds;
 import com.urntt.version.client.water.WaterView;
 import com.urntt.version.client.world.ChangedBiomes;
@@ -24,6 +25,7 @@ import com.urntt.version.network.BossBarsPayload;
 import com.urntt.version.network.ChestsPayload;
 import com.urntt.version.network.CloudPayload;
 import com.urntt.version.network.CollisionsPayload;
+import com.urntt.version.network.EffectsPayload;
 import com.urntt.version.network.GlowPayload;
 import com.urntt.version.network.HandsPayload;
 import com.urntt.version.network.HurtPayload;
@@ -189,6 +191,10 @@ public final class ClientEventHandler {
 				case PotionPayload.CHANNEL:
 					final PotionPayload potion = PotionPayload.read(payload);
 					this.minecraft.addScheduledTask(() -> CarriedPotions.onTold(potion));
+					break;
+				case EffectsPayload.CHANNEL:
+					final EffectsPayload effects = EffectsPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> EffectParticles.onTold(effects));
 					break;
 				case CloudPayload.CHANNEL:
 					final CloudPayload cloud = CloudPayload.read(payload);

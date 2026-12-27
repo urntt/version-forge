@@ -66,7 +66,9 @@
 		"textures": [
 			"gui/sprites/hud/crosshair_attack_indicator_background",
 			"gui/sprites/hud/crosshair_attack_indicator_full",
-			"gui/sprites/hud/crosshair_attack_indicator_progress"
+			"gui/sprites/hud/crosshair_attack_indicator_progress",
+			"gui/sprites/hud/hotbar_attack_indicator_background",
+			"gui/sprites/hud/hotbar_attack_indicator_progress"
 		]
 	},
 	"attack_sounds": {

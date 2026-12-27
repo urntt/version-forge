@@ -9,4 +9,10 @@ public interface Bouncing {
 
 	/** Whether the entity has bounced since the last call. */
 	boolean version$takeBounce();
+
+	/** Keeps the entity from losing the bounce in the same tick, as dropped items do in 1.8.9. */
+	void version$keepBounce();
+
+	/** Whether {@link #version$keepBounce} was called since the last call. */
+	boolean version$takeKeptBounce();
 }

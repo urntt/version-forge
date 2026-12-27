@@ -38,13 +38,15 @@ public final class ModeSwitcherScreen extends GuiScreen {
 	private static final int HINT_TOP = 5;
 	private static final int WHITE = 0xFFFFFF;
 
+	private final DebugKeys keys;
 	private Mode selected;
 	private int firstMouseX;
 	private int firstMouseY;
 	private boolean knowsMouse;
 
 	/** Selects the mode the player had before, or the most useful one if there is none. */
-	ModeSwitcherScreen(final WorldSettings.GameType previous) {
+	ModeSwitcherScreen(final DebugKeys keys, final WorldSettings.GameType previous) {
+		this.keys = keys;
 		WorldSettings.GameType current = Minecraft.getMinecraft().playerController.getCurrentGameType();
 		WorldSettings.GameType other = current == WorldSettings.GameType.CREATIVE
 				? WorldSettings.GameType.SURVIVAL : WorldSettings.GameType.CREATIVE;
@@ -123,8 +125,7 @@ public final class ModeSwitcherScreen extends GuiScreen {
 		super.handleKeyboardInput();
 		if (Keyboard.getEventKey() == Keyboard.KEY_F3 && !Keyboard.getEventKeyState()) {
 			if (this.selected.type != this.mc.playerController.getCurrentGameType()) {
-				// The server decides whether the player may.
-				this.mc.thePlayer.sendChatMessage("/gamemode " + this.selected.type.getName());
+				this.keys.changeMode(this.selected.type);
 			}
 			this.mc.displayGuiScreen(null);
 		}

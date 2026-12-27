@@ -78,7 +78,7 @@ public final class PotionItems {
 		return arrows;
 	}
 
-	private static boolean hasCustomEffects(final ItemStack stack) {
+	static boolean hasCustomEffects(final ItemStack stack) {
 		return stack.hasTagCompound() && stack.getTagCompound().hasKey(CUSTOM_EFFECTS, LIST);
 	}
 

@@ -3,6 +3,7 @@ package com.urntt.version.client.recipe;
 import com.urntt.version.VersionMod;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.SharedKeys;
 import com.urntt.version.client.config.VersionConfig;
 import com.urntt.version.client.screen.ScreenPart;
 import com.urntt.version.client.screen.Sprites;
@@ -40,7 +41,8 @@ import org.lwjgl.input.Keyboard;
 
 /**
  * {@link Features#RECIPE_BOOK}: the book next to the inventory and the crafting table that lists the recipes, as in 26.4.1
- * ({@code RecipeBookComponent}). A click on one puts what it takes into the grid. All recipes are known from the start.
+ * ({@code RecipeBookComponent}). A click on one puts what it takes into the grid, and a key does so again. All recipes are
+ * known from the start.
  */
 public final class RecipeBook implements ScreenPart {
 	private static final String TEXT = "screen.version.recipe_book";
@@ -116,7 +118,10 @@ public final class RecipeBook implements ScreenPart {
 	private RecipeVariants variants;
 	private Supplies supplies;
 	private int time;
+	/** The recipe in the grid, or null. */
 	private BookRecipe lastPlaced;
+	/** The recipe that the player chose last on this screen, or null, for the key that chooses it again. */
+	private BookRecipe lastChosen;
 	/** The recipe that there was not enough for, or null. */
 	private BookRecipe missing;
 
@@ -542,6 +547,9 @@ public final class RecipeBook implements ScreenPart {
 		if (!isOpen()) {
 			return false;
 		}
+		if (SharedKeys.isButton(ClientProxy.repeatKey(), button) && this.repeat()) {
+			return true;
+		}
 		if (this.variants != null) {
 			BookRecipe chosen = button == LEFT ? this.variants.recipeAt(mouseX, mouseY) : null;
 			if (chosen != null) {
@@ -591,11 +599,22 @@ public final class RecipeBook implements ScreenPart {
 		}
 	}
 
+	/** Chooses the last recipe again, if there is one, and returns whether there is. */
+	private boolean repeat() {
+		if (this.lastChosen == null) {
+			return false;
+		}
+		this.playClick();
+		this.place(this.lastChosen, GuiScreen.isShiftKeyDown());
+		return true;
+	}
+
 	private void place(final BookRecipe recipe, final boolean asMuchAsPossible) {
 		if (recipe == this.lastPlaced && this.filler.supplies().choose(recipe, 1) == null) {
 			return;
 		}
 		this.lastPlaced = recipe;
+		this.lastChosen = recipe;
 		this.missing = this.filler.place(recipe, asMuchAsPossible) ? null : recipe;
 		this.refresh(false);
 		if (!this.isNextToWindow()) {
@@ -638,7 +657,7 @@ public final class RecipeBook implements ScreenPart {
 			this.focusSearch(true);
 			return true;
 		}
-		return false;
+		return SharedKeys.isKey(ClientProxy.repeatKey(), key) && this.repeat();
 	}
 
 	/** Opens and closes the book. The book itself hears of its clicks. */

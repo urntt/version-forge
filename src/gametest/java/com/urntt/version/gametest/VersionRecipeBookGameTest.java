@@ -24,6 +24,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiInventory;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -76,6 +77,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 		this.checkInventory(context);
 		this.checkTable(context);
 		this.checkPlacing(context);
+		this.checkRepeating(context);
 		this.checkMissing(context);
 		this.checkVariants(context);
 		this.checkKeys(context);
@@ -215,6 +217,55 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 		close(context);
 	}
 
+	/** The key that chooses the last recipe again. */
+	private void checkRepeating(final ClientGameTestContext context) {
+		openTable(context);
+		give(context, new ItemStack(Items.stick, 40), new ItemStack(Items.iron_ingot, 64));
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		expectGrid(context, "-, -, -, -, -, -, -, -, -", "40 stick, 64 iron_ingot");
+		clickRecipe(context, "iron_shovel", false);
+		String once = "-, 1 iron_ingot, -, -, 1 stick, -, -, 1 stick, -";
+		expectGrid(context, once, "38 stick, 63 iron_ingot");
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		expectGrid(context, "-, 2 iron_ingot, -, -, 2 stick, -, -, 2 stick, -", "36 stick, 62 iron_ingot");
+		// What the player takes does not make the key forget the recipe.
+		FakeKeyboard.press(context, Keyboard.KEY_LSHIFT);
+		FakeMouse.click(context, WINDOW_X + 124 + 8, WINDOW_Y + 35 + 8);
+		FakeKeyboard.release(context, Keyboard.KEY_LSHIFT);
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		expectGrid(context, once, null);
+		FakeKeyboard.press(context, Keyboard.KEY_LSHIFT);
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		FakeKeyboard.release(context, Keyboard.KEY_LSHIFT);
+		expectGrid(context, "-, 18 iron_ingot, -, -, 18 stick, -, -, 18 stick, -", null);
+
+		// It is a letter for the search, and can be a mouse button.
+		search(context, "r");
+		expectGrid(context, "-, 18 iron_ingot, -, -, 18 stick, -, -, 18 stick, -", null);
+		search(context, "");
+		closeFilled(context);
+		openTable(context);
+		give(context, new ItemStack(Items.stick, 40), new ItemStack(Items.iron_ingot, 64));
+		clickRecipe(context, "iron_shovel", false);
+		expectGrid(context, once, null);
+		KeyBinding key = context.keyBinding("key.version.repeat_recipe");
+		context.runOnClient(client -> key.setKeyCode(1 - 100));
+		FakeMouse.rightClick(context, 5, 5);
+		expectGrid(context, "-, 2 iron_ingot, -, -, 2 stick, -, -, 2 stick, -", null);
+		context.runOnClient(client -> key.setKeyCode(Keyboard.KEY_R));
+
+		// A closed book does nothing, and a new window starts anew.
+		FakeMouse.click(context, WINDOW_X + TABLE_BUTTON_X + 5, WINDOW_Y + TABLE_BUTTON_Y + 5);
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		expectGrid(context, "-, 2 iron_ingot, -, -, 2 stick, -, -, 2 stick, -", null);
+		FakeMouse.click(context, MIDDLE_X + TABLE_BUTTON_X + 5, WINDOW_Y + TABLE_BUTTON_Y + 5);
+		closeFilled(context);
+		openTable(context);
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		expectGrid(context, "-, -, -, -, -, -, -, -, -", null);
+		close(context);
+	}
+
 	/** Without enough items, the grid is emptied and shows what is missing. */
 	private void checkMissing(final ClientGameTestContext context) {
 		openTable(context);
@@ -324,6 +375,12 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 	private static void close(final ClientGameTestContext context) {
 		context.runOnClient(client -> client.thePlayer.closeScreen());
 		context.waitTicks(NOTICE_TICKS);
+	}
+
+	/** Closes the window and removes what the player drops out of the grid. */
+	private static void closeFilled(final ClientGameTestContext context) {
+		close(context);
+		context.runCommand("kill @e[type=Item]");
 	}
 
 	/** Empties the inventory and puts these into its first slots. */

@@ -21,6 +21,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiListExtended;
@@ -154,16 +156,23 @@ public final class VersionConfigScreen extends GuiScreen {
 		}
 	}
 
-	/** Adds the options 1.8.9 lacks: switches two to a row, and sliders, which are as wide as vanilla's. */
+	/** Adds the options 1.8.9 lacks: switches, lists, and sliders, two to a row, which are as wide as vanilla's. */
 	private void addNewerOptions(final List<Entry> entries, final OptionValues values, final boolean editable) {
 		entries.add(new HeaderEntry(SettingKeys.SECTION_OPTIONS));
 		List<Option> options = new ArrayList<>();
 		for (NewerOption option : NewerOption.values()) {
 			int value = values.get(option);
-			options.add(option.isSwitch()
-					? new BooleanOption(option.nameKey(), option.nameKey(), HALF_WIDTH, value == option.maximum(), editable,
-							isOn -> this.config.setOption(option, isOn ? option.maximum() : option.minimum()))
-					: new SliderOption(option, HALF_WIDTH, value, editable, chosen -> this.config.setOption(option, chosen)));
+			if (option.isSwitch()) {
+				options.add(new BooleanOption(option.nameKey(), option.nameKey(), HALF_WIDTH, value == option.maximum(), editable,
+						isOn -> this.config.setOption(option, isOn ? option.maximum() : option.minimum())));
+			} else if (option.valueKeys().isEmpty()) {
+				options.add(new SliderOption(option, HALF_WIDTH, value, editable, chosen -> this.config.setOption(option, chosen)));
+			} else {
+				options.add(new CycleOption<>(option.nameKey(), HALF_WIDTH,
+						IntStream.rangeClosed(option.minimum(), option.maximum()).boxed().collect(Collectors.toList()), value, editable,
+						each -> Texts.optionValue(option, each), each -> Collections.singletonList(I18n.format(option.descriptionKey())),
+						chosen -> this.config.setOption(option, chosen)));
+			}
 		}
 		for (int first = 0; first < options.size(); first += 2) {
 			entries.add(this.row(options.subList(first, Math.min(first + 2, options.size())).toArray(new Option[0])));

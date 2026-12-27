@@ -13,6 +13,7 @@ import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.creative.CreativeCategory;
+import com.urntt.version.client.debug.DebugHelp;
 import com.urntt.version.client.debug.DebugTexts;
 import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.hud.TooltipTexts;
@@ -172,6 +173,10 @@ class TranslationsTest {
 		}
 		for (NewerOption option : NewerOption.values()) {
 			keys.addAll(Arrays.asList(option.nameKey(), option.descriptionKey()));
+			keys.addAll(option.valueKeys());
+		}
+		for (DebugHelp line : DebugHelp.values()) {
+			keys.add(line.textKey());
 		}
 		for (String key : COMMAND_KEYS) {
 			keys.add("commands.version." + key);

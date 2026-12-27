@@ -28,6 +28,16 @@ public final class SharedKeys {
 		return binding;
 	}
 
+	/** Whether {@code binding} is on the key with the number {@code key}, for screens, where no binding hears of a key. */
+	public static boolean isKey(final KeyBinding binding, final int key) {
+		return key != Keyboard.KEY_NONE && binding.getKeyCode() == key;
+	}
+
+	/** The same for a mouse button. */
+	public static boolean isButton(final KeyBinding binding, final int button) {
+		return binding.getKeyCode() == button + FIRST_MOUSE_BUTTON;
+	}
+
 	/** Whether the key itself is down, no matter which binding hears of it. */
 	public static boolean isHeld(final KeyBinding binding) {
 		int key = binding.getKeyCode();

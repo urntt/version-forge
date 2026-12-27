@@ -109,6 +109,9 @@ public final class Features {
 	 */
 	public static final Feature WATER_CURRENT = Feature.of("water_current", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_13);
 
+	/** Whether the sneak key pulls a player down in water: not in 1.8.9; now by 0.04 more in each tick. */
+	public static final Feature WATER_DESCEND = Feature.of("water_descend", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_13);
+
 	/** Whether ladders climb in water: not in 1.8.9, where climbing only happened out of water. */
 	public static final Feature WATER_LADDER = Feature.of("water_ladder", Category.MOVEMENT, Kind.CLIENT_FEEL, Protocol.V1_14);
 
@@ -286,6 +289,12 @@ public final class Features {
 	/** What a bobber does to those it hits: in 1.8.9, 0 damage with knockback before it hooks them; now it only hooks them. */
 	public static final Feature ROD_HIT = Feature.of("rod_hit", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_13);
 
+	/** Whether the bobber of a fishing rod hooks dropped items, which reeling in then pulls to the player: not in 1.8.9. */
+	public static final Feature HOOK_ITEMS = Feature.of("hook_items", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_10);
+
+	/** How far an arrow of a bow with Punch pushes whoever resists knockback: as far as others in 1.8.9; now less far. */
+	public static final Feature PUNCH_RESISTANCE = Feature.of("punch_resistance", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_19);
+
 	/**
 	 * Whether water that a player only passes through within a tick takes away their fall: not in 1.8.9, where they have to
 	 * be in it at the end of the tick; now it does.
@@ -324,6 +333,12 @@ public final class Features {
 
 	/** Whether beds throw players and mobs back up: not in 1.8.9; now they do, unless one sneaks. */
 	public static final Feature BED_BOUNCE = Feature.of("bed_bounce", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
+
+	/**
+	 * How slime blocks throw back what lands on them: in 1.8.9 as fast as it fell, with the gravity of the whole tick; now
+	 * with that of the part before the landing, which is a little higher, and dropped items bounce too.
+	 */
+	public static final Feature SLIME_BOUNCE = Feature.of("slime_bounce", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V26_2);
 
 	/** When a bed becomes the place to respawn: after sleeping in it in 1.8.9; now with a click at any time. */
 	public static final Feature BED_SPAWN = Feature.of("bed_spawn", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_15);
@@ -458,6 +473,12 @@ public final class Features {
 
 	/** Which chests make up a large one: all that are next to each other, or the ones that a player puts together; now those. */
 	public static final Feature CHEST_PAIRS = Feature.of("chest_pairs", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
+	/**
+	 * What a full bucket aims at: in 1.8.9 only blocks that stop a player, so it pours behind grass and flowers; now what the
+	 * crosshair is at, so it pours next to them.
+	 */
+	public static final Feature BUCKET_AIM = Feature.of("bucket_aim", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
 
 	/** Whether slabs, stairs, fences, and the like can have water in them. */
 	public static final Feature WATERLOGGING = Feature.of("waterlogging", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
@@ -595,6 +616,11 @@ public final class Features {
 	public static final Feature POTION_GLINT = Feature.display("potion_glint", Category.ANIMATIONS);
 	/** The colors of potions and their particles, some of which hardly differed. */
 	public static final Feature POTION_COLORS = Feature.display("potion_colors", Category.ANIMATIONS);
+	/**
+	 * The particles of someone with several effects: in 1.8.9 all in one mixed color; now each in the color of one of the
+	 * effects, and half as many.
+	 */
+	public static final Feature EFFECT_PARTICLES = Feature.display("effect_particles", Category.ANIMATIONS);
 
 	/**
 	 * The textures of the blocks and items that 1.8.9 has: its own, or those that the newer release draws the same blocks
@@ -740,22 +766,24 @@ public final class Features {
 	public static final List<Feature> ALL = Collections.unmodifiableList(Arrays.asList(
 			VELOCITY_CUTOFF, COLLISION_ORDER, STEP_UP, SNEAK_EDGE, MOVEMENT_BLOCK, LADDER_JUMP, POSITION_PACKETS,
 			SPRINT_WALLS, SPRINT_SLOW_INPUT, SPRINT_BLIND_WATER, SPRINT_START, SPRINT_LIMIT, SNEAK_SLOWDOWN, SNEAK_EYE,
-			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_LADDER, TRAPDOOR_LADDER,
-			FLUID_BOX, FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH,
+			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_DESCEND, WATER_LADDER,
+			TRAPDOOR_LADDER, FLUID_BOX, FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH,
 			SNEAK_CAMERA, BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING, TARGET_MARGIN,
 			CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
 			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
-			ROD_HIT, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD, ENTITY_PRECISION, PEARL_COOLDOWN,
-			SOFT_LANDING, BED_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE, SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS,
+			ROD_HIT, HOOK_ITEMS, PUNCH_RESISTANCE, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD,
+			ENTITY_PRECISION, PEARL_COOLDOWN, SOFT_LANDING, BED_BOUNCE, SLIME_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE,
+			SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS,
 			EXECUTE_COMMAND, TARGET_SELECTORS, LOCAL_COORDINATES, COMMAND_FORMS, DATA_COMMANDS, ENTITY_COMMANDS, WORLD_COMMANDS,
 			FUNCTION_COMMANDS, TEAM_COMMANDS, DISPLAY_COMMANDS,
 			OFFHAND, BOATS, GLOWING, LEVITATION, MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, CURSES, LINGERING_POTIONS,
 			TIPPED_ARROWS, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
-			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS, WATERLOGGING, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
+			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS,
+			BUCKET_AIM, WATERLOGGING, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
 			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
-			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, BLOCK_ITEM_TEXTURES,
+			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, EFFECT_PARTICLES, BLOCK_ITEM_TEXTURES,
 			SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,

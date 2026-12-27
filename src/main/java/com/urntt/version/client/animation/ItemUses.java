@@ -2,6 +2,7 @@ package com.urntt.version.client.animation;
 
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.hand.HandClicks;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
@@ -133,6 +134,13 @@ public final class ItemUses {
 	/** Called when the player drops {@code item}. */
 	public static void drop(final EntityPlayer player, final ItemStack item) {
 		if (player instanceof EntityPlayerSP && item != null && !player.isSpectator() && isNewer(Features.DROP_SWING)) {
+			swing(player);
+		}
+	}
+
+	/** Called while the player uses an item, before the game throws away the clicks, for {@link NewerOption#SWING_ON_CLICKS}. */
+	public static void click(final EntityPlayer player) {
+		if (NewerOption.SWING_ON_CLICKS.isOn() && VersionRules.client(Features.SWING_WHILE_USING) == GameVersion.V1_7_10) {
 			swing(player);
 		}
 	}

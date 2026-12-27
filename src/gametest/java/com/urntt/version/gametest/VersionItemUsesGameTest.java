@@ -3,6 +3,7 @@ package com.urntt.version.gametest;
 import static com.urntt.version.gametest.ClientGameTestContext.LOGGER;
 import static com.urntt.version.gametest.ClientGameTestContext.check;
 
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.util.function.Consumer;
@@ -10,6 +11,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.entity.item.EntityItemFrame;
@@ -17,6 +19,7 @@ import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntityWolf;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityFishHook;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -46,6 +49,7 @@ final class VersionItemUsesGameTest implements ClientGameTest {
 		checkUses(context);
 		checkEntities(context);
 		checkDrops(context);
+		checkClicks(context);
 		context.leaveWorld();
 	}
 
@@ -197,6 +201,50 @@ final class VersionItemUsesGameTest implements ClientGameTest {
 			rest(client.thePlayer, null);
 			return swings;
 		});
+	}
+
+	/** Clicks while the player blocks, which only the option makes visible, and only with 1.7.10's swing. */
+	private static void checkClicks(final ClientGameTestContext context) {
+		StringBuilder swings = new StringBuilder();
+		for (int isOn = 0; isOn <= 1; isOn++) {
+			int value = isOn;
+			Settings.configure(context, config -> config.setOption(NewerOption.SWING_ON_CLICKS, value));
+			for (GameVersion version : new GameVersion[] {GameVersion.VANILLA, GameVersion.V1_7_10}) {
+				Settings.choose(context, Features.SWING_WHILE_USING, version);
+				swings.append(isOn == 1 ? "on " : "off ").append(version.id()).append(clicks(context) ? " swings, " : " rests, ");
+			}
+		}
+		Settings.choose(context, Features.SWING_WHILE_USING, GameVersion.VANILLA);
+		Settings.configure(context, config -> config.setOption(NewerOption.SWING_ON_CLICKS, 0));
+		LOGGER.info("Clicks while blocking: {}", swings);
+		check(swings.toString().equals("off 1.8.9 rests, off 1.7.10 rests, on 1.8.9 rests, on 1.7.10 swings, "),
+				"clicks while blocking should only swing the arm with the option and 1.7.10's swing, but: " + swings);
+	}
+
+	/** Whether the arm swings after a click while a sword blocks. The server must neither hear of a swing nor of a hit. */
+	private static boolean clicks(final ClientGameTestContext context) {
+		context.runOnServer(server -> {
+			EntityPlayer player = GameRuleValues.player(server);
+			player.inventory.setInventorySlotContents(player.inventory.currentItem, new ItemStack(Items.diamond_sword));
+		});
+		context.waitFor("the sword", client -> client.thePlayer.getHeldItem() != null);
+		context.runOnClient(client -> client.thePlayer.rotationPitch = SKY);
+		context.holdKey(settings -> settings.keyBindUseItem);
+		context.waitFor("blocking", client -> client.thePlayer.isUsingItem());
+		boolean rests = context.computeOnClient(client -> !client.thePlayer.isSwingInProgress);
+		check(rests, "blocking itself should not swing the arm");
+		context.runOnClient(client -> KeyBinding.onTick(client.gameSettings.keyBindAttack.getKeyCode()));
+		context.waitTick();
+		boolean swings = context.computeOnClient(client -> client.thePlayer.isSwingInProgress);
+		check(context.computeOnClient(client -> client.thePlayer.isUsingItem() && !client.gameSettings.keyBindAttack.isPressed()),
+				"the player should go on blocking, and the click should be gone");
+		GameRuleValues.waitForAnswer(context, 2);
+		check(!context.computeOnServer(server -> GameRuleValues.player(server).isSwingInProgress), "the server should not hear of the swing");
+		context.releaseKey(settings -> settings.keyBindUseItem);
+		context.waitFor("the end of blocking", client -> !client.thePlayer.isUsingItem() && !client.thePlayer.isSwingInProgress);
+		context.runOnServer(server -> GameRuleValues.player(server).inventory.clear());
+		context.waitFor("the empty hand", client -> client.thePlayer.getHeldItem() == null);
+		return swings;
 	}
 
 	private static void checkDrops(final ClientGameTestContext context) {

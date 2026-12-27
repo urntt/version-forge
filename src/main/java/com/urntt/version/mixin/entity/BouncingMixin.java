@@ -9,6 +9,8 @@ import org.spongepowered.asm.mixin.Unique;
 public abstract class BouncingMixin implements Bouncing {
 	@Unique
 	private boolean version$bounced;
+	@Unique
+	private boolean version$keepsBounce;
 
 	@Override
 	public void version$bounce() {
@@ -20,5 +22,17 @@ public abstract class BouncingMixin implements Bouncing {
 		boolean bounced = this.version$bounced;
 		this.version$bounced = false;
 		return bounced;
+	}
+
+	@Override
+	public void version$keepBounce() {
+		this.version$keepsBounce = true;
+	}
+
+	@Override
+	public boolean version$takeKeptBounce() {
+		boolean keeps = this.version$keepsBounce;
+		this.version$keepsBounce = false;
+		return keeps;
 	}
 }

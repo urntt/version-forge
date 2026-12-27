@@ -46,7 +46,7 @@ public final class VersionNetworking {
 	private static final Map<String, AttributeKey<Boolean>> ACCEPTED = accepted(SuggestionsPayload.CHANNEL, AttackPayload.CHANNEL,
 			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
 			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL,
-			PotionPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL, WaterPayload.CHANNEL, BossBarsPayload.CHANNEL, BiomesPayload.CHANNEL,
+			PotionPayload.CHANNEL, EffectsPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL, WaterPayload.CHANNEL, BossBarsPayload.CHANNEL, BiomesPayload.CHANNEL,
 			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
@@ -192,6 +192,11 @@ public final class VersionNetworking {
 	/** Tells the client of {@code player}, if it has the mod, which potion an entity carries. */
 	public static void sendPotion(final EntityPlayerMP player, final PotionPayload potion) {
 		send(player, PotionPayload.CHANNEL, potion::write);
+	}
+
+	/** Tells the client of {@code player}, if it has the mod, which effects of an entity show. */
+	public static void sendEffects(final EntityPlayerMP player, final EffectsPayload effects) {
+		send(player, EffectsPayload.CHANNEL, effects::write);
 	}
 
 	/** Tells the client of {@code player}, if it has the mod, about a potion's cloud. */

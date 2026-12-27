@@ -49,6 +49,7 @@ final class VersionFluidGameTest implements ClientGameTest {
 		Course course = new Course(context);
 		context.runOnServer(server -> GameRuleValues.player(server).addPotionEffect(new PotionEffect(Potion.fireResistance.id, POWER_TICKS)));
 		checkSinking(context, course);
+		checkDescent(context, course);
 		checkWaterCurrent(context, course);
 		checkLavaCurrent(context, course);
 		checkLadder(context, course);
@@ -98,6 +99,38 @@ final class VersionFluidGameTest implements ClientGameTest {
 		}
 		reset(context, Features.WATER_SPRINT_DRAG, Features.WATER_SINKING);
 		course.clear(START.add(-1, 0, -1), START.add(LENGTH, depth, 1));
+	}
+
+	/** Lets the player sink in deep water for 15 ticks while they sneak, and does the same while they fly. */
+	private static void checkDescent(final ClientGameTestContext context, final Course course) {
+		int depth = 6;
+		course.fill(START.add(-1, 0, -1), START.add(1, depth, 1), GLASS);
+		course.fill(START, START.add(0, depth - 1, 0), level(Blocks.water, 0));
+		double[] flying = new double[2];
+		for (GameVersion version : Features.WATER_DESCEND.versions()) {
+			boolean newer = version == GameVersion.V26_4_1;
+			Settings.choose(context, Features.WATER_DESCEND, version);
+			course.hover(START.getX() + 0.5, START.getY() + 4.0, START.getZ() + 0.5, EAST);
+			course.drop();
+			context.holdKey(settings -> settings.keyBindSneak);
+			context.waitTicks(15);
+			double speed = course.speed().yCoord;
+			context.releaseKey(settings -> settings.keyBindSneak);
+
+			course.hover(START.getX() + 0.5, START.getY() + 4.0, START.getZ() + 0.5, EAST);
+			context.holdKey(settings -> settings.keyBindSneak);
+			context.waitTicks(3);
+			flying[newer ? 1 : 0] = course.speed().yCoord;
+			context.releaseKey(settings -> settings.keyBindSneak);
+			course.drop();
+			LOGGER.info("Sneaking in water in {}: sinking {}, and {} while flying", version.id(), speed, flying[newer ? 1 : 0]);
+			// Gravity takes 0.02 after water has kept 0.8 of the speed, the key 0.04 before.
+			checkNear("sneaking in water in " + version.id(), speed, (newer ? -0.26 : -0.1) * (1.0 - Math.pow(0.8, 15)));
+		}
+		check(flying[0] < 0.0 && flying[0] == flying[1], "water should not change how fast a flying player descends, but it was " + flying[0]
+				+ " and " + flying[1]);
+		reset(context, Features.WATER_DESCEND);
+		course.clear(START.add(-1, 0, -1), START.add(1, depth, 1));
 	}
 
 	/** Lets currents push the resting player: in a channel, and from below the feet beside a bed, which 1.8.9's box still touches. */

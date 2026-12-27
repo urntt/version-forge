@@ -2,6 +2,7 @@ package com.urntt.version.client.screen;
 
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.SharedKeys;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.mixin.client.hud.ContainerScreenAccessor;
@@ -31,7 +32,8 @@ import net.minecraft.village.MerchantRecipeList;
 
 /**
  * {@link Features#TRADE_LIST}: a panel to the left of a villager's trades that lists all of them, as in 26.4.1 ({@code
- * MerchantScreen}). A click selects one and puts what it costs into the slots, which 26.4.1's server does by itself.
+ * MerchantScreen}). A click selects one and puts what it costs into the slots, which 26.4.1's server does by itself, and a
+ * key does so again.
  */
 public final class TradeList implements ScreenPart {
 	static final String TITLE = "screen.version.trades";
@@ -78,6 +80,8 @@ public final class TradeList implements ScreenPart {
 	private int height;
 	private int first;
 	private boolean isScrolling;
+	/** The trade that the player chose last from the list, or -1, for the key that chooses it again. */
+	private int lastChosen = -1;
 
 	TradeList(final GuiMerchant screen) {
 		this.screen = screen;
@@ -223,16 +227,37 @@ public final class TradeList implements ScreenPart {
 		return mouseX >= this.x && mouseX < this.x + WIDTH && mouseY >= this.y && mouseY < this.y + this.height;
 	}
 
+	private void choose(final int trade) {
+		this.minecraft.getSoundHandler().playSound(PositionedSoundRecord.create(new ResourceLocation("gui.button.press"), 1.0F));
+		this.lastChosen = trade;
+		this.select(trade);
+	}
+
+	private boolean repeat() {
+		if (this.lastChosen < 0) {
+			return false;
+		}
+		this.choose(this.lastChosen < this.trades().size() ? this.lastChosen : 0);
+		return true;
+	}
+
+	@Override
+	public boolean onKey(final char letter, final int key) {
+		return SharedKeys.isKey(ClientProxy.repeatKey(), key) && this.repeat();
+	}
+
 	@Override
 	public boolean onPress(final int mouseX, final int mouseY, final int button) {
+		if (SharedKeys.isButton(ClientProxy.repeatKey(), button) && this.repeat()) {
+			return true;
+		}
 		if (!this.isOverPanel(mouseX, mouseY)) {
 			return false;
 		}
 		int trade = this.rowAt(mouseX, mouseY);
 		int column = mouseX - this.x - SCROLLER;
 		if (button == 0 && trade >= 0) {
-			this.minecraft.getSoundHandler().playSound(PositionedSoundRecord.create(new ResourceLocation("gui.button.press"), 1.0F));
-			this.select(trade);
+			this.choose(trade);
 		} else if (button == 0 && column >= 0 && column < SCROLLER_WIDTH) {
 			this.isScrolling = true;
 			this.onDrag(mouseX, mouseY);

@@ -6,6 +6,7 @@ import java.lang.reflect.Field;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.init.Blocks;
@@ -57,9 +58,14 @@ final class Course {
 			// A new rail turns to its neighbors, one that only changes does not.
 			blocks.forEach((pos, state) -> world.setBlockState(pos, state, 2));
 		});
-		// By their ids: the client gets stairs of any shape, which it works out itself.
 		this.context.waitFor("the course", client -> blocks.entrySet().stream()
-				.allMatch(block -> Block.getStateId(client.theWorld.getBlockState(block.getKey())) == Block.getStateId(block.getValue())));
+				.allMatch(block -> isSeen(client.theWorld.getBlockState(block.getKey()), block.getValue())));
+	}
+
+	private static boolean isSeen(final IBlockState seen, final IBlockState wanted) {
+		Material material = wanted.getBlock().getMaterial();
+		// By their ids: the client gets stairs of any shape, which it works out itself. A liquid may have flowed on by then.
+		return Block.getStateId(seen) == Block.getStateId(wanted) || material.isLiquid() && seen.getBlock().getMaterial() == material;
 	}
 
 	void place(final BlockPos pos, final IBlockState state) {

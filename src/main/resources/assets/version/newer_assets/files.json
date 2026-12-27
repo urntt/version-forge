@@ -3113,6 +3113,18 @@
 			"offset": 14149643,
 			"compressed": 119
 		},
+		"textures/gui/sprites/hud/hotbar_attack_indicator_background.png": {
+			"sha1": "df216dc9061032986565bcd7005595d7f11b75e2",
+			"size": 124,
+			"offset": 14154852,
+			"compressed": 121
+		},
+		"textures/gui/sprites/hud/hotbar_attack_indicator_progress.png": {
+			"sha1": "a0aefa6111c123352eb5fc32ac9f361ce839e541",
+			"size": 208,
+			"offset": 14155097,
+			"compressed": 202
+		},
 		"textures/gui/sprites/hud/hotbar_offhand_left.png": {
 			"sha1": "47fb659e4e069135b2b2f312379524a00274f4a2",
 			"size": 850,

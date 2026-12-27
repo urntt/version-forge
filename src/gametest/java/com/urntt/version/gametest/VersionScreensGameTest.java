@@ -117,11 +117,27 @@ final class VersionScreensGameTest implements ClientGameTest {
 		// The server tells of the hotbar last.
 		context.waitFor("the inventory", client -> client.thePlayer.inventory.getStackInSlot(0) != null);
 		GameRuleValues.waitForAnswer(context, 2);
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		expect(context, "0: null, null, null", VersionScreensGameTest::slots, "the key should do nothing before a trade is chosen");
 		clickTrade(context, left, top, 0);
 		expect(context, "0: 64 emerald, null, 1 diamond", VersionScreensGameTest::slots, "a click should pay with as much as fits");
 		expectOnServer(context, "0: 64 emerald, null, 1 diamond");
 		context.tryTakeScreenshot("version-trades-paid");
+		// 21 diamonds later, the rest does not fill the slot.
+		FakeMouse.click(context, left + PANEL_WIDTH + 128, top + 61);
+		expectOnServer(context, "0: 61 emerald, null, 1 diamond");
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		expectOnServer(context, "0: 61 emerald, null, 1 diamond");
+		context.runOnServer(server -> player(server).inventory.setItemStack(null));
+		context.runOnClient(client -> client.thePlayer.inventory.setItemStack(null));
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		GameRuleValues.waitForAnswer(context, 3);
+		expectOnServer(context, "0: 64 emerald, null, 1 diamond");
+		context.runOnServer(server -> player(server).inventory.addItemStackToInventory(new ItemStack(Items.emerald, 3)));
 		clickTrade(context, left, top, 1);
+		expectOnServer(context, "1: 64 emerald, 7 coal, 2 apple");
+		FakeKeyboard.tap(context, Keyboard.KEY_R);
+		GameRuleValues.waitForAnswer(context, 3);
 		expectOnServer(context, "1: 64 emerald, 7 coal, 2 apple");
 		clickTrade(context, left, top, 3);
 		expect(context, "3: null, null, null", VersionScreensGameTest::slots, "another dye should not pay for lapis lazuli");

@@ -165,7 +165,7 @@ final class VersionClientGameTest implements ClientGameTest {
 		context.setScreen(() -> null);
 	}
 
-	/** The options 1.8.9 lacks: a switch, and a slider, whose middle a click finds. Presets leave them alone. */
+	/** The options 1.8.9 lacks: a switch, a list, and a slider, whose middle a click finds. Presets leave them alone. */
 	private static void checkOptions(final ClientGameTestContext context) {
 		click(context, NewerOption.SNEAK_TOGGLE.nameKey());
 		check(saved().options().get(NewerOption.SNEAK_TOGGLE) == 1, "an option's switch should be saved");
@@ -177,6 +177,10 @@ final class VersionClientGameTest implements ClientGameTest {
 		click(context, NewerOption.FOV_EFFECTS.nameKey());
 		label = context.computeOnClient(client -> buttons().get(NewerOption.FOV_EFFECTS.nameKey()).displayString);
 		check(label.equals(I18n.format(NewerOption.FOV_EFFECTS.nameKey()) + ": 50%"), "the slider should show its percentage, was " + label);
+		click(context, NewerOption.ATTACK_INDICATOR.nameKey());
+		check(saved().options().get(NewerOption.ATTACK_INDICATOR) == 2, "a click should choose the next value of a list");
+		label = context.computeOnClient(client -> buttons().get(NewerOption.ATTACK_INDICATOR.nameKey()).displayString);
+		check(label.equals("Attack Indicator: Hotbar"), "the button should name the value, was " + label);
 		context.takeScreenshot("version-settings-options");
 		click(context, SettingKeys.PRESET + "." + GameVersion.VANILLA.id());
 		check(saved().options().get(NewerOption.BIOME_BLEND) == blend, "a preset should leave the options alone");

@@ -48,6 +48,8 @@ final class ClientGameTestContext {
 	static final Logger LOGGER = LogManager.getLogger("version-gametest");
 
 	private static final long TIMEOUT_MILLIS = TimeUnit.MINUTES.toMillis(2);
+	/** How long a tick may take on a busy machine that draws without a graphics card. */
+	private static final long SLOW_TICK_MILLIS = 1000L;
 	/** Frames to wait before a screenshot: the one being drawn may show an older state. */
 	private static final int SCREENSHOT_DELAY_FRAMES = 2;
 	/** How often to look whether the player has joined the server. */
@@ -122,14 +124,19 @@ final class ClientGameTestContext {
 		});
 	}
 
+	/** The time in milliseconds for measuring how long something takes, which goes on evenly even if someone sets the clock. */
+	static long now() {
+		return TimeUnit.NANOSECONDS.toMillis(System.nanoTime());
+	}
+
 	/** Lets the client run {@code count} ticks and returns when the last one is over. */
 	void waitTicks(final int count) {
-		long deadline = System.currentTimeMillis() + TIMEOUT_MILLIS;
+		long deadline = now() + TIMEOUT_MILLIS + count * SLOW_TICK_MILLIS;
 		synchronized (this.lock) {
 			this.ticksToRun += count;
 			this.lock.notifyAll();
 			while (this.ticksToRun > 0) {
-				long remaining = deadline - System.currentTimeMillis();
+				long remaining = deadline - now();
 				if (remaining <= 0) {
 					logThreadDump();
 					throw new AssertionError("timed out waiting for " + count + " ticks");
@@ -149,9 +156,9 @@ final class ClientGameTestContext {
 
 	/** Lets the client run until {@code condition} holds at the end of a tick, which it may already. */
 	void waitFor(final String description, final Predicate<Minecraft> condition) {
-		long deadline = System.currentTimeMillis() + TIMEOUT_MILLIS;
+		long deadline = now() + TIMEOUT_MILLIS;
 		while (!this.computeOnClient(condition::test)) {
-			if (System.currentTimeMillis() > deadline) {
+			if (now() > deadline) {
 				throw new AssertionError("timed out waiting for " + description);
 			}
 			this.waitTick();
@@ -269,7 +276,12 @@ final class ClientGameTestContext {
 	<T> T computeOnServer(final Function<MinecraftServer, T> function) {
 		MinecraftServer server = this.computeOnClient(Minecraft::getIntegratedServer);
 		check(server != null, "there is no integrated server");
-		FutureTask<T> future = new FutureTask<>(() -> function.apply(server));
+		FutureTask<T> future = new FutureTask<>(() -> {
+			T result = function.apply(server);
+			// The server would hurry to make up for the time that this took, and the client could not follow.
+			Internals.set(server, MinecraftServer.class, "currentTime", MinecraftServer.getCurrentTimeMillis());
+			return result;
+		});
 		server.addScheduledTask(future);
 		return await(future, "server task");
 	}
@@ -327,9 +339,9 @@ final class ClientGameTestContext {
 		String name = "version-test-" + this.worldCount;
 		this.runOnClient(client -> {
 			client.launchIntegratedServer(name, name, null);
-			long deadline = System.currentTimeMillis() + TIMEOUT_MILLIS;
+			long deadline = now() + TIMEOUT_MILLIS;
 			while (client.getIntegratedServer().getConfigurationManager().getCurrentPlayerCount() == 0) {
-				check(System.currentTimeMillis() < deadline, "the player should join world " + name);
+				check(now() < deadline, "the player should join world " + name);
 				sleep(SERVER_POLL_MILLIS);
 			}
 			sleep(PACKETS_MILLIS);

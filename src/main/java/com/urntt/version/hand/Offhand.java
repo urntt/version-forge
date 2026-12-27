@@ -56,6 +56,11 @@ public final class Offhand {
 		return ((TwoHandedPlayer) player).version$usesOffhand() && !isActing(player) ? get(player) : player.inventory.getCurrentItem();
 	}
 
+	/** The item in the hand that {@code player} swings, or swung last. Other mods ask for it by name. */
+	public static ItemStack swung(final EntityPlayer player) {
+		return ((TwoHandedPlayer) player).version$swingsOffhand() && !isActing(player) ? get(player) : player.inventory.getCurrentItem();
+	}
+
 	/** The stack of {@code item} that {@code player} holds, for things that either hand is good for, or that of the main hand. */
 	public static ItemStack held(final EntityPlayer player, final Item item) {
 		ItemStack main = player.inventory.getCurrentItem();

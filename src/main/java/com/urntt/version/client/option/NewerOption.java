@@ -2,11 +2,15 @@ package com.urntt.version.client.option;
 
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.feature.Kind;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
- * The options of 26.4.1's menus that 1.8.9 lacks, with the values at which the game behaves like 1.8.9 as defaults. This
- * is the single source of these options: the configuration files, the settings screen, OneConfig's page, and the tests
- * are derived from it.
+ * The options of 26.4.1's menus that 1.8.9 lacks, and one that no version has, with the values at which the game behaves
+ * like 1.8.9 as defaults. This is the single source of these options: the configuration files, the settings screen,
+ * OneConfig's page, and the tests are derived from it.
  *
  * <p>An option is not a feature, because no version has only one of its values: presets leave the options alone. They
  * apply while the main toggle is on. {@linkplain Kind#DISPLAY Display} options do so everywhere; the others also need the
@@ -40,7 +44,14 @@ public enum NewerOption {
 	/** Whether the player jumps by themself in front of a block one high. */
 	AUTO_JUMP("auto_jump", Kind.CLIENT_FEEL),
 	/** Whether the creative inventory has a page with what only commands give. */
-	OPERATOR_TAB("operator_tab", Kind.DISPLAY);
+	OPERATOR_TAB("operator_tab", Kind.DISPLAY),
+	/** Where {@link com.urntt.version.feature.Features#ATTACK_COOLDOWN} shows how far the player's attack has charged. */
+	ATTACK_INDICATOR("attack_indicator", 1, "off", "crosshair", "hotbar"),
+	/**
+	 * Whether clicks while the player uses an item swing the arm on their own screen. No version did this: like
+	 * urntt/version, it adds to {@link com.urntt.version.feature.Features#SWING_WHILE_USING}, and only with 1.7.10's.
+	 */
+	SWING_ON_CLICKS("swing_on_clicks", Kind.DISPLAY);
 
 	private static final int OFF = 0;
 	private static final int ON = 1;
@@ -52,6 +63,8 @@ public enum NewerOption {
 	private final int maximum;
 	private final int defaultValue;
 	private final boolean isPercentage;
+	/** What each value from 0 on is called, or nothing if the values are numbers. */
+	private final List<String> valueIds;
 
 	/** An option that is on or off, and off by default. */
 	NewerOption(final String id, final Kind kind) {
@@ -62,13 +75,20 @@ public enum NewerOption {
 		this(id, Kind.DISPLAY, minimum, maximum, defaultValue, isPercentage);
 	}
 
-	NewerOption(final String id, final Kind kind, final int minimum, final int maximum, final int defaultValue, final boolean isPercentage) {
+	/** A display option whose values have names. */
+	NewerOption(final String id, final int defaultValue, final String... valueIds) {
+		this(id, Kind.DISPLAY, 0, valueIds.length - 1, defaultValue, false, valueIds);
+	}
+
+	NewerOption(final String id, final Kind kind, final int minimum, final int maximum, final int defaultValue, final boolean isPercentage,
+			final String... valueIds) {
 		this.id = id;
 		this.kind = kind;
 		this.minimum = minimum;
 		this.maximum = maximum;
 		this.defaultValue = defaultValue;
 		this.isPercentage = isPercentage;
+		this.valueIds = Collections.unmodifiableList(Arrays.asList(valueIds));
 	}
 
 	/** The option with an id, or {@code null} for none. */
@@ -97,6 +117,11 @@ public enum NewerOption {
 
 	public String descriptionKey() {
 		return this.nameKey() + ".description";
+	}
+
+	/** The translation keys of its values from 0 on, or none if they are numbers. */
+	public List<String> valueKeys() {
+		return this.valueIds.stream().map(value -> this.nameKey() + "." + value).collect(Collectors.toList());
 	}
 
 	/** Whether it is only on or off, that is 1 or 0. */

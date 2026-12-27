@@ -1,8 +1,10 @@
 package com.urntt.version.potion;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntFunction;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
@@ -29,11 +31,27 @@ public final class TipNames {
 		BY_EFFECT.put(Potion.poison.id, "item.version.tipped_arrow.poison");
 	}
 
+	private static final List<IntFunction<String>> OF_OTHER_MODS = new ArrayList<>();
+
 	private TipNames() {
+	}
+
+	/** The {@code names} have the key of the text for the number of a potion, or {@code null}. */
+	public static void add(final IntFunction<String> names) {
+		OF_OTHER_MODS.add(names);
 	}
 
 	/** The name of the tipped arrow {@code stack}, after its first effect as vanilla does with potions. */
 	public static String of(final ItemStack stack) {
+		if (!PotionItems.hasCustomEffects(stack)) {
+			int potion = stack.getTagCompound().getInteger(PotionItems.TIP);
+			for (IntFunction<String> names : OF_OTHER_MODS) {
+				String key = names.apply(potion);
+				if (key != null) {
+					return StatCollector.translateToLocal(key);
+				}
+			}
+		}
 		List<PotionEffect> effects = PotionItems.effects(stack);
 		String key = effects.isEmpty() ? OTHER : BY_EFFECT.getOrDefault(effects.get(0).getPotionID(), OTHER);
 		return StatCollector.translateToLocal(key);
