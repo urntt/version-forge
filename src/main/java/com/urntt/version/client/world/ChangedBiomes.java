@@ -16,10 +16,14 @@ public final class ChangedBiomes {
 
 	public static void onTold(final BiomesPayload changed) {
 		WorldClient world = Minecraft.getMinecraft().theWorld;
-		if (world == null || !world.getChunkProvider().chunkExists(changed.x, changed.z)) {
+		if (world == null) {
 			return;
 		}
 		Chunk chunk = world.getChunkFromChunkCoords(changed.x, changed.z);
+		// The game has an empty one for all that are too far away.
+		if (chunk.isEmpty()) {
+			return;
+		}
 		chunk.setBiomeArray(changed.biomes);
 		int x = changed.x << 4;
 		int z = changed.z << 4;

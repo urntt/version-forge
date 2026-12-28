@@ -7,6 +7,7 @@ import static com.urntt.version.gametest.GameRuleValues.waitForAnswer;
 import static com.urntt.version.gametest.GameRuleValues.waitForServer;
 import static com.urntt.version.gametest.GameRuleValues.world;
 
+import com.urntt.version.client.world.ChangedBiomes;
 import com.urntt.version.command.show.BossBars;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -15,11 +16,13 @@ import com.urntt.version.gametest.DrawnTexts.DrawnText;
 import com.urntt.version.gametest.DrawnVertices.Batch;
 import com.urntt.version.mixin.client.sound.PlayingSoundsAccessor;
 import com.urntt.version.mixin.client.sound.SoundManagerAccessor;
+import com.urntt.version.network.BiomesPayload;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.PositionedSoundRecord;
@@ -31,6 +34,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.client.GuiIngameForge;
 
 /** Uses the commands of newer versions for entities, the world, functions, teams, boss bars, and sounds. */
@@ -162,6 +166,14 @@ final class VersionNewerCommandsGameTest implements ClientGameTest {
 				+ biome(client, 11, 11));
 		LOGGER.info("The client's biomes: {}", biomes);
 		check(biomes.equals("Ice Plains Desert Desert Plains"), "the client should know the biomes, but has " + biomes);
+		byte[] far = context.computeOnClient(client -> {
+			byte[] desert = new byte[256];
+			Arrays.fill(desert, (byte) BiomeGenBase.desert.biomeID);
+			ChangedBiomes.onTold(new BiomesPayload(FAR, 0, desert));
+			return client.theWorld.getChunkFromChunkCoords(FAR, 0).getBiomeArray();
+		});
+		check(IntStream.range(0, far.length).allMatch(column -> far[column] != BiomeGenBase.desert.biomeID),
+				"the chunk that stands for all that are too far away should not get the biome, but has " + Arrays.toString(far));
 
 		// Chunks far from every player.
 		expect(context, "forceload query", "0 No force loaded chunks were found in .*overworld");
