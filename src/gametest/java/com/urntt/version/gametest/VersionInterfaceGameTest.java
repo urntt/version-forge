@@ -474,8 +474,9 @@ final class VersionInterfaceGameTest implements ClientGameTest {
 
 	/** In 1.8.9, the hearts flash for a second after damage, and half a second after healing in that time. */
 	private static void checkHearts(final ClientGameTestContext context) {
-		// Whether the first of the 10 ticks after healing is seen depends on when the server tells the client.
-		checkHearts(context, GameVersion.VANILLA, "xxx...xxx...xxx", "xx?\\.\\.\\.xxx");
+		// Whether the first of the 10 ticks after healing is seen depends on when the server tells the client. If it does so late, the last
+		// flash after the damage has started.
+		checkHearts(context, GameVersion.VANILLA, "xxx...xxx...xxx", "(x{1,3}\\.*)?xx?\\.\\.\\.xxx");
 		checkHearts(context, GameVersion.V1_7_10, "ooo...oo", "");
 		Settings.choose(context, Features.HEART_FLASH, GameVersion.VANILLA);
 	}

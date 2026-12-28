@@ -179,7 +179,9 @@ final class VersionKnockbackGameTest implements ClientGameTest {
 		}
 
 		void stop(final EntityPlayerMP target) {
-			pipeline(target).remove(NAME);
+			// Waiting for the network's thread could block both, as the server runs its tasks with a lock that this thread needs.
+			ChannelPipeline pipeline = pipeline(target);
+			pipeline.channel().eventLoop().execute(() -> pipeline.remove(NAME));
 		}
 
 		private static ChannelPipeline pipeline(final EntityPlayerMP target) {
