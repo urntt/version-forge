@@ -90,6 +90,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.
 - With ViaForge, servers of other versions get what they expect: each feature follows the version of the server you join, unless you decline it.
+- On newer servers with [version](https://github.com/urntt/version) 1.3.0 or newer that let 1.8.9 clients in, you see the offhands of other players and lingering clouds.
 - Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Attack Indicator, Biome Blend, Bold Outline, Subtitles, Chat Drafts, Left Main Hand, Auto-Jump, and keys for sneaking, attacking, and using that switch instead of being held.
 - Swing on Clicks: an option that swings your arm on your own screen when you click while blocking, eating, or drawing a bow.
 - 29 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, `doImmediateRespawn`, and `locatorBar`, which shows players with the mod where the others are. They start on 1.8.9's behavior.

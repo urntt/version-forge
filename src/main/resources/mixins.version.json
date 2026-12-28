@@ -285,6 +285,7 @@
     "client.hand.OffhandViewMixin",
     "client.hand.OtherPlayerUseMixin",
     "client.hand.PlayerModelMixin",
+    "client.hand.ReceivedOffhandMixin",
     "client.hand.SneakingClickMixin",
     "client.hand.SwapKeyMixin",
     "client.hand.TwoHandedClickMixin",

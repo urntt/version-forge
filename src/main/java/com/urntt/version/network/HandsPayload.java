@@ -57,14 +57,17 @@ public final class HandsPayload {
 	}
 
 	public void applyTo(final EntityPlayer player) {
-		TwoHandedPlayer hands = (TwoHandedPlayer) player;
-		hands.version$setLeftHanded((this.flags & LEFT_HANDED) != 0);
-		hands.version$setSwingsOffhand((this.flags & SWINGS_OFFHAND) != 0);
-		hands.version$setUsesOffhand((this.flags & USES_OFFHAND) != 0);
+		apply(this.flags, (TwoHandedPlayer) player);
 		// An item in use has to stay the same object.
 		if (!ItemStack.areItemStacksEqual(Offhand.get(player), this.offhand)) {
 			Offhand.set(player, this.offhand);
 		}
+	}
+
+	static void apply(final int flags, final TwoHandedPlayer player) {
+		player.version$setLeftHanded((flags & LEFT_HANDED) != 0);
+		player.version$setSwingsOffhand((flags & SWINGS_OFFHAND) != 0);
+		player.version$setUsesOffhand((flags & USES_OFFHAND) != 0);
 	}
 
 	void write(final PacketBuffer buffer) {

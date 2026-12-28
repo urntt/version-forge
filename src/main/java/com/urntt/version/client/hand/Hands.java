@@ -4,6 +4,7 @@ import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.hand.Offhand;
 import com.urntt.version.hand.TwoHandedItems;
 import com.urntt.version.hand.TwoHandedPlayer;
+import com.urntt.version.network.ArmsPayload;
 import com.urntt.version.network.HandsPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
@@ -70,10 +71,32 @@ public final class Hands {
 
 	/** Called when the server tells about the hands of another player. */
 	public static void onTold(final HandsPayload hands) {
-		Minecraft client = Minecraft.getMinecraft();
-		Entity entity = client.theWorld == null ? null : client.theWorld.getEntityByID(hands.entityId());
-		if (entity instanceof EntityPlayer && entity != client.thePlayer) {
-			hands.applyTo((EntityPlayer) entity);
+		EntityPlayer player = other(hands.entityId());
+		if (player != null) {
+			hands.applyTo(player);
 		}
+	}
+
+	/** Called when a newer server tells how another player acts with their arms. */
+	public static void onTold(final ArmsPayload arms) {
+		EntityPlayer player = other(arms.entityId());
+		if (player != null) {
+			arms.applyTo((TwoHandedPlayer) player);
+		}
+	}
+
+	/** Called when the server tells that the entity with the {@code number} holds {@code stack}. A newer one means an offhand by some. */
+	public static void onHeld(final int number, final ItemStack stack) {
+		EntityPlayer player = number < 0 ? other(ArmsPayload.holder(number)) : null;
+		if (player != null) {
+			Offhand.set(player, stack);
+		}
+	}
+
+	/** The player with the {@code number}, if it is not the client's own, or {@code null}. */
+	private static EntityPlayer other(final int number) {
+		Minecraft client = Minecraft.getMinecraft();
+		Entity entity = client.theWorld == null ? null : client.theWorld.getEntityByID(number);
+		return entity instanceof EntityPlayer && entity != client.thePlayer ? (EntityPlayer) entity : null;
 	}
 }

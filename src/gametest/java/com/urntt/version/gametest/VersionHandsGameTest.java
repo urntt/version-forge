@@ -12,6 +12,7 @@ import com.urntt.version.feature.GameVersion;
 import com.urntt.version.gametest.DrawnItems.DrawnItem;
 import com.urntt.version.hand.Offhand;
 import com.urntt.version.hand.TwoHandedPlayer;
+import io.netty.buffer.Unpooled;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -47,6 +48,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.play.server.S04PacketEntityEquipment;
+import net.minecraft.network.play.server.S3FPacketCustomPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
 import org.lwjgl.input.Keyboard;
@@ -88,6 +92,7 @@ final class VersionHandsGameTest implements ClientGameTest {
 		checkArms(context);
 		checkHotbar(context);
 		checkOtherPlayer(context);
+		checkNewerServer(context);
 		takeScreenshots(context);
 		checkSaving(context);
 		context.leaveWorld();
@@ -586,6 +591,41 @@ final class VersionHandsGameTest implements ClientGameTest {
 		checkOther(context, id, "someone who came into view", other -> ((TwoHandedPlayer) other).version$isLeftHanded()
 				&& describe(Offhand.get(other)).equals("2 apple"));
 		SecondPlayer.leave(context, id);
+	}
+
+	/**
+	 * A newer server with urntt/version tells of the arms in a message of its own, and of the item as if an entity that
+	 * does not exist held it, so that ViaVersion translates it.
+	 */
+	private static void checkNewerServer(final ClientGameTestContext context) {
+		int id = SecondPlayer.join(context, other -> other.setPositionAndRotation(0.5, GROUND, 4.5, 180.0F, 0.0F));
+		context.waitTicks(NOTICE_TICKS);
+		int self = context.computeOnClient(client -> client.thePlayer.getEntityId());
+		context.runOnClient(client -> {
+			Offhand.set(client.thePlayer, null);
+			((TwoHandedPlayer) client.thePlayer).version$setLeftHanded(false);
+		});
+		tellNewer(context, id, 1 + 2, new ItemStack(Items.apple, 2));
+		checkOther(context, id, "what a newer server tells", other -> ((TwoHandedPlayer) other).version$isLeftHanded() && swingsOffhand(other)
+				&& !((TwoHandedPlayer) other).version$usesOffhand() && describe(Offhand.get(other)).equals("2 apple") && other.getHeldItem() == null);
+		tellNewer(context, id, 4, null);
+		checkOther(context, id, "the next that a newer server tells", other -> !((TwoHandedPlayer) other).version$isLeftHanded() && !swingsOffhand(other)
+				&& ((TwoHandedPlayer) other).version$usesOffhand() && Offhand.get(other) == null);
+		tellNewer(context, self, 1, new ItemStack(Items.apple, 2));
+		check(context.computeOnClient(client -> !((TwoHandedPlayer) client.thePlayer).version$isLeftHanded() && Offhand.get(client.thePlayer) == null),
+				"the player's own hands should stay the client's");
+		SecondPlayer.leave(context, id);
+	}
+
+	private static void tellNewer(final ClientGameTestContext context, final int id, final int flags, final ItemStack offhand) {
+		context.runOnServer(server -> {
+			PacketBuffer arms = new PacketBuffer(Unpooled.buffer());
+			arms.writeVarIntToBuffer(id);
+			arms.writeByte(flags);
+			player(server).playerNetServerHandler.sendPacket(new S3FPacketCustomPayload("version:arms", arms));
+			player(server).playerNetServerHandler.sendPacket(new S04PacketEntityEquipment(-1 - id, 0, offhand));
+		});
+		context.waitTicks(NOTICE_TICKS);
 	}
 
 	private static void onOther(final ClientGameTestContext context, final int id, final Consumer<EntityPlayerMP> action) {

@@ -35,6 +35,7 @@ import com.urntt.version.client.sound.Subtitles;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.network.ArmsPayload;
 import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.server.ServerRules;
 import java.io.File;
@@ -113,6 +114,8 @@ public final class ClientProxy extends CommonProxy {
 		for (String channel : VersionNetworking.channels()) {
 			NetworkRegistry.INSTANCE.newEventDrivenChannel(channel).register(events);
 		}
+		// Only a newer server with urntt/version uses it.
+		NetworkRegistry.INSTANCE.newEventDrivenChannel(ArmsPayload.CHANNEL).register(events);
 	}
 
 	@Override

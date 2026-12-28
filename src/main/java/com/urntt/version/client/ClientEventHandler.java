@@ -18,6 +18,7 @@ import com.urntt.version.client.water.WaterView;
 import com.urntt.version.client.world.ChangedBiomes;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.network.AdvancementsPayload;
+import com.urntt.version.network.ArmsPayload;
 import com.urntt.version.network.AttackPayload;
 import com.urntt.version.network.BiomesPayload;
 import com.urntt.version.network.BoatPayload;
@@ -231,6 +232,10 @@ public final class ClientEventHandler {
 				case HandsPayload.CHANNEL:
 					final HandsPayload hands = HandsPayload.read(payload);
 					this.minecraft.addScheduledTask(() -> Hands.onTold(hands));
+					break;
+				case ArmsPayload.CHANNEL:
+					final ArmsPayload arms = ArmsPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> Hands.onTold(arms));
 					break;
 				case LocatorPayload.CHANNEL:
 					final LocatorPayload waypoints = LocatorPayload.read(payload);
