@@ -292,7 +292,7 @@ While Advancements is 26.4.1's, a world has 49 of the newer game's advancements:
 
 With [ViaForge](https://modrinth.com/mod/viaforge), a 1.8.9 client can join newer and older servers. Such a server takes you for a player of its own version and expects you to move like one. The mod knows from which version on each feature works the newer way, and treats that as the server's suggestion: on a 1.16.5 server, for example, your jumps are as high as in 1.16.5, and you fit under 1.5 blocks while sneaking. The multiplayer mode does not limit these servers; turn off **Follow Server** next to a feature to keep your own version instead. ViaForge is optional. ViaForge is no longer updated, and servers of 26.3 and later sometimes disconnect its players with the message "Invalid move player packet received". [ViaProxy](https://github.com/ViaVersion/ViaProxy) with a current ViaBackwards does not have this problem.
 
-If a server supports 1.8.9 by itself, for example with ViaVersion and ViaBackwards, or you join through ViaProxy, it knows that you play 1.8.9. For the mod, it is then a server like any other. If a newer server has [version](https://github.com/urntt/version) 1.3.0 or newer, you also see what other players hold in the offhand, how they use it, who is left-handed, and lingering clouds. [version-extra](https://github.com/urntt/version-extra) shows more of what is on newer servers. Join Fabric servers through ViaProxy or with ViaForge: with ViaVersion on the Fabric server itself, 1.8.9 clients currently time out.
+If a server supports 1.8.9 by itself, for example with ViaVersion and ViaBackwards, or you join through ViaProxy, it knows that you play 1.8.9. For the mod, it is then a server like any other. If a newer server has [version](https://github.com/urntt/version) 1.3.0 or newer, you also see what other players hold in the offhand, how they use it, who is left-handed, and lingering clouds. [version-extra](https://github.com/urntt/version-extra) shows more of what is on newer servers. A Fabric server with ViaFabric also needs version 1.3.0 or newer to let you in; without it, 1.8.9 clients currently time out while joining, so use ViaProxy or ViaForge there.
 
 ## Game Rules
 
@@ -662,7 +662,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 装上 [ViaForge](https://modrinth.com/mod/viaforge) 后，1.8.9 客户端可以加入更新或更旧的服务器。这样的服务器会把你当成它那个版本的玩家，也按那个版本的方式要求你移动。本模组知道每项功能从哪个版本开始是新的行为，并把它当作服务器的建议：例如在 1.16.5 的服务器上，你能跳得和 1.16.5 一样高，潜行时能通过 1.5 格高的空隙。多人游戏模式不限制这些服务器；想用自己的版本，可以关闭功能旁边的**跟随服务器**。ViaForge 是可选的。ViaForge 已经不再更新，26.3 及以上的服务器有时会以“Invalid move player packet received”断开用它加入的玩家。[ViaProxy](https://github.com/ViaVersion/ViaProxy) 配合新版 ViaBackwards 没有这个问题。
 
-如果服务器自己支持 1.8.9（例如装了 ViaVersion 和 ViaBackwards），或者你通过 ViaProxy 加入，它知道你用的是 1.8.9，对本模组来说和其他服务器一样。如果新版服务器装了 [version](https://github.com/urntt/version) 1.3.0 或更新版本，你还能看到其他玩家副手里的物品、他们怎样使用副手、谁是左撇子，以及滞留药水的云。[version-extra](https://github.com/urntt/version-extra) 能显示更多新版服务器上的东西。加入 Fabric 服务器要用 ViaProxy 或 ViaForge：ViaVersion 装在 Fabric 服务器上时，1.8.9 客户端目前会超时。
+如果服务器自己支持 1.8.9（例如装了 ViaVersion 和 ViaBackwards），或者你通过 ViaProxy 加入，它知道你用的是 1.8.9，对本模组来说和其他服务器一样。如果新版服务器装了 [version](https://github.com/urntt/version) 1.3.0 或更新版本，你还能看到其他玩家副手里的物品、他们怎样使用副手、谁是左撇子，以及滞留药水的云。[version-extra](https://github.com/urntt/version-extra) 能显示更多新版服务器上的东西。装了 ViaFabric 的 Fabric 服务器还要装 1.3.0 或更新版本的 version 才能让你进来；没装的话，1.8.9 客户端目前会在加入时超时，要用 ViaProxy 或 ViaForge。
 
 ## 游戏规则
 
