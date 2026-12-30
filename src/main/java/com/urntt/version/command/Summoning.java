@@ -20,8 +20,8 @@ final class Summoning {
 
 	static Summoning read(final CommandReader reader) throws CommandException {
 		int start = reader.place();
-		String name = reader.name(EntityNames::all);
-		if (reader.sender().getEntityWorld() == null || EntityNames.create(name, reader.sender().getEntityWorld()) == null) {
+		String name = reader.name(EntityNames::summonable);
+		if (!EntityNames.isSummonable(name)) {
 			reader.goTo(start);
 			throw reader.error("commands.version.parse.type", name);
 		}
@@ -34,15 +34,19 @@ final class Summoning {
 		if (!world.isBlockLoaded(new BlockPos(position))) {
 			throw Replies.failure(source, "commands.version.not_loaded");
 		}
-		if (this.name.equals("lightning_bolt") || this.name.equals("LightningBolt")) {
+		if (EntityNames.isLightning(this.name)) {
 			Entity lightning = new EntityLightningBolt(world, position.xCoord, position.yCoord, position.zCoord);
 			world.addWeatherEffect(lightning);
 			return lightning;
 		}
 		Entity entity = EntityNames.create(this.name, world);
+		if (entity == null) {
+			throw new CommandException("commands.summon.failed");
+		}
 		entity.setLocationAndAngles(position.xCoord, position.yCoord, position.zCoord, entity.rotationYaw, entity.rotationPitch);
 		if (entity instanceof EntityLiving) {
 			((EntityLiving) entity).onInitialSpawn(world.getDifficultyForLocation(new BlockPos(entity)), null);
+			EntityNames.setKind(entity, this.name);
 		}
 		world.spawnEntityInWorld(entity);
 		return entity;

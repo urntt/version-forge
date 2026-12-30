@@ -6,15 +6,23 @@ import static com.urntt.version.gametest.GameRuleValues.player;
 import static com.urntt.version.gametest.GameRuleValues.waitForAnswer;
 import static com.urntt.version.gametest.GameRuleValues.world;
 
+import com.urntt.version.data.EntityNames;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.WorldServer;
 
 /** Runs {@code /execute}, selectors, places, and forms of 1.8.9's commands as newer versions have them, and commands for data. */
 final class VersionExecuteGameTest implements ClientGameTest {
@@ -27,11 +35,14 @@ final class VersionExecuteGameTest implements ClientGameTest {
 		setUp(context);
 		checkOff(context);
 		checkExecute(context);
+		checkCompletions(context);
 		checkSelectors(context);
 		checkLocalCoordinates(context);
 		checkForms(context);
 		checkData(context);
 		checkItems(context);
+		// Last, as some of them attack.
+		checkSummoned(context);
 		context.leaveWorld();
 	}
 
@@ -137,6 +148,59 @@ final class VersionExecuteGameTest implements ClientGameTest {
 		// 1.8.9's own form.
 		expect(context, "execute " + name + " ~ ~ ~ setblock ~ ~5 ~ stone", "1 Block placed");
 		expectBlock(context, new BlockPos(0, GROUND + 5, 0), "stone");
+	}
+
+	/** Also for commands that have no completions, or do not exist. */
+	private static void checkCompletions(final ClientGameTestContext context) {
+		String found = "";
+		for (String command : new String[] {"execute run gamemode cr", "execute run seed ", "execute run nothing ", "execute as @a run execute at @a run kil",
+				"execute as @a "}) {
+			found += context.computeOnServer(server -> server.getTabCompletions(new TestSender(world(server), BlockPos.ORIGIN, 4), "/" + command, BlockPos.ORIGIN));
+		}
+		LOGGER.info("What someone could type after /execute: {}", found);
+		check(found.equals("[creative][][][kill][align, anchored, as, at, facing, if, in, on, positioned, rotated, run, store, summon, unless]"),
+				"the completions are not right: " + found);
+		// Which has nothing to do with that.
+		expect(context, "seed", "1 .*");
+	}
+
+	/** Every kind of entity comes as itself, although 1.8.9 chooses some of them at random, and can be shown to players. */
+	private static void checkSummoned(final ClientGameTestContext context) {
+		context.runCommand("kill @e[type=!Player]");
+		List<String> names = EntityNames.summonable();
+		Map<String, List<String>> others = new TreeMap<>();
+		int seen = 0;
+		for (String name : names) {
+			List<String> kinds = context.computeOnServer(server -> {
+				List<Entity> before = everything(world(server));
+				new TestSender(world(server), BlockPos.ORIGIN, 4).use(server, "execute positioned 0.5 100 40.5 summon " + name + " run testfor @s");
+				List<Entity> made = everything(world(server));
+				made.removeAll(before);
+				return made.stream().map(entity -> entity instanceof EntityLightningBolt ? "lightning_bolt" : EntityNames.of(entity))
+						.collect(Collectors.toList());
+			});
+			// Some bring others along.
+			if (!kinds.contains(name)) {
+				others.put(name, kinds);
+			}
+			context.waitTicks(2);
+			seen += context.computeOnClient(client -> client.theWorld.loadedEntityList.stream().anyMatch(VersionExecuteGameTest::isMade)) ? 1 : 0;
+			context.runOnServer(server -> world(server).loadedEntityList.stream().filter(VersionExecuteGameTest::isMade).forEach(Entity::setDead));
+			context.waitTicks(1);
+		}
+		LOGGER.info("Of {} kinds, /execute summon makes others of {}; a player sees {}", names.size(), others, seen);
+		check(names.size() > 60 && others.isEmpty(), "every kind should come as itself, but there is " + others + " of " + names);
+		check(seen > names.size() * 3 / 4, "a player should see most kinds, not " + seen);
+	}
+
+	private static List<Entity> everything(final WorldServer world) {
+		List<Entity> everything = new ArrayList<>(world.loadedEntityList);
+		everything.addAll(world.weatherEffects);
+		return everything;
+	}
+
+	private static boolean isMade(final Entity entity) {
+		return entity.posY > 50.0;
 	}
 
 	private static void checkSelectors(final ClientGameTestContext context) {

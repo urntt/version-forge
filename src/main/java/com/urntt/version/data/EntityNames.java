@@ -1,6 +1,7 @@
 package com.urntt.version.data;
 
 import com.google.gson.JsonParseException;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -15,6 +16,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureAttribute;
+import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityMinecart;
@@ -24,6 +26,9 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
 /** What newer versions call the entities of 1.8.9, some of which 1.8.9 has only as variants of another. */
@@ -33,6 +38,9 @@ public final class EntityNames {
 	/** What 1.8.9 has no name of its own for. */
 	private static final Set<String> KINDS = new HashSet<>(Arrays.asList("player", "wither_skeleton", "elder_guardian", "zombie_villager"));
 	private static final String BOAT = "boat";
+	private static final String LIGHTNING = "lightning_bolt";
+	private static final double SKELETON_DAMAGE = 2.0;
+	private static final double WITHERED_DAMAGE = 4.0;
 	/** Those that are not 1.8.9's own names in small letters. */
 	private static final Map<String, String> NEWER = new HashMap<>();
 	private static final Map<String, Predicate<Entity>> TAGS = new HashMap<>();
@@ -114,46 +122,105 @@ public final class EntityNames {
 
 	/** The newer names of everything that 1.8.9 has. */
 	public static List<String> all() {
-		return Stream.concat(KINDS.stream(), EntityList.stringToClassMapping.keySet().stream().map(EntityNames::newer)).distinct().sorted()
+		return Stream.concat(KINDS.stream(), olderNames().map(EntityNames::newer)).distinct().sorted()
 				.collect(Collectors.toList());
+	}
+
+	/** The newer names of everything that a command can bring to a world. */
+	public static List<String> summonable() {
+		return Stream.concat(Stream.of(LIGHTNING), all().stream()).filter(EntityNames::isSummonable).sorted().collect(Collectors.toList());
+	}
+
+	/** Whether 1.8.9 has a kind with this name, which may also be one of its own, other than players. */
+	public static boolean isSummonable(final String name) {
+		return isLightning(name) || older(name) != null;
+	}
+
+	/** Lightning, which 1.8.9 does not count as an entity like the others. */
+	public static boolean isLightning(final String name) {
+		return name.equals(LIGHTNING) || name.equals("LightningBolt");
 	}
 
 	public static List<String> groups() {
 		return TAGS.keySet().stream().sorted().collect(Collectors.toList());
 	}
 
-	/** A new entity of the kind with this name, which may also be one of 1.8.9; null if there is no such kind. */
+	/**
+	 * A new entity of the kind with this name, which may also be one of 1.8.9, as {@code /summon} makes it: from data, without
+	 * which some have nothing to show. Null if there is no such kind.
+	 */
 	public static Entity create(final String name, final World world) {
-		if (name.equals("lightning_bolt") || name.equals("LightningBolt")) {
+		if (isLightning(name)) {
 			return new EntityLightningBolt(world, 0.0, 0.0, 0.0);
 		}
-		for (String old : EntityList.stringToClassMapping.keySet()) {
-			if (name.equals(old) || name.equals(newer(old))) {
-				return EntityList.createEntityByName(old, world);
-			}
-		}
-		if (name.equals("wither_skeleton")) {
-			EntitySkeleton skeleton = new EntitySkeleton(world);
-			skeleton.setSkeletonType(1);
-			return skeleton;
-		}
-		if (name.equals("elder_guardian")) {
-			EntityGuardian guardian = new EntityGuardian(world);
-			guardian.setElder(true);
-			return guardian;
-		}
-		if (name.equals("zombie_villager")) {
-			EntityZombie zombie = new EntityZombie(world);
-			zombie.setVillager(true);
-			return zombie;
-		}
-		int type = Arrays.asList(HORSES).indexOf(name);
-		if (type < 0) {
+		String older = older(name);
+		if (older == null) {
 			return null;
 		}
-		EntityHorse horse = new EntityHorse(world);
-		horse.setHorseType(type);
-		return horse;
+		NBTTagCompound data = new NBTTagCompound();
+		data.setString("id", older);
+		Entity entity = EntityList.createEntityFromNBT(data, world);
+		if (entity != null) {
+			setKind(entity, name);
+		}
+		return entity;
+	}
+
+	/** 1.8.9's name of the kind that is called {@code name} in either version, or null. */
+	private static String older(final String name) {
+		switch (name) {
+			case "wither_skeleton":
+				return "Skeleton";
+			case "elder_guardian":
+				return "Guardian";
+			case "zombie_villager":
+				return "Zombie";
+			default:
+				return Arrays.asList(HORSES).contains(name) ? "EntityHorse"
+						: olderNames().filter(old -> name.equals(old) || name.equals(newer(old))).findAny().orElse(null);
+		}
+	}
+
+	/** 1.8.9's names of everything that can be in a world; two of its names are for what several kinds have in common. */
+	private static Stream<String> olderNames() {
+		return EntityList.stringToClassMapping.entrySet().stream().filter(kind -> !Modifier.isAbstract(kind.getValue().getModifiers()))
+				.map(Map.Entry::getKey);
+	}
+
+	/**
+	 * Makes {@code entity} the kind with this name of 26.4.1, if 1.8.9 has it together with others, one of which it chooses
+	 * when they come to a world.
+	 */
+	public static void setKind(final Entity entity, final String name) {
+		switch (name) {
+			case "zombie":
+			case "zombie_villager":
+				((EntityZombie) entity).setVillager(name.equals("zombie_villager"));
+				break;
+			case "elder_guardian":
+				((EntityGuardian) entity).setElder(true);
+				break;
+			case "skeleton":
+			case "wither_skeleton":
+				arm((EntitySkeleton) entity, name.equals("wither_skeleton"));
+				break;
+			default:
+				int horse = Arrays.asList(HORSES).indexOf(name);
+				if (horse >= 0) {
+					((EntityHorse) entity).setHorseType(horse);
+				}
+				break;
+		}
+	}
+
+	private static void arm(final EntitySkeleton skeleton, final boolean isWithered) {
+		skeleton.setSkeletonType(isWithered ? 1 : 0);
+		ItemStack held = skeleton.getHeldItem();
+		if (held == null || held.getItem() != (isWithered ? Items.stone_sword : Items.bow)) {
+			skeleton.getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(isWithered ? WITHERED_DAMAGE : SKELETON_DAMAGE);
+			// Which also decides how it fights.
+			skeleton.setCurrentItemOrArmor(0, new ItemStack(isWithered ? Items.stone_sword : Items.bow));
+		}
 	}
 
 	/** The newer name of what 1.8.9 calls {@code name}. */
@@ -162,7 +229,6 @@ public final class EntityNames {
 	}
 
 	private static boolean exists(final String name) {
-		return KINDS.contains(name) || EntityList.stringToClassMapping.keySet().stream()
-				.anyMatch(old -> name.equals(old) || name.equals(newer(old)));
+		return KINDS.contains(name) || older(name) != null;
 	}
 }

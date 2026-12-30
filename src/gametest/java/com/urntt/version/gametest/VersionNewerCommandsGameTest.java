@@ -20,6 +20,7 @@ import com.urntt.version.network.BiomesPayload;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -272,6 +273,8 @@ final class VersionNewerCommandsGameTest implements ClientGameTest {
 		expectScore(context, "later", 1, 1);
 		expect(context, "schedule function test:later 100t append", "1 .*");
 		expect(context, "schedule function test:later 200t append", "1 .*");
+		List<String> scheduled = context.computeOnServer(server -> server.getTabCompletions(new TestSender(world(server), ORIGIN, 4), "/schedule clear ", ORIGIN));
+		check(scheduled.equals(Collections.singletonList("test:later")), "/schedule clear should be completed with test:later, not " + scheduled);
 		expect(context, "schedule clear test:later", "1 Removed 2 schedule\\(s\\) with ID test:later");
 		expect(context, "schedule clear test:later", "0 No schedules with ID test:later");
 

@@ -181,7 +181,7 @@ public final class Functions {
 
 		/** With {@code #} if it is a group. */
 		static Called parse(final String name) {
-			boolean isGroup = name.charAt(0) == GROUP;
+			boolean isGroup = name.indexOf(GROUP) == 0;
 			return new Called(new ResourceLocation(isGroup ? name.substring(1) : name), isGroup);
 		}
 

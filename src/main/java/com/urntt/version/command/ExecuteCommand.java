@@ -65,7 +65,9 @@ public final class ExecuteCommand {
 	/** Runs the whole command, and tells whoever counts how many runs were a success. */
 	public static int runCounted(final CommandSource origin, final CommandReader reader) throws CommandException {
 		int count = run(origin, reader);
-		CommandResult.setSuccesses(count);
+		if (!reader.isSuggesting()) {
+			CommandResult.setSuccesses(count);
+		}
 		return count;
 	}
 

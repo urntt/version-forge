@@ -101,7 +101,10 @@ public final class CommandHints {
 		}
 	}
 
-	/** Called after a key. The arrow keys also bring back older messages, which need no list. */
+	/**
+	 * Called when the text may be another one, after a key or with none after a click in the chat. The arrow keys also bring back
+	 * older messages, which need no list.
+	 */
 	public void onTyped(final int key) {
 		if (this.field.getText().equals(this.text)) {
 			return;

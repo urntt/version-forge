@@ -76,7 +76,9 @@ public final class CommandReader {
 	public void suggestCommand(final ICommandSender source) {
 		if (this.isSuggesting) {
 			String command = this.text.substring(this.place);
-			this.suggested = MinecraftServer.getServer().getCommandManager().getTabCompletionOptions(source, command, this.lookedAt);
+			List<String> options = MinecraftServer.getServer().getCommandManager().getTabCompletionOptions(source, command, this.lookedAt);
+			// Many commands, and those that do not exist, have none instead of an empty list.
+			this.suggested = options == null ? Collections.emptyList() : options;
 			this.suggestedAt = this.text.lastIndexOf(SPACE) + 1;
 		}
 	}

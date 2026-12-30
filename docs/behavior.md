@@ -585,9 +585,9 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 
 - **1.8.9** (`CommandExecuteAt`): `/execute <entity> <x> <y> <z> [detect <x> <y> <z> <block> <data>] <command>`. 1.7.10 does not have the command.
 - **26.4.1** (`ExecuteCommand`, since 1.13): `align`, `anchored`, `as`, `at`, `facing`, `if`, `in`, `on`, `positioned`, `rotated`, `run`, `store`, `summon`, and `unless` in any order. Each may run what follows for several entities, or for none. Conditions at the end answer with a number, and `store` puts the result of a command into a score, some data, or a boss bar.
-- **Here.** `CommandSource` is a sender with an entity, a place, a view, and a world of its own, so 1.8.9's commands and those of other mods run after `run` without knowing. `/tp` then counts `~` from that place and reaches other dimensions, as in 26.4.1. A first word that is none of the ones above is 1.8.9's form, so command blocks keep working; a player with such a name needs a selector. Selectors with `@s` work in every command while this is 26.4.1's.
+- **Here.** `CommandSource` is a sender with an entity, a place, a view, and a world of its own, so 1.8.9's commands and those of other mods run after `run` without knowing. `/tp` then counts `~` from that place and reaches other dimensions, as in 26.4.1. A first word that is none of the ones above is 1.8.9's form, so command blocks keep working; a player with such a name needs a selector. Selectors with `@s` work in every command while this is 26.4.1's. `summon` makes entities from data as 1.8.9's `/summon` does, since a painting without a picture, for example, would stop the server, but always the kind that was asked for, where 1.8.9 may make a wither skeleton of a skeleton.
 - **Differences.** There is no `if predicate`. `if items` and the like know 1.8.9's items by name, but no groups of them. A command runs at most 65536 times.
-- **Measured.** Each condition, step, and form of `store` in a world, where 1.8.9's `/setblock` and `/summon` act after them, and the answers.
+- **Measured.** Each condition, step, and form of `store` in a world, where 1.8.9's `/setblock` and `/summon` act after them, and the answers. That each kind of entity comes as itself, and the completions.
 
 ### Newer Target Selectors (`target_selectors`, server rule)
 

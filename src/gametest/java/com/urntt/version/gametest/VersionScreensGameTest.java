@@ -7,6 +7,7 @@ import static com.urntt.version.gametest.GameRuleValues.world;
 
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.gametest.mixin.ScreenInvoker;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelOutboundHandlerAdapter;
 import io.netty.channel.ChannelPromise;
@@ -25,6 +26,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.event.ClickEvent;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.ContainerMerchant;
@@ -33,6 +35,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.JsonToNBT;
 import net.minecraft.nbt.NBTException;
 import net.minecraft.network.play.client.C14PacketTabComplete;
+import net.minecraft.util.ChatComponentText;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.client.ForgeHooksClient;
@@ -362,6 +365,7 @@ final class VersionScreensGameTest implements ClientGameTest {
 		check(context.computeOnClient(client -> client.currentScreen == null), "Escape should close the chat");
 
 		checkHintsWithMouse(context);
+		checkHintsAfterLink(context);
 		checkOtherHints(context, questions);
 		context.setScreen(() -> null);
 		context.runOnClient(client -> client.getNetHandler().getNetworkManager().channel().pipeline().remove("version-questions"));
@@ -384,6 +388,23 @@ final class VersionScreensGameTest implements ClientGameTest {
 		String second = items.get(2);
 		FakeMouse.click(context, x, bottom - 120 + 12 + 6);
 		check(text(context).equals("/give @p " + second), "a click should use the word below it, but the text is " + text(context));
+		context.setScreen(() -> null);
+	}
+
+	/** A click on a link in the chat can put a command into the field. */
+	private static void checkHintsAfterLink(final ClientGameTestContext context) {
+		context.setScreen(() -> new GuiChat(""));
+		FakeKeyboard.type(context, "/gam");
+		waitForHints(context, "gamemode");
+		context.runOnClient(client -> {
+			ChatComponentText link = new ChatComponentText("link");
+			link.getChatStyle().setChatClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/gamerule doF"));
+			((ScreenInvoker) client.currentScreen).version$click(link);
+		});
+		check(hints(context).isEmpty(), "the list should not stay for another text, but there is " + hints(context));
+		waitForHints(context, "doFireTick");
+		FakeKeyboard.tap(context, Keyboard.KEY_TAB);
+		check(text(context).equals("/gamerule doFireTick"), "the Tab key should go on with the text of the link, but it is " + text(context));
 		context.setScreen(() -> null);
 	}
 
