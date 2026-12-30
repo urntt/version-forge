@@ -1,6 +1,7 @@
 package com.urntt.version.client.assets;
 
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.feature.Feature;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -68,9 +69,21 @@ public final class NewerAssetsAccess {
 		return assets().startDownload().isOver();
 	}
 
-	/** Whether the newer textures of blocks and items are in use. */
-	public static boolean areNewerTexturesActive() {
-		return ClientProxy.newerAssets().blockItemTextures().isActive();
+	/** Whether the newer textures of {@code feature} are in use. */
+	public static boolean areNewerTexturesActive(final Feature feature) {
+		return ClientProxy.newerAssets().newerTextures().isActive(feature);
+	}
+
+	/** 1.8.9's names of the textures that change with the newer release's when {@code feature} does. */
+	public static Set<String> replacedTextures(final Feature feature) {
+		Set<String> names = new TreeSet<>();
+		for (String name : replacedTextures()) {
+			RebuiltTextures.Rebuilt rebuilt = RebuiltTextures.all().get(name);
+			if (rebuilt == null ? feature.id().equals(assets().files().userOfReplacement(name)) : rebuilt.feature() == feature) {
+				names.add(name);
+			}
+		}
+		return names;
 	}
 
 	/** 1.8.9's names of the textures that change with the newer release's. */
@@ -96,10 +109,19 @@ public final class NewerAssetsAccess {
 	/** The newer release's texture {@code name}, as the mod reads it. */
 	public static byte[] texture(final String name) {
 		try {
-			return GrayTextures.convert(Files.readAllBytes(assets().pathOf(assets().files().texture(name))));
+			return assets().readTexture(assets().files().texture(name));
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);
 		}
+	}
+
+	/** The mod's sound events with the files of the newer release that each chooses from. */
+	public static Map<String, List<String>> soundEvents() {
+		Map<String, List<String>> events = new TreeMap<>();
+		for (String event : assets().files().soundEvents().keySet()) {
+			events.put(event, filesOf(event));
+		}
+		return events;
 	}
 
 	/** The files each event of the newer release's sounds chooses from. */

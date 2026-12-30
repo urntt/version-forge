@@ -2,12 +2,13 @@ package com.urntt.version.client.assets;
 
 import com.urntt.version.VersionMod;
 import java.io.IOException;
-import java.nio.file.Path;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
+import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -69,8 +70,20 @@ public final class NewerAssets {
 		return this.store.has(file);
 	}
 
-	Path pathOf(final NewerFile file) {
-		return this.store.pathOf(file);
+	/** How many files are there, which only become more. */
+	int count() {
+		return this.store.count();
+	}
+
+	InputStream open(final NewerFile file) throws IOException {
+		return this.store.open(file);
+	}
+
+	/** The picture in a file that is there, in a form that Java 8 shows as the newer game does. */
+	byte[] readTexture(final NewerFile file) throws IOException {
+		try (InputStream stream = this.open(file)) {
+			return GrayTextures.convert(IOUtils.toByteArray(stream));
+		}
 	}
 
 	/** The files that are neither in the folder nor in an installed copy of the newer release. */

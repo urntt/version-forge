@@ -86,6 +86,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Lingering Potions and Tipped Arrows: splash potions that leave a cloud, and arrows that carry a potion.
 - Potion Glint, Potion Colors, and Particles of Several Effects: whether potions shimmer, their newer, brighter colors, and whether particles mix them.
 - Block and Item Textures: the newer look of the blocks and items that 1.8.9 already has.
+- Mob Textures and Screen Textures: the newer look of mobs, the title, buttons, and some icons.
 - Chat Length, Pick Block From Inventory, and Armor Swapping: longer messages, and items that swap places without opening the inventory.
 - The newer sounds and textures that these features use come from your own copy of 26.4.1 or, if you allow it, from Mojang's servers. Without them, the mod uses similar sounds of 1.8.9 and its own drawings.
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.

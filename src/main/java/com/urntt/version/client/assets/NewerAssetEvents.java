@@ -23,14 +23,14 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 public final class NewerAssetEvents {
 	private final Minecraft minecraft;
 	private final NewerAssets assets;
-	private final BlockItemTextures blockItemTextures;
+	private final NewerTextures newerTextures;
 	/** Whether the title screen has been drawn since the game started. */
 	private boolean titleDrawn;
 
-	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets, final BlockItemTextures blockItemTextures) {
+	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets, final NewerTextures newerTextures) {
 		this.minecraft = minecraft;
 		this.assets = assets;
-		this.blockItemTextures = blockItemTextures;
+		this.newerTextures = newerTextures;
 	}
 
 	/** Looks for the files and adds them to the game's resources, before it loads them for the first time. */
@@ -46,12 +46,12 @@ public final class NewerAssetEvents {
 		// After the mods' own packs, which it goes over, and before those the player chooses.
 		List<IResourcePack> packs = ((MinecraftAccessor) minecraft).version$defaultResourcePacks();
 		packs.add(new NewerAssetPack(assets));
-		// The first one has the game's own.
-		BlockItemTextures blockItemTextures = new BlockItemTextures(minecraft, assets, packs.get(0),
-				() -> isUsed(controller, Features.BLOCK_ITEM_TEXTURES.id()));
-		packs.add(blockItemTextures.pack());
-		MinecraftForge.EVENT_BUS.register(blockItemTextures);
-		return new NewerAssetEvents(minecraft, assets, blockItemTextures);
+		// The game's own pack does not have to be the first of them: other mods, such as Essential, put theirs before it.
+		NewerTextures newerTextures = new NewerTextures(minecraft, assets, minecraft.mcDefaultResourcePack,
+				feature -> isUsed(controller, feature.id()));
+		packs.add(newerTextures.pack());
+		MinecraftForge.EVENT_BUS.register(newerTextures);
+		return new NewerAssetEvents(minecraft, assets, newerTextures);
 	}
 
 	/**
@@ -81,8 +81,8 @@ public final class NewerAssetEvents {
 	}
 
 	/** The look of the blocks and items that 1.8.9 has itself. */
-	public BlockItemTextures blockItemTextures() {
-		return this.blockItemTextures;
+	public NewerTextures newerTextures() {
+		return this.newerTextures;
 	}
 
 	/** The files themselves, for the game test. */

@@ -2543,11 +2543,41 @@
 			"offset": 12779381,
 			"compressed": 814
 		},
+		"textures/entity/blaze/blaze.png": {
+			"sha1": "98a3c485c6e9ca4032070629497d768870ebb610",
+			"size": 370,
+			"offset": 12820282,
+			"compressed": 375
+		},
 		"textures/entity/boat/oak.png": {
 			"sha1": "97b86c0d78d778d8976f08b6051ed6615c616852",
 			"size": 1057,
 			"offset": 12828617,
 			"compressed": 1062
+		},
+		"textures/entity/cat/cat_black.png": {
+			"sha1": "439c284ec44355d664b87295cd0c9a36dba318bd",
+			"size": 310,
+			"offset": 12840283,
+			"compressed": 315
+		},
+		"textures/entity/cat/cat_red.png": {
+			"sha1": "2ae2a00e7c9cb81d3c6ec45ea1bfaf1bce5a9d4b",
+			"size": 563,
+			"offset": 12846373,
+			"compressed": 568
+		},
+		"textures/entity/cat/cat_siamese.png": {
+			"sha1": "2c6705f528f8c594edf3339a70957f44b1d9e21c",
+			"size": 440,
+			"offset": 12847478,
+			"compressed": 445
+		},
+		"textures/entity/cat/ocelot.png": {
+			"sha1": "7a0b3dade03843d91910be585fa763eefc186d1e",
+			"size": 544,
+			"offset": 12850395,
+			"compressed": 549
 		},
 		"textures/entity/chest/ender.png": {
 			"sha1": "aa95406a6c951c7da9953767b832238b33bd4bf0",
@@ -2555,11 +2585,35 @@
 			"offset": 12866086,
 			"compressed": 717
 		},
+		"textures/entity/chicken/chicken_temperate.png": {
+			"sha1": "0a830137e1fa297cc3e3f93393461c5ff8cf5e9f",
+			"size": 366,
+			"offset": 12894996,
+			"compressed": 371
+		},
+		"textures/entity/cow/cow_temperate.png": {
+			"sha1": "300373b9a751509dc5472a0fc5796a0b929c75ef",
+			"size": 793,
+			"offset": 12905153,
+			"compressed": 798
+		},
+		"textures/entity/cow/mooshroom_red.png": {
+			"sha1": "60b87036400475b1cf3792333cbeb8634ccfa645",
+			"size": 861,
+			"offset": 12909615,
+			"compressed": 866
+		},
 		"textures/entity/enchantment/enchanting_table_book.png": {
 			"sha1": "f819f9fa81a54120ff198921992e0cd75ff0ea95",
 			"size": 305,
 			"offset": 12935194,
 			"compressed": 310
+		},
+		"textures/entity/end_crystal/end_crystal.png": {
+			"sha1": "d051e07ec7774527628f43610acbd074a7d2c31c",
+			"size": 1199,
+			"offset": 12935703,
+			"compressed": 1204
 		},
 		"textures/entity/equipment/humanoid/chainmail.png": {
 			"sha1": "b92c18b076f2ed7a91f30e007292b93b4ad6b9dc",
@@ -2633,17 +2687,239 @@
 			"offset": 13020229,
 			"compressed": 174
 		},
+		"textures/entity/equipment/pig_saddle/saddle.png": {
+			"sha1": "f98d65114bc6765dba129230b6022f3c3d354021",
+			"size": 221,
+			"offset": 13037556,
+			"compressed": 218
+		},
+		"textures/entity/ghast/ghast.png": {
+			"sha1": "279aeb0398a346858da65937e9a0c62c5e47b80d",
+			"size": 1045,
+			"offset": 13053413,
+			"compressed": 1050
+		},
+		"textures/entity/ghast/ghast_shooting.png": {
+			"sha1": "e4d7b8c869595ec78a5b366e1c480fab3c4e8546",
+			"size": 1188,
+			"offset": 13054566,
+			"compressed": 1193
+		},
+		"textures/entity/guardian/guardian.png": {
+			"sha1": "9f09a97b4f2a4e3b6333ef7f73bd4a8a93e70fdc",
+			"size": 1016,
+			"offset": 13060345,
+			"compressed": 1021
+		},
+		"textures/entity/guardian/guardian_elder.png": {
+			"sha1": "e1904ddb91309ba85ad11e40082d4d084c87e528",
+			"size": 965,
+			"offset": 13061821,
+			"compressed": 970
+		},
+		"textures/entity/iron_golem/iron_golem.png": {
+			"sha1": "b14f4aae2a70bd1b01d80b5b48e3a97f24afb2e7",
+			"size": 1923,
+			"offset": 13101067,
+			"compressed": 1928
+		},
 		"textures/entity/minecart/minecart.png": {
 			"sha1": "504ff4cc22f7e10cfbd13fc083c15f3ad5ecb809",
 			"size": 438,
 			"offset": 13114732,
 			"compressed": 443
 		},
+		"textures/entity/pig/pig_temperate.png": {
+			"sha1": "e1020c127b9db75f9a53cf25bedbc8a3a406d250",
+			"size": 565,
+			"offset": 13136738,
+			"compressed": 570
+		},
+		"textures/entity/player/slim/alex.png": {
+			"sha1": "83fe1a79fe84b13b57dda8ef9647cb666d01768f",
+			"size": 958,
+			"offset": 13144128,
+			"compressed": 963
+		},
+		"textures/entity/player/wide/steve.png": {
+			"sha1": "a030e0de66508e6b21e44ede14cbf71b68edf68c",
+			"size": 848,
+			"offset": 13159992,
+			"compressed": 853
+		},
+		"textures/entity/projectiles/arrow.png": {
+			"sha1": "38d8df11d81c579d0f4b3b9c900f604dc9bb784a",
+			"size": 186,
+			"offset": 13163088,
+			"compressed": 180
+		},
 		"textures/entity/projectiles/arrow_tipped.png": {
 			"sha1": "38d8df11d81c579d0f4b3b9c900f604dc9bb784a",
 			"size": 186,
 			"offset": 13163644,
 			"compressed": 180
+		},
+		"textures/entity/sheep/sheep.png": {
+			"sha1": "e7c4f9b5279e356724fd48fbbf1cba93b8e6cf26",
+			"size": 603,
+			"offset": 13172205,
+			"compressed": 608
+		},
+		"textures/entity/sheep/sheep_wool.png": {
+			"sha1": "0dc8efe62ffb5a76ee51517566b4d3772f01b996",
+			"size": 414,
+			"offset": 13173401,
+			"compressed": 419
+		},
+		"textures/entity/skeleton/skeleton.png": {
+			"sha1": "70e4a0698bd83bf1370d1fe7e72c082448df1ff7",
+			"size": 477,
+			"offset": 13211690,
+			"compressed": 482
+		},
+		"textures/entity/skeleton/wither_skeleton.png": {
+			"sha1": "e94464463b7b2c8dcf7dc27c976c2258526d98e9",
+			"size": 496,
+			"offset": 13213360,
+			"compressed": 501
+		},
+		"textures/entity/slime/magmacube.png": {
+			"sha1": "dbfc614a395ff5ab6608e1ef03a13c25ac250c59",
+			"size": 728,
+			"offset": 13214046,
+			"compressed": 733
+		},
+		"textures/entity/slime/slime.png": {
+			"sha1": "229601108407e195b69a8cc7c3a458d119e4cc20",
+			"size": 314,
+			"offset": 13214873,
+			"compressed": 313
+		},
+		"textures/entity/snow_golem/snow_golem.png": {
+			"sha1": "3a5937c40fa58c180b557b8f867ddb2123f77b75",
+			"size": 477,
+			"offset": 13220696,
+			"compressed": 480
+		},
+		"textures/entity/spider/cave_spider.png": {
+			"sha1": "dc6883a7275058049319e9fce44733b89e75beba",
+			"size": 648,
+			"offset": 13221365,
+			"compressed": 653
+		},
+		"textures/entity/spider/spider.png": {
+			"sha1": "587ae86f6c714ec429301fcfea1b3c2a45fbaf54",
+			"size": 646,
+			"offset": 13222114,
+			"compressed": 651
+		},
+		"textures/entity/squid/squid.png": {
+			"sha1": "24dc334f7cb2f88b9c904eb0a1b3bf66444cf3b3",
+			"size": 394,
+			"offset": 13224353,
+			"compressed": 399
+		},
+		"textures/entity/villager/profession/armorer.png": {
+			"sha1": "d881c906f269d32894d9700c90383e71d6516bc6",
+			"size": 757,
+			"offset": 13239047,
+			"compressed": 762
+		},
+		"textures/entity/villager/profession/butcher.png": {
+			"sha1": "b855c0f9d28f37ecacaf55a6c51bc8f7820e12fc",
+			"size": 434,
+			"offset": 13239919,
+			"compressed": 439
+		},
+		"textures/entity/villager/profession/cleric.png": {
+			"sha1": "9f787672828cee4c9927ac1050b5734530740d50",
+			"size": 391,
+			"offset": 13241058,
+			"compressed": 392
+		},
+		"textures/entity/villager/profession/farmer.png": {
+			"sha1": "9278aa437a8610b065b26dc397d34f9a5f4225d8",
+			"size": 497,
+			"offset": 13241559,
+			"compressed": 502
+		},
+		"textures/entity/villager/profession/librarian.png": {
+			"sha1": "6ce6c99315888f66904ce26c5462dc2f4fd0fcf6",
+			"size": 412,
+			"offset": 13244371,
+			"compressed": 417
+		},
+		"textures/entity/villager/type/plains.png": {
+			"sha1": "b89b026323fc235d3b7b082ea280b9f83f37d34a",
+			"size": 686,
+			"offset": 13251430,
+			"compressed": 691
+		},
+		"textures/entity/villager/villager.png": {
+			"sha1": "4cf130524b756c78003023d35c2ff5953eecfd49",
+			"size": 700,
+			"offset": 13233825,
+			"compressed": 705
+		},
+		"textures/entity/witch/witch.png": {
+			"sha1": "9222df1657c7d3d44bdedd7fd513783a4c05f3c4",
+			"size": 994,
+			"offset": 13260806,
+			"compressed": 999
+		},
+		"textures/entity/wither/wither.png": {
+			"sha1": "62d551d536199aa3327d799b4a0384dc5c9defb8",
+			"size": 696,
+			"offset": 13261989,
+			"compressed": 701
+		},
+		"textures/entity/wither/wither_invulnerable.png": {
+			"sha1": "64c3f22614ffbd9e0475da0fc8fa6c708842a4e7",
+			"size": 695,
+			"offset": 13263388,
+			"compressed": 700
+		},
+		"textures/entity/wolf/wolf.png": {
+			"sha1": "f3719d108a4db82936aed30bfa7dc77bc83a903f",
+			"size": 650,
+			"offset": 13264266,
+			"compressed": 655
+		},
+		"textures/entity/wolf/wolf_angry.png": {
+			"sha1": "24f3c9a493ba5426332f8b2090aa56d1e9b604f1",
+			"size": 676,
+			"offset": 13265019,
+			"compressed": 681
+		},
+		"textures/entity/wolf/wolf_collar.png": {
+			"sha1": "83fb304dbafda30ce7f7487eddcd949d5e5f1e24",
+			"size": 144,
+			"offset": 13279203,
+			"compressed": 141
+		},
+		"textures/entity/wolf/wolf_tame.png": {
+			"sha1": "eb44d4a27f952cf087b0b36930711d14fce94f39",
+			"size": 650,
+			"offset": 13296385,
+			"compressed": 655
+		},
+		"textures/entity/zombie/zombie.png": {
+			"sha1": "3d28d27b5388a7c2a296586649e98d068a795c2d",
+			"size": 700,
+			"offset": 13307963,
+			"compressed": 705
+		},
+		"textures/entity/zombie_villager/type/plains.png": {
+			"sha1": "5dfb50a750068061bb74d597feb8b10953eb7db6",
+			"size": 674,
+			"offset": 13327695,
+			"compressed": 679
+		},
+		"textures/entity/zombie_villager/zombie_villager.png": {
+			"sha1": "3926d60c0ff100634b34cbace0af0cb8ae5e020b",
+			"size": 962,
+			"offset": 13309446,
+			"compressed": 967
 		},
 		"textures/gui/advancements/backgrounds/adventure.png": {
 			"sha1": "63e2e4d9f1c1598d2e829b7f12ac7875066ee2e1",
@@ -2680,6 +2956,18 @@
 			"size": 747,
 			"offset": 13380051,
 			"compressed": 591
+		},
+		"textures/gui/book.png": {
+			"sha1": "a936df8d1d36e54161825abfb9ab8c1dc8cf2c00",
+			"size": 5258,
+			"offset": 13372720,
+			"compressed": 5197
+		},
+		"textures/gui/container/anvil.png": {
+			"sha1": "3b3ab50801868e323f9f4fe2f6568013ae8f0840",
+			"size": 573,
+			"offset": 13382409,
+			"compressed": 527
 		},
 		"textures/gui/container/gamemode_switcher.png": {
 			"sha1": "fe052bdeadf42dc1ebf0664706ea7221aa5fb749",
@@ -3083,6 +3371,18 @@
 			"offset": 14147723,
 			"compressed": 91
 		},
+		"textures/gui/sprites/hud/armor_empty.png": {
+			"sha1": "9b5ce5f7fd3bf301a4c13b924ada7ed7ed985ed8",
+			"size": 100,
+			"offset": 14147917,
+			"compressed": 96
+		},
+		"textures/gui/sprites/hud/armor_half.png": {
+			"sha1": "ac2e6b608329e9d2c671d2f0c8d3f5b82ff65d4e",
+			"size": 124,
+			"offset": 14148336,
+			"compressed": 122
+		},
 		"textures/gui/sprites/hud/crosshair_attack_indicator_background.png": {
 			"sha1": "98152e90f180b555df8b4fd9573b2db004bc26e7",
 			"size": 86,
@@ -3322,6 +3622,30 @@
 			"size": 157,
 			"offset": 14208648,
 			"compressed": 148
+		},
+		"textures/gui/sprites/widget/button_highlighted.png": {
+			"sha1": "d2fbd6d805506112eef3fc314571e1c6b7318f99",
+			"size": 1703,
+			"offset": 14219644,
+			"compressed": 1708
+		},
+		"textures/gui/sprites/widget/locked_button_highlighted.png": {
+			"sha1": "4663e9adf5b5d996ceae905a151ba33267cd0521",
+			"size": 320,
+			"offset": 14224663,
+			"compressed": 325
+		},
+		"textures/gui/sprites/widget/unlocked_button_highlighted.png": {
+			"sha1": "41b818a299463f656da508a6e4e8973eb88cad21",
+			"size": 322,
+			"offset": 14241590,
+			"compressed": 327
+		},
+		"textures/gui/title/minecraft.png": {
+			"sha1": "9e7e32d1b3476604a2d14ace47d59a689ddb78a5",
+			"size": 34429,
+			"offset": 14296402,
+			"compressed": 34103
 		},
 		"textures/item/acacia_door.png": {
 			"sha1": "1026920c243092f1571b4de117013345c9bbd43d",

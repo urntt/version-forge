@@ -628,6 +628,9 @@ public final class Features {
 	 */
 	public static final Feature BLOCK_ITEM_TEXTURES = Feature.display("block_item_textures", Category.ANIMATIONS);
 
+	/** The same for mobs and the skins of players without one of their own. */
+	public static final Feature MOB_TEXTURES = Feature.display("mob_textures", Category.ANIMATIONS);
+
 	/**
 	 * Whether the first-person swing shows while the player blocks, eats, drinks, or draws a bow: in 1.7.10 the item
 	 * turned with the swing in its pose, the look of block-hitting; 1.8 kept the pose still, as now.
@@ -727,6 +730,9 @@ public final class Features {
 	/** The health of bosses at the top of the screen: 1.8.9 has one bar for all of them; now each has its own. */
 	public static final Feature BOSS_BARS = Feature.display("boss_bars", Category.HUD);
 
+	/** The pictures of buttons, the title, and icons on screens that the newer release draws differently. */
+	public static final Feature SCREEN_TEXTURES = Feature.display("screen_textures", Category.HUD);
+
 	/** The sizes of the interface: three and "auto" in 1.8.9; now every one that fits on the screen, also odd ones in Chinese. */
 	public static final Feature GUI_SCALE = Feature.display("gui_scale", Category.HUD);
 
@@ -784,10 +790,10 @@ public final class Features {
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
 			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, EFFECT_PARTICLES, BLOCK_ITEM_TEXTURES,
-			SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
+			MOB_TEXTURES, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
-			BOSS_BARS, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
+			BOSS_BARS, SCREEN_TEXTURES, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
 			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS));
 
 	private static final Map<String, Feature> BY_ID = byId();

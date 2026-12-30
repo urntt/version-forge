@@ -17,6 +17,9 @@ import com.urntt.version.feature.GameVersion;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
@@ -48,6 +51,11 @@ final class VersionAssetsGameTest implements ClientGameTest {
 		checkQuestion(context);
 		checkDownload(context);
 		checkNewerFiles(context);
+		Map<String, List<String>> events = context.computeOnClient(client -> NewerAssetsAccess.soundEvents());
+		Set<String> sounds = new TreeSet<>();
+		events.values().forEach(sounds::addAll);
+		SoundEngine.checkFiles(sounds);
+		SoundEngine.checkRush(context, events.keySet(), sounds);
 	}
 
 	private static void checkOwnFiles(final ClientGameTestContext context) {

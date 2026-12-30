@@ -13,6 +13,7 @@ import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,6 +29,7 @@ import org.junit.jupiter.api.io.TempDir;
 class NewerAssetsTest {
 	private static final int TIMEOUT_MILLIS = 20_000;
 	private static final ResourceLocation SOUNDS = new ResourceLocation("version", "sounds.json");
+	private static final ResourceLocation SOUND = new ResourceLocation("version", "sounds/entity/player/attack/crit1.ogg");
 	private static final ResourceLocation TEXTURE = new ResourceLocation("version", "textures/gui/sprites/hud/air_empty.png");
 
 	@TempDir
@@ -194,6 +196,22 @@ class NewerAssetsTest {
 				+ "{\"name\":\"entity/player/attack/crit2\",\"volume\":0.7}]}", read(complete, SOUNDS).get(FakeMojang.EVENT).toString());
 		assertArrayEquals(FakeMojang.TEXTURE, IOUtils.toByteArray(complete.getInputStream(TEXTURE)));
 		assertFalse(complete.resourceExists(new ResourceLocation("minecraft", TEXTURE.getResourcePath())));
+	}
+
+	/** The game interrupts the thread that reads its sounds whenever there is another one to play. */
+	@Test
+	void anInterruptDoesNotStopTheReading() throws IOException, InterruptedException {
+		download(this.start());
+		NewerAssetPack pack = new NewerAssetPack(this.start());
+		for (ResourceLocation location : new ResourceLocation[] {SOUND, TEXTURE}) {
+			byte[] expected = location == SOUND ? FakeMojang.FIRST_SOUND : FakeMojang.TEXTURE;
+			Thread.currentThread().interrupt();
+			try (InputStream stream = pack.getInputStream(location)) {
+				assertArrayEquals(expected, IOUtils.toByteArray(stream), location.toString());
+			} finally {
+				assertTrue(Thread.interrupted(), "the interrupt is not for the file, so it should stay");
+			}
+		}
 	}
 
 	private static JsonObject read(final NewerAssetPack pack, final ResourceLocation location) throws IOException {

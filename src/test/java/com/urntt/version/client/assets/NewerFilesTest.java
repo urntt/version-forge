@@ -17,7 +17,9 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
@@ -77,12 +79,13 @@ class NewerFilesTest {
 		}
 	}
 
-	/** Blocks and items keep the textures they have without the files. */
+	/** What 1.8.9 has itself keeps its texture without the files. */
 	@Test
 	void everyOtherTextureHasADrawingOfTheMod() {
+		List<String> ownTextures = Arrays.asList(Features.BLOCK_ITEM_TEXTURES.id(), Features.MOB_TEXTURES.id(), Features.SCREEN_TEXTURES.id());
 		Set<NewerFile> textures = new HashSet<>();
 		for (String user : this.files.users()) {
-			if (!user.equals(Features.BLOCK_ITEM_TEXTURES.id())) {
+			if (!ownTextures.contains(user)) {
 				textures.addAll(this.files.neededBy(user));
 			}
 		}

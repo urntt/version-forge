@@ -3,12 +3,16 @@ package com.urntt.version.client.assets;
 import com.google.common.base.Optional;
 import com.urntt.version.VersionMod;
 import com.urntt.version.data.EntityNames;
+import com.urntt.version.feature.Feature;
+import com.urntt.version.feature.Features;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BooleanSupplier;
+import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -31,10 +35,11 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
 /**
- * Shows the blocks and items of 1.8.9 with the newer release's textures while the player wants that. The game has to load
- * its resources again for it, so a change only shows once the player has left the screen with the settings.
+ * Shows the blocks and items, the mobs, and the screens of 1.8.9 with the newer release's textures while the player wants
+ * that. The game has to load its resources again for it, so a change only shows once the player has left the screen with
+ * the settings.
  */
-public final class BlockItemTextures {
+public final class NewerTextures {
 	private static final String VANILLA_SCREENS = "net.minecraft.";
 	private static final ModelResourceLocation VANILLA_EGG = new ModelResourceLocation("spawn_egg", "inventory");
 	/** Leaves the colors of the texture alone, where eggs otherwise get those of their mob. */
@@ -43,12 +48,12 @@ public final class BlockItemTextures {
 	private final Minecraft minecraft;
 	private final NewerAssets assets;
 	private final NewerTexturePack pack;
-	private final BooleanSupplier isWanted;
+	private final Predicate<Feature> isWanted;
 	/** The newer game's texture for each kind of mob, by the number in the item. */
 	private final Map<Integer, TextureAtlasSprite> eggSprites = new HashMap<>();
 	private final Map<Integer, IBakedModel> eggs = new HashMap<>();
 
-	BlockItemTextures(final Minecraft minecraft, final NewerAssets assets, final IResourcePack vanilla, final BooleanSupplier isWanted) {
+	NewerTextures(final Minecraft minecraft, final NewerAssets assets, final IResourcePack vanilla, final Predicate<Feature> isWanted) {
 		this.minecraft = minecraft;
 		this.assets = assets;
 		this.pack = new NewerTexturePack(assets, vanilla);
@@ -59,23 +64,23 @@ public final class BlockItemTextures {
 		return this.pack;
 	}
 
-	private boolean isDue() {
-		return this.isWanted.getAsBoolean() && this.pack.hasAny();
+	private Set<Feature> due() {
+		return this.pack.available().stream().filter(this.isWanted).collect(Collectors.toSet());
 	}
 
 	/** Called whenever the game is about to load its resources, for whatever reason. */
 	public void beforeReload() {
-		this.pack.setActive(this.isDue());
+		this.pack.show(this.due());
 	}
 
-	/** Whether the newer textures are in use. */
-	public boolean isActive() {
-		return this.pack.isActive();
+	/** Whether the newer textures of {@code feature} are in use. */
+	public boolean isActive(final Feature feature) {
+		return this.pack.shown().contains(feature);
 	}
 
 	@SubscribeEvent
 	public void onClientTick(final TickEvent.ClientTickEvent event) {
-		if (event.phase == TickEvent.Phase.END && canReload(this.minecraft.currentScreen) && this.isDue() != this.pack.isActive()) {
+		if (event.phase == TickEvent.Phase.END && canReload(this.minecraft.currentScreen) && !this.due().equals(this.pack.shown())) {
 			this.minecraft.refreshResources();
 		}
 	}
@@ -91,7 +96,7 @@ public final class BlockItemTextures {
 			return;
 		}
 		this.eggSprites.clear();
-		if (!this.pack.isActive()) {
+		if (!this.isActive(Features.BLOCK_ITEM_TEXTURES)) {
 			return;
 		}
 		for (Integer id : EntityList.entityEggs.keySet()) {

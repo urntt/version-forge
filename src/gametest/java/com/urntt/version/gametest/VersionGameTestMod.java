@@ -2,6 +2,7 @@ package com.urntt.version.gametest;
 
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.mixin.client.assets.MinecraftAccessor;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -9,10 +10,12 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.event.FMLConstructionEvent;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
@@ -48,6 +51,12 @@ public final class VersionGameTestMod {
 	private final AtomicBoolean started = new AtomicBoolean();
 
 	@Mod.EventHandler
+	public void construct(final FMLConstructionEvent event) {
+		LogWatch.begin();
+		((MinecraftAccessor) Minecraft.getMinecraft()).version$defaultResourcePacks().add(0, new OtherPack());
+	}
+
+	@Mod.EventHandler
 	public void init(final FMLInitializationEvent event) {
 		StartQuestion.prepare();
 		MinecraftForge.EVENT_BUS.register(this);
@@ -73,11 +82,13 @@ public final class VersionGameTestMod {
 			// Xvfb windows may never get focus; keep the game from pausing itself.
 			context.runOnClient(client -> client.gameSettings.pauseOnLostFocus = false);
 			StartQuestion.check(context);
+			LogWatch.checkProblems();
 			for (ClientGameTest test : selectedTests()) {
 				String name = test.getClass().getSimpleName();
 				ClientGameTestContext.LOGGER.info("Running {}", name);
 				test.run(context);
 				resetSettings(context);
+				LogWatch.checkProblems();
 				ClientGameTestContext.LOGGER.info("{} passed", name);
 			}
 			ClientGameTestContext.LOGGER.info("All client game tests passed");

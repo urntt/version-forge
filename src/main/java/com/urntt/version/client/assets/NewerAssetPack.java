@@ -13,7 +13,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -53,9 +52,7 @@ final class NewerAssetPack implements IResourcePack {
 		if (file == null) {
 			throw new FileNotFoundException(location.toString());
 		}
-		return location.getResourcePath().endsWith(TEXTURE_SUFFIX)
-				? new ByteArrayInputStream(GrayTextures.convert(Files.readAllBytes(this.assets.pathOf(file))))
-				: Files.newInputStream(this.assets.pathOf(file));
+		return location.getResourcePath().endsWith(TEXTURE_SUFFIX) ? new ByteArrayInputStream(this.assets.readTexture(file)) : this.assets.open(file);
 	}
 
 	@Override

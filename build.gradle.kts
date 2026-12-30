@@ -177,6 +177,8 @@ val cleanClientGameTestRun by tasks.registering(Delete::class) {
 }
 tasks.withType<RunGameTask>().matching { it.name == "runClientGameTest" }.configureEach {
     dependsOn(cleanClientGameTestRun)
+    // Without a sound device, the game's sound engine would not start. This lets it play into nothing, with a device too.
+    environment("ALSOFT_DRIVERS", "null")
     // -PgameTests=<class>,<class> runs only those tests, and -PgameTests=1/3 the first of three parts.
     providers.gradleProperty("gameTests").orNull?.let { systemProperty("version.gametests", it) }
 }

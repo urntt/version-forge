@@ -6,6 +6,7 @@ import static com.urntt.version.gametest.ClientGameTestContext.check;
 import com.urntt.version.VersionMod;
 import com.urntt.version.client.assets.NewerAssetsAccess;
 import com.urntt.version.client.config.VersionConfigScreen;
+import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.awt.image.BufferedImage;
@@ -22,7 +23,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiMainMenu;
@@ -41,8 +44,8 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
 /**
- * Checks which textures the blocks and items of 1.8.9 have with the newer release's files and without them, on the
- * texture atlas too. Downloads the files from Mojang's servers if this computer lacks them.
+ * Checks which textures the blocks and items, the mobs, and the screens of 1.8.9 have with the newer release's files and
+ * without them, for blocks and items on the texture atlas too. Downloads the files from Mojang's servers if this computer lacks them.
  */
 final class VersionTexturesGameTest implements ClientGameTest {
 	private static final int DOWNLOAD_ATTEMPTS = 3;
@@ -51,6 +54,7 @@ final class VersionTexturesGameTest implements ClientGameTest {
 	private static final int COMPASS_FRAMES = 32;
 	private static final int MIN_ON_ATLAS = 400;
 	private static final String PACK = "version-test-pack";
+	private static final List<Feature> FEATURES = Arrays.asList(Features.BLOCK_ITEM_TEXTURES, Features.MOB_TEXTURES, Features.SCREEN_TEXTURES);
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -60,13 +64,15 @@ final class VersionTexturesGameTest implements ClientGameTest {
 		download(context);
 		check(context.computeOnClient(client -> textures()).equals(older), "the files alone should not change a texture");
 
+		checkEachAlone(context, older);
 		checkSwitching(context);
 		checkTextures(context, older);
 		checkFrames(context);
 		checkEggs(context, true);
 		checkResourcePack(context);
+		showTitle(context);
 
-		Settings.choose(context, Features.BLOCK_ITEM_TEXTURES, GameVersion.VANILLA);
+		chooseAll(context, GameVersion.VANILLA);
 		context.waitTick();
 		check(context.computeOnClient(client -> textures()).equals(older), "all of 1.8.9's textures should be back");
 		List<String> stale = context.computeOnClient(VersionTexturesGameTest::wrongOnAtlas);
@@ -79,13 +85,13 @@ final class VersionTexturesGameTest implements ClientGameTest {
 		if (context.computeOnClient(client -> NewerAssetsAccess.missing()).isEmpty()) {
 			return;
 		}
-		Settings.choose(context, Features.BLOCK_ITEM_TEXTURES, GameVersion.V26_4_1);
+		chooseAll(context, GameVersion.V26_4_1);
 		context.waitTicks(2);
 		if (context.computeOnClient(client -> NewerAssetsAccess.replacedTextures().stream().noneMatch(NewerAssetsAccess::isThere))) {
-			check(!context.computeOnClient(client -> NewerAssetsAccess.areNewerTexturesActive()), "without files, there is nothing to load");
+			check(!context.computeOnClient(client -> isAnyActive()), "without files, there is nothing to load");
 			check(context.computeOnClient(client -> textures()).equals(older), "without files, the textures should stay 1.8.9's");
 		}
-		Settings.choose(context, Features.BLOCK_ITEM_TEXTURES, GameVersion.VANILLA);
+		chooseAll(context, GameVersion.VANILLA);
 		context.waitTick();
 	}
 
@@ -102,18 +108,52 @@ final class VersionTexturesGameTest implements ClientGameTest {
 	/** Loading everything again takes a while, so it waits until the player has left the settings. */
 	private static void checkSwitching(final ClientGameTestContext context) {
 		context.setScreen(() -> new VersionConfigScreen(new GuiMainMenu()));
-		Settings.choose(context, Features.BLOCK_ITEM_TEXTURES, GameVersion.V26_4_1);
+		chooseAll(context, GameVersion.V26_4_1);
 		context.waitTicks(2);
-		check(!context.computeOnClient(client -> NewerAssetsAccess.areNewerTexturesActive()), "nothing should change while the settings are open");
+		check(!context.computeOnClient(client -> isAnyActive()), "nothing should change while the settings are open");
 		long start = System.nanoTime();
 		context.setScreen(GuiMainMenu::new);
 		context.waitTick();
 		LOGGER.info("Loading the newer textures took {} ms", (System.nanoTime() - start) / 1_000_000);
-		check(context.computeOnClient(client -> NewerAssetsAccess.areNewerTexturesActive()), "the newer textures should be there now");
+		check(context.computeOnClient(client -> FEATURES.stream().allMatch(NewerAssetsAccess::areNewerTexturesActive)),
+				"the newer textures should be there now");
+	}
+
+	private static void chooseAll(final ClientGameTestContext context, final GameVersion version) {
+		FEATURES.forEach(feature -> Settings.choose(context, feature, version));
+	}
+
+	private static boolean isAnyActive() {
+		return FEATURES.stream().anyMatch(NewerAssetsAccess::areNewerTexturesActive);
+	}
+
+	/** Each of the features only changes its own textures. */
+	private static void checkEachAlone(final ClientGameTestContext context, final Map<String, Integer> older) {
+		for (Feature feature : FEATURES) {
+			Settings.choose(context, feature, GameVersion.V26_4_1);
+			context.waitTicks(2);
+			Set<String> changed = context.computeOnClient(client -> {
+				Set<String> names = new TreeSet<>();
+				textures().forEach((name, texture) -> {
+					if (!texture.equals(older.get(name))) {
+						names.add(name);
+					}
+				});
+				return names;
+			});
+			Set<String> expected = context.computeOnClient(client -> NewerAssetsAccess.replacedTextures(feature));
+			check(!expected.isEmpty() && changed.equals(expected), feature.id() + " should change " + expected + " and not " + changed);
+			LOGGER.info("{} changes {} textures", feature.id(), changed.size());
+			Settings.choose(context, feature, GameVersion.VANILLA);
+			context.waitTicks(2);
+			check(!context.computeOnClient(client -> isAnyActive()), feature.id() + " should be off again");
+		}
 	}
 
 	/** What the game reads for each name, and what it has put on its atlas. */
 	private static void checkTextures(final ClientGameTestContext context, final Map<String, Integer> older) {
+		List<String> missing = context.computeOnClient(MissingTextures::onAtlas);
+		check(missing.isEmpty(), "the game should be able to show these textures: " + missing);
 		Map<String, Integer> newer = context.computeOnClient(client -> textures());
 		List<String> same = new ArrayList<>();
 		for (Map.Entry<String, Integer> texture : newer.entrySet()) {
@@ -224,6 +264,13 @@ final class VersionTexturesGameTest implements ClientGameTest {
 			client.refreshResources();
 		});
 		check(colors.equals("ff0000ff true"), "the resource pack should decide about stone, and the newer release about planks, not " + colors);
+	}
+
+	/** A picture to look at, for the button that the mouse points at. */
+	private static void showTitle(final ClientGameTestContext context) {
+		context.setScreen(GuiMainMenu::new);
+		context.waitTicks(2);
+		context.takeScreenshot("newer-title");
 	}
 
 	private static void writePack(final Path folder) {

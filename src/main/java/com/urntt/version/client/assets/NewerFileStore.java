@@ -3,7 +3,9 @@ package com.urntt.version.client.assets;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.urntt.version.VersionMod;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -41,6 +43,19 @@ final class NewerFileStore {
 
 	boolean has(final NewerFile file) {
 		return this.present.contains(file);
+	}
+
+	int count() {
+		return this.present.size();
+	}
+
+	/**
+	 * Opens a file that is there. No interrupt stops this stream, unlike those of {@link Files}: the game interrupts the
+	 * thread that reads its sounds whenever there is another one to play. With the rest of the file gone, that thread would
+	 * look for its end for ever, and the game would wait for the thread.
+	 */
+	InputStream open(final NewerFile file) throws IOException {
+		return new FileInputStream(this.pathOf(file).toFile());
 	}
 
 	/** Checks whether {@code file} is in the folder already. */

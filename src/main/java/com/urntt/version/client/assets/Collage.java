@@ -58,6 +58,11 @@ final class Collage {
 			this.height = height;
 		}
 
+		/** This area without so many pixels at its left and right, and at its upper and lower edge. */
+		Area inner(final int sides, final int ends) {
+			return new Area(this.x + sides, this.y + ends, this.width - 2 * sides, this.height - 2 * ends);
+		}
+
 		static Area of(final BufferedImage whole) {
 			return new Area(0, 0, whole.getWidth(), whole.getHeight());
 		}
@@ -67,6 +72,12 @@ final class Collage {
 
 	Collage(final int width, final int height) {
 		this.picture = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+	}
+
+	/** Starts with a copy of {@code base}. */
+	Collage(final BufferedImage base) {
+		this(base.getWidth(), base.getHeight());
+		this.put(base, 0, 0);
 	}
 
 	/** Puts {@code part} of {@code source} with its turned upper left corner to {@code x}, {@code y}, over what is there. */
@@ -90,6 +101,21 @@ final class Collage {
 	/** Puts all of {@code source} to {@code x}, {@code y}. */
 	Collage put(final BufferedImage source, final int x, final int y) {
 		return this.put(source, Area.of(source), x, y, Turn.NONE);
+	}
+
+	/** Puts {@code part} of {@code source} to {@code x}, {@code y} in place of what is there, also where it is transparent. */
+	Collage replace(final BufferedImage source, final Area part, final int x, final int y) {
+		for (int row = 0; row < part.height; row++) {
+			for (int column = 0; column < part.width; column++) {
+				this.picture.setRGB(x + column, y + row, source.getRGB(part.x + column, part.y + row));
+			}
+		}
+		return this;
+	}
+
+	/** Puts all of {@code source} to {@code x}, {@code y} in place of what is there. */
+	Collage replace(final BufferedImage source, final int x, final int y) {
+		return this.replace(source, Area.of(source), x, y);
 	}
 
 	BufferedImage picture() {

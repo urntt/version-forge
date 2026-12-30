@@ -15,7 +15,7 @@ public abstract class ResourceReloadMixin {
 	private void version$chooseTextures(final CallbackInfo ci) {
 		NewerAssetEvents assets = ClientProxy.newerAssets();
 		if (assets != null) {
-			assets.blockItemTextures().beforeReload();
+			assets.newerTextures().beforeReload();
 		}
 	}
 }

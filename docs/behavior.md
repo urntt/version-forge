@@ -1031,9 +1031,17 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **1.8.9**: its own textures. 1.7.10 has nearly the same ones.
 - **26.4.1**: most textures were drawn anew for 1.14, and some later.
 - **Here.** Every texture of a block, an item, a chest, a sign, a minecart, an armor stand, the enchanting table's book, and worn armor whose picture differs between the two releases. All have the same size, and 1.8.9's models take the same parts of them. `features.json` pairs their names (`replaces`), and `NewerTexturePack` hands them out under 1.8.9's. `RebuiltTextures` puts together those that 26.4.1 arranges differently: ender chests (the box lies upside down and backwards in the older texture), signs, beds, redstone dust, water (its texture is gray since 1.13), and clocks and compasses (a texture for each position of the hands). Spawn eggs get a model each, because 1.8.9 has one for all.
-- **Different.** Beds and banners stay flat as items, and command blocks have the back of 26.4.1's on all sides, because 1.8.9 has no other models for them. Water has the color of most of 26.4.1's biomes, times that of 1.8.9's biome. Mobs, paintings, arrows, boats, banners' patterns, and the pictures of screens stay as they are.
-- **Switching.** The game takes its textures up when it loads its resources, so `BlockItemTextures` makes it do so again (`Minecraft.refreshResources`) once the wanted textures differ from those in use, but not while a screen of a mod is open.
+- **Different.** Beds and banners stay flat as items, and command blocks have the back of 26.4.1's on all sides, because 1.8.9 has no other models for them. Water has the color of most of 26.4.1's biomes, times that of 1.8.9's biome. Mobs and screens have [features of their own](#mob-textures-mob_textures-display), and the newer boat comes with [Boats](#boats-boats-server-rule). Paintings, particles, the sun, the moon, the sky, and the patterns of banners look the same in both releases, pixel by pixel.
+- **Switching.** The game takes its textures up when it loads its resources, so `NewerTextures` makes it do so again (`Minecraft.refreshResources`) once the wanted textures differ from those in use, but not while a screen of a mod is open.
 - **Measured.** Each texture that the game finds, and the pixels on its texture atlas, against the files; those of 1.8.9 after switching back; the eggs' models; the frames of clocks and compasses; and which of the mod's and a resource pack's textures wins. Unit tests check the place of each pixel of the rebuilt ones.
+
+### Mob Textures (`mob_textures`, display)
+
+- **1.8.9**: its own textures. 1.7.10 has nearly the same ones.
+- **26.4.1**: most were drawn anew for 1.14, and some later.
+- **Here.** As [Block and Item Textures](#block-and-item-textures-block_item_textures-display), for every mob whose model still takes the same parts of its texture, the end crystal, arrows, and the skins Steve and Alex of players without one of their own. Four are put together: cows have no muzzle in 1.8.9, so its front is painted on their flat face; magma cubes have their slices in other places; villagers wear the clothes of the plains and of their trade in layers, which 1.8.9 needs in one picture, with the hat painted on the head; and zombie villagers have the body of a zombie, which is less deep than a villager's. 1.8.9 only tells the client which of five kinds a villager is, so it gets the trade that 26.4.1 makes of such a villager if it does not know more: farmer, librarian, cleric, armorer, or butcher.
+- **Different.** Horses, rabbits, bats, and zombie pigmen keep 1.8.9's textures, because the newer ones belong to models of a different shape. Creepers, endermen, silverfish, endermites, and the ender dragon look the same in both releases. Players without a skin of their own are Steve or Alex as in 1.8.9 and not one of nine.
+- **Measured.** As the blocks and items: what the game finds under each name, each feature on its own and all together, and the place of each pixel of those put together.
 
 ### Swing While Using Items (`swing_while_using`, display)
 
@@ -1153,6 +1161,14 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **26.4.1** (`BossHealthOverlay`, `LerpingBossEvent`): the server tells of its bosses. The first bar is 12 pixels below the top, each other 19 below the one before, and none starts below a third of the screen. Withers have purple bars, the dragon a pink one. A bar takes 0.1 seconds to follow the health.
 - **Here.** `BossBars` draws a bar for every `IBossDisplayData` in the client's world, in the order in which they arrived. That includes the hidden withers that servers and ViaRewind use as bars. Without any, a bar that another mod has set in `BossStatus` is drawn as before.
 - **Measured.** The bars and names of two withers and a dragon, how a bar follows a loss of health, and a bar without a boss.
+
+### Screen Textures (`screen_textures`, display)
+
+- **1.8.9**: its own pictures. 1.7.10 has the same ones.
+- **26.4.1**: most pictures of screens still are the same, pixel by pixel, although they lie in files of their own now. Different are the title, the button one points at (gray in a white frame instead of blue) with the locks of the world options, the empty and the half icon of the armor bar, the hammer on the anvil's screen, and the edges of books.
+- **Here.** `RebuiltTextures` puts the new parts into copies of 1.8.9's pictures (`gui/widgets`, `gui/icons`, `gui/container/anvil`, `gui/book`). The title has four pixels where 1.8.9's has one, and 1.8.9 draws it in two halves, so it is cut the same way.
+- **Different.** The words on the button one points at stay yellow, as 1.8.9 writes them. Screens whose arrangement has changed keep 1.8.9's picture: the brewing stand (which burns blaze powder now), the inventory, the creative tabs, the enchanting table, and those of horses and beacons. [Trade List](#trade-list-trade_list-client-feel) has the newer villager's screen. The view behind the title stays 1.8.9's.
+- **Measured.** As Mob Textures. Unit tests check which pixels change.
 
 ### GUI Scales (`gui_scale`, display)
 
@@ -1280,7 +1296,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 ## Newer sounds and textures
 
-`assets/version/newer_assets/features.json` lists the features that use sounds and textures of 26.4.1 which 1.8.9 lacks, and the files of each. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names; only [Block and Item Textures](#block-and-item-textures-block_item_textures-display) has none, because 1.8.9 has its own. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
+`assets/version/newer_assets/features.json` lists the features that use sounds and textures of 26.4.1 which 1.8.9 lacks, and the files of each. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names; only the features about textures that 1.8.9 has itself, such as [Block and Item Textures](#block-and-item-textures-block_item_textures-display), have none. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
 
 - **From an installed copy**, the sounds are found by their hash in the launcher's `assets/objects`, which all versions share, and the textures in the version's jar.
 - **From Mojang's servers**, sounds are single files. Of the client's jar, only the bytes of the wanted entries are requested (`Range`), and the mod unpacks them. One request gets entries that are close to each other, with what lies between them.

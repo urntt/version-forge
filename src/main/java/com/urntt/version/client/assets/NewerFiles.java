@@ -34,6 +34,7 @@ public final class NewerFiles {
 	private final Map<String, NewerFile> files = new LinkedHashMap<>();
 	private final Map<String, Set<NewerFile>> filesByUser = new HashMap<>();
 	private final Map<String, String> replacements = new TreeMap<>();
+	private final Map<String, String> usersOfReplacements = new HashMap<>();
 
 	NewerFiles(final JsonObject features, final JsonObject source) {
 		this.source = source;
@@ -45,7 +46,10 @@ public final class NewerFiles {
 		for (Map.Entry<String, JsonElement> feature : features.entrySet()) {
 			JsonObject names = feature.getValue().getAsJsonObject();
 			if (names.has(REPLACES)) {
-				names.getAsJsonObject(REPLACES).entrySet().forEach(old -> this.replacements.put(old.getKey(), old.getValue().getAsString()));
+				names.getAsJsonObject(REPLACES).entrySet().forEach(old -> {
+					this.replacements.put(old.getKey(), old.getValue().getAsString());
+					this.usersOfReplacements.put(old.getKey(), feature.getKey());
+				});
 			}
 			this.filesByUser.put(feature.getKey(), this.filesOf(names));
 		}
@@ -124,6 +128,11 @@ public final class NewerFiles {
 	/** The newer names of the textures that take the place of 1.8.9's as they are, by the names in 1.8.9. */
 	Map<String, String> replacements() {
 		return Collections.unmodifiableMap(this.replacements);
+	}
+
+	/** The id of the feature that shows one of the {@link #replacements()} instead of 1.8.9's texture {@code name}. */
+	String userOfReplacement(final String name) {
+		return this.usersOfReplacements.get(name);
 	}
 
 	/** The names of the sound events with the newer release's choice of sounds, as its {@code sounds.json} lists them. */

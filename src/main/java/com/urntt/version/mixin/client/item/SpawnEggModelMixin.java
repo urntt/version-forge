@@ -15,7 +15,7 @@ public abstract class SpawnEggModelMixin {
 	@Inject(method = "getItemModel(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/client/resources/model/IBakedModel;", at = @At("HEAD"),
 			cancellable = true)
 	private void version$egg(final ItemStack stack, final CallbackInfoReturnable<IBakedModel> cir) {
-		IBakedModel model = ClientProxy.newerAssets().blockItemTextures().model(stack);
+		IBakedModel model = ClientProxy.newerAssets().newerTextures().model(stack);
 		if (model != null) {
 			cir.setReturnValue(model);
 		}

@@ -49,8 +49,12 @@
 		]
 	},
 	"air_bubbles": {
-		"sounds": ["ui.hud.bubble_pop"],
-		"textures": ["gui/sprites/hud/air_empty"]
+		"sounds": [
+			"ui.hud.bubble_pop"
+		],
+		"textures": [
+			"gui/sprites/hud/air_empty"
+		]
 	},
 	"armor_sounds": {
 		"sounds": [
@@ -730,7 +734,9 @@
 			"entity.boat.paddle_land",
 			"entity.boat.paddle_water"
 		],
-		"textures": ["entity/boat/oak"]
+		"textures": [
+			"entity/boat/oak"
+		]
 	},
 	"boss_bars": {
 		"textures": [
@@ -767,7 +773,9 @@
 		]
 	},
 	"distortion": {
-		"textures": ["misc/nausea"]
+		"textures": [
+			"misc/nausea"
+		]
 	},
 	"glint": {
 		"textures": [
@@ -776,7 +784,9 @@
 		]
 	},
 	"glowing": {
-		"textures": ["mob_effect/glowing"]
+		"textures": [
+			"mob_effect/glowing"
+		]
 	},
 	"hud_effects": {
 		"textures": [
@@ -812,6 +822,58 @@
 			"gui/sprites/hud/locator_bar_dot/default_2",
 			"gui/sprites/hud/locator_bar_dot/default_3"
 		]
+	},
+	"mob_textures": {
+		"textures": [
+			"entity/cow/cow_temperate",
+			"entity/cow/mooshroom_red",
+			"entity/equipment/pig_saddle/saddle",
+			"entity/pig/pig_temperate",
+			"entity/slime/magmacube",
+			"entity/villager/profession/armorer",
+			"entity/villager/profession/butcher",
+			"entity/villager/profession/cleric",
+			"entity/villager/profession/farmer",
+			"entity/villager/profession/librarian",
+			"entity/villager/type/plains",
+			"entity/villager/villager",
+			"entity/zombie_villager/type/plains",
+			"entity/zombie_villager/zombie_villager"
+		],
+		"replaces": {
+			"entity/alex": "entity/player/slim/alex",
+			"entity/arrow": "entity/projectiles/arrow",
+			"entity/blaze": "entity/blaze/blaze",
+			"entity/cat/black": "entity/cat/cat_black",
+			"entity/cat/ocelot": "entity/cat/ocelot",
+			"entity/cat/red": "entity/cat/cat_red",
+			"entity/cat/siamese": "entity/cat/cat_siamese",
+			"entity/chicken": "entity/chicken/chicken_temperate",
+			"entity/endercrystal/endercrystal": "entity/end_crystal/end_crystal",
+			"entity/ghast/ghast": "entity/ghast/ghast",
+			"entity/ghast/ghast_shooting": "entity/ghast/ghast_shooting",
+			"entity/guardian": "entity/guardian/guardian",
+			"entity/guardian_elder": "entity/guardian/guardian_elder",
+			"entity/iron_golem": "entity/iron_golem/iron_golem",
+			"entity/sheep/sheep": "entity/sheep/sheep",
+			"entity/sheep/sheep_fur": "entity/sheep/sheep_wool",
+			"entity/skeleton/skeleton": "entity/skeleton/skeleton",
+			"entity/skeleton/wither_skeleton": "entity/skeleton/wither_skeleton",
+			"entity/slime/slime": "entity/slime/slime",
+			"entity/snowman": "entity/snow_golem/snow_golem",
+			"entity/spider/cave_spider": "entity/spider/cave_spider",
+			"entity/spider/spider": "entity/spider/spider",
+			"entity/squid": "entity/squid/squid",
+			"entity/steve": "entity/player/wide/steve",
+			"entity/witch": "entity/witch/witch",
+			"entity/wither/wither": "entity/wither/wither",
+			"entity/wither/wither_invulnerable": "entity/wither/wither_invulnerable",
+			"entity/wolf/wolf": "entity/wolf/wolf",
+			"entity/wolf/wolf_angry": "entity/wolf/wolf_angry",
+			"entity/wolf/wolf_collar": "entity/wolf/wolf_collar",
+			"entity/wolf/wolf_tame": "entity/wolf/wolf_tame",
+			"entity/zombie/zombie": "entity/zombie/zombie"
+		}
 	},
 	"mode_switcher": {
 		"textures": [
@@ -855,6 +917,18 @@
 			"gui/sprites/recipe_book/tab_selected"
 		]
 	},
+	"screen_textures": {
+		"textures": [
+			"gui/book",
+			"gui/container/anvil",
+			"gui/sprites/hud/armor_empty",
+			"gui/sprites/hud/armor_half",
+			"gui/sprites/widget/button_highlighted",
+			"gui/sprites/widget/locked_button_highlighted",
+			"gui/sprites/widget/unlocked_button_highlighted",
+			"gui/title/minecraft"
+		]
+	},
 	"sweep": {
 		"textures": [
 			"particle/sweep_0",
@@ -883,7 +957,9 @@
 		]
 	},
 	"walker_enchants": {
-		"sounds": ["particle.soul_escape"],
+		"sounds": [
+			"particle.soul_escape"
+		],
 		"textures": [
 			"particle/soul_0",
 			"particle/soul_1",
