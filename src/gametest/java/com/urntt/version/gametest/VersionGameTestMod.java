@@ -41,7 +41,7 @@ public final class VersionGameTestMod {
 			new VersionItemLooksGameTest(), new VersionHandsGameTest(), new VersionOffhandUsesGameTest(), new VersionOptionsGameTest(), new VersionToolsGameTest(), new VersionNewerRulesGameTest(), new VersionPlacingGameTest(), new VersionWaterloggingGameTest(), new VersionCommandsGameTest(), new VersionExecuteGameTest(), new VersionNewerCommandsGameTest(), new VersionEnchantmentsGameTest(), new VersionPotionsGameTest(), new VersionEffectsGameTest(),
 			new VersionRecipeBookGameTest(), new VersionAdvancementsGameTest(), new VersionTriggersGameTest(), new VersionScreensGameTest(), new VersionCreativeGameTest(), new VersionLocatorGameTest(), new VersionRowingGameTest(), new VersionBoatsGameTest(), new VersionOtherEquipmentGameTest(),
 			new VersionWorldRulesGameTest(),
-			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionServerGameTest(),
+			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionEverythingGameTest(), new VersionServerGameTest(),
 			new VersionViaForgeGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */
 	private static final long RUN_TIMEOUT_MINUTES = 40;

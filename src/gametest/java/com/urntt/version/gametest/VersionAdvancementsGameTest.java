@@ -345,6 +345,9 @@ final class VersionAdvancementsGameTest implements ClientGameTest {
 	}
 
 	private void checkPacks(final ClientGameTestContext context) {
+		LogWatch.expect("^The advancement test:newer does not work here: .* has no item trident");
+		LogWatch.expect("^The advancement test:broken is malformed");
+		LogWatch.expect("^The advancement test:lost is behind test:newer");
 		context.runOnServer(server -> {
 			VersionTriggersGameTest.write(server, "pack.mcmeta", "{'pack': {'pack_format': 1, 'description': ''}}");
 			VersionTriggersGameTest.write(server, "data/test/advancements/dirt.json", "{'display': {'icon': {'item': 'minecraft:dirt'}, 'title': 'Dirty', "

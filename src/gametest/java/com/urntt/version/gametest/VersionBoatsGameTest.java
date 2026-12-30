@@ -481,6 +481,8 @@ final class VersionBoatsGameTest implements ClientGameTest {
 
 	/** A client that says that its boat is in a wall, too far away, or in the air. */
 	private void checkCorrections(final ClientGameTestContext context) {
+		LogWatch.expect("^The boat of .* moved wrongly!");
+		LogWatch.expect("^The boat of .* moved too quickly!");
 		this.floor(Blocks.stone.getDefaultState());
 		this.course.fill(new BlockPos(-3, GROUND, 34), new BlockPos(3, GROUND + 1, 36), Blocks.stone.getDefaultState());
 		board(context, 0.5, GROUND, NEXT, 0.0F);
