@@ -117,9 +117,16 @@ repositories {
             includeGroup("cc.polyfrost")
         }
     }
-    maven("https://api.modrinth.com/maven") {
+    // ViaForge is only on GitHub.
+    ivy("https://github.com/urntt/ViaForge/releases/download") {
+        patternLayout {
+            artifact("v[revision]/[module]-[revision].[ext]")
+        }
+        metadataSources {
+            artifact()
+        }
         content {
-            includeGroup("maven.modrinth")
+            includeModule("com.viaversion", "viaforge-mc189")
         }
     }
 }
@@ -136,7 +143,7 @@ dependencies {
     "gametestAnnotationProcessor"("org.spongepowered:mixin:$mixin_processor_version:processor")
 
     // Optional: the mod loads without them.
-    modCompileOnly("maven.modrinth:viaforge:$viaforge_version")
+    modCompileOnly("com.viaversion:viaforge-mc189:$viaforge_version")
     modCompileOnly("cc.polyfrost:oneconfig-1.8.9-forge:$oneconfig_version") {
         isTransitive = false
     }
