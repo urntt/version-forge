@@ -222,7 +222,8 @@ final class VersionRowingGameTest implements ClientGameTest {
 			zombie.setDead();
 		});
 		clean(context);
-		this.course.fill(corner, corner.add(4, 3, 4), Blocks.flowing_water.getDefaultState().withProperty(BlockLiquid.LEVEL, 3));
+		// Not the block of flowing water, which would flow on until the boat is there.
+		this.course.fill(corner, corner.add(4, 3, 4), Blocks.water.getDefaultState().withProperty(BlockLiquid.LEVEL, 3));
 		expectHeights("sinking in a current", heights(context, GROUND + 0.5, 10, 2.0), new double[][] {
 				{1, GROUND + 0.5 - 0.0007}, {2, GROUND + 0.5 - 0.0021}, {10, GROUND + 0.5 - 0.0385}});
 		clean(context);
