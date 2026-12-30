@@ -272,7 +272,6 @@ public final class ClientEventHandler {
 		return translated.isPresent() ? Scene.translated(address, translated.getAsInt()) : Scene.multiplayer(address);
 	}
 
-	/** Flips the main toggle in the settings of the configuration mode and shows the outcome on the action bar. */
 	private void onAdvancements(final AdvancementsPayload told) {
 		ClientProxy.advancements().onTold(told);
 		if (told.isWhole() && told.isOn()) {
@@ -281,6 +280,7 @@ public final class ClientEventHandler {
 		}
 	}
 
+	/** Flips the main toggle in the settings of the configuration mode and shows the outcome on the action bar. */
 	private void toggle() {
 		VersionController.ToggleResult result = this.controller.toggle();
 		if (this.minecraft.thePlayer == null) {

@@ -33,8 +33,9 @@ import net.minecraftforge.fml.common.network.handshake.NetworkDispatcher;
 
 /**
  * Sends the server's versions, what players' hits are, where players are hit from, how entities move and glow, which
- * potions they carry and leave behind, which chests go together and which blocks have water in them, what is in players' hands, where others and boats are, what players have achieved,
- * and how fast the worlds move to clients that have the mod. Clients without it never receive anything.
+ * potions they carry and leave behind, which chests go together and which blocks have water in them, what is in players'
+ * hands, where others and boats are, what players have achieved, and how fast the worlds move to clients that have the
+ * mod. Clients without it never receive anything.
  *
  * <p>A client with the mod registers the channels: one with Forge while it logs in, and one that a proxy or protocol
  * mod translates for, such as a newer client with urntt/version, once it is in the world. The suggestions go out as
@@ -209,7 +210,6 @@ public final class VersionNetworking {
 		send(player, ChestsPayload.CHANNEL, chests::write);
 	}
 
-	/** Tells the client of {@code player}, if it has the mod, which blocks have water in them. */
 	/** Tells everyone who sees a chunk about its new biomes. Those without the mod only learn of them when they see it anew. */
 	public static void sendBiomes(final WorldServer world, final BiomesPayload biomes) {
 		for (EntityPlayer player : world.playerEntities) {
@@ -235,6 +235,7 @@ public final class VersionNetworking {
 		send(player, BossBarsPayload.CHANNEL, BossBarsPayload.of(BossBars.get().of(player))::write);
 	}
 
+	/** Tells the client of {@code player}, if it has the mod, which blocks have water in them. */
 	public static void sendWater(final EntityPlayerMP player, final WaterPayload water) {
 		send(player, WaterPayload.CHANNEL, water::write);
 	}
