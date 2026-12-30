@@ -23,6 +23,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
+import net.minecraft.client.renderer.ItemModelMesher;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
@@ -159,18 +160,22 @@ public final class VersionCreativeGameTest implements ClientGameTest {
 		open(context);
 		List<String> starts = new ArrayList<>();
 		Set<String> newer = new HashSet<>();
+		Set<String> without = new HashSet<>();
 		for (CreativeTabs tab : pages(context)) {
 			if (tab != CreativeTabs.tabInventory && tab != CreativeTabs.tabAllSearch) {
 				List<String> names = show(context, tab);
 				newer.addAll(names);
+				without.addAll(withoutModel(context));
 				starts.add(names.size() + " " + String.join(" ", names.subList(0, Math.min(3, names.size()))));
 			}
 		}
 		// Books of lower levels are only in the search.
 		Set<String> books = show(context, CreativeTabs.tabAllSearch).stream().filter(name -> name.startsWith("minecraft:enchanted_book"))
 				.collect(Collectors.toSet());
+		without.addAll(withoutModel(context));
 		close(context);
 		choose(context, GameVersion.VANILLA, false);
+		check(without.isEmpty(), "every item on the pages should have a model, but not " + without);
 		check(newer.stream().filter(name -> name.startsWith("minecraft:enchanted_book")).count() < books.size(),
 				"the page with the books should only have those of the greatest levels");
 		newer.addAll(books);
@@ -199,6 +204,15 @@ public final class VersionCreativeGameTest implements ClientGameTest {
 		return context.computeOnClient(client -> {
 			Internals.call(Internals.method(GuiContainerCreative.class, "setCurrentCreativeTab", CreativeTabs.class), client.currentScreen, tab);
 			return items(client).stream().map(VersionCreativeGameTest::name).collect(Collectors.toList());
+		});
+	}
+
+	/** What the open page draws as black and purple squares. */
+	private static List<String> withoutModel(final ClientGameTestContext context) {
+		return context.computeOnClient(client -> {
+			ItemModelMesher models = client.getRenderItem().getItemModelMesher();
+			return items(client).stream().filter(stack -> stack != null && models.getItemModel(stack) == models.getModelManager().getMissingModel())
+					.map(VersionCreativeGameTest::name).collect(Collectors.toList());
 		});
 	}
 

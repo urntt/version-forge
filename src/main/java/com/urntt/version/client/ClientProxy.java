@@ -18,6 +18,7 @@ import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.compat.oneconfig.OneConfigIntegration;
 import com.urntt.version.client.compat.viaforge.ViaForgeIntegration;
 import com.urntt.version.client.config.VersionConfig;
+import com.urntt.version.client.creative.CreativeItems;
 import com.urntt.version.client.debug.DebugKeys;
 import com.urntt.version.client.entity.TeamCollisions;
 import com.urntt.version.client.hand.OwnHands;
@@ -108,6 +109,7 @@ public final class ClientProxy extends CommonProxy {
 		ownHands = new OwnHands(KEY_CATEGORY);
 		MinecraftForge.EVENT_BUS.register(ownHands);
 		PotionModels.register();
+		CreativeItems.registerModels();
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
 		// Forge tells every server the client's channels while it logs in.

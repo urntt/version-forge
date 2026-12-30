@@ -1209,9 +1209,9 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 
 - **1.8.9** (`CreativeTabs`, `GuiContainerCreative`): ten pages, each in the order of the items' numbers. 1.7.10 does the same.
 - **26.4.1** (`CreativeModeTabs`, since 1.19.3): ten other pages in an order that puts what belongs together side by side, and a page for operators.
-- **Here.** `creative_tabs.json` lists 26.4.1's order for everything that 1.8.9 has. What 1.8.9 has but the list does not, such as items that other mods put on vanilla's pages, goes to the end of the page that replaces theirs. Pages of other mods are on further screens, where Search, Inventory, and the pages for saved hotbars and operators stay. The tabs are cut out of 1.8.9's picture, as narrow as 26.4.1's. Saved hotbars have a page with [Saved Hotbars](#saved-hotbars-saved_hotbars-display) of 26.4.1.
+- **Here.** `creative_tabs.json` lists 26.4.1's order for everything that 1.8.9 has. What 1.8.9 has but the list does not, such as items that other mods put on vanilla's pages, goes to the end of the page that replaces theirs. Pages of other mods are on further screens, where Search, Inventory, and the pages for saved hotbars and operators stay. The tabs are cut out of 1.8.9's picture, as narrow as 26.4.1's. 1.8.9 has a model for farmland as an item, but never loads it, so `CreativeItems` does. Saved hotbars have a page with [Saved Hotbars](#saved-hotbars-saved_hotbars-display) of 26.4.1.
 - **Differences.** Colored beds and rockets with a flight time do not exist in 1.8.9 or are only one item there.
-- **Measured.** The names and places of the tabs, that a click hits what is drawn, that no item of 1.8.9's pages is missing and which are added, the order of each page, the search, the saved hotbars, and pages of another mod.
+- **Measured.** The names and places of the tabs, that a click hits what is drawn, that no item of 1.8.9's pages is missing and which are added, that all of them have a model, the order of each page, the search, the saved hotbars, and pages of another mod.
 
 ### Pick Block From Inventory (`pick_inventory`, client feel)
 

@@ -21,13 +21,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.model.ModelLoader;
 
 /**
  * What {@linkplain CreativeCategory 26.4.1's pages} hold of the items that are there, in 26.4.1's order. Items are named as
@@ -45,6 +48,11 @@ public final class CreativeItems {
 	private final Map<String, Set<CreativeCategory>> places = new HashMap<>();
 	private final List<ItemStack> searched = new ArrayList<>();
 	private final Set<String> searchedKeys = new HashSet<>();
+
+	/** Farmland is only on the newer pages. 1.8.9 has a model of the item, but does not use it. */
+	public static void registerModels() {
+		ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(Blocks.farmland), 0, new ModelResourceLocation("farmland", "inventory"));
+	}
 
 	/** Looks at all items there are. */
 	CreativeItems(final Collection<CreativeCategory> categories, final Collection<CreativeTabs> otherTabs) {
