@@ -291,6 +291,12 @@ A server without the mod still moves every player as a standing one: it puts bac
 - **Swimming.** 26.4.1 does not bob the view while the player swims, although a swimming player can touch the ground. A player who swims with Swimming and Crawling keeps a still view too, whatever this feature follows (`PlayerPoseMixin`, `ViewBobMixin`).
 - **Measured.** The strength in each of the first five ticks of walking, and while swimming along the bottom of a pool.
 
+### Water on the Camera (`water_overlay`, display)
+
+- **1.8.9** (`ItemRenderer.renderWaterOverlayTexture`): while the player's eyes are under water, `textures/misc/underwater.png` covers the picture with an opacity of 0.5, as bright as the light at the player. It moves with the view. 1.7.10 does the same.
+- **26.4.1** (`LevelExtractor`, `ScreenEffectRenderer`): the same with an opacity of 0.1.
+- **Measured.** The color of a white picture behind the overlay, with both opacities.
+
 ## Combat
 
 What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knocking back while the player sprints; critical by the rule of 1.8.9 (`EntityPlayer.attackTargetEntityWithCurrentItem`), under which a sprinting player's hit can be critical too; and without damage when `attackEntityFrom` refuses it, for example because the target was hurt within the last 10 ticks. Whether it has its full strength is up to Attack Cooldown. `PlayerAttackMixin` works it out on the server right before the target is hurt and acts on it right after.

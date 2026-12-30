@@ -10,12 +10,15 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.gametest.mixin.EntityRendererInvoker;
 import com.urntt.version.movement.PosedPlayer;
+import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.UUID;
 import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityOtherPlayerMP;
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.ItemRenderer;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityArrow;
@@ -27,6 +30,8 @@ import net.minecraft.util.MouseHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.Explosion;
+import org.lwjgl.BufferUtils;
+import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Matrix4f;
 
 /**
@@ -58,6 +63,7 @@ final class VersionCameraGameTest implements ClientGameTest {
 		checkRawMouse(context, course);
 		context.runOnClient(client -> WindowFocus.pretend(client, false));
 		checkHurtTilt(context, course);
+		context.runOnClient(VersionCameraGameTest::checkWaterOverlay);
 		context.leaveWorld();
 	}
 
@@ -376,6 +382,38 @@ final class VersionCameraGameTest implements ClientGameTest {
 		float direction = context.computeOnClient(client -> ClientProxy.hurtTilt().direction(client.thePlayer));
 		check(direction == 0.0F, "a new connection should forget the last hit, was " + direction);
 		Settings.choose(context, Features.HURT_TILT, GameVersion.VANILLA);
+	}
+
+	/** Draws what 1.8.9 puts in front of the camera under water over a white picture, which shows how opaque it is. */
+	private static void checkWaterOverlay(final Minecraft client) {
+		int[] missing = new int[2];
+		for (GameVersion version : new GameVersion[] {GameVersion.V1_8_9, GameVersion.V26_4_1}) {
+			Settings.chooseNow(Features.WATER_OVERLAY, version);
+			GlStateManager.matrixMode(GL11.GL_PROJECTION);
+			GlStateManager.pushMatrix();
+			GlStateManager.loadIdentity();
+			GlStateManager.matrixMode(GL11.GL_MODELVIEW);
+			GlStateManager.pushMatrix();
+			GlStateManager.loadIdentity();
+			GlStateManager.clearColor(1.0F, 1.0F, 1.0F, 1.0F);
+			GlStateManager.clear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+			GlStateManager.enableTexture2D();
+			GlStateManager.disableLighting();
+			GlStateManager.disableAlpha();
+			Internals.call(Internals.method(ItemRenderer.class, "renderWaterOverlayTexture", float.class), client.entityRenderer.itemRenderer, 1.0F);
+			ByteBuffer pixel = BufferUtils.createByteBuffer(4);
+			GL11.glReadPixels(client.displayWidth / 2, client.displayHeight / 2, 1, 1, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, pixel);
+			missing[version == GameVersion.V26_4_1 ? 1 : 0] = 255 - (pixel.get(0) & 255);
+			GlStateManager.popMatrix();
+			GlStateManager.matrixMode(GL11.GL_PROJECTION);
+			GlStateManager.popMatrix();
+			GlStateManager.matrixMode(GL11.GL_MODELVIEW);
+			GlStateManager.enableAlpha();
+		}
+		Settings.chooseNow(Features.WATER_OVERLAY, GameVersion.VANILLA);
+		LOGGER.info("The water in front of the camera takes {} of 255 of the red with 1.8.9's opacity, and {} with 26.4.1's", missing[0], missing[1]);
+		check(missing[0] > 50 && Math.abs(missing[0] / 5.0 - missing[1]) <= 1.0, "26.4.1's water should hide a fifth of what 1.8.9's does, but takes "
+				+ missing[1] + " and not a fifth of " + missing[0]);
 	}
 
 	private interface Hit {

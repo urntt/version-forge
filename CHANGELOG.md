@@ -39,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Item Pickup, Thrown Items, Fireballs, Dropped Items, and Flat Dropped Items: how items look in the world.
 - Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
 - Sneak Camera, Bobbing Pitch, Bobbing Timing, and Hurt Tilt: how the camera moves when you sneak, walk, fall, and are hurt.
+- Water on the Camera: how much the texture in front of the camera hides under water.
 - Targeting Delay: whether your clicks aim where the camera looks or where you looked at the last tick.
 - Raw Mouse Input: whether your system's pointer speed and acceleration apply in the game.
 - Cinematic Camera Timing: whether the cinematic camera follows the mouse every frame or every tick.
