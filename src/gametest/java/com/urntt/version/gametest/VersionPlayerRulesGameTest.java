@@ -168,7 +168,8 @@ final class VersionPlayerRulesGameTest implements ClientGameTest {
 	/** A player who suffocates between pigs dies with the newer message, and respawns without a click with the rule. */
 	private static void checkRespawn(final ClientGameTestContext context) {
 		try (ChatRecorder chat = new ChatRecorder()) {
-			context.runOnServer(server -> PigPit.fill(world(server), 3));
+			// The server only updates the player when the client says something. The pigs must still be there after a client that is slow.
+			context.runOnServer(server -> PigPit.fill(world(server), 3, 1000.0F));
 			set(context, NewerGameRule.MAX_ENTITY_CRAMMING, 1);
 			context.runOnServer(server -> {
 				EntityPlayerMP player = player(server);
@@ -179,6 +180,7 @@ final class VersionPlayerRulesGameTest implements ClientGameTest {
 			reset(context, NewerGameRule.MAX_ENTITY_CRAMMING);
 			String name = context.computeOnClient(client -> client.thePlayer.getName());
 			context.waitFor("the message", client -> chat.contains(name + " was squished too much"));
+			context.runCommand("kill @e[type=Pig]");
 		}
 		GameRuleValues.waitForServer(context, 40);
 		check(context.computeOnClient(client -> client.currentScreen instanceof GuiGameOver && client.thePlayer.getHealth() <= 0.0F),
