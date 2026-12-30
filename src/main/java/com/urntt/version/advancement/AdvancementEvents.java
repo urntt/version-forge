@@ -1,5 +1,6 @@
 package com.urntt.version.advancement;
 
+import java.util.ArrayList;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -37,10 +38,6 @@ public final class AdvancementEvents {
 		EntityPlayerMP player = (EntityPlayerMP) event.player;
 		Advancements.of(player).ifPresent(own -> {
 			own.journeys.follow(player);
-			Trigger.TICK.fire(player, null);
-			if (player.ticksExisted % TICKS_PER_SECOND == 0) {
-				Trigger.LOCATION.fire(player, null);
-			}
 			if (own.isWaiting(Trigger.ENTER_BLOCK)) {
 				touchBlocks(player);
 			}
@@ -61,11 +58,22 @@ public final class AdvancementEvents {
 		}
 	}
 
-	/** Once everything has happened in a tick, the clients learn about it. */
+	/**
+	 * Once everything has happened in a tick, the clients learn about it. What depends on the time is here too: in 1.8.9, a
+	 * player on the server only has a tick for each packet from their client, which come unevenly.
+	 */
 	@SubscribeEvent
 	public void onServerTick(final TickEvent.ServerTickEvent event) {
-		if (event.phase == TickEvent.Phase.END) {
-			MinecraftServer.getServer().getConfigurationManager().getPlayerList().forEach(Advancements::update);
+		if (event.phase != TickEvent.Phase.END) {
+			return;
+		}
+		// A copy, because what an advancement runs can make players leave.
+		for (EntityPlayerMP player : new ArrayList<>(MinecraftServer.getServer().getConfigurationManager().getPlayerList())) {
+			Trigger.TICK.fire(player, null);
+			if (player.ticksExisted % TICKS_PER_SECOND == 0) {
+				Trigger.LOCATION.fire(player, null);
+			}
+			Advancements.update(player);
 		}
 	}
 

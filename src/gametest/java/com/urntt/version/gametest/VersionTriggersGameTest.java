@@ -644,11 +644,11 @@ final class VersionTriggersGameTest implements ClientGameTest {
 		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 	}
 
-	/** Lets the place of the player count, which otherwise happens once per second. */
+	/** Lets the place of the player count, which otherwise happens once per second, whether or not their client sends anything. */
 	private static void look(final EntityPlayerMP player) {
 		int age = player.ticksExisted;
 		player.ticksExisted = 20;
-		new AdvancementEvents().onPlayerTick(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, player));
+		new AdvancementEvents().onServerTick(new TickEvent.ServerTickEvent(TickEvent.Phase.END));
 		player.ticksExisted = age;
 	}
 
@@ -706,9 +706,14 @@ final class VersionTriggersGameTest implements ClientGameTest {
 			player(server).setPositionAndUpdate(0.5, GROUND, 0.5);
 		});
 		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
+		context.runOnServer(server -> {
+			EntityPlayerMP player = player(server);
+			player.setPosition(200.5, GROUND, 0.5);
+			look(player);
+			check(own(server).isDone(get("test:location")), "the place should count each second, whether or not the client has just sent something");
+		});
 		context.runCommand("tp @p 200 " + GROUND + " 0");
-		GameRuleValues.waitForAnswer(context, NOTICE_TICKS + 25);
-		context.runOnServer(server -> check(own(server).isDone(get("test:location")), "the place should count"));
+		GameRuleValues.waitForAnswer(context, NOTICE_TICKS);
 		context.runOnServer(server -> LOGGER.info("The player is at {}", player(server).getPositionVector()));
 		this.checkFall(context);
 		this.checkDimensions(context);
