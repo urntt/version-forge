@@ -35,6 +35,8 @@ public enum NewerOption {
 	CHAT_DRAFTS("chat_drafts", Kind.DISPLAY),
 	/** Whether the sneak key toggles sneaking instead of having to be held. */
 	SNEAK_TOGGLE("sneak_toggle", Kind.DISPLAY),
+	/** Whether the sprint key does the same with sprinting. */
+	SPRINT_TOGGLE("sprint_toggle", Kind.DISPLAY),
 	/** Whether the attack key goes on until it is pressed again. */
 	ATTACK_TOGGLE("attack_toggle", Kind.CLIENT_FEEL),
 	/** Whether the use key goes on until it is pressed again. */
@@ -131,6 +133,11 @@ public enum NewerOption {
 
 	public boolean isPercentage() {
 		return this.isPercentage;
+	}
+
+	/** Whether the handle of its slider is at the square root of its share, as in 26.4.1, which makes small values easier to choose. */
+	public boolean isFineWhenSmall() {
+		return this == FOV_EFFECTS;
 	}
 
 	public int minimum() {

@@ -176,7 +176,10 @@ final class VersionClientGameTest implements ClientGameTest {
 		check(label.equals(I18n.format(NewerOption.BIOME_BLEND.nameKey()) + ": 9x9"), "the slider should show how many blocks it mixes, was " + label);
 		click(context, NewerOption.FOV_EFFECTS.nameKey());
 		label = context.computeOnClient(client -> buttons().get(NewerOption.FOV_EFFECTS.nameKey()).displayString);
-		check(label.equals(I18n.format(NewerOption.FOV_EFFECTS.nameKey()) + ": 50%"), "the slider should show its percentage, was " + label);
+		check(label.equals(I18n.format(NewerOption.FOV_EFFECTS.nameKey()) + ": 25%"), "half of 26.4.1's slider should be 25 %, was " + label);
+		click(context, NewerOption.DISTORTION.nameKey());
+		label = context.computeOnClient(client -> buttons().get(NewerOption.DISTORTION.nameKey()).displayString);
+		check(label.equals(I18n.format(NewerOption.DISTORTION.nameKey()) + ": 50%"), "half of the slider should be 50 %, was " + label);
 		click(context, NewerOption.ATTACK_INDICATOR.nameKey());
 		check(saved().options().get(NewerOption.ATTACK_INDICATOR) == 2, "a click should choose the next value of a list");
 		label = context.computeOnClient(client -> buttons().get(NewerOption.ATTACK_INDICATOR.nameKey()).displayString);

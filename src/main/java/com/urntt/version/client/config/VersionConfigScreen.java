@@ -29,6 +29,7 @@ import net.minecraft.client.gui.GuiListExtended;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MathHelper;
 import org.lwjgl.input.Keyboard;
 
 /**
@@ -573,11 +574,16 @@ public final class VersionConfigScreen extends GuiScreen {
 
 		private void drag(final int mouseX) {
 			float place = (mouseX - this.button.xPosition - HANDLE_WIDTH / 2) / (float) (this.button.width - HANDLE_WIDTH);
-			this.value = this.option.limit(Math.round(this.option.minimum() + place * (this.option.maximum() - this.option.minimum())));
+			float share = Math.max(0.0F, Math.min(place, 1.0F));
+			if (this.option.isFineWhenSmall()) {
+				share *= share;
+			}
+			this.value = this.option.limit(Math.round(this.option.minimum() + share * (this.option.maximum() - this.option.minimum())));
 		}
 
 		private int handleX() {
-			float place = (this.value - this.option.minimum()) / (float) (this.option.maximum() - this.option.minimum());
+			float share = (this.value - this.option.minimum()) / (float) (this.option.maximum() - this.option.minimum());
+			float place = this.option.isFineWhenSmall() ? MathHelper.sqrt_float(share) : share;
 			return this.button.xPosition + Math.round(place * (this.button.width - HANDLE_WIDTH));
 		}
 	}

@@ -101,6 +101,7 @@ final class VersionOptionsGameTest implements ClientGameTest {
 		expect("up up", press(context, sneak), "another press should turn sneaking off");
 		expect("up up", throughScreen(context, sneak), "a screen should not turn sneaking on");
 		expect("down up", press(context, attack), "the other keys should not be switched");
+		checkSprintToggle(context);
 
 		set(context, NewerOption.ATTACK_TOGGLE, 1);
 		set(context, NewerOption.USE_TOGGLE, 1);
@@ -128,6 +129,31 @@ final class VersionOptionsGameTest implements ClientGameTest {
 		set(context, NewerOption.USE_TOGGLE, 0);
 		expect("down up", press(context, sneak), "with the option off, the sneak key should work as before");
 		context.runOnClient(client -> WindowFocus.pretend(client, false));
+	}
+
+	/** Once toggled, sprinting starts with the forward key alone, also after a screen, until the key is pressed again. */
+	private static void checkSprintToggle(final ClientGameTestContext context) {
+		Function<GameSettings, KeyBinding> sprint = settings -> settings.keyBindSprint;
+		expect("down up", press(context, sprint), "1.8.9's sprint key should only be down while it is held");
+		check(!sprintsForward(context), "walking should not be sprinting");
+		set(context, NewerOption.SPRINT_TOGGLE, 1);
+		expect("down down", press(context, sprint), "a press should turn sprinting on");
+		check(sprintsForward(context), "the player should sprint with the forward key alone");
+		expect("up down", throughScreen(context, sprint), "sprinting should pause while a screen is open");
+		check(sprintsForward(context), "the player should sprint again after a screen");
+		expect("up up", press(context, sprint), "another press should turn sprinting off");
+		check(!sprintsForward(context), "the player should walk then");
+		set(context, NewerOption.SPRINT_TOGGLE, 0);
+	}
+
+	private static boolean sprintsForward(final ClientGameTestContext context) {
+		context.holdKey(settings -> settings.keyBindForward);
+		context.waitTicks(3);
+		boolean sprints = context.computeOnClient(client -> client.thePlayer.isSprinting());
+		context.releaseKey(settings -> settings.keyBindForward);
+		context.waitTicks(3);
+		check(!context.computeOnClient(client -> client.thePlayer.isSprinting()), "the player should stop without the forward key");
+		return sprints;
 	}
 
 	/** Dying opens a screen, which must not turn sneaking on again in the new life. */
@@ -300,6 +326,28 @@ final class VersionOptionsGameTest implements ClientGameTest {
 					+ ", but were " + found);
 		}
 		context.runCommand("fill -1 " + GROUND + " -1 1 " + (GROUND + 3) + " 1 air");
+		checkSprintingFov(context);
+	}
+
+	/** How much wider the picture gets while the player sprints, up to what the game gives to OpenGL. */
+	private static void checkSprintingFov(final ClientGameTestContext context) {
+		context.holdKey(settings -> settings.keyBindForward);
+		context.holdKey(settings -> settings.keyBindSprint);
+		int[] percentages = {100, 10, 3, 0};
+		double[] expected = {1.15, 1.015, 1.0045, 1.0};
+		for (int i = 0; i < percentages.length; i++) {
+			set(context, NewerOption.FOV_EFFECTS, percentages[i]);
+			context.runOnClient(client -> client.thePlayer.setPosition(0.5, GROUND, 0.5));
+			context.waitTicks(20);
+			double wider = context.computeOnClient(client -> (Float) Internals.call(Internals.method(EntityRenderer.class, "getFOVModifier", float.class,
+					boolean.class), client.entityRenderer, 1.0F, true) / client.gameSettings.fovSetting);
+			LOGGER.info("With {} % FOV effects, sprinting makes the field of view {} times as wide", percentages[i], wider);
+			check(Math.abs(wider - expected[i]) < 1.0E-4, "with " + percentages[i] + " % FOV effects, sprinting should make the field of view "
+					+ expected[i] + " times as wide, as in 26.4.1, but made it " + wider);
+		}
+		context.releaseKey(settings -> settings.keyBindSprint);
+		context.releaseKey(settings -> settings.keyBindForward);
+		set(context, NewerOption.FOV_EFFECTS, 100);
 	}
 
 	private static String fieldOfView(final Minecraft client) {
