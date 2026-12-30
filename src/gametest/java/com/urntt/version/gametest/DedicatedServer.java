@@ -89,6 +89,8 @@ final class DedicatedServer implements AutoCloseable {
 			DedicatedServer server = new DedicatedServer(directory, port, builder.start());
 			server.readOutput();
 			server.waitForOutput("Done (", 0, START_TIMEOUT_MILLIS);
+			// Forge lets players in only after that, and before the first tick, in which the server runs commands.
+			server.run("list", "There are 0");
 			LOGGER.info("Started the server {} on port {}", name, port);
 			return server;
 		} catch (IOException e) {
