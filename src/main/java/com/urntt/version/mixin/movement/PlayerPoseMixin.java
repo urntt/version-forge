@@ -4,6 +4,7 @@ import com.urntt.version.VersionRules;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.movement.FluidContact;
 import com.urntt.version.movement.PlayerPose;
 import com.urntt.version.movement.PosedPlayer;
 import com.urntt.version.water.Waterlogging;
@@ -57,6 +58,10 @@ public abstract class PlayerPoseMixin extends EntityLivingBase implements PosedP
 	@Unique
 	private boolean version$swimming;
 	@Unique
+	private boolean version$eyesInWater;
+	@Unique
+	private boolean version$eyesWereInWater;
+	@Unique
 	private float version$swimAmount;
 	@Unique
 	private float version$swimAmountBefore;
@@ -105,11 +110,23 @@ public abstract class PlayerPoseMixin extends EntityLivingBase implements PosedP
 		return this.version$swimAmountBefore + (this.version$swimAmount - this.version$swimAmountBefore) * partialTicks;
 	}
 
+	@Override
+	public boolean version$areEyesInWater() {
+		return this.version$eyesInWater;
+	}
+
+	@Override
+	public boolean version$wereEyesInWater() {
+		return this.version$eyesWereInWater;
+	}
+
 	/** {@code Entity.updateSwimming}: only a player whose eyes are under water starts to swim. */
 	@Override
 	public void version$updateSwimming() {
+		this.version$eyesWereInWater = this.version$eyesInWater;
+		this.version$eyesInWater = this.isInWater() && FluidContact.areEyesInWater(this);
 		this.version$swimming = this.version$isNewer(Features.POSES) && !this.capabilities.isFlying && !this.isRiding() && this.isSprinting()
-				&& this.isInWater() && (this.version$swimming || this.isInsideOfMaterial(Material.water)
+				&& this.isInWater() && (this.version$swimming || this.version$eyesInWater
 						&& Waterlogging.fluidAt(this.worldObj, new BlockPos(this.posX, this.posY, this.posZ)).getBlock().getMaterial() == Material.water);
 		this.version$swimAmountBefore = this.version$swimAmount;
 		float step = this.version$pose == PlayerPose.SWIMMING ? SWIM_STEP : -SWIM_STEP;

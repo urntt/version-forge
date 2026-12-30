@@ -45,6 +45,7 @@ final class VersionPoseGameTest implements ClientGameTest {
 		checkSwimmingUp(context, course);
 		checkSwimmingSprint(context, course);
 		checkFlying(context, course);
+		checkSprintingIntoWater(context, course);
 		context.leaveWorld();
 	}
 
@@ -292,6 +293,67 @@ final class VersionPoseGameTest implements ClientGameTest {
 		context.waitFor("survival mode", client -> !client.thePlayer.capabilities.allowFlying);
 		course.stand(0.5, Course.GROUND, ASIDE, EAST);
 		course.clear(START.add(-1, 0, -1), START.add(LENGTH, SURFACE - Course.GROUND, 1));
+	}
+
+	/**
+	 * Runs off a cliff and jumps off it into deep water, with everything as in 26.4.1. The height, the sprint, and the start of
+	 * swimming are those of 26.4.1 on the same course: a sprint ends at the surface, so only who holds the sprint key swims.
+	 */
+	private static void checkSprintingIntoWater(final ClientGameTestContext context, final Course course) {
+		Settings.configure(context, config -> config.applyPreset(GameVersion.V26_4_1));
+		for (boolean key : new boolean[] {true, false}) {
+			for (boolean jump : new boolean[] {true, false}) {
+				String way = (jump ? "jumping" : "running") + (key ? " with the sprint key" : " after pressing forward twice");
+				int[] ticks = sprintIntoWater(context, course, key, jump);
+				LOGGER.info("Into the water by {}: the sprint stops after {} ticks and starts again after {}, swimming after {}", way, ticks[0],
+						ticks[1], ticks[2]);
+				check(ticks[0] == (jump ? 12 : 6), "the water should end a sprint by " + way + " as soon as in 26.4.1, not after " + ticks[0] + " ticks");
+				int again = !key ? 0 : jump ? 17 : 27;
+				int swims = key ? again + 1 : 0;
+				check(ticks[1] == again && ticks[2] == swims, "a player should sprint after " + again + " and swim after " + swims + " ticks by " + way
+						+ ", but did so after " + ticks[1] + " and " + ticks[2]);
+			}
+		}
+		Settings.configure(context, config -> config.applyPreset(GameVersion.VANILLA));
+		reset(context);
+	}
+
+	/** After how many ticks the player stops sprinting, starts again, and swims, or 0 for never. */
+	private static int[] sprintIntoWater(final ClientGameTestContext context, final Course course, final boolean key, final boolean jump) {
+		BlockPos start = new BlockPos(-20, Course.GROUND, 0);
+		course.stand(0.5, Course.GROUND, ASIDE, EAST);
+		course.fill(start.add(-1, 0, -3), start.add(9, 6, 3), STONE);
+		course.fill(start.add(10, 0, -3), start.add(30, 6, 3), Blocks.glass.getDefaultState());
+		course.fill(start.add(10, 1, -2), start.add(29, 6, 2), WATER);
+		course.put(start.getX() + 2.5, Course.GROUND + 7.0, 0.5, EAST);
+		context.waitTicks(SETTLE_TICKS);
+		context.holdKey(settings -> settings.keyBindForward);
+		if (key) {
+			context.holdKey(settings -> settings.keyBindSprint);
+		} else {
+			context.waitTick();
+			context.releaseKey(settings -> settings.keyBindForward);
+			context.waitTick();
+			context.holdKey(settings -> settings.keyBindForward);
+		}
+		context.waitFor("the player at the edge", client -> client.thePlayer.posX > start.getX() + 9.4);
+		if (jump) {
+			context.holdKey(settings -> settings.keyBindJump);
+			context.waitTick();
+			context.releaseKey(settings -> settings.keyBindJump);
+		}
+		int[] ticks = new int[3];
+		for (int tick = 1; tick <= 50; tick++) {
+			context.waitTick();
+			boolean[] now = context.computeOnClient(client -> new boolean[] {!client.thePlayer.isSprinting(), client.thePlayer.isSprinting(),
+					((PosedPlayer) client.thePlayer).version$isSwimming()});
+			now[1] &= ticks[0] > 0;
+			for (int i = 0; i < ticks.length; i++) {
+				ticks[i] = ticks[i] == 0 && now[i] ? tick : ticks[i];
+			}
+		}
+		stop(context);
+		return ticks;
 	}
 
 	/** Digs a pool of water with walls. */

@@ -15,6 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -129,6 +130,19 @@ public final class FluidContact {
 			return (level >= SOURCE_LEVEL ? SOURCE_LEVEL : SOURCE_LEVEL - level) / LEVELS;
 		}
 		return block instanceof IFluidBlock ? Math.abs(((IFluidBlock) block).getFilledPercentage(world, pos)) : 1.0;
+	}
+
+	/** Whether a player's eyes are in water as 26.4.1 sees it: not between the surface and the top of the highest block of it. */
+	public static boolean areEyesInWater(final Entity player) {
+		World world = player.worldObj;
+		double eyes = player.posY + player.getEyeHeight();
+		BlockPos pos = new BlockPos(player.posX, eyes, player.posZ);
+		IBlockState state = Waterlogging.fluidAt(world, pos);
+		if (state.getBlock().getMaterial() != Material.water) {
+			return false;
+		}
+		boolean isCovered = Waterlogging.isSource(world, pos) && world.isSideSolid(pos.up(), EnumFacing.DOWN);
+		return isCovered || eyes <= pos.getY() + height(world, pos, state, Material.water);
 	}
 
 	public boolean isInside() {

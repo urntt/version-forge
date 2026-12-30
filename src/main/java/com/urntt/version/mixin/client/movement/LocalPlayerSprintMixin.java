@@ -7,7 +7,6 @@ import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.PosedPlayer;
-import net.minecraft.block.material.Material;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.potion.Potion;
@@ -112,7 +111,7 @@ public abstract class LocalPlayerSprintMixin {
 	/** The forward input that has to be at least 0.8 for a sprint to start: under water, crouching does not matter in 26.4.1. */
 	@Redirect(method = "onLivingUpdate", at = @At(value = "FIELD", target = FORWARD, opcode = Opcodes.GETFIELD, ordinal = 2))
 	private float version$forwardToStart(final MovementInput input) {
-		return version$isNewer(Features.POSES) && ((EntityPlayerSP) (Object) this).isInsideOfMaterial(Material.water)
+		return version$isNewer(Features.POSES) && ((PosedPlayer) this).version$areEyesInWater()
 				? version$forwardKey(input) : input.moveForward;
 	}
 
@@ -144,7 +143,7 @@ public abstract class LocalPlayerSprintMixin {
 	@Unique
 	private boolean version$isInShallowWater() {
 		EntityPlayerSP self = (EntityPlayerSP) (Object) this;
-		return version$isNewer(Features.SPRINT_BLIND_WATER) && self.isInWater() && !self.isInsideOfMaterial(Material.water)
+		return version$isNewer(Features.SPRINT_BLIND_WATER) && self.isInWater() && !((PosedPlayer) this).version$wereEyesInWater()
 				&& !self.capabilities.isFlying;
 	}
 

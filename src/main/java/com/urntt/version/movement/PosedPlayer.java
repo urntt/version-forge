@@ -17,6 +17,12 @@ public interface PosedPlayer {
 	/** Whether a crouching player would fit where the player is. */
 	boolean version$canCrouch();
 
+	/** Whether the player's eyes were in water at the start of this tick. */
+	boolean version$areEyesInWater();
+
+	/** The same a tick earlier, which is when 26.4.1 looks for what stops a sprint. */
+	boolean version$wereEyesInWater();
+
 	/** Decides whether the player swims, once their contact with water in this tick is known. */
 	void version$updateSwimming();
 
