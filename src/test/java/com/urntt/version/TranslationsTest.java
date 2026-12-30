@@ -259,7 +259,7 @@ class TranslationsTest {
 	}
 
 	/** Reads a 1.8.9 {@code .lang} file: one {@code key=value} per line. */
-	private static Map<String, String> load(final String language) throws IOException {
+	static Map<String, String> load(final String language) throws IOException {
 		Map<String, String> entries = new LinkedHashMap<>();
 		try (InputStream stream = TranslationsTest.class.getResourceAsStream(LANG_DIRECTORY + language + ".lang")) {
 			assertNotNull(stream, language + ".lang should exist");
