@@ -434,6 +434,8 @@ final class VersionEffectsGameTest implements ClientGameTest {
 			mob.setCurrentItemOrArmor(0, new ItemStack(Items.iron_sword));
 			mob.setCurrentItemOrArmor(4, new ItemStack(Blocks.glass));
 			mob.setNoAI(true);
+			// OptiFine lets even mobs without AI despawn.
+			mob.enablePersistence();
 			world(server).spawnEntityInWorld(mob);
 			mob.addPotionEffect(new PotionEffect(NewerEffect.GLOWING.id, 10_000, 0, false, false));
 			return mob.getEntityId();
