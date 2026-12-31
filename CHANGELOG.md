@@ -97,3 +97,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Attack Indicator, Biome Blend, Bold Outline, Subtitles, Chat Drafts, Left Main Hand, Auto-Jump, Sprint Window, and keys for sneaking, attacking, and using that switch instead of being held.
 - Swing on Clicks: an option that swings your arm on your own screen when you click while blocking, eating, or drawing a bow.
 - 29 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, `doImmediateRespawn`, and `locatorBar`, which shows players with the mod where the others are. They start on 1.8.9's behavior.
+- Exhaustion: how much jumping, swimming, walking, mining, damage, and the Hunger effect make you hungry.
+- Projectile Spread and Throwing on the Move: how far arrows and thrown items can miss, and whether they also have the speed of whoever lets go of them.
+- Splash Potions and Potion Durations: how long potions last when they are thrown, whom they reach, and how long Poison II and the long Poison and Regeneration last.
+- Trampling Farmland: whether chickens and other small mobs turn farmland into dirt.
+- Treasure in Open Water: whether a single block of water is enough to fish for treasure.
+- Respawn Protection: whether you are safe for three seconds after you join or respawn.
+- Skeletons with Bows and Baby Zombies in Sunlight: whether skeletons circle around you, and whether baby zombies burn by day.
+- Light in Water: how dark it gets under water and ice.

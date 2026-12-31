@@ -50,6 +50,7 @@ import com.urntt.version.server.ServerRules;
 import com.urntt.version.survival.WorldRuleEvents;
 import com.urntt.version.tick.TickEvents;
 import com.urntt.version.tick.Ticks;
+import com.urntt.version.water.ServerRelighting;
 import com.urntt.version.water.WaterEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
@@ -100,6 +101,7 @@ public final class VersionMod {
 		MinecraftForge.EVENT_BUS.register(new PotionEvents());
 		MinecraftForge.EVENT_BUS.register(new ChestPairEvents());
 		MinecraftForge.EVENT_BUS.register(new WaterEvents());
+		MinecraftForge.EVENT_BUS.register(new ServerRelighting());
 		ForcedChunks.register(this);
 		ClientMessages.register();
 		NewerEffect.register();

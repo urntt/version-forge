@@ -14,6 +14,7 @@ import com.urntt.version.client.hand.Hands;
 import com.urntt.version.client.potion.CarriedPotions;
 import com.urntt.version.client.potion.EffectParticles;
 import com.urntt.version.client.sound.StoppedSounds;
+import com.urntt.version.client.water.ClientRelighting;
 import com.urntt.version.client.water.WaterView;
 import com.urntt.version.client.world.ChangedBiomes;
 import com.urntt.version.feature.Choices;
@@ -71,6 +72,7 @@ public final class ClientEventHandler {
 	private final VersionController controller;
 	private final KeyBinding toggleKey;
 	private final KeyBinding openSettingsKey;
+	private final ClientRelighting relighting = new ClientRelighting();
 	/**
 	 * Joins, disconnects, and what the server sends, reported on network threads, applied in their order on the client thread at
 	 * the start of the next tick. {@link Minecraft#addScheduledTask} is not used because it locks the task queue, which
@@ -103,6 +105,7 @@ public final class ClientEventHandler {
 		ClientProxy.locatorBar().tick();
 		OwnBoat.tick(this.minecraft);
 		WaterView.tick(this.minecraft.theWorld);
+		this.relighting.tick(this.minecraft.theWorld);
 		if (this.minecraft.theWorld != null && !this.minecraft.isGamePaused()) {
 			SoulSpeedEffects.tick(this.minecraft.theWorld);
 			if (Ticks.client().runs()) {

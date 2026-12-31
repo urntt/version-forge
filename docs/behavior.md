@@ -344,6 +344,13 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (`Player.attack`), since 1.11: 0.1.
 - **Measured.** The exhaustion of a hit.
 
+### Exhaustion (`exhaustion`, server rule)
+
+- **1.8.9**: a jump costs 0.2, or 0.8 while sprinting (`EntityPlayer.jump`); a block of swimming or diving 0.015, of walking or sneaking 0.01, and of sprinting 0.1 (`addMovementStat`); a mined block 0.025 (`Block.harvestBlock`, `BlockIce.harvestBlock`); damage 0.3, except from inside, such as poison (`DamageSource.getHungerDamage`); and the Hunger effect 0.025 per level and tick (`Potion.performEffect`). 1.7.10 has the same numbers.
+- **26.4.1** (`FoodConstants`, since 1.11): 0.05, 0.2, 0.01, nothing, 0.1, 0.005, 0.1 with the same exceptions, and 0.005.
+- **Here.** `ExhaustionMixin`, `MiningExhaustionMixin`, and `HungerMixin` give `addExhaustion` a part of what vanilla does. What a hit costs is Attack Exhaustion, and healing Natural Regeneration.
+- **Measured.** The exhaustion after each of these in both versions.
+
 ### Weapon Damage (`weapons`, server rule)
 
 - **1.8.9**: on top of the player's 1, in wood, stone, iron, diamond, and gold, swords add 4, 5, 6, 7, and 4, axes 3, 4, 5, 6, and 3, pickaxes 2, 3, 4, 5, and 2, and shovels 1, 2, 3, 4, and 1. 1.7.10 does the same.
@@ -397,12 +404,33 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** `FishHookMixin`. 1.8.9 pulls what is hooked a little further up, by the root of the distance; items are pulled as in 26.4.1, without it.
 - **Measured.** Whether a bobber hooks a dropped item, the item's speed after reeling in, and what it costs.
 
+### Treasure in Open Water (`open_water`, server rule)
+
+- **1.8.9** (`EntityFishHook.getFishingResult`, with the chances in Forge's `FishingHooks`): junk, treasure, or fish by chance, wherever the bobber is. 1.7.10 does the same.
+- **26.4.1** (`FishingHook.calculateOpenWater`, since 1.16): treasure only if, from when the fish swims to the bobber on, each of the four layers from one block below it to two above, two blocks to each side, is only still water or, from some layer on, only air and lily pads, and the bobber is not out of the water for 10 ticks in total.
+- **Here.** `OpenWaterMixin` watches the water while the server's bobber floats, and lets vanilla roll again while it would be treasure, so that the others keep their shares.
+- **Measured.** How many of 4000 catches are treasure in a pond, in a hole of one block, and under a roof.
+
 ### Punch Resistance (`punch_resistance`, server rule)
 
 - **1.8.9** (`EntityArrow.onUpdate`): an arrow with Punch adds 0.6 per level along its way and 0.1 upwards, whoever it hits. 1.7.10 does the same.
 - **26.4.1** (`AbstractArrow.doKnockback`, since 1.19): the target's knockback resistance takes its share of the 0.6, and with full resistance nothing is added.
 - **Here.** `ArrowMixin`. The push that every hit gives is Knockback.
 - **Measured.** The speed Punch II adds to zombies that have just been hurt and resist 0, 0.5, and all of it: 1.2, 0.6, and 0 in 26.4.1, 1.2 each in 1.8.9.
+
+### Throwing on the Move (`shooter_motion`, server rule)
+
+- **1.8.9**: an arrow (`EntityArrow`'s constructor for bows) and what is thrown (`EntityThrowable`'s) only have the speed that the bow or the hand gives them. 1.7.10 does the same.
+- **26.4.1** (`Projectile.shootFromRotation`, `ServerPlayer.getKnownMovement`, since 1.9): the way that the player went in their last movement is added, the vertical part only off the ground. In a vehicle, that is the vehicle's.
+- **Here.** `ShotArrowMixin` and `ThrownMixin` add it once the projectile has its speed. Mobs do not, as in 26.4.1, whose mobs shoot in another way. Neither does the bobber of a fishing rod.
+- **Measured.** The speed of an arrow and a snowball from a player who has just moved by 0.25 blocks, on the ground and off it.
+
+### Projectile Spread (`projectile_spread`, server rule)
+
+- **1.8.9** (`EntityArrow.setThrowableHeading`, `EntityThrowable.setThrowableHeading`): each axis of the direction is off by a normally distributed number times 0.0075 for each point of inaccuracy, of which players have 1 and skeletons 2 to 14. 1.7.10 does the same.
+- **26.4.1** (`Projectile.getMovementToShoot`, since 1.19): by the difference of two random numbers times 0.0172275, so never by more than that. The mean deviation is about the same.
+- **Here.** `ShotArrowMixin` and `ThrownMixin` replace the random number. Bobbers and dispensers keep 1.8.9's.
+- **Measured.** The largest and the mean deviation of 20000 arrows and snowballs in each version.
 
 ### Targeting Margin (`target_margin`, client feel)
 
@@ -465,11 +493,39 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (`Consumables.ENCHANTED_GOLDEN_APPLE`), since 1.9: Regeneration II for 20 seconds and Absorption IV. Both add Resistance and Fire Resistance for 5 minutes, and the normal golden apple is the same.
 - **Measured.** The effects of both apples.
 
+### Splash Potions (`splash_potions`, server rule)
+
+- **1.8.9**: a splash potion lasts three quarters of the time, rounded up (`PotionHelper.getPotionEffects`). Everyone whose box is within 4 blocks to the side and 2 up and down of the bottle gets a part of it that falls from 1 to 0 over 4 blocks, measured from where the bottle was before its last move to their feet. Whoever it hit gets all of it, and effects of a second or less are left out (`EntityPotion.onImpact`). 1.7.10 does the same.
+- **26.4.1**: the whole time (`Potions`, since 1.9). The distance is that between the box of the bottle where it breaks and the box of the target, which grows from the third tick of the flight on by a twentieth of a block per tick to at most 0.3, and nobody is favored (`ThrownSplashPotion.onHitAsPotion`, since 1.21.5). Armor stands are left out.
+- **Here.** `PotionTimesMixin` changes the times, and with them the tooltips of the player; `ThrownPotionMixin` and `SplashArea` measure the distance. Effects that a potion has in its own data are as long as the data say in both versions.
+- **Measured.** What pigs have left at different distances and heights around a bottle that breaks on the ground, and one that is hit.
+
+### Potion Durations (`potion_times`, server rule)
+
+- **1.8.9** (`PotionHelper.getPotionEffects`): Poison II lasts 450 ticks, and extended Poison and Regeneration 2400. 1.7.10 does the same.
+- **26.4.1** (`Potions`, since 1.9): 432 and 1800. All others last as long in both.
+- **Here.** `PotionTimesMixin` changes what `ItemPotion.getEffects` answers for the number of a potion, so potions that are there already change, too, and tooltips show it.
+- **Measured.** Every potion that the creative inventory of 1.8.9 has, in both versions.
+
 ### Fall Damage (`fall_damage`, server rule)
 
 - **1.8.9** (`Entity.updateFallState`, `EntityLivingBase.fall`): the movement of the tick that lands is not added to the fall, and what is left past 3 blocks is rounded up. 1.7.10 does the same.
 - **26.4.1** (`Entity.updateFallDistanceAndCheckFallDamage`, `LivingEntity.calculateFallDamage`), since 1.21.5: it is added, and the damage is rounded down.
 - **Measured.** What counts of a real fall of 10 blocks, of a player and of a cow: 9.667 and 10. What falls that count for 3, 3.5, 4.25, and 5 blocks take: 0, 1, 2, and 2; 0, 0, 1, and 2.
+
+### Respawn Protection (`respawn_protection`, server rule)
+
+- **1.8.9** (`EntityPlayerMP.attackEntityFrom`): nothing but the void hurts a player for 60 ticks after they appeared. 1.7.10 does the same.
+- **26.4.1** (`ServerGamePacketListenerImpl.hasClientLoaded`, since 1.21.4): until the client says that it has loaded the world, for at most 60 ticks.
+- **Here.** A client of 1.8.9 does not say that. It closes its loading screen when it answers the position that the server gives it, so `RespawnProtectionMixin` ends the protection with the first movement packet that the server accepts.
+- **Measured.** Whether damage 10 ticks after a respawn hurts.
+
+### Trampling Farmland (`trampling`, server rule)
+
+- **1.8.9** (`BlockFarmland.onFallenUpon`): whoever falls on farmland turns it into dirt with a chance of the fall less half a block. Mobs only do with the rule `mobGriefing`, and without it they are not hurt by the fall either. 1.7.10 does the same.
+- **26.4.1** (`FarmlandBlock.fallOn`): only those whose width squared times height is more than 0.512 (since 1.9), and players only where they may build. The rule changes nothing about the damage.
+- **Here.** `TrampledFarmlandMixin` answers the question for the rule and asks it, the size, and the spawn protection when the block would change.
+- **Measured.** What chickens, pigs, and players leave of the farmland they fall on, and how the fall hurts a pig without the rule.
 
 ### Falling Through Water (`water_fall`, server rule)
 
@@ -545,6 +601,20 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **26.4.1** (`Monster.isDarkEnoughToSpawn`, since 1.18): the light of blocks has to be 0. The light of the sky still counts as before. The Nether has a limit of 15 for blocks, which is none.
 - **Here.** `MonsterLight`, also for the zombies that a hurt one calls. Monsters with a rule of their own, such as slimes and blazes, keep it.
 - **Measured.** The levels in which zombies can spawn: 0 to 7 in 1.8.9, 0 in 26.4.1. A hurt zombie calls another in both on a dark field, and in light 5 only in 1.8.9.
+
+### Skeletons with Bows (`skeleton_fight`, server rule)
+
+- **1.8.9** (`EntityAIArrowAttack`): a skeleton that has seen its target for a second within 15 blocks stands still and shoots every 20 to 60 ticks, by the distance, which also decides on the power of the arrow, from 0.1 to 1. 1.7.10 does the same.
+- **26.4.1** (`RangedBowAttackGoal`, since 1.9): it draws its bow for 20 ticks and shoots at full power, then waits for 40 ticks, or 20 on hard difficulty. Once it has seen its target for 20 ticks within 15 blocks, it walks around it at a quarter of its speed, forwards from three quarters of the squared distance on and backwards within a quarter, and may turn around every 20 ticks. It does not walk where there is no floor, or next to water, lava, fire, and cactuses.
+- **Here.** `SkeletonFightMixin` replaces the tick of the task for skeletons, and `StrafingMixin` teaches the move helper to walk sideways. How the skeleton holds the bow does not change. Skeletons without a bow already fight with their hands in 1.8.9.
+- **Measured.** How far a skeleton goes within 10 seconds, whether it comes closer or backs off, and when it shoots with which speed.
+
+### Baby Zombies in Sunlight (`baby_zombie_sun`, server rule)
+
+- **1.8.9** (`EntityZombie.onLivingUpdate`): only grown zombies burn under the open sky by day. 1.7.10 does the same.
+- **26.4.1** (`Zombie`, `EntityTypeTags.BURN_IN_DAYLIGHT`, since 1.13): all do.
+- **Here.** `SunlitZombieMixin` answers that the zombie is not a child where the game looks for the sun.
+- **Measured.** Whether a baby zombie burns after 10 seconds under the sun at noon, and that a grown one does in both versions.
 
 ### Experience Orb Merging (`orb_merge`, server rule)
 
@@ -859,6 +929,14 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** 1.8.9's states have no room for the property, so `WateredChunk` keeps the places of a chunk (`VersionWater` and `VersionFlowingWater` in the world's files), and clients with the mod are told (`version:water`). `Waterlogging.fluidAt` answers those who look for water: what entities and the camera are in, sponges, farmland, sugar cane, lily pads, bottles, lava, bubbles, boats, and this mod's own movement. `WaterFlow` and `WaterTicks` let the water flow out with 1.8.9's rules for a source, and `WaterFlowMixin` lets other water flow on next to it. The chunk draws it into the layer of other water.
 - **Differences.** Water in blocks does not take light away, and mobs do not plan their way around it. Players without the mod see the blocks dry, so their own movement in them is that of dry blocks. With 1.8.9 again, the places are kept, but there is no water in them. Blocks with water on newer servers through ViaForge look dry, as without the mod.
 - **Measured.** Which of 21 kinds of blocks keep the water of a source; between which of 51 pairs of blocks water passes, compared with `FlowingFluid.canPassThroughWall`; how far the water of a slab, stairs, a chest, and a fence flows, and that it dries up; new sources between two in slabs; buckets, bottles, and dispensers; a player, a falling pig, and a boat in it; the blocks around it, fire, and an explosion; what is left of it; which sides of it the chunk draws; and that it is saved.
+
+### Light in Water (`water_light`, server rule)
+
+- **1.8.9**: water and ice have a light opacity of 3 (`Block.registerBlocks`, `Block.getLightOpacity`), so light loses 3 levels in each block of them, both from the sky (`Chunk.generateSkylightMap`) and from block to block (`World.getRawLight`). 1.7.10 does the same.
+- **26.4.1** (`BlockBehaviour.getLightDampening`, since 1.13): 1 level.
+- **Here.** `LightOpacityMixin` and `LitChunkMixin` change the number where light is worked out. Grass still dies under water, for which 1.8.9 asks for the same number, and ice still melts from the same light around it (`MeltingIceMixin`).
+- Light is saved with chunks, so each chunk notes which version its light is of. `Relighting` works out the others again, the nearest ones first and for at most 10 milliseconds in each tick, once the two chunks around them are loaded, and the server sends them again. A client does so by itself where it follows another version than the server.
+- **Measured.** The light from the sky at depths of 1, 2, and 5 in a tank of water, and the light of glowstone behind ice, on both sides: for water placed with each version, after a change of the version, and after a world was saved with one version and loaded with the other.
 
 ### Aiming at Crops (`crop_outline`, client feel)
 
@@ -1264,25 +1342,26 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 | From | Newer behavior |
 | --- | --- |
-| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand, Boats, Lingering Potions, Tipped Arrows, Boss Bar and Sound Commands |
+| 1.9 | Velocity Cutoff, Sprint: Time Limit, Entity Pushing, Targeting Margin, Position Precision, Sweeping, Attack Cooldown, Critical Hits, Weapon Damage, Sharpness, Strength and Weakness, Armor, Protection Enchantments, Enchanted Golden Apple, Sword Blocking, Ladder Shape, Lily Pad Shape, Pane and Bars Shape, Boxes of Blocks, Aiming at Crops, Trapdoors on Ladders, Ender Pearl Cooldown, Glowing Entities, Mending, Free Trapdoors, Pick Block From Inventory, Offhand, Boats, Lingering Potions, Tipped Arrows, Boss Bar and Sound Commands, Throwing on the Move, Splash Potions, Potion Durations, Trampling Farmland, Skeletons with Bows |
 | 1.10 | Farmland Shape, Fishing for Items |
-| 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command, Curses |
+| 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command, Curses, Exhaustion |
 | 1.11.1 | Sweeping Edge |
 | 1.12 | Soft Landing, Bouncy Beds, Recipe Book, Advancements, Functions |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side, Waterlogged Blocks, Execute Subcommands, Newer Target Selectors, Coordinates with ^, Newer Command Forms, Data, Item, and Tag Commands, World Commands, Team Commands, Diving, Aiming With Full Buckets |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side, Waterlogged Blocks, Execute Subcommands, Newer Target Selectors, Coordinates with ^, Newer Command Forms, Data, Item, and Tag Commands, World Commands, Team Commands, Diving, Aiming With Full Buckets, Baby Zombies in Sunlight, Light in Water |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water, Trade List |
 | 1.14.2 | Sprint: Slow Input |
 | 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point, Entity Commands |
-| 1.16 | Shallow Lava, Lava Currents, Knockback |
+| 1.16 | Shallow Lava, Lava Currents, Knockback, Treasure in Open Water |
 | 1.17 | Experience Orb Merging |
 | 1.18 | Sprint: Walls, Monster Spawn Light |
 | 1.18.2 | Position Updates |
-| 1.19 | Walking Enchantments, Punch Resistance |
+| 1.19 | Walking Enchantments, Punch Resistance, Projectile Spread |
 | 1.19.4 | Armor Swapping |
 | 1.20 | Editing Signs |
 | 1.20.3 | Tick Command |
 | 1.20.5 | Creative Reach, Particles of Several Effects |
 | 1.21 | Step-Up |
+| 1.21.4 | Respawn Protection |
 | 1.21.5 | Sprint: Blindness and Water, Sprint: Double Tap, Blocks Along a Move, Fall Damage |
 | 26.2 | Slime Block Bounces |
 | 26.3 | Mining Fatigue |

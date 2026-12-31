@@ -1,5 +1,6 @@
 package com.urntt.version.enchantment;
 
+import com.urntt.version.water.WaterLight;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -100,7 +101,7 @@ public final class FrostedIce extends WorldSavedData {
 		Random random = this.world.rand;
 		Ice ice = this.blocks.get(pos);
 		boolean melts = (random.nextInt(3) == 0 || this.hasFewer(pos, FEW_NEIGHBORS))
-				&& this.world.getLightFromNeighbors(pos) > LIGHT - ice.age - Blocks.ice.getLightOpacity();
+				&& this.world.getLightFromNeighbors(pos) > LIGHT - ice.age - WaterLight.opacity(this.world, Blocks.ice, Blocks.ice.getLightOpacity());
 		if (!melts || !this.meltSlightly(pos)) {
 			ice.next = time + MathHelper.getRandomIntegerInRange(random, 20, 40);
 			this.markDirty();
