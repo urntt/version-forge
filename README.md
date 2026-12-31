@@ -13,7 +13,7 @@ This is the Minecraft 1.8.9 Forge counterpart of [version](https://github.com/ur
 - Every [feature](#features) can be set on its own to the behavior of 1.8.9 or of 26.4.1, some also to that of 1.7.10, and [presets](#presets) set all of them at once. [docs/behavior.md](docs/behavior.md) describes each one.
 - Everything starts on 1.8.9's own behavior, so installing the mod changes nothing until you choose.
 - The mod works on its own in singleplayer and on servers. [Servers](#servers) can install it too: they then apply the server-side rules to every player and suggest their settings to players who have the mod, who can follow or decline each suggestion.
-- The mod works together with [OptiFine](https://optifine.net/), tested with HD U M5. OptiFine lets your clicks aim where the camera looks by itself, so [Targeting Delay](docs/behavior.md#targeting-delay-target_lag-client-feel) then changes nothing.
+- The mod works together with [OptiFine](https://optifine.net/), tested with HD U M5. OptiFine lets your clicks aim where the camera looks by itself, so [Targeting Delay](docs/behavior.md#targeting-delay-target_lag-client-feel) then changes nothing. Its Clear Water thins the fog under water only while [Underwater Fog](docs/behavior.md#underwater-fog-water_fog-display) follows 1.7.10 or 1.8.9.
 
 **Contents:** [Risks](#risks) · [Features](#features) · [Options](#options) · [Installation](#installation) · [Usage](#usage) · [Newer Sounds and Textures](#newer-sounds-and-textures) · [Servers](#servers) · [Advancements and Data Packs](#advancements-and-data-packs) · [Servers of Other Versions](#servers-of-other-versions) · [Game Rules](#game-rules) · [Development](#development) · [License](#license)
 
@@ -92,6 +92,7 @@ A preset sets every feature to how one version behaved: **All 1.7.10**, **All 1.
 | [Cinematic Camera Timing](docs/behavior.md#cinematic-camera-timing-cinematic_camera-display) | Display | As 1.8.9. | The cinematic camera follows the mouse once per tick, so the view starts turning up to a tick after you move the mouse. | It follows every frame, from the frame you move the mouse in. |
 | [Bobbing Timing](docs/behavior.md#bobbing-timing-bob_timing-display) | Display | As 1.8.9. | View bobbing follows your speed right after you move. | It follows a tick later. |
 | [Water on the Camera](docs/behavior.md#water-on-the-camera-water_overlay-display) | Display | As 1.8.9. | Under water, a texture of water covers the picture with an opacity of 50%. | Its opacity is 10%. |
+| [Underwater Fog](docs/behavior.md#underwater-fog-water_fog-display) | Display | As in 1.8.9, but Water Breathing helps less. | You see about 20 blocks far under water, and farther with Respiration or Water Breathing. | You see 24 blocks far at first and up to 96 within 30 seconds, whatever you wear, and a little less in swamps. |
 
 ### Combat Feel
 
@@ -269,6 +270,7 @@ The menus of 26.4.1 have options that 1.8.9 lacks. They and Swing on Clicks, whi
 | Subtitles | The names of the sounds around you in the bottom right corner, with an arrow to those that are not in front of you. Works with the volume at zero. Sounds of other mods have no names unless those mods bring them. |
 | Chat Drafts | A message you did not send is there again when you open the chat, in gray. Backspace deletes it at once. |
 | Toggle Sneak, Toggle Sprint | You sneak until you press the key again, or sprint whenever you can. |
+| Sprint Window | Within how many ticks a second tap on the forward key starts a sprint. 1.8.9: 7, up to 10. Off: double-tapping never does. |
 | Toggle Attack, Toggle Use | The keys for attacking and using stay down until you press them again. Client feel: on servers without the mod only where the [multiplayer mode](#usage) allows it. |
 | Left Main Hand | You hold things in your left hand, and the offhand is the right one. Other players with the mod see it if the server has the mod too. |
 | Auto-Jump | You jump by yourself when you walk against something that is up to one block high. Client feel: on servers without the mod only where the [multiplayer mode](#usage) allows it. |
@@ -440,7 +442,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - 每项[功能](#功能)都可以单独设成 1.8.9 或 26.4.1 的行为，有些还可以设成 1.7.10 的，也可以用[预设](#预设)一次设置所有功能。[docs/behavior.md](docs/behavior.md)（英文）说明了每一项。
 - 一切默认都是 1.8.9 原本的行为，所以在你选择之前，安装本模组不会改变任何东西。
 - 模组在单人游戏和服务器上都能单独使用。[服务器](#服务器)也可以安装：这时服务端的规则对所有玩家生效，并把服务器的设置建议给装了本模组的玩家，玩家可以逐项跟随或拒绝。
-- 模组可以和 [OptiFine](https://optifine.net/) 一起使用，已用 HD U M5 测试。OptiFine 本身就让点击瞄准镜头看着的方向，所以这时“[选目标延迟](docs/behavior.md#targeting-delay-target_lag-client-feel)”选哪个版本都一样。
+- 模组可以和 [OptiFine](https://optifine.net/) 一起使用，已用 HD U M5 测试。OptiFine 本身就让点击瞄准镜头看着的方向，所以这时“[选目标延迟](docs/behavior.md#targeting-delay-target_lag-client-feel)”选哪个版本都一样。OptiFine 的“清澈水”只在“[水下的雾](docs/behavior.md#underwater-fog-water_fog-display)”选 1.7.10 或 1.8.9 时让水下的雾变淡。
 
 **目录：** [风险](#风险) · [功能](#功能) · [选项](#选项) · [安装](#安装) · [使用](#使用) · [新版音效和材质](#新版音效和材质) · [服务器](#服务器) · [进度和数据包](#进度和数据包) · [其他版本的服务器](#其他版本的服务器) · [游戏规则](#游戏规则) · [开发](#开发) · [许可证](#许可证)
 
@@ -519,6 +521,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | [电影视角的时机](docs/behavior.md#cinematic-camera-timing-cinematic_camera-display) | 显示 | 和 1.8.9 一样。 | 电影视角每刻跟随一次鼠标，所以移动鼠标后最多晚一刻视角才开始转。 | 每帧都跟随，移动鼠标的那一帧就开始转。 |
 | [视角摇晃的时机](docs/behavior.md#bobbing-timing-bob_timing-display) | 显示 | 和 1.8.9 一样。 | 视角摇晃在你移动之后马上跟上速度。 | 晚一刻才跟上。 |
 | [镜头前的水](docs/behavior.md#water-on-the-camera-water_overlay-display) | 显示 | 和 1.8.9 一样。 | 在水下时，一层水的材质盖住画面，不透明度是 50%。 | 不透明度是 10%。 |
+| [水下的雾](docs/behavior.md#underwater-fog-water_fog-display) | 显示 | 和 1.8.9 一样，但水下呼吸药水的帮助小一些。 | 在水下大约能看到 20 格远，有水下呼吸附魔或药水时更远。 | 一开始能看到 24 格，30 秒内逐渐到 96 格，和装备无关；在沼泽里稍近一些。 |
 
 ### 攻击手感
 
@@ -696,6 +699,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | 声音字幕 | 在右下角用文字显示周围的声音，不在前方的用箭头指出方向。音量为零时也有效。别的模组的声音没有名字，除非那个模组自带。 |
 | 保存聊天草稿 | 没发出的消息在下次打开聊天栏时还在，显示为灰色。按一次退格键就会全部删除。 |
 | 潜行：切换、疾跑：切换 | 按一下开始潜行，再按一下停止；疾跑则是按一下后，能疾跑时就一直疾跑。 |
+| 疾跑间隔 | 双击前进键时，第二下要在多少刻之内按下才会开始疾跑。1.8.9 是 7，最多 10。关闭后双击不会开始疾跑。 |
 | 攻击：切换、使用：切换 | 攻击键和使用键按一下就一直按着，直到再按一下。属于客户端手感：在没装本模组的服务器上，只有[多人游戏模式](#使用)允许时才有效。 |
 | 主手为左手 | 用左手拿东西，副手在右边。服务器也装了模组时，其他装了模组的玩家也会看到。 |
 | 自动跳跃 | 客户端手感：走到不超过一格高的东西前面时自动跳上去。没装模组的服务器上，要[多人游戏模式](#使用)允许才有效。 |

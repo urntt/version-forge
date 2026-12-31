@@ -180,6 +180,13 @@ final class VersionClientGameTest implements ClientGameTest {
 		click(context, NewerOption.DISTORTION.nameKey());
 		label = context.computeOnClient(client -> buttons().get(NewerOption.DISTORTION.nameKey()).displayString);
 		check(label.equals(I18n.format(NewerOption.DISTORTION.nameKey()) + ": 50%"), "half of the slider should be 50 %, was " + label);
+		String window = NewerOption.SPRINT_WINDOW.nameKey();
+		for (int value : new int[] {NewerOption.SPRINT_WINDOW.defaultValue(), 0}) {
+			Settings.configure(context, config -> config.setOption(NewerOption.SPRINT_WINDOW, value));
+			context.setScreen(() -> new VersionConfigScreen(null));
+			label = context.computeOnClient(client -> buttons().get(window).displayString);
+			check(label.equals(value == 0 ? "Sprint Window: OFF" : "Sprint Window: 7"), "the slider should show " + value + " ticks, was " + label);
+		}
 		click(context, NewerOption.ATTACK_INDICATOR.nameKey());
 		check(saved().options().get(NewerOption.ATTACK_INDICATOR) == 2, "a click should choose the next value of a list");
 		label = context.computeOnClient(client -> buttons().get(NewerOption.ATTACK_INDICATOR.nameKey()).displayString);

@@ -8,27 +8,32 @@ import net.minecraft.client.resources.I18n;
  * Builds option labels the way vanilla's options screens do, so they match the game's own buttons.
  */
 public final class Texts {
+	private static final String OFF = "options.off";
+
 	private Texts() {
 	}
 
 	/** Returns for example "version: ON", using vanilla's translated ON and OFF. */
 	public static String optionStatus(final String captionKey, final boolean value) {
-		return labelled(captionKey, I18n.format(value ? "options.on" : "options.off"));
+		return labelled(captionKey, I18n.format(value ? "options.on" : OFF));
 	}
 
 	/**
-	 * Returns how a number of {@code option} is written: a percentage or "Off", the blocks from one side to the other,
-	 * or the name that the value has.
+	 * Returns how a number of {@code option} is written: a percentage or a number of ticks, or "Off" for none, the blocks
+	 * from one side to the other, or the name that the value has.
 	 */
 	public static String optionValue(final NewerOption option, final int value) {
-		if (option.isPercentage()) {
-			return value == 0 ? I18n.format("options.off") : I18n.format(SettingKeys.PERCENT, value);
+		switch (option.unit()) {
+			case PERCENT:
+				return value == 0 ? I18n.format(OFF) : I18n.format(SettingKeys.PERCENT, value);
+			case TICKS:
+				return value == 0 ? I18n.format(OFF) : Integer.toString(value);
+			case BLOCKS_AROUND:
+				int width = 2 * value + 1;
+				return I18n.format(SettingKeys.SQUARE, width, width);
+			default:
+				return I18n.format(option.valueKeys().get(value));
 		}
-		if (!option.valueKeys().isEmpty()) {
-			return I18n.format(option.valueKeys().get(value));
-		}
-		int width = 2 * value + 1;
-		return I18n.format(SettingKeys.SQUARE, width, width);
 	}
 
 	/** Returns the translated caption followed by {@code value}, for example "Mode: Custom". */

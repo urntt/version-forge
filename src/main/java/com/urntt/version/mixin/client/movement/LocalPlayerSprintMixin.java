@@ -3,6 +3,7 @@ package com.urntt.version.mixin.client.movement;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.movement.MovedPlayer;
 import com.urntt.version.client.movement.SneakingInput;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
@@ -16,7 +17,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -31,6 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *   <li>{@link Features#SPRINT_START}: a press counts in the air too, only the key itself makes it, and walking backward or
  *       sneaking forgets the first one. In 1.7.10, sneaking did not matter, so letting go of it with forward held raised the
  *       input like a press.</li>
+ *   <li>{@link NewerOption#SPRINT_WINDOW}: how soon the second press has to follow.</li>
  *   <li>{@link Features#SPRINT_SLOW_INPUT}: any forward input keeps a sprint going.</li>
  *   <li>{@link Features#SPRINT_WALLS}: a wall that only turns the player a little aside does not stop them.</li>
  *   <li>{@link Features#SPRINT_BLIND_WATER}: blindness and water that does not reach the eyes stop a sprint, and water keeps
@@ -99,6 +103,12 @@ public abstract class LocalPlayerSprintMixin {
 			at = @At(value = "FIELD", target = "Lnet/minecraft/client/entity/EntityPlayerSP;onGround:Z", opcode = Opcodes.GETFIELD, ordinal = 0))
 	private boolean version$tapInAir(final EntityPlayerSP self) {
 		return self.onGround || version$isNewer(Features.SPRINT_START);
+	}
+
+	/** How many ticks the second tap may take; the same number further down is for flying. */
+	@ModifyConstant(method = "onLivingUpdate", constant = @Constant(intValue = 7, ordinal = 0))
+	private int version$sprintWindow(final int ticks) {
+		return NewerOption.SPRINT_WINDOW.value();
 	}
 
 	/** Vanilla only asks for blindness where a sprint could start. */

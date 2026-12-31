@@ -40,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Entity Pushing: how mobs push each other apart, and whether mobs and other players push you.
 - Sneak Camera, Bobbing Pitch, Bobbing Timing, and Hurt Tilt: how the camera moves when you sneak, walk, fall, and are hurt.
 - Water on the Camera: how much the texture in front of the camera hides under water.
+- Underwater Fog: how far you see under water, also as in 1.7.10.
 - Targeting Delay: whether your clicks aim where the camera looks or where you looked at the last tick.
 - Raw Mouse Input: whether your system's pointer speed and acceleration apply in the game.
 - Cinematic Camera Timing: whether the cinematic camera follows the mouse every frame or every tick.
@@ -93,6 +94,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - With OneConfig installed, OneConfig mode lets it manage the main toggle, which is off at first there, the presets, and the version and "follow server" setting of every feature.
 - With ViaForge, servers of other versions get what they expect: each feature follows the version of the server you join, unless you decline it.
 - On newer servers with [version](https://github.com/urntt/version) 1.3.0 or newer that let 1.8.9 clients in, you see the offhands of other players and lingering clouds.
-- Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Attack Indicator, Biome Blend, Bold Outline, Subtitles, Chat Drafts, Left Main Hand, Auto-Jump, and keys for sneaking, attacking, and using that switch instead of being held.
+- Options of 26.4.1 that 1.8.9 lacks: FOV Effects, Distortion Effects, Glint Speed and Strength, Attack Indicator, Biome Blend, Bold Outline, Subtitles, Chat Drafts, Left Main Hand, Auto-Jump, Sprint Window, and keys for sneaking, attacking, and using that switch instead of being held.
 - Swing on Clicks: an option that swings your arm on your own screen when you click while blocking, eating, or drawing a bow.
 - 29 game rules of newer versions for each world, such as `tntExplosionDropDecay` (whether TNT drops every block it destroys), `maxEntityCramming`, `playersSleepingPercentage`, `doImmediateRespawn`, and `locatorBar`, which shows players with the mod where the others are. They start on 1.8.9's behavior.

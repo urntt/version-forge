@@ -98,6 +98,7 @@ public final class ClientEventHandler {
 			return;
 		}
 		ClientProxy.sneakCamera().afterTick(this.minecraft);
+		ClientProxy.waterFog().tick(this.minecraft);
 		ClientProxy.ownHands().tick(this.minecraft);
 		ClientProxy.locatorBar().tick();
 		OwnBoat.tick(this.minecraft);

@@ -255,6 +255,7 @@
     "client.camera.MouseHelperMixin",
     "client.camera.TargetedBlockMixin",
     "client.camera.ViewBobMixin",
+    "client.camera.WaterFogMixin",
     "client.camera.WaterOverlayMixin",
     "client.combat.AttackChargeMixin",
     "client.combat.HandDipMixin",

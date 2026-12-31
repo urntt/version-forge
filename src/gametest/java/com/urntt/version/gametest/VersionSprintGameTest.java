@@ -3,9 +3,11 @@ package com.urntt.version.gametest;
 import static com.urntt.version.gametest.ClientGameTestContext.LOGGER;
 import static com.urntt.version.gametest.ClientGameTestContext.check;
 
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import java.util.Collections;
 import java.util.function.Function;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
@@ -40,6 +42,7 @@ final class VersionSprintGameTest implements ClientGameTest {
 		checkSlowInput(context, course);
 		checkBlindnessAndWater(context, course);
 		checkDoubleTap(context, course);
+		checkWindow(context, course);
 		checkTimeLimit(context, course);
 		checkSneakSlowdown(context, course);
 		checkFlying(context, course);
@@ -224,6 +227,46 @@ final class VersionSprintGameTest implements ClientGameTest {
 		}
 		Settings.choose(context, Features.SPRINT_START, GameVersion.VANILLA);
 		Settings.choose(context, Features.SNEAK_SLOWDOWN, GameVersion.VANILLA);
+	}
+
+	/** The second tap has to come within the ticks of the option, which leaves the double tap that starts flying alone. */
+	private static void checkWindow(final ClientGameTestContext context, final Course course) {
+		for (int window : new int[] {0, 3, NewerOption.SPRINT_WINDOW.defaultValue(), 10}) {
+			Settings.configure(context, config -> config.setOption(NewerOption.SPRINT_WINDOW, window));
+			// Which taps count is another matter, so once is enough for the other versions.
+			for (GameVersion version : window == 10 ? Features.SPRINT_START.versions() : Collections.singletonList(GameVersion.VANILLA)) {
+				Settings.choose(context, Features.SPRINT_START, version);
+				int last = 0;
+				// The second press comes at least two ticks after the first one.
+				for (int ticks = Math.max(2, window - 1); ticks <= Math.max(2, window); ticks++) {
+					toStart(course);
+					tap(context, settings -> settings.keyBindForward);
+					context.waitTicks(ticks - 2);
+					if (isStartedByForward(context)) {
+						last = ticks;
+					}
+					stop(context);
+				}
+				LOGGER.info("With a window of {} ticks, a second tap starts a sprint up to {} ticks later in {}", window, last, version.id());
+				check(last == Math.max(0, window - 1), "with a window of " + window + " ticks, a tap " + last + " ticks after the first one started a"
+						+ " sprint in " + version.id());
+			}
+			toStart(course);
+			context.runOnClient(client -> client.thePlayer.capabilities.allowFlying = true);
+			tap(context, settings -> settings.keyBindJump);
+			context.waitTicks(3);
+			tap(context, settings -> settings.keyBindJump);
+			boolean flies = context.computeOnClient(client -> {
+				boolean flying = client.thePlayer.capabilities.isFlying;
+				client.thePlayer.capabilities.isFlying = false;
+				client.thePlayer.capabilities.allowFlying = false;
+				return flying;
+			});
+			check(flies, "two jumps five ticks apart should start flying, also with a window of " + window + " ticks for sprinting");
+			context.waitTicks(SETTLE_TICKS);
+		}
+		Settings.choose(context, Features.SPRINT_START, GameVersion.VANILLA);
+		Settings.configure(context, config -> config.setOption(NewerOption.SPRINT_WINDOW, NewerOption.SPRINT_WINDOW.defaultValue()));
 	}
 
 	/** Lets the player run in a circle, on ground they do not tire of. */

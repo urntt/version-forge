@@ -18,15 +18,15 @@ import java.util.stream.Collectors;
  */
 public enum NewerOption {
 	/** How much sprinting, flying, speed, and drawing a bow change the field of view, in percent. */
-	FOV_EFFECTS("fov_effects", 0, 100, 100, true),
+	FOV_EFFECTS("fov_effects", 0, 100, 100, Unit.PERCENT),
 	/** How much nausea and portals distort the view, in percent. */
-	DISTORTION("distortion", 0, 100, 100, true),
+	DISTORTION("distortion", 0, 100, 100, Unit.PERCENT),
 	/** How fast 26.4.1's enchantment glint moves, in percent of its greatest speed. */
-	GLINT_SPEED("glint_speed", 0, 100, 50, true),
+	GLINT_SPEED("glint_speed", 0, 100, 50, Unit.PERCENT),
 	/** How bright 26.4.1's enchantment glint is, in percent. */
-	GLINT_STRENGTH("glint_strength", 0, 100, 75, true),
+	GLINT_STRENGTH("glint_strength", 0, 100, 75, Unit.PERCENT),
 	/** How many blocks around a block its color of grass, leaves, or water is mixed from, in each direction. */
-	BIOME_BLEND("biome_blend", 0, 7, 1, false),
+	BIOME_BLEND("biome_blend", 0, 7, 1, Unit.BLOCKS_AROUND),
 	/** Whether the outline of a block has a black border and a bright line in it. */
 	CONTRAST_OUTLINE("contrast_outline", Kind.DISPLAY),
 	/** Whether the names of the sounds around the player are shown. */
@@ -37,6 +37,8 @@ public enum NewerOption {
 	SNEAK_TOGGLE("sneak_toggle", Kind.DISPLAY),
 	/** Whether the sprint key does the same with sprinting. */
 	SPRINT_TOGGLE("sprint_toggle", Kind.DISPLAY),
+	/** Within how many ticks a second tap on the forward key starts a sprint, or 0 for never. */
+	SPRINT_WINDOW("sprint_window", 0, 10, 7, Unit.TICKS),
 	/** Whether the attack key goes on until it is pressed again. */
 	ATTACK_TOGGLE("attack_toggle", Kind.CLIENT_FEEL),
 	/** Whether the use key goes on until it is pressed again. */
@@ -64,32 +66,33 @@ public enum NewerOption {
 	private final int minimum;
 	private final int maximum;
 	private final int defaultValue;
-	private final boolean isPercentage;
-	/** What each value from 0 on is called, or nothing if the values are numbers. */
+	private final Unit unit;
+	/** What each value from 0 on is called, or nothing if the values are numbers or on and off. */
 	private final List<String> valueIds;
 
 	/** An option that is on or off, and off by default. */
 	NewerOption(final String id, final Kind kind) {
-		this(id, kind, OFF, ON, OFF, false);
+		this(id, kind, OFF, ON, OFF, Unit.NONE);
 	}
 
-	NewerOption(final String id, final int minimum, final int maximum, final int defaultValue, final boolean isPercentage) {
-		this(id, Kind.DISPLAY, minimum, maximum, defaultValue, isPercentage);
+	/** A display option whose values are numbers. */
+	NewerOption(final String id, final int minimum, final int maximum, final int defaultValue, final Unit unit) {
+		this(id, Kind.DISPLAY, minimum, maximum, defaultValue, unit);
 	}
 
 	/** A display option whose values have names. */
 	NewerOption(final String id, final int defaultValue, final String... valueIds) {
-		this(id, Kind.DISPLAY, 0, valueIds.length - 1, defaultValue, false, valueIds);
+		this(id, Kind.DISPLAY, 0, valueIds.length - 1, defaultValue, Unit.NONE, valueIds);
 	}
 
-	NewerOption(final String id, final Kind kind, final int minimum, final int maximum, final int defaultValue, final boolean isPercentage,
+	NewerOption(final String id, final Kind kind, final int minimum, final int maximum, final int defaultValue, final Unit unit,
 			final String... valueIds) {
 		this.id = id;
 		this.kind = kind;
 		this.minimum = minimum;
 		this.maximum = maximum;
 		this.defaultValue = defaultValue;
-		this.isPercentage = isPercentage;
+		this.unit = unit;
 		this.valueIds = Collections.unmodifiableList(Arrays.asList(valueIds));
 	}
 
@@ -131,8 +134,9 @@ public enum NewerOption {
 		return this.minimum == OFF && this.maximum == ON;
 	}
 
-	public boolean isPercentage() {
-		return this.isPercentage;
+	/** What its values count. */
+	public Unit unit() {
+		return this.unit;
 	}
 
 	/** Whether the handle of its slider is at the square root of its share, as in 26.4.1, which makes small values easier to choose. */
@@ -170,5 +174,15 @@ public enum NewerOption {
 	/** The percentage that applies right now, from 0 to 1. */
 	public float share() {
 		return this.value() / HUNDRED;
+	}
+
+	/** What the values of an option count, which decides how they are written. */
+	public enum Unit {
+		/** Nothing: it is on or off, or its values have names. */
+		NONE,
+		PERCENT,
+		/** The blocks in each direction from one. */
+		BLOCKS_AROUND,
+		TICKS
 	}
 }

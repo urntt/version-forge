@@ -12,6 +12,7 @@ import com.urntt.version.client.camera.CinematicCamera;
 import com.urntt.version.client.camera.HurtTilt;
 import com.urntt.version.client.camera.RawMouse;
 import com.urntt.version.client.camera.SneakCamera;
+import com.urntt.version.client.camera.WaterFog;
 import com.urntt.version.client.combat.AttackEffects;
 import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.client.compat.ViaForgeBridge;
@@ -65,6 +66,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final ArmorSounds ARMOR_SOUNDS = new ArmorSounds();
 	private static final SneakCamera SNEAK_CAMERA = new SneakCamera();
 	private static final HurtTilt HURT_TILT = new HurtTilt();
+	private static final WaterFog WATER_FOG = new WaterFog();
 	private static final CinematicCamera CINEMATIC_CAMERA = new CinematicCamera();
 	private static final RawMouse RAW_MOUSE = RawMouse.create();
 	private static final BossBars BOSS_BARS = new BossBars();
@@ -184,6 +186,10 @@ public final class ClientProxy extends CommonProxy {
 
 	public static HurtTilt hurtTilt() {
 		return HURT_TILT;
+	}
+
+	public static WaterFog waterFog() {
+		return WATER_FOG;
 	}
 
 	public static LocatorBar locatorBar() {

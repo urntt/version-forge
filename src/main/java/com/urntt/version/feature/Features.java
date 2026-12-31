@@ -194,6 +194,12 @@ public final class Features {
 	/** How much the water in front of the camera hides while the player's eyes are under water: half in 1.8.9, a tenth now. */
 	public static final Feature WATER_OVERLAY = Feature.display("water_overlay", Category.CAMERA);
 
+	/**
+	 * How far the player sees under water: a few blocks in 1.8.9, more with Respiration and Water Breathing; now 24 blocks at
+	 * first and up to 96 as the eyes get used to it. In 1.7.10, Water Breathing helped less than in 1.8.9.
+	 */
+	public static final Feature WATER_FOG = Feature.displayAll("water_fog", Category.CAMERA);
+
 	/** How much bigger than its box an entity is to aim at: 0.1 blocks on every side in 1.8.9, nothing now. */
 	public static final Feature TARGET_MARGIN = Feature.of("target_margin", Category.COMBAT_FEEL, Kind.CLIENT_FEEL, Protocol.V1_9);
 
@@ -778,7 +784,7 @@ public final class Features {
 			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_DESCEND, WATER_LADDER,
 			TRAPDOOR_LADDER, FLUID_BOX, FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH,
 			SNEAK_CAMERA, BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING,
-			WATER_OVERLAY, TARGET_MARGIN, CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
+			WATER_OVERLAY, WATER_FOG, TARGET_MARGIN, CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
 			KNOCKBACK, ATTACK_EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SWORD_BLOCK,
 			ROD_HIT, HOOK_ITEMS, PUNCH_RESISTANCE, WATER_FALL, FALL_DAMAGE, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD,
 			ENTITY_PRECISION, PEARL_COOLDOWN, SOFT_LANDING, BED_BOUNCE, SLIME_BOUNCE, BED_SPAWN, SPAWN_DARK, ORB_MERGE,
