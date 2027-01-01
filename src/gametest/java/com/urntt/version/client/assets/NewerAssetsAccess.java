@@ -86,17 +86,8 @@ public final class NewerAssetsAccess {
 	}
 
 	/** Starts to download what is missing, without asking. */
-	public static void startDownload() {
-		assets().startDownload();
-	}
-
-	public static boolean isDownloadOver() {
-		return assets().startDownload().isOver();
-	}
-
-	/** How many files the running download has got. */
-	public static int downloaded() {
-		return assets().startDownload().done();
+	public static Download startDownload() {
+		return assets().startDownload();
 	}
 
 	/** Whether the newer textures of {@code feature} are in use. */

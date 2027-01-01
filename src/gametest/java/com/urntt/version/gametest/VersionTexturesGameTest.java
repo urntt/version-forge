@@ -49,6 +49,7 @@ import org.lwjgl.opengl.GL12;
  */
 final class VersionTexturesGameTest implements ClientGameTest {
 	private static final int BLUE = 0xFF0000FF;
+	private static final int SIZE = 16;
 	private static final int CLOCK_FRAMES = 64;
 	private static final int COMPASS_FRAMES = 32;
 	private static final int MIN_ON_ATLAS = 400;
@@ -264,8 +265,11 @@ final class VersionTexturesGameTest implements ClientGameTest {
 
 	private static void writePack(final Path folder) {
 		Path blocks = folder.resolve("assets/minecraft/textures/blocks");
-		BufferedImage stone = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
-		stone.setRGB(0, 0, BLUE);
+		// After a smaller texture, the game would keep drawing all blocks without mipmaps.
+		BufferedImage stone = new BufferedImage(SIZE, SIZE, BufferedImage.TYPE_INT_ARGB);
+		for (int i = 0; i < SIZE * SIZE; i++) {
+			stone.setRGB(i % SIZE, i / SIZE, BLUE);
+		}
 		try {
 			Files.createDirectories(blocks);
 			Files.write(folder.resolve("pack.mcmeta"), "{\"pack\": {\"pack_format\": 1, \"description\": \"test\"}}".getBytes(StandardCharsets.UTF_8));

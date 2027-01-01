@@ -23,6 +23,7 @@ import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.client.renderer.ViewFrustum;
+import net.minecraft.client.renderer.chunk.ChunkCompileTaskGenerator;
 import net.minecraft.client.renderer.chunk.RenderChunk;
 import net.minecraft.client.renderer.culling.ICamera;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
@@ -205,6 +206,29 @@ final class VersionWorldOptionsGameTest implements ClientGameTest {
 		set(NewerOption.CLOUD_DISTANCE, 0);
 	}
 
+	/** Clouds move all the time, so now and then there is hardly one above, or nothing else. */
+	private static void moveClouds(final Minecraft client, final int[] sky) {
+		client.gameSettings.clouds = 2;
+		set(NewerOption.CLOUD_DISTANCE, 0);
+		for (int ticks = 0; ticks < 20_000; ticks += 500) {
+			Internals.set(client.renderGlobal, RenderGlobal.class, "cloudTickCounter", ticks);
+			int[] clouds = WorldPicture.draw(client, 0.0F, -90.0F);
+			int pixels = 0;
+			int cloudy = 0;
+			for (int y = client.displayHeight / 4; y < client.displayHeight * 3 / 4; y++) {
+				for (int x = client.displayWidth / 4; x < client.displayWidth * 3 / 4; x++) {
+					int red = (y * client.displayWidth + x) * WorldPicture.COLORS;
+					pixels++;
+					cloudy += clouds[red] - sky[red] > 10 ? 1 : 0;
+				}
+			}
+			if (cloudy > pixels * 0.2 && cloudy < pixels * 0.8) {
+				return;
+			}
+		}
+		throw new AssertionError("there should be clouds above at some time");
+	}
+
 	/** Above the player, far clouds are the same as the usual ones. */
 	private static void checkCloudPicture(final Minecraft client) {
 		int usual = client.gameSettings.clouds;
@@ -212,6 +236,7 @@ final class VersionWorldOptionsGameTest implements ClientGameTest {
 		client.gameSettings.renderDistanceChunks = 16;
 		client.gameSettings.clouds = 0;
 		int[] sky = WorldPicture.draw(client, 0.0F, -90.0F);
+		moveClouds(client, sky);
 		for (int style : new int[] {2, 1}) {
 			client.gameSettings.clouds = style;
 			set(NewerOption.CLOUD_DISTANCE, 0);
@@ -391,8 +416,9 @@ final class VersionWorldOptionsGameTest implements ClientGameTest {
 			client.thePlayer.rotationYaw = client.thePlayer.prevRotationYaw = 0.0F;
 			client.thePlayer.rotationPitch = client.thePlayer.prevRotationPitch = 6.0F;
 		});
-		context.waitFor("the chunks in front of the player", client -> client.theWorld.getChunkFromChunkCoords(0, 7).isLoaded());
+		context.waitFor("the chunks in front of the player", VersionWorldOptionsGameTest::isSurroundingsLoaded);
 		context.waitTicks(20);
+		context.waitFor("the sections in front of the player", VersionWorldOptionsGameTest::isEverythingBuilt);
 		context.runOnClient(client -> set(NewerOption.CHUNK_FADE, FADE));
 		context.runOnClient(VersionWorldOptionsGameTest::checkFadePicture);
 		context.runOnClient(VersionWorldOptionsGameTest::checkHiddenEntities);
@@ -416,6 +442,25 @@ final class VersionWorldOptionsGameTest implements ClientGameTest {
 			client.renderGlobal.loadRenderers();
 		});
 		course.drop();
+	}
+
+	private static boolean isSurroundingsLoaded(final Minecraft client) {
+		for (int x = -7; x <= 7; x++) {
+			for (int z = -1; z <= 7; z++) {
+				if (!client.theWorld.getChunkFromChunkCoords(x, z).isLoaded()) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** Through a section that is not there yet, one sees the sky. */
+	private static boolean isEverythingBuilt(final Minecraft client) {
+		return ((Set<?>) Internals.get(client.renderGlobal, RenderGlobal.class, "chunksToUpdate")).isEmpty() && sections(client).stream().allMatch(section -> {
+			ChunkCompileTaskGenerator task = (ChunkCompileTaskGenerator) Internals.get(section, RenderChunk.class, "compileTask");
+			return task == null || task.getStatus() == ChunkCompileTaskGenerator.Status.DONE;
+		});
 	}
 
 	private static List<RenderChunk> sections(final Minecraft client) {
@@ -498,6 +543,7 @@ final class VersionWorldOptionsGameTest implements ClientGameTest {
 		double cos = Math.cos(Math.toRadians(6.0));
 		int[] pixels = new int[3];
 		double[] worst = new double[3];
+		String[] where = new String[3];
 		for (int row = 0; row < client.displayHeight; row++) {
 			double up = ((row + 0.5) * 2.0 / client.displayHeight - 1.0) * tall;
 			double down = sin - up * cos;
@@ -519,7 +565,11 @@ final class VersionWorldOptionsGameTest implements ClientGameTest {
 				for (int color = 0; color < WorldPicture.COLORS; color++) {
 					int index = (row * client.displayWidth + column) * WorldPicture.COLORS + color;
 					double mixed = fog.get(color) * WHITE + (usual[index] - fog.get(color) * WHITE) * seen;
-					worst[kind] = Math.max(worst[kind], Math.abs(mixed - fading[index]));
+					double off = Math.abs(mixed - fading[index]);
+					if (off > worst[kind]) {
+						worst[kind] = off;
+						where[kind] = String.format("color %d at %.1f, %.1f: %d instead of %.1f, usually %d", color, x, z, fading[index], mixed, usual[index]);
+					}
 				}
 			}
 		}
@@ -527,7 +577,7 @@ final class VersionWorldOptionsGameTest implements ClientGameTest {
 				worst[0], worst[1], worst[2]);
 		check(pixels[0] > 1000 && pixels[1] > 1000 && pixels[2] > 1000, "all distances should be seen, but there are only " + Arrays.toString(pixels));
 		check(worst[0] == 0.0 && worst[1] < 3.0 && worst[2] < 3.0, "the ground is off by " + Arrays.toString(worst) + " of 255 when " + shown
-				+ " of it is seen");
+				+ " of it is seen: " + Arrays.toString(where));
 	}
 
 	/** The camera is a bit in front of the eyes. */

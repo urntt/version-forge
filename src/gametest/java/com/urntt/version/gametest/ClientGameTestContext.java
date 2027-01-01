@@ -3,6 +3,7 @@ package com.urntt.version.gametest;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.io.File;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.Queue;
 import java.util.concurrent.ExecutionException;
@@ -24,6 +25,8 @@ import net.minecraft.client.resources.Language;
 import net.minecraft.client.resources.LanguageManager;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.BlockPos;
@@ -321,6 +324,9 @@ final class ClientGameTestContext {
 		this.createWorld(new WorldSettings(0L, WorldSettings.GameType.SURVIVAL, false, false, WorldType.FLAT));
 		this.waitFor("the player on the ground", client -> client.thePlayer.onGround);
 		this.runCommand("gamerule doMobSpawning false");
+		// Slimes and others may have come before that.
+		this.runOnServer(server -> new ArrayList<>(server.worldServerForDimension(0).loadedEntityList).stream()
+				.filter(entity -> entity instanceof EntityLiving).forEach(Entity::setDead));
 		this.runCommand("gamerule doDaylightCycle false");
 		this.runCommand("weather clear 1000000");
 	}
