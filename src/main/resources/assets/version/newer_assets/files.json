@@ -3,6 +3,1113 @@
 	"client": "https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar",
 	"objects": "https://resources.download.minecraft.net",
 	"sounds": {
+		"ambient.cave": [
+			"ambient/cave/cave1",
+			"ambient/cave/cave2",
+			"ambient/cave/cave3",
+			"ambient/cave/cave4",
+			"ambient/cave/cave5",
+			"ambient/cave/cave6",
+			"ambient/cave/cave7",
+			"ambient/cave/cave8",
+			"ambient/cave/cave9",
+			"ambient/cave/cave10",
+			"ambient/cave/cave11",
+			"ambient/cave/cave12",
+			"ambient/cave/cave13",
+			"ambient/cave/cave14",
+			"ambient/cave/cave15",
+			"ambient/cave/cave16",
+			"ambient/cave/cave17",
+			"ambient/cave/cave18",
+			"ambient/cave/cave19",
+			"ambient/cave/cave20",
+			"ambient/cave/cave21",
+			"ambient/cave/cave22",
+			"ambient/cave/cave23"
+		],
+		"ambient.nether_wastes.mood": [
+			"ambient/nether/nether_wastes/mood1",
+			"ambient/nether/nether_wastes/mood2",
+			"ambient/nether/nether_wastes/mood3",
+			"ambient/nether/nether_wastes/mood4",
+			"ambient/nether/nether_wastes/mood5"
+		],
+		"block.anvil.destroy": [
+			{
+				"name": "random/anvil_break",
+				"volume": 0.5
+			}
+		],
+		"block.anvil.land": [
+			{
+				"name": "random/anvil_land",
+				"volume": 0.5
+			}
+		],
+		"block.anvil.use": [
+			{
+				"name": "random/anvil_use",
+				"volume": 0.5
+			}
+		],
+		"block.big_dripleaf.break": [
+			"block/big_dripleaf/break1",
+			"block/big_dripleaf/break2",
+			"block/big_dripleaf/break3",
+			"block/big_dripleaf/break4",
+			"block/big_dripleaf/break5",
+			"block/big_dripleaf/break6"
+		],
+		"block.chest.close": [
+			{
+				"attenuation_distance": 12,
+				"name": "block/chest/close1"
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "block/chest/close2"
+			},
+			{
+				"attenuation_distance": 12,
+				"name": "block/chest/close3"
+			}
+		],
+		"block.chest.open": [
+			{
+				"attenuation_distance": 12,
+				"name": "block/chest/open"
+			}
+		],
+		"block.cobweb.break": [
+			"block/cobweb/break1",
+			"block/cobweb/break2",
+			"block/cobweb/break3",
+			"block/cobweb/break4",
+			"block/cobweb/break5",
+			"block/cobweb/break6"
+		],
+		"block.cobweb.step": [
+			"block/cobweb/step1",
+			"block/cobweb/step2",
+			"block/cobweb/step3",
+			"block/cobweb/step4",
+			"block/cobweb/step5",
+			"block/cobweb/step6"
+		],
+		"block.crop.break": [
+			{
+				"name": "block/bamboo/sapling_place1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/bamboo/sapling_place2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/bamboo/sapling_place3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/bamboo/sapling_place4",
+				"volume": 0.9
+			},
+			{
+				"name": "block/bamboo/sapling_place5",
+				"volume": 0.9
+			},
+			{
+				"name": "block/bamboo/sapling_place6",
+				"volume": 0.9
+			}
+		],
+		"block.ender_chest.close": [
+			{
+				"name": "block/enderchest/close",
+				"volume": 0.7
+			}
+		],
+		"block.ender_chest.open": [
+			{
+				"name": "block/enderchest/open",
+				"volume": 0.7
+			}
+		],
+		"block.fence_gate.close": [
+			{
+				"name": "block/fence_gate/close1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/fence_gate/close2",
+				"volume": 0.9
+			}
+		],
+		"block.fence_gate.open": [
+			{
+				"name": "block/fence_gate/open1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/fence_gate/open2",
+				"volume": 0.9
+			}
+		],
+		"block.grass.break": [
+			"dig/grass1",
+			"dig/grass2",
+			"dig/grass3",
+			"dig/grass4"
+		],
+		"block.gravel.break": [
+			"dig/gravel1",
+			"dig/gravel2",
+			"dig/gravel3",
+			"dig/gravel4"
+		],
+		"block.gravel.step": [
+			"step/gravel1",
+			"step/gravel2",
+			"step/gravel3",
+			"step/gravel4"
+		],
+		"block.ice.break": [
+			"block/ice/break1",
+			"block/ice/break2",
+			"block/ice/break3",
+			"block/ice/break4",
+			"block/ice/break5",
+			"block/ice/break6"
+		],
+		"block.ice.hit": [
+			"block/ice/hit1",
+			"block/ice/hit2",
+			"block/ice/hit3",
+			"block/ice/hit4",
+			"block/ice/hit5"
+		],
+		"block.ice.place": [
+			"block/ice/place1",
+			"block/ice/place2",
+			"block/ice/place3",
+			"block/ice/place4",
+			"block/ice/place5",
+			"block/ice/place6"
+		],
+		"block.ice.step": [
+			"block/ice/step1",
+			"block/ice/step2",
+			"block/ice/step3",
+			"block/ice/step4",
+			"block/ice/step5",
+			"block/ice/step6"
+		],
+		"block.iron.break": [
+			"block/iron/break1",
+			"block/iron/break2",
+			"block/iron/break3",
+			"block/iron/break4",
+			"block/iron/break5",
+			"block/iron/break6",
+			"block/iron/break7",
+			"block/iron/break8"
+		],
+		"block.iron.step": [
+			"block/iron/step1",
+			"block/iron/step2",
+			"block/iron/step3",
+			"block/iron/step4"
+		],
+		"block.iron_door.close": [
+			{
+				"name": "block/iron_door/close1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_door/close2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_door/close3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_door/close4",
+				"volume": 0.9
+			}
+		],
+		"block.iron_door.open": [
+			{
+				"name": "block/iron_door/open1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_door/open2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_door/open3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_door/open4",
+				"volume": 0.9
+			}
+		],
+		"block.iron_trapdoor.close": [
+			{
+				"name": "block/iron_trapdoor/close1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_trapdoor/close2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_trapdoor/close3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_trapdoor/close4",
+				"volume": 0.9
+			}
+		],
+		"block.iron_trapdoor.open": [
+			{
+				"name": "block/iron_trapdoor/open1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_trapdoor/open2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_trapdoor/open3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/iron_trapdoor/open4",
+				"volume": 0.9
+			}
+		],
+		"block.lever.click": [
+			"random/click"
+		],
+		"block.metal_pressure_plate.click_off": [
+			{
+				"name": "random/click",
+				"pitch": 0.65,
+				"volume": 0.3
+			}
+		],
+		"block.metal_pressure_plate.click_on": [
+			{
+				"name": "random/click",
+				"pitch": 0.75,
+				"volume": 0.3
+			}
+		],
+		"block.nether_bricks.break": [
+			{
+				"name": "block/nether_bricks/break1",
+				"volume": 0.8
+			},
+			{
+				"name": "block/nether_bricks/break2",
+				"volume": 0.8
+			},
+			{
+				"name": "block/nether_bricks/break3",
+				"volume": 0.8
+			},
+			{
+				"name": "block/nether_bricks/break4",
+				"volume": 0.8
+			},
+			{
+				"name": "block/nether_bricks/break5",
+				"volume": 0.8
+			},
+			{
+				"name": "block/nether_bricks/break6",
+				"volume": 0.8
+			}
+		],
+		"block.nether_bricks.step": [
+			"block/nether_bricks/step1",
+			"block/nether_bricks/step2",
+			"block/nether_bricks/step3",
+			"block/nether_bricks/step4",
+			"block/nether_bricks/step5",
+			"block/nether_bricks/step6"
+		],
+		"block.nether_ore.break": [
+			"block/nether_ore/break1",
+			"block/nether_ore/break2",
+			"block/nether_ore/break3",
+			"block/nether_ore/break4"
+		],
+		"block.nether_ore.step": [
+			"block/nether_ore/step1",
+			"block/nether_ore/step2",
+			"block/nether_ore/step3",
+			"block/nether_ore/step4",
+			"block/nether_ore/step5"
+		],
+		"block.nether_wart.break": [
+			{
+				"name": "item/plant/netherwart1",
+				"pitch": 0.9,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart2",
+				"pitch": 0.9,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart3",
+				"pitch": 0.9,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart4",
+				"pitch": 0.9,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart5",
+				"pitch": 0.9,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart6",
+				"pitch": 0.9,
+				"volume": 0.9
+			}
+		],
+		"block.netherrack.break": [
+			"block/netherrack/break1",
+			"block/netherrack/break2",
+			"block/netherrack/break3",
+			"block/netherrack/break4",
+			"block/netherrack/break5",
+			"block/netherrack/break6"
+		],
+		"block.netherrack.hit": [
+			{
+				"name": "block/netherrack/step1",
+				"volume": 0.55
+			},
+			{
+				"name": "block/netherrack/step2",
+				"volume": 0.55
+			},
+			{
+				"name": "block/netherrack/step3",
+				"volume": 0.55
+			},
+			{
+				"name": "block/netherrack/step4",
+				"volume": 0.55
+			},
+			{
+				"name": "block/netherrack/step5",
+				"volume": 0.55
+			},
+			{
+				"name": "block/netherrack/step6",
+				"volume": 0.55
+			}
+		],
+		"block.netherrack.step": [
+			"block/netherrack/step1",
+			"block/netherrack/step2",
+			"block/netherrack/step3",
+			"block/netherrack/step4",
+			"block/netherrack/step5",
+			"block/netherrack/step6"
+		],
+		"block.note_block.banjo": [
+			"note/banjo"
+		],
+		"block.note_block.bell": [
+			"note/bell"
+		],
+		"block.note_block.bit": [
+			"note/bit"
+		],
+		"block.note_block.chime": [
+			"note/icechime"
+		],
+		"block.note_block.cow_bell": [
+			"note/cow_bell"
+		],
+		"block.note_block.didgeridoo": [
+			"note/didgeridoo"
+		],
+		"block.note_block.flute": [
+			"note/flute"
+		],
+		"block.note_block.guitar": [
+			"note/guitar"
+		],
+		"block.note_block.harp": [
+			"note/harp2"
+		],
+		"block.note_block.iron_xylophone": [
+			"note/iron_xylophone"
+		],
+		"block.note_block.pling": [
+			"note/pling"
+		],
+		"block.packed_ice.break": [
+			"block/packed_ice/break1",
+			"block/packed_ice/break2",
+			"block/packed_ice/break3",
+			"block/packed_ice/break4",
+			"block/packed_ice/break5",
+			"block/packed_ice/break6"
+		],
+		"block.packed_ice.hit": [
+			"block/packed_ice/hit1",
+			"block/packed_ice/hit2",
+			"block/packed_ice/hit3",
+			"block/packed_ice/hit4",
+			"block/packed_ice/hit5",
+			"block/packed_ice/hit6"
+		],
+		"block.packed_ice.place": [
+			"block/packed_ice/place1",
+			"block/packed_ice/place2",
+			"block/packed_ice/place3",
+			"block/packed_ice/place4",
+			"block/packed_ice/place5",
+			"block/packed_ice/place6"
+		],
+		"block.packed_ice.step": [
+			"block/packed_ice/step1",
+			"block/packed_ice/step2",
+			"block/packed_ice/step3",
+			"block/packed_ice/step4",
+			"block/packed_ice/step5",
+			"block/packed_ice/step6"
+		],
+		"block.piston.contract": [
+			{
+				"attenuation_distance": 8,
+				"name": "tile/piston/in"
+			}
+		],
+		"block.piston.extend": [
+			{
+				"attenuation_distance": 8,
+				"name": "tile/piston/out"
+			}
+		],
+		"block.sand.break": [
+			"dig/sand1",
+			"dig/sand2",
+			"dig/sand3",
+			"dig/sand4"
+		],
+		"block.soul_sand.break": [
+			"block/soul_sand/break1",
+			"block/soul_sand/break2",
+			"block/soul_sand/break3",
+			"block/soul_sand/break4",
+			"block/soul_sand/break5",
+			"block/soul_sand/break6",
+			"block/soul_sand/break7",
+			"block/soul_sand/break8",
+			"block/soul_sand/break9"
+		],
+		"block.soul_sand.hit": [
+			{
+				"name": "block/soul_sand/step1",
+				"volume": 0.55
+			},
+			{
+				"name": "block/soul_sand/step2",
+				"volume": 0.55
+			},
+			{
+				"name": "block/soul_sand/step3",
+				"volume": 0.55
+			},
+			{
+				"name": "block/soul_sand/step4",
+				"volume": 0.55
+			},
+			{
+				"name": "block/soul_sand/step5",
+				"volume": 0.55
+			}
+		],
+		"block.soul_sand.step": [
+			"block/soul_sand/step1",
+			"block/soul_sand/step2",
+			"block/soul_sand/step3",
+			"block/soul_sand/step4",
+			"block/soul_sand/step5"
+		],
+		"block.spawner.break": [
+			"block/spawner/break1",
+			"block/spawner/break2",
+			"block/spawner/break3",
+			"block/spawner/break4"
+		],
+		"block.spawner.step": [
+			"block/spawner/step1",
+			"block/spawner/step2",
+			"block/spawner/step3",
+			"block/spawner/step4",
+			"block/spawner/step5"
+		],
+		"block.sponge.break": [
+			"block/sponge/break1",
+			"block/sponge/break2",
+			"block/sponge/break3",
+			"block/sponge/break4"
+		],
+		"block.sponge.hit": [
+			{
+				"name": "block/sponge/step1",
+				"volume": 0.8
+			},
+			{
+				"name": "block/sponge/step2",
+				"volume": 0.8
+			},
+			{
+				"name": "block/sponge/step3",
+				"volume": 0.8
+			},
+			{
+				"name": "block/sponge/step4",
+				"volume": 0.8
+			},
+			{
+				"name": "block/sponge/step5",
+				"volume": 0.8
+			},
+			{
+				"name": "block/sponge/step6",
+				"volume": 0.8
+			}
+		],
+		"block.sponge.step": [
+			"block/sponge/step1",
+			"block/sponge/step2",
+			"block/sponge/step3",
+			"block/sponge/step4",
+			"block/sponge/step5",
+			"block/sponge/step6"
+		],
+		"block.vine.break": [
+			{
+				"name": "block/vine/break1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/vine/break2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/vine/break3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/vine/break4",
+				"volume": 0.9
+			}
+		],
+		"block.vine.step": [
+			"block/vine/climb1",
+			"block/vine/climb2",
+			"block/vine/climb3",
+			"block/vine/climb4",
+			"block/vine/climb5"
+		],
+		"block.wet_sponge.break": [
+			"block/sponge/wet_sponge/break1",
+			"block/sponge/wet_sponge/break2",
+			"block/sponge/wet_sponge/break3",
+			"block/sponge/wet_sponge/break4"
+		],
+		"block.wet_sponge.step": [
+			"block/sponge/wet_sponge/step1",
+			"block/sponge/wet_sponge/step2",
+			"block/sponge/wet_sponge/step3",
+			"block/sponge/wet_sponge/step4"
+		],
+		"block.wood.step": [
+			"step/wood1",
+			"step/wood2",
+			"step/wood3",
+			"step/wood4",
+			"step/wood5",
+			"step/wood6"
+		],
+		"block.wooden_button.click_off": [
+			{
+				"name": "random/wood_click",
+				"pitch": 0.5,
+				"volume": 0.3
+			}
+		],
+		"block.wooden_button.click_on": [
+			{
+				"name": "random/wood_click",
+				"pitch": 0.6,
+				"volume": 0.3
+			}
+		],
+		"block.wooden_door.close": [
+			{
+				"name": "block/wooden_door/close1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_door/close2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_door/close3",
+				"volume": 0.9
+			}
+		],
+		"block.wooden_door.open": [
+			{
+				"name": "block/wooden_door/open1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_door/open2",
+				"volume": 0.9
+			}
+		],
+		"block.wooden_pressure_plate.click_off": [
+			{
+				"name": "random/click",
+				"pitch": 0.7,
+				"volume": 0.3
+			}
+		],
+		"block.wooden_pressure_plate.click_on": [
+			{
+				"name": "random/click",
+				"pitch": 0.8,
+				"volume": 0.3
+			}
+		],
+		"block.wooden_trapdoor.close": [
+			{
+				"name": "block/wooden_trapdoor/close1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_trapdoor/close2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_trapdoor/close3",
+				"volume": 0.9
+			}
+		],
+		"block.wooden_trapdoor.open": [
+			{
+				"name": "block/wooden_trapdoor/open1",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_trapdoor/open2",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_trapdoor/open3",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_trapdoor/open4",
+				"volume": 0.9
+			},
+			{
+				"name": "block/wooden_trapdoor/open5",
+				"volume": 0.9
+			}
+		],
+		"enchant.thorns.hit": [
+			"enchant/thorns/hit1",
+			"enchant/thorns/hit2",
+			"enchant/thorns/hit3",
+			"enchant/thorns/hit4"
+		],
+		"entity.baby_cat.ambient": [
+			{
+				"name": "mob/cat/baby_cat/ambient1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/ambient2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/ambient3",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/ambient4",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/ambient5",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/ambient6",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/ambient7",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_cat.hurt": [
+			{
+				"name": "mob/cat/baby_cat/hurt1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/hurt2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/cat/baby_cat/hurt3",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_chicken.ambient": [
+			{
+				"name": "mob/chicken/baby_chicken/ambient1",
+				"pitch": 0.75,
+				"weight": 3
+			},
+			{
+				"name": "mob/chicken/baby_chicken/ambient2",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_chicken.hurt": [
+			{
+				"name": "mob/chicken/baby_chicken/hurt1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/chicken/baby_chicken/hurt2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/chicken/baby_chicken/hurt3",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/chicken/baby_chicken/hurt4",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_chicken.step": [
+			"mob/chicken/baby_chicken/step"
+		],
+		"entity.baby_horse.ambient": [
+			{
+				"name": "mob/horse/baby_horse/ambient1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/ambient2",
+				"pitch": 0.75,
+				"weight": 2
+			},
+			{
+				"name": "mob/horse/baby_horse/ambient3",
+				"pitch": 0.75,
+				"weight": 3
+			},
+			{
+				"name": "mob/horse/baby_horse/ambient4",
+				"pitch": 0.75,
+				"weight": 3
+			},
+			{
+				"name": "mob/horse/baby_horse/ambient5",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/ambient6",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/ambient7",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/ambient8",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_horse.angry": [
+			{
+				"name": "mob/horse/baby_horse/angry",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_horse.breathe": [
+			"mob/horse/baby_horse/ambient3"
+		],
+		"entity.baby_horse.death": [
+			{
+				"name": "mob/horse/baby_horse/death",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_horse.eat": [
+			{
+				"name": "mob/horse/baby_horse/eat1",
+				"pitch": 1.25
+			},
+			{
+				"name": "mob/horse/baby_horse/eat2",
+				"pitch": 1.25
+			},
+			{
+				"name": "mob/horse/baby_horse/eat3",
+				"pitch": 1.25
+			},
+			{
+				"name": "mob/horse/baby_horse/eat4",
+				"pitch": 1.25
+			},
+			"mob/horse/baby_horse/eat5"
+		],
+		"entity.baby_horse.hurt": [
+			{
+				"name": "mob/horse/baby_horse/hurt1",
+				"pitch": 0.5
+			},
+			{
+				"name": "mob/horse/baby_horse/hurt2",
+				"pitch": 0.5
+			},
+			{
+				"name": "mob/horse/baby_horse/hurt3",
+				"pitch": 0.5
+			}
+		],
+		"entity.baby_horse.land": [
+			{
+				"name": "mob/horse/baby_horse/land",
+				"pitch": 0.75,
+				"volume": 0.5
+			}
+		],
+		"entity.baby_horse.step": [
+			{
+				"name": "mob/horse/baby_horse/step1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/step2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/step3",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/step4",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/step5",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/horse/baby_horse/step6",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_pig.ambient": [
+			{
+				"name": "mob/pig/baby_pig/ambient1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/ambient2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/ambient3",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/ambient4",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/ambient5",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/ambient6",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_pig.death": [
+			{
+				"name": "mob/pig/baby_pig/death",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_pig.hurt": [
+			{
+				"name": "mob/pig/baby_pig/hit1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/hit2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/hit3",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_pig.step": [
+			{
+				"name": "mob/pig/baby_pig/step1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/step2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/step3",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/step4",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/pig/baby_pig/step5",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_wolf.ambient": [
+			{
+				"name": "mob/wolf/baby/ambient1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/ambient2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/ambient3",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/ambient4",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/ambient5",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/ambient6",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/ambient7",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/ambient8",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_wolf.death": [
+			{
+				"name": "mob/wolf/baby/death",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_wolf.growl": [
+			{
+				"name": "mob/wolf/baby/angry1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/angry2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/angry3",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/angry4",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_wolf.hurt": [
+			{
+				"name": "mob/wolf/baby/hurt1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/hurt2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/hurt3",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_wolf.pant": [
+			{
+				"name": "mob/wolf/baby/pant1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/pant2",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/pant3",
+				"pitch": 0.75
+			}
+		],
+		"entity.baby_wolf.step": [
+			"mob/wolf/baby/step1",
+			"mob/wolf/baby/step2",
+			"mob/wolf/baby/step3",
+			"mob/wolf/baby/step4",
+			"mob/wolf/baby/step5"
+		],
+		"entity.baby_wolf.whine": [
+			{
+				"name": "mob/wolf/baby/whine1",
+				"pitch": 0.75
+			},
+			{
+				"name": "mob/wolf/baby/whine2",
+				"pitch": 0.75
+			}
+		],
 		"entity.boat.paddle_land": [
 			"entity/boat/paddle_land1",
 			"entity/boat/paddle_land2",
@@ -43,6 +1150,140 @@
 			{
 				"name": "entity/boat/paddle_water8",
 				"volume": 0.8
+			}
+		],
+		"entity.cat.ambient": [
+			{
+				"name": "mob/cat/meow1",
+				"volume": 0.6
+			},
+			{
+				"name": "mob/cat/meow2",
+				"volume": 0.5
+			},
+			{
+				"name": "mob/cat/meow3",
+				"volume": 0.6
+			},
+			{
+				"name": "mob/cat/meow4",
+				"volume": 0.5
+			}
+		],
+		"entity.cat.hurt": [
+			{
+				"name": "mob/cat/hitt1",
+				"volume": 0.65
+			},
+			{
+				"name": "mob/cat/hitt2",
+				"volume": 0.65
+			},
+			{
+				"name": "mob/cat/hitt3",
+				"volume": 0.65
+			}
+		],
+		"entity.cat.purr": [
+			{
+				"name": "mob/cat/purr1",
+				"volume": 0.7
+			},
+			{
+				"name": "mob/cat/purr2",
+				"volume": 0.7
+			},
+			{
+				"name": "mob/cat/purr3",
+				"volume": 0.7
+			}
+		],
+		"entity.cat.purreow": [
+			{
+				"name": "mob/cat/purreow1",
+				"volume": 0.5
+			},
+			{
+				"name": "mob/cat/purreow2",
+				"volume": 0.5
+			}
+		],
+		"entity.chicken.ambient": [
+			{
+				"name": "mob/chicken/say1",
+				"volume": 0.8
+			},
+			{
+				"name": "mob/chicken/say2",
+				"volume": 0.8
+			},
+			{
+				"name": "mob/chicken/say3",
+				"volume": 0.8
+			}
+		],
+		"entity.chicken.step": [
+			{
+				"name": "mob/chicken/step1",
+				"volume": 0.5
+			},
+			{
+				"name": "mob/chicken/step2",
+				"volume": 0.5
+			}
+		],
+		"entity.donkey.chest": [
+			"mob/chicken/plop"
+		],
+		"entity.ender_eye.launch": [
+			"entity/endereye/endereye_launch1",
+			"entity/endereye/endereye_launch2"
+		],
+		"entity.fishing_bobber.throw": [
+			"entity/bobber/castfast"
+		],
+		"entity.guardian.ambient": [
+			"mob/guardian/guardian_idle1",
+			"mob/guardian/guardian_idle2",
+			"mob/guardian/guardian_idle3",
+			"mob/guardian/guardian_idle4"
+		],
+		"entity.horse.armor": [
+			{
+				"name": "mob/horse/armor",
+				"volume": 0.5
+			}
+		],
+		"entity.horse.breathe": [
+			"mob/horse/breathe1",
+			"mob/horse/breathe2",
+			"mob/horse/breathe3"
+		],
+		"entity.horse.eat": [
+			"mob/horse/eat1",
+			"mob/horse/eat2",
+			"mob/horse/eat3",
+			"mob/horse/eat4",
+			"mob/horse/eat5"
+		],
+		"entity.horse.saddle": [
+			{
+				"name": "mob/horse/leather",
+				"volume": 0.5
+			}
+		],
+		"entity.ocelot.hurt": [
+			{
+				"name": "mob/cat/hitt1",
+				"volume": 0.45
+			},
+			{
+				"name": "mob/cat/hitt2",
+				"volume": 0.45
+			},
+			{
+				"name": "mob/cat/hitt3",
+				"volume": 0.45
 			}
 		],
 		"entity.player.attack.crit": [
@@ -169,6 +1410,72 @@
 				"volume": 0.7
 			}
 		],
+		"entity.player.splash": [
+			"liquid/splash",
+			"liquid/splash2"
+		],
+		"entity.player.splash.high_speed": [
+			"liquid/heavy_splash"
+		],
+		"entity.player.swim": [
+			"liquid/swim5",
+			"liquid/swim6",
+			"liquid/swim7",
+			"liquid/swim8",
+			"liquid/swim9",
+			"liquid/swim10",
+			"liquid/swim11",
+			"liquid/swim12",
+			"liquid/swim13",
+			"liquid/swim14",
+			"liquid/swim15",
+			"liquid/swim16",
+			"liquid/swim17",
+			"liquid/swim18"
+		],
+		"entity.rabbit.attack": [
+			"mob/rabbit/attack1",
+			"mob/rabbit/attack2",
+			"mob/rabbit/attack3",
+			"mob/rabbit/attack4"
+		],
+		"entity.slime.attack": [
+			"mob/slime/attack1",
+			"mob/slime/attack2"
+		],
+		"entity.wither_skeleton.ambient": [
+			"mob/wither_skeleton/idle1",
+			"mob/wither_skeleton/idle2",
+			"mob/wither_skeleton/idle3"
+		],
+		"entity.wither_skeleton.death": [
+			"mob/wither_skeleton/death1",
+			"mob/wither_skeleton/death2"
+		],
+		"entity.wither_skeleton.hurt": [
+			"mob/wither_skeleton/hurt1",
+			"mob/wither_skeleton/hurt2",
+			"mob/wither_skeleton/hurt3",
+			"mob/wither_skeleton/hurt4"
+		],
+		"entity.wither_skeleton.step": [
+			"mob/wither_skeleton/step1",
+			"mob/wither_skeleton/step2",
+			"mob/wither_skeleton/step3",
+			"mob/wither_skeleton/step4"
+		],
+		"entity.zombie_villager.ambient": [
+			"mob/zombie_villager/say1",
+			"mob/zombie_villager/say2",
+			"mob/zombie_villager/say3"
+		],
+		"entity.zombie_villager.death": [
+			"mob/zombie_villager/death"
+		],
+		"entity.zombie_villager.hurt": [
+			"mob/zombie_villager/hurt1",
+			"mob/zombie_villager/hurt2"
+		],
 		"item.armor.equip_chain": [
 			"item/armor/equip_chain1",
 			"item/armor/equip_chain2",
@@ -216,6 +1523,12 @@
 			"item/armor/equip_leather4",
 			"item/armor/equip_leather5",
 			"item/armor/equip_leather6"
+		],
+		"item.hoe.till": [
+			"item/hoe/till1",
+			"item/hoe/till2",
+			"item/hoe/till3",
+			"item/hoe/till4"
 		],
 		"particle.soul_escape": [
 			{
@@ -304,9 +1617,1037 @@
 				"name": "ui/toast/out",
 				"volume": 0.4
 			}
+		],
+		"weather.rain": [
+			"ambient/weather/rain1",
+			"ambient/weather/rain2",
+			"ambient/weather/rain3",
+			"ambient/weather/rain4",
+			"ambient/weather/rain5",
+			"ambient/weather/rain6",
+			"ambient/weather/rain7",
+			"ambient/weather/rain8"
+		],
+		"weather.rain.above": [
+			"ambient/weather/rain1",
+			"ambient/weather/rain2",
+			"ambient/weather/rain3",
+			"ambient/weather/rain4"
 		]
 	},
 	"files": {
+		"sounds/ambient/cave/cave1.ogg": {
+			"sha1": "1058cf72714c48b154e7883cb9d7ec918e0816b3",
+			"size": 36376
+		},
+		"sounds/ambient/cave/cave10.ogg": {
+			"sha1": "698f16bcea825ec873cb38be0ba191b177654e62",
+			"size": 22731
+		},
+		"sounds/ambient/cave/cave11.ogg": {
+			"sha1": "6f3ae50c05462ad0bb05dc33ab86ab5363cbd22a",
+			"size": 38034
+		},
+		"sounds/ambient/cave/cave12.ogg": {
+			"sha1": "372cb0fcc25ddedffd2e96d61d4d96b0d09d2d7a",
+			"size": 21676
+		},
+		"sounds/ambient/cave/cave13.ogg": {
+			"sha1": "7621463230ca87557d2ced0a97caa823dbe6ef7e",
+			"size": 30134
+		},
+		"sounds/ambient/cave/cave14.ogg": {
+			"sha1": "d777d74530cde62ef1d15fe407a5be15d713f465",
+			"size": 85715
+		},
+		"sounds/ambient/cave/cave15.ogg": {
+			"sha1": "27cce57244b212b662e1cf94054e2c216bcf804f",
+			"size": 60250
+		},
+		"sounds/ambient/cave/cave16.ogg": {
+			"sha1": "3c760ef797c1dd3036c5cf7a51de04a2fdbc238d",
+			"size": 46514
+		},
+		"sounds/ambient/cave/cave17.ogg": {
+			"sha1": "2eba27e201b8676c80dc6a9f1f7a44e6efddcc4f",
+			"size": 95694
+		},
+		"sounds/ambient/cave/cave18.ogg": {
+			"sha1": "4e540903246cbd7140d2125e032de2ec44aa9119",
+			"size": 60083
+		},
+		"sounds/ambient/cave/cave19.ogg": {
+			"sha1": "6277de504c0994f6a6b8deee42c03188fd8facc9",
+			"size": 72683
+		},
+		"sounds/ambient/cave/cave2.ogg": {
+			"sha1": "a4fe07709e6dc99cdb378ce151f2547fb532469f",
+			"size": 49840
+		},
+		"sounds/ambient/cave/cave20.ogg": {
+			"sha1": "19b9832c81480d973f27099f7cb94a84747b8f5e",
+			"size": 46993
+		},
+		"sounds/ambient/cave/cave21.ogg": {
+			"sha1": "9c2eb9846a9d8a3aa291abe6db3cfab01a0464d1",
+			"size": 46404
+		},
+		"sounds/ambient/cave/cave22.ogg": {
+			"sha1": "38bc4945e4b02b6da45ccb90e8a58dc723dd6227",
+			"size": 43629
+		},
+		"sounds/ambient/cave/cave23.ogg": {
+			"sha1": "400706feb11661858c9cd229117cbbd4f6279d4d",
+			"size": 53628
+		},
+		"sounds/ambient/cave/cave3.ogg": {
+			"sha1": "04b8da035ef067f8ba1946692ff9fd261c186c4f",
+			"size": 51681
+		},
+		"sounds/ambient/cave/cave4.ogg": {
+			"sha1": "67863b6f569dc03626d407a811057825c2d45de9",
+			"size": 50305
+		},
+		"sounds/ambient/cave/cave5.ogg": {
+			"sha1": "01b9a0d2165d5d0efd9a4e16d311d9b98d71f140",
+			"size": 67905
+		},
+		"sounds/ambient/cave/cave6.ogg": {
+			"sha1": "f2384d4c466cc6132d69d97a4d2b341e1db7578a",
+			"size": 43233
+		},
+		"sounds/ambient/cave/cave7.ogg": {
+			"sha1": "790a8a054d6fbc2440fdd0d5f153baa9d817756b",
+			"size": 46512
+		},
+		"sounds/ambient/cave/cave8.ogg": {
+			"sha1": "104c4934605aef073d3ba87e89ba334de47fd03a",
+			"size": 52364
+		},
+		"sounds/ambient/cave/cave9.ogg": {
+			"sha1": "a8cecb35ebf4dbbc83a496e30d81e0f72a85638c",
+			"size": 27355
+		},
+		"sounds/ambient/nether/nether_wastes/mood1.ogg": {
+			"sha1": "436970b9d93a5da26a5d20a4cefcea103ce431da",
+			"size": 54550
+		},
+		"sounds/ambient/nether/nether_wastes/mood2.ogg": {
+			"sha1": "8d371dcbd1fdcd2b233a092975ee240487896af8",
+			"size": 106171
+		},
+		"sounds/ambient/nether/nether_wastes/mood3.ogg": {
+			"sha1": "d9fb85b99f5a3093f81098f9413b7185d87f889c",
+			"size": 60595
+		},
+		"sounds/ambient/nether/nether_wastes/mood4.ogg": {
+			"sha1": "67c5f03ae10eb02077b848a29e88f6b6becacf8b",
+			"size": 30200
+		},
+		"sounds/ambient/nether/nether_wastes/mood5.ogg": {
+			"sha1": "5b21bad52e8963d8ac1bbaea347e3ab6a3da0574",
+			"size": 30326
+		},
+		"sounds/ambient/weather/rain1.ogg": {
+			"sha1": "59d8157fa79a96eb6557e4ff440aa7482edbbd52",
+			"size": 23112
+		},
+		"sounds/ambient/weather/rain2.ogg": {
+			"sha1": "87fe1be2e8238dcf66ed0072cc8115702fe6b108",
+			"size": 23781
+		},
+		"sounds/ambient/weather/rain3.ogg": {
+			"sha1": "c9d72edd2cd3a9f22ad5c6d900ea82dd4d64a0a5",
+			"size": 24455
+		},
+		"sounds/ambient/weather/rain4.ogg": {
+			"sha1": "0e5dc591233a89f48c54bc54dfb1b337068e3b46",
+			"size": 24563
+		},
+		"sounds/ambient/weather/rain5.ogg": {
+			"sha1": "f88c75c9c2d8cee9a9678e6e92f02371ea3d754b",
+			"size": 23185
+		},
+		"sounds/ambient/weather/rain6.ogg": {
+			"sha1": "7cf945b7f890ae37adc150d5724fef99aed4d4e5",
+			"size": 23215
+		},
+		"sounds/ambient/weather/rain7.ogg": {
+			"sha1": "e57aa22cc1f10bc8df115ced994e2de081a02237",
+			"size": 24307
+		},
+		"sounds/ambient/weather/rain8.ogg": {
+			"sha1": "f22fffb4d87e6400999d1b4dd5a392a557ecd971",
+			"size": 25510
+		},
+		"sounds/block/bamboo/sapling_place1.ogg": {
+			"sha1": "6eece3d1e68f2cc5c44d1dd0271935a032ad18ed",
+			"size": 6905
+		},
+		"sounds/block/bamboo/sapling_place2.ogg": {
+			"sha1": "2ee826b38dd00813f26692a7de90e352eb4c812e",
+			"size": 6918
+		},
+		"sounds/block/bamboo/sapling_place3.ogg": {
+			"sha1": "9d019d55711de8f310cfd167852a7298ca8a052e",
+			"size": 7532
+		},
+		"sounds/block/bamboo/sapling_place4.ogg": {
+			"sha1": "ffb94b364eb694fec2cdc9ee412f52f7ada6070c",
+			"size": 6954
+		},
+		"sounds/block/bamboo/sapling_place5.ogg": {
+			"sha1": "d74905f08eb52b11055eb29dd159184dba5150a7",
+			"size": 7526
+		},
+		"sounds/block/bamboo/sapling_place6.ogg": {
+			"sha1": "2f30dcc0a8d06de7737886fdd2ee7012a924eab7",
+			"size": 6903
+		},
+		"sounds/block/big_dripleaf/break1.ogg": {
+			"sha1": "bb431f5babfe02d34f3de4bf8c0e13bf3eda3a8f",
+			"size": 6417
+		},
+		"sounds/block/big_dripleaf/break2.ogg": {
+			"sha1": "47255d133c0535c1be709132c54fa21b807a77f2",
+			"size": 8175
+		},
+		"sounds/block/big_dripleaf/break3.ogg": {
+			"sha1": "9cb0839e234c714ad880f6a3194f62219dca14d6",
+			"size": 6880
+		},
+		"sounds/block/big_dripleaf/break4.ogg": {
+			"sha1": "69a2e5712c9c4c3a8baa1092f4fb3664c0e1a4c4",
+			"size": 7408
+		},
+		"sounds/block/big_dripleaf/break5.ogg": {
+			"sha1": "2b2ac8e3015b75d9df65b12ec1b60fd515add986",
+			"size": 7257
+		},
+		"sounds/block/big_dripleaf/break6.ogg": {
+			"sha1": "325a713ca5fc3580f022bb73fb58b48afc24e501",
+			"size": 6630
+		},
+		"sounds/block/chest/close1.ogg": {
+			"sha1": "16aee7a90a37734ebf85cfb11dce1d3db39aad4e",
+			"size": 8210
+		},
+		"sounds/block/chest/close2.ogg": {
+			"sha1": "dca848970b9e53c5923ceadc7a3f346ac95593c6",
+			"size": 8565
+		},
+		"sounds/block/chest/close3.ogg": {
+			"sha1": "7a29263ebb35a3f317a5b5a8415dfb0287c9d09b",
+			"size": 7625
+		},
+		"sounds/block/chest/open.ogg": {
+			"sha1": "cad8f949f15cc3d22a01b016c22050cf847ca9fc",
+			"size": 9365
+		},
+		"sounds/block/cobweb/break1.ogg": {
+			"sha1": "e3bf0330c20e1020e23eb873ad655686d3bb2eb3",
+			"size": 9339
+		},
+		"sounds/block/cobweb/break2.ogg": {
+			"sha1": "d691d8b12f320c6dde1edf27eea87db82b1d8a8f",
+			"size": 9052
+		},
+		"sounds/block/cobweb/break3.ogg": {
+			"sha1": "2219b4e3106c3491936c82624e76faeee2dd66aa",
+			"size": 8245
+		},
+		"sounds/block/cobweb/break4.ogg": {
+			"sha1": "d30cb8759cd6ec4da16d2cd3703efca5b0b5b413",
+			"size": 8652
+		},
+		"sounds/block/cobweb/break5.ogg": {
+			"sha1": "10425642c04c50bcfd974356d9b6c70d8a104730",
+			"size": 8859
+		},
+		"sounds/block/cobweb/break6.ogg": {
+			"sha1": "0abd682271cda1a5513e57cea7cdbcf383893813",
+			"size": 7823
+		},
+		"sounds/block/cobweb/step1.ogg": {
+			"sha1": "23edec96549a8af965ce41c737bce85b5aa8b2d7",
+			"size": 6920
+		},
+		"sounds/block/cobweb/step2.ogg": {
+			"sha1": "487efa6238a36d1745938c30e434d5d2972c4d29",
+			"size": 6737
+		},
+		"sounds/block/cobweb/step3.ogg": {
+			"sha1": "bfb1049841a3595dd8118575db33de1bb482094c",
+			"size": 5942
+		},
+		"sounds/block/cobweb/step4.ogg": {
+			"sha1": "d7edc70a0a6af1f241c2730869a74b83ece2c34b",
+			"size": 6486
+		},
+		"sounds/block/cobweb/step5.ogg": {
+			"sha1": "6b85e734842e78d8284351f9c571d31f90a7da4a",
+			"size": 7206
+		},
+		"sounds/block/cobweb/step6.ogg": {
+			"sha1": "ccb20a2db1107737f4ba087a9047d6dddb85aae8",
+			"size": 6494
+		},
+		"sounds/block/enderchest/close.ogg": {
+			"sha1": "a76ef9378fc732b6df8902a9e1f1bc2ec6ce7fd0",
+			"size": 7747
+		},
+		"sounds/block/enderchest/open.ogg": {
+			"sha1": "5f767c63a81e6579862c377a137e977d18768fc0",
+			"size": 14694
+		},
+		"sounds/block/fence_gate/close1.ogg": {
+			"sha1": "d8555cff1012f18bb05199ed5415108994e4400a",
+			"size": 6773
+		},
+		"sounds/block/fence_gate/close2.ogg": {
+			"sha1": "deb1617c33e693a8d1fff7636efd4f0207347044",
+			"size": 6813
+		},
+		"sounds/block/fence_gate/open1.ogg": {
+			"sha1": "9ecaba4f3d4ba3ca5eed76a95abd1b232d7ec007",
+			"size": 7013
+		},
+		"sounds/block/fence_gate/open2.ogg": {
+			"sha1": "13bba294847b1d20b68a004f62fb8fb8b06c9fa6",
+			"size": 7445
+		},
+		"sounds/block/ice/break1.ogg": {
+			"sha1": "6ef7dddd2e80dee69269fef55d844fcb828632ae",
+			"size": 12476
+		},
+		"sounds/block/ice/break2.ogg": {
+			"sha1": "0c9d5d8522d403e87d2a1287a87a1e3e5199d967",
+			"size": 13046
+		},
+		"sounds/block/ice/break3.ogg": {
+			"sha1": "e3901ddc3554c33b08150739949410a41750ff4f",
+			"size": 12024
+		},
+		"sounds/block/ice/break4.ogg": {
+			"sha1": "2ca65aa0dd89cf840476c5aab082ab1dde7f5bbc",
+			"size": 13804
+		},
+		"sounds/block/ice/break5.ogg": {
+			"sha1": "7c6eb7db4ebe0bb1a8b0669723f5105996f19ec9",
+			"size": 11178
+		},
+		"sounds/block/ice/break6.ogg": {
+			"sha1": "e6b86f97cae7901ccb5726dda3bb11f32e5b56ae",
+			"size": 13865
+		},
+		"sounds/block/ice/hit1.ogg": {
+			"sha1": "93a0b216a638824af3472440fe45bcd10bf3a741",
+			"size": 6850
+		},
+		"sounds/block/ice/hit2.ogg": {
+			"sha1": "66779ca82c5e3dafec4566054d0fc034ab18f16f",
+			"size": 6934
+		},
+		"sounds/block/ice/hit3.ogg": {
+			"sha1": "307bf7c5c97eb9239dac219a2357b4f4b0d94f94",
+			"size": 6969
+		},
+		"sounds/block/ice/hit4.ogg": {
+			"sha1": "ddeb456d0b0fc080e5f49b54b27849f2d5e0359b",
+			"size": 6356
+		},
+		"sounds/block/ice/hit5.ogg": {
+			"sha1": "2fe96f654b437a3eec8883d8d7a035afb0a1bc47",
+			"size": 6581
+		},
+		"sounds/block/ice/place1.ogg": {
+			"sha1": "fe93e33631b112d4d3b48cfca4268ae38c440534",
+			"size": 7071
+		},
+		"sounds/block/ice/place2.ogg": {
+			"sha1": "9393b38aebf7f5d7835d002534a9b4cce3974d0b",
+			"size": 6676
+		},
+		"sounds/block/ice/place3.ogg": {
+			"sha1": "4ffc9c97d098f496c82bb86d883094ac21b7b4a7",
+			"size": 6799
+		},
+		"sounds/block/ice/place4.ogg": {
+			"sha1": "aca7e89236d2f95dd8dba0c92bf43d3d8531b1ce",
+			"size": 6714
+		},
+		"sounds/block/ice/place5.ogg": {
+			"sha1": "c1cb6fe9443fac325d5b4b174df7377415f17082",
+			"size": 6478
+		},
+		"sounds/block/ice/place6.ogg": {
+			"sha1": "4501e1b4d2d1e1607f5d6be7beb1d0712447c657",
+			"size": 6516
+		},
+		"sounds/block/ice/step1.ogg": {
+			"sha1": "7117e64c632b7f67de78c051e881264368fa31a7",
+			"size": 7911
+		},
+		"sounds/block/ice/step2.ogg": {
+			"sha1": "c65402a1e0db0aabcc553f4f1631feede7416f75",
+			"size": 7449
+		},
+		"sounds/block/ice/step3.ogg": {
+			"sha1": "a5cc79eb304bf3e40ffd0934a1bdc3c215eeb2ec",
+			"size": 8012
+		},
+		"sounds/block/ice/step4.ogg": {
+			"sha1": "4694284580a5900004df38b39b13c5ea90e106db",
+			"size": 7298
+		},
+		"sounds/block/ice/step5.ogg": {
+			"sha1": "bd15d2c4e2457f91ef2c77047f984509f70f958a",
+			"size": 7474
+		},
+		"sounds/block/ice/step6.ogg": {
+			"sha1": "5948286ac8d30e509dc568d83bf6c4065f534baa",
+			"size": 7233
+		},
+		"sounds/block/iron/break1.ogg": {
+			"sha1": "b3c9e67bcaa5889bfdf0889fd09210c381c63376",
+			"size": 6853
+		},
+		"sounds/block/iron/break2.ogg": {
+			"sha1": "c26d0bb38d6891211eac92636de7e1cba146f6bd",
+			"size": 6859
+		},
+		"sounds/block/iron/break3.ogg": {
+			"sha1": "35b1c5747ba2572775d6e57f6d26a9ec46e75001",
+			"size": 7096
+		},
+		"sounds/block/iron/break4.ogg": {
+			"sha1": "3b383b2809b37b9eb1f4fea0d1069a55e8e8b949",
+			"size": 7435
+		},
+		"sounds/block/iron/break5.ogg": {
+			"sha1": "d3b58df9e4e0b0eb3ea0ec97f88594e7e43fc770",
+			"size": 6970
+		},
+		"sounds/block/iron/break6.ogg": {
+			"sha1": "7d53daef2a4fe526f9819c528a18403583511e3c",
+			"size": 7153
+		},
+		"sounds/block/iron/break7.ogg": {
+			"sha1": "b1db1090e77c094084f47776189e5bc849c77e12",
+			"size": 7144
+		},
+		"sounds/block/iron/break8.ogg": {
+			"sha1": "6918498830e94c2a54abd8a0168c5d81bb98e9a9",
+			"size": 7076
+		},
+		"sounds/block/iron/step1.ogg": {
+			"sha1": "4c2d24d500c67e4cb7a2aa82bb1c1964bb23091e",
+			"size": 7648
+		},
+		"sounds/block/iron/step2.ogg": {
+			"sha1": "79bbfd39280e2802b2b5718b301c203aad1910c7",
+			"size": 6826
+		},
+		"sounds/block/iron/step3.ogg": {
+			"sha1": "40e3afa69dacc9eeec0f4e39a02e8c67b70f1e0b",
+			"size": 7128
+		},
+		"sounds/block/iron/step4.ogg": {
+			"sha1": "68f712dbc12f3708a156f9bc56904cce1d02257f",
+			"size": 8064
+		},
+		"sounds/block/iron_door/close1.ogg": {
+			"sha1": "c05d9ec6189da10f1a353eba44b2dd848e76ae15",
+			"size": 6948
+		},
+		"sounds/block/iron_door/close2.ogg": {
+			"sha1": "c15f4576c221d1b81601594fc2d21cdda5b14d0a",
+			"size": 6817
+		},
+		"sounds/block/iron_door/close3.ogg": {
+			"sha1": "7c26ac099f78d5f8d147ee6204036c1dc4cde134",
+			"size": 6717
+		},
+		"sounds/block/iron_door/close4.ogg": {
+			"sha1": "498fa8e1d3dbf88fb4db534232f3cef53ccd198f",
+			"size": 6912
+		},
+		"sounds/block/iron_door/open1.ogg": {
+			"sha1": "aa15d9a312e90e9239602341845376ffc9cccab8",
+			"size": 7972
+		},
+		"sounds/block/iron_door/open2.ogg": {
+			"sha1": "75b7aaf6286f73ccf05d0fee7010e5a1967d0174",
+			"size": 7966
+		},
+		"sounds/block/iron_door/open3.ogg": {
+			"sha1": "5dfd5cb900745dd72c32aa4789e202dbaf33f301",
+			"size": 7034
+		},
+		"sounds/block/iron_door/open4.ogg": {
+			"sha1": "bb5b054c2e7e01baece3b8c1b3d07e394da270b8",
+			"size": 7545
+		},
+		"sounds/block/iron_trapdoor/close1.ogg": {
+			"sha1": "8a8768677077f0b03d39c849df64ce160f0b5aa7",
+			"size": 6074
+		},
+		"sounds/block/iron_trapdoor/close2.ogg": {
+			"sha1": "9c0455315f3c1f3c9faf9e6ea2b3eed852cb7e04",
+			"size": 5669
+		},
+		"sounds/block/iron_trapdoor/close3.ogg": {
+			"sha1": "9d4c8962c167d0c694b94b401a4e89ee2429177f",
+			"size": 5577
+		},
+		"sounds/block/iron_trapdoor/close4.ogg": {
+			"sha1": "5f99cc54eba4f024e28b1bdacd005112d53fa511",
+			"size": 5988
+		},
+		"sounds/block/iron_trapdoor/open1.ogg": {
+			"sha1": "79d857276b703fdf9f8be7c35fee276f20d2217e",
+			"size": 5556
+		},
+		"sounds/block/iron_trapdoor/open2.ogg": {
+			"sha1": "dc549f1079da543b117180603c6d33980996c34d",
+			"size": 5768
+		},
+		"sounds/block/iron_trapdoor/open3.ogg": {
+			"sha1": "2fdc1630c74c7e10a0cd6d2046ae158d9926c960",
+			"size": 5303
+		},
+		"sounds/block/iron_trapdoor/open4.ogg": {
+			"sha1": "b5dcfa7035a3d509b1dbbe85b1f2deae0d9a087b",
+			"size": 5915
+		},
+		"sounds/block/nether_bricks/break1.ogg": {
+			"sha1": "455eb202c42b52ea55893d9e5b74ec100a2efb67",
+			"size": 8402
+		},
+		"sounds/block/nether_bricks/break2.ogg": {
+			"sha1": "b99e052c58dd8a95606292a1dc252c2a824dbf40",
+			"size": 7710
+		},
+		"sounds/block/nether_bricks/break3.ogg": {
+			"sha1": "47ed66641523134ad5f07e41e8fef27000c88454",
+			"size": 8755
+		},
+		"sounds/block/nether_bricks/break4.ogg": {
+			"sha1": "672de5ad67eabcc62f2a71cb19d3bceb60e5fc4a",
+			"size": 8489
+		},
+		"sounds/block/nether_bricks/break5.ogg": {
+			"sha1": "83cf0ff6d3ff09f0c4209a91325c5525e10848e8",
+			"size": 9119
+		},
+		"sounds/block/nether_bricks/break6.ogg": {
+			"sha1": "2bc9a4fb9201db00c68cb85e28b22c788b8b478d",
+			"size": 8114
+		},
+		"sounds/block/nether_bricks/step1.ogg": {
+			"sha1": "2b3d0e7b0b2c47cd500b15697dbb20d6da4c6576",
+			"size": 9458
+		},
+		"sounds/block/nether_bricks/step2.ogg": {
+			"sha1": "362da2df9f0b4d43d7c09767314e3b9df9f280da",
+			"size": 7334
+		},
+		"sounds/block/nether_bricks/step3.ogg": {
+			"sha1": "de538718f248c4ef4e94a7d84e3ef691c1d4c80f",
+			"size": 7346
+		},
+		"sounds/block/nether_bricks/step4.ogg": {
+			"sha1": "ba7e3fd432297b977d426bd4a36d7d66b6cbaffc",
+			"size": 6659
+		},
+		"sounds/block/nether_bricks/step5.ogg": {
+			"sha1": "e8f38c7550086025456c11fd99d57fece0f4f79b",
+			"size": 6224
+		},
+		"sounds/block/nether_bricks/step6.ogg": {
+			"sha1": "14109863585f1de53d9bb7957089bfde8ea69f7b",
+			"size": 7832
+		},
+		"sounds/block/nether_ore/break1.ogg": {
+			"sha1": "2534f9f86a48b18bfbedaba1796221b0fd12779f",
+			"size": 8979
+		},
+		"sounds/block/nether_ore/break2.ogg": {
+			"sha1": "40ab5638b37fea5a71010d619bd8cad3771e4ea9",
+			"size": 8577
+		},
+		"sounds/block/nether_ore/break3.ogg": {
+			"sha1": "507a087f3c73af46f5cdcd229f75f36c53ee043f",
+			"size": 8456
+		},
+		"sounds/block/nether_ore/break4.ogg": {
+			"sha1": "ae6106cfedda9b9d250fd193f0487e1b3531d6ae",
+			"size": 8541
+		},
+		"sounds/block/nether_ore/step1.ogg": {
+			"sha1": "32665c2824be59c76034e08bf6ec1c02c67de441",
+			"size": 12386
+		},
+		"sounds/block/nether_ore/step2.ogg": {
+			"sha1": "cca7bcc6a8a9bc0ee9218bfa9a8471cacb8b0148",
+			"size": 13302
+		},
+		"sounds/block/nether_ore/step3.ogg": {
+			"sha1": "595574dfa22c18712dbddd9f609d2bee2a1b9032",
+			"size": 10254
+		},
+		"sounds/block/nether_ore/step4.ogg": {
+			"sha1": "404350219666d9ba40343896d071a00697dacbb9",
+			"size": 12753
+		},
+		"sounds/block/nether_ore/step5.ogg": {
+			"sha1": "2facb0995b98997033ad5fea8fdd501b388ad8cd",
+			"size": 12158
+		},
+		"sounds/block/netherrack/break1.ogg": {
+			"sha1": "79565814c833a9a3161ddbda0ded8a9e015a67b6",
+			"size": 9358
+		},
+		"sounds/block/netherrack/break2.ogg": {
+			"sha1": "324fdeb4e7ff88141d0bfe9b0d4558d59f0daf5c",
+			"size": 9494
+		},
+		"sounds/block/netherrack/break3.ogg": {
+			"sha1": "acaab88f2be1efe9880b5698381432fb57be9c85",
+			"size": 8211
+		},
+		"sounds/block/netherrack/break4.ogg": {
+			"sha1": "d753c2a6d9690523d51eec325ad97eee58b32706",
+			"size": 8274
+		},
+		"sounds/block/netherrack/break5.ogg": {
+			"sha1": "d43c0400858983fd3d6d5cc4243f6a532961ca79",
+			"size": 9335
+		},
+		"sounds/block/netherrack/break6.ogg": {
+			"sha1": "dea7b51e9a3c6f6caa547622cbd7c4c62e1540ca",
+			"size": 8818
+		},
+		"sounds/block/netherrack/step1.ogg": {
+			"sha1": "d3c9081f7b79e5402a7060419173d889e59d297d",
+			"size": 12421
+		},
+		"sounds/block/netherrack/step2.ogg": {
+			"sha1": "539444ea45e17cf39db2363068952eee74c0623d",
+			"size": 13440
+		},
+		"sounds/block/netherrack/step3.ogg": {
+			"sha1": "49d29b0b9c9b39c7c99998f528e7e13923e11260",
+			"size": 10569
+		},
+		"sounds/block/netherrack/step4.ogg": {
+			"sha1": "c43c957559b9b464807d5f16009015ff774480cd",
+			"size": 13234
+		},
+		"sounds/block/netherrack/step5.ogg": {
+			"sha1": "8a65f8b0dbf5509455f2d211c416df9dd4379ada",
+			"size": 12811
+		},
+		"sounds/block/netherrack/step6.ogg": {
+			"sha1": "a09924e4fb66c6c1669d4b8669e55132e38f586b",
+			"size": 11180
+		},
+		"sounds/block/packed_ice/break1.ogg": {
+			"sha1": "a6b967853fde94c7f39c2fcf6707799642f0def4",
+			"size": 9805
+		},
+		"sounds/block/packed_ice/break2.ogg": {
+			"sha1": "ee679d2827fe5f1d6b3c0d6ef49ba2f146d2bfa9",
+			"size": 9692
+		},
+		"sounds/block/packed_ice/break3.ogg": {
+			"sha1": "b594bbb0b88ed71c7568fc959332c4f687f20434",
+			"size": 10180
+		},
+		"sounds/block/packed_ice/break4.ogg": {
+			"sha1": "d88dadfa161f6fb11a160332953eece6c0b64f37",
+			"size": 10060
+		},
+		"sounds/block/packed_ice/break5.ogg": {
+			"sha1": "c292b0296907fb9dc530eb0e49997ce59d1c910a",
+			"size": 10074
+		},
+		"sounds/block/packed_ice/break6.ogg": {
+			"sha1": "6ebf4c90d7f854d4a3d045f85b7cd6ccb7e2ccdf",
+			"size": 10587
+		},
+		"sounds/block/packed_ice/hit1.ogg": {
+			"sha1": "18d664031833d82688ac12ed771ff8b3cde50b4f",
+			"size": 6711
+		},
+		"sounds/block/packed_ice/hit2.ogg": {
+			"sha1": "4be598dc5a3c166687f755e03180a1b19ad72fd4",
+			"size": 6391
+		},
+		"sounds/block/packed_ice/hit3.ogg": {
+			"sha1": "ccf1b381a89ec54c822f96d6e01a0430a6b353a2",
+			"size": 6141
+		},
+		"sounds/block/packed_ice/hit4.ogg": {
+			"sha1": "753a82a619606e4eaf0272e59f4b5007f92d3914",
+			"size": 5985
+		},
+		"sounds/block/packed_ice/hit5.ogg": {
+			"sha1": "37aee8365a0f1f37abc7714587140012a1ae7345",
+			"size": 6257
+		},
+		"sounds/block/packed_ice/hit6.ogg": {
+			"sha1": "ff95b7ab44a9a7b595c4d6428791abaee7541d7a",
+			"size": 5656
+		},
+		"sounds/block/packed_ice/place1.ogg": {
+			"sha1": "0d1b364833d142f3f0b81fc997dd0d89ef939af6",
+			"size": 6354
+		},
+		"sounds/block/packed_ice/place2.ogg": {
+			"sha1": "4e307596b772b8858675606e8a69028de9302ed4",
+			"size": 6516
+		},
+		"sounds/block/packed_ice/place3.ogg": {
+			"sha1": "19f1b4f20e37a12e4dc6617343b59e0ed3a61ae2",
+			"size": 6701
+		},
+		"sounds/block/packed_ice/place4.ogg": {
+			"sha1": "33d2d160e513860fa590c717008873a43df0832f",
+			"size": 6183
+		},
+		"sounds/block/packed_ice/place5.ogg": {
+			"sha1": "2df219d41a0b49c63d47d99e9d83d0e8870e6e4e",
+			"size": 5816
+		},
+		"sounds/block/packed_ice/place6.ogg": {
+			"sha1": "107b20a023e9b018dd35e169ade002ed172e612a",
+			"size": 6463
+		},
+		"sounds/block/packed_ice/step1.ogg": {
+			"sha1": "2fb00458397e8c85390e46dd977594d59f3c1017",
+			"size": 8409
+		},
+		"sounds/block/packed_ice/step2.ogg": {
+			"sha1": "2819609202b2adafa74661b1b58833b2b8fcdca3",
+			"size": 8138
+		},
+		"sounds/block/packed_ice/step3.ogg": {
+			"sha1": "b44eee840709d0b0c81f51b98fb1560ff03ed049",
+			"size": 7545
+		},
+		"sounds/block/packed_ice/step4.ogg": {
+			"sha1": "537753109a348eddf2661813f830683d4faf3e5e",
+			"size": 7812
+		},
+		"sounds/block/packed_ice/step5.ogg": {
+			"sha1": "b2eb02697c54b3964cf7ef8fe7b060d14bbc72c3",
+			"size": 7219
+		},
+		"sounds/block/packed_ice/step6.ogg": {
+			"sha1": "9836a952afb453d37a8b8e83a858eaf3d5c46078",
+			"size": 8371
+		},
+		"sounds/block/soul_sand/break1.ogg": {
+			"sha1": "34b6976a1e91d76ae76d7bfd0aaae51134310199",
+			"size": 11570
+		},
+		"sounds/block/soul_sand/break2.ogg": {
+			"sha1": "47030d3d124dd545ab6f6e8da482ad4c2b96add3",
+			"size": 10034
+		},
+		"sounds/block/soul_sand/break3.ogg": {
+			"sha1": "434f9df33b0d402b7094c36f463f52e3cb3762f3",
+			"size": 9575
+		},
+		"sounds/block/soul_sand/break4.ogg": {
+			"sha1": "96f2fcce73cba1c2f56eb9ae6b1c311cd0817bd8",
+			"size": 9766
+		},
+		"sounds/block/soul_sand/break5.ogg": {
+			"sha1": "b98bc9a1058d07a2c978dda367c43e37b649ad12",
+			"size": 9330
+		},
+		"sounds/block/soul_sand/break6.ogg": {
+			"sha1": "ee2176e57cdc64434c2bd71249d283a6356cfe70",
+			"size": 11347
+		},
+		"sounds/block/soul_sand/break7.ogg": {
+			"sha1": "afc9fac5422fd61cb56180a712953332ec0918e7",
+			"size": 13139
+		},
+		"sounds/block/soul_sand/break8.ogg": {
+			"sha1": "ba2ba79529033573f178e585e77c44c513a8f579",
+			"size": 11717
+		},
+		"sounds/block/soul_sand/break9.ogg": {
+			"sha1": "fe1de3c384b47f8ea46120a90c020adbfe913819",
+			"size": 10995
+		},
+		"sounds/block/soul_sand/step1.ogg": {
+			"sha1": "3591ce4debaac9064c44043a3034cdafd77c2533",
+			"size": 8871
+		},
+		"sounds/block/soul_sand/step2.ogg": {
+			"sha1": "d1d06273f32c192232342d42c37eb44df42ccb39",
+			"size": 7939
+		},
+		"sounds/block/soul_sand/step3.ogg": {
+			"sha1": "ca096eeb4efdebcd12b704cd7d99f1bb7163e8d9",
+			"size": 8386
+		},
+		"sounds/block/soul_sand/step4.ogg": {
+			"sha1": "a9fa12e80ae506b7f7982a2868f1c2a40f6abebf",
+			"size": 8511
+		},
+		"sounds/block/soul_sand/step5.ogg": {
+			"sha1": "c5a16dd2e2e184a4cbb1dff2eae8ac5eab110f2b",
+			"size": 10315
+		},
+		"sounds/block/spawner/break1.ogg": {
+			"sha1": "ccf2a5a264bb58795f6475d5c61e2ea295964528",
+			"size": 10226
+		},
+		"sounds/block/spawner/break2.ogg": {
+			"sha1": "4e52f7136f1c64a57d85f5a3d4f6d00009c1bca8",
+			"size": 10039
+		},
+		"sounds/block/spawner/break3.ogg": {
+			"sha1": "6b0c7eb3f22a33d07d4226d26153fe060ae762e5",
+			"size": 9453
+		},
+		"sounds/block/spawner/break4.ogg": {
+			"sha1": "ae03ecde88fa08a7ad611f4a795677ae60ace9db",
+			"size": 10668
+		},
+		"sounds/block/spawner/step1.ogg": {
+			"sha1": "13c0edd0a66e783fbdc67d9a95ad2868f99d19dd",
+			"size": 8372
+		},
+		"sounds/block/spawner/step2.ogg": {
+			"sha1": "2f3436fae7a108cb5f4731fd3cbe31b0621fa725",
+			"size": 7546
+		},
+		"sounds/block/spawner/step3.ogg": {
+			"sha1": "612f3d2f815f646d336d90ec223e8561a0f658d5",
+			"size": 7185
+		},
+		"sounds/block/spawner/step4.ogg": {
+			"sha1": "6210466ea3b85499767bd003a7c0a091d46d6cf0",
+			"size": 7537
+		},
+		"sounds/block/spawner/step5.ogg": {
+			"sha1": "d52edd118f8cc81023fdfa4de28a79ceaaf01ec1",
+			"size": 8079
+		},
+		"sounds/block/sponge/break1.ogg": {
+			"sha1": "eb8f0b060718f3b74eb991f85023bc5d5c21ee59",
+			"size": 10364
+		},
+		"sounds/block/sponge/break2.ogg": {
+			"sha1": "febbe68cf8ee59dad874785d4316b9eea1168163",
+			"size": 10496
+		},
+		"sounds/block/sponge/break3.ogg": {
+			"sha1": "95d201f92ddfba80febb175d051a10073cfd629a",
+			"size": 9344
+		},
+		"sounds/block/sponge/break4.ogg": {
+			"sha1": "db03ffd082f64ebfbe318d1c92dc1f2ad26f3c3d",
+			"size": 11666
+		},
+		"sounds/block/sponge/step1.ogg": {
+			"sha1": "58a16a9ad86e31d7681d35749c926c410da90e71",
+			"size": 10647
+		},
+		"sounds/block/sponge/step2.ogg": {
+			"sha1": "1b3ba9a6a14e99ce3b9c1b832ed3e5a9d7c12379",
+			"size": 11530
+		},
+		"sounds/block/sponge/step3.ogg": {
+			"sha1": "d93adf271c6f8b00aa7d1338033d22e5cb1a2259",
+			"size": 8579
+		},
+		"sounds/block/sponge/step4.ogg": {
+			"sha1": "2c71430f0cf03dfc9b8d6c72e3d36477210ef6fd",
+			"size": 12185
+		},
+		"sounds/block/sponge/step5.ogg": {
+			"sha1": "ea3cc7187d7c5b51c58bf3a6ffa70637901b7b98",
+			"size": 10375
+		},
+		"sounds/block/sponge/step6.ogg": {
+			"sha1": "160dbeaa819ab4151692b736beeee12094a633ba",
+			"size": 11181
+		},
+		"sounds/block/sponge/wet_sponge/break1.ogg": {
+			"sha1": "4cc99bd425886ee0692da0cc91f680828010a884",
+			"size": 9935
+		},
+		"sounds/block/sponge/wet_sponge/break2.ogg": {
+			"sha1": "8de22c03536fb625a4652e06e4cf75b83485fc0c",
+			"size": 9107
+		},
+		"sounds/block/sponge/wet_sponge/break3.ogg": {
+			"sha1": "5117536be57b6df3e49b2a6ad9730b8096a65c2b",
+			"size": 8545
+		},
+		"sounds/block/sponge/wet_sponge/break4.ogg": {
+			"sha1": "357995f8d51884f14e5fa979c3f1e875eb6949c7",
+			"size": 9758
+		},
+		"sounds/block/sponge/wet_sponge/step1.ogg": {
+			"sha1": "66ad1d35e8e3d5f063346dbb2ee00f51aff6625b",
+			"size": 7826
+		},
+		"sounds/block/sponge/wet_sponge/step2.ogg": {
+			"sha1": "6cdf620249c506b80bd7c781ec69ec3e332d2bf8",
+			"size": 8226
+		},
+		"sounds/block/sponge/wet_sponge/step3.ogg": {
+			"sha1": "74e8bb9c8c47da4916b971027dd78a2efe51430e",
+			"size": 7721
+		},
+		"sounds/block/sponge/wet_sponge/step4.ogg": {
+			"sha1": "c9b9082b0a2085bad5636eb01a89298428b588bf",
+			"size": 7222
+		},
+		"sounds/block/vine/break1.ogg": {
+			"sha1": "b448b8755fbb96a437a626fcf5d98e2d690255e2",
+			"size": 7048
+		},
+		"sounds/block/vine/break2.ogg": {
+			"sha1": "2f2223b7dbd52a91055bd780184f6881e5db0bb8",
+			"size": 6824
+		},
+		"sounds/block/vine/break3.ogg": {
+			"sha1": "d37ac7023b6b04d17dd809e95a17069befaffca3",
+			"size": 6984
+		},
+		"sounds/block/vine/break4.ogg": {
+			"sha1": "4016f27dc128015be0ff8732e5bff569da3146ca",
+			"size": 7162
+		},
+		"sounds/block/vine/climb1.ogg": {
+			"sha1": "4e2b84745b8b544d6adfa0ffe774b2e4fa04c55c",
+			"size": 7700
+		},
+		"sounds/block/vine/climb2.ogg": {
+			"sha1": "674af8ae97eb617cd3fece7c22db24d37c2333ae",
+			"size": 7358
+		},
+		"sounds/block/vine/climb3.ogg": {
+			"sha1": "b7ba45026cfcc13c7bba3a7f11ae8c1164d77af9",
+			"size": 7123
+		},
+		"sounds/block/vine/climb4.ogg": {
+			"sha1": "ecbd493a02ae4def0aaa9a00957738796c3a6896",
+			"size": 7561
+		},
+		"sounds/block/vine/climb5.ogg": {
+			"sha1": "8d0c2f3eae53fe7fa1f9b55b9088c75d601c712c",
+			"size": 8081
+		},
+		"sounds/block/wooden_door/close1.ogg": {
+			"sha1": "2c9c67b6239e6201059540c0f720e6b8837bc754",
+			"size": 6886
+		},
+		"sounds/block/wooden_door/close2.ogg": {
+			"sha1": "7ec17a07c70a32a80c280f37e340bea8b53eb46a",
+			"size": 7014
+		},
+		"sounds/block/wooden_door/close3.ogg": {
+			"sha1": "9ea710fe8e53c52667375c842145e1654c7c51ea",
+			"size": 7437
+		},
+		"sounds/block/wooden_door/open1.ogg": {
+			"sha1": "e539f6aa8c7d9ab2aac76e677100807c41b26e29",
+			"size": 7332
+		},
+		"sounds/block/wooden_door/open2.ogg": {
+			"sha1": "e3cba57bdf41754cc6b47831b916d0d3e7d8856f",
+			"size": 7980
+		},
+		"sounds/block/wooden_trapdoor/close1.ogg": {
+			"sha1": "893e51fb583c45afdf430c46cb1707132a74bb2e",
+			"size": 5932
+		},
+		"sounds/block/wooden_trapdoor/close2.ogg": {
+			"sha1": "d1d8a4043b005ded332e4520fa9331c7fc818523",
+			"size": 5628
+		},
+		"sounds/block/wooden_trapdoor/close3.ogg": {
+			"sha1": "bf11ddbd35fb38146a42e1d64938979755e8c16b",
+			"size": 5259
+		},
+		"sounds/block/wooden_trapdoor/open1.ogg": {
+			"sha1": "a942ba9178c104b54519aa462679458355db26c5",
+			"size": 5736
+		},
+		"sounds/block/wooden_trapdoor/open2.ogg": {
+			"sha1": "4b812a92858942797979e63714dbf814bd246d35",
+			"size": 5841
+		},
+		"sounds/block/wooden_trapdoor/open3.ogg": {
+			"sha1": "22324b1071e3d53f5f719899ca5d7213dfe4542d",
+			"size": 6356
+		},
+		"sounds/block/wooden_trapdoor/open4.ogg": {
+			"sha1": "510bcfc863b9d64fd063d038f97547bfe58e2f12",
+			"size": 6183
+		},
+		"sounds/block/wooden_trapdoor/open5.ogg": {
+			"sha1": "071003e0b359f3a85959c5a7ad8955c19947455e",
+			"size": 6194
+		},
+		"sounds/dig/grass1.ogg": {
+			"sha1": "f970f8e68b06d60603af52120056ff2eb66ac75d",
+			"size": 7706
+		},
+		"sounds/dig/grass2.ogg": {
+			"sha1": "918c409795350a885b1d0a9b6390885f5695fdfa",
+			"size": 8146
+		},
+		"sounds/dig/grass3.ogg": {
+			"sha1": "b8e34bdc18ed5ddad772a8f5b2017d89dbee6c02",
+			"size": 7744
+		},
+		"sounds/dig/grass4.ogg": {
+			"sha1": "751373e07aae51ea3eaa53b5b38dc293b6b504d9",
+			"size": 7716
+		},
+		"sounds/dig/gravel1.ogg": {
+			"sha1": "6993351945532093490fe7d1e62ada30c290c52e",
+			"size": 7783
+		},
+		"sounds/dig/gravel2.ogg": {
+			"sha1": "158b241c3e807d4f6e6595cf7ed1f7cf9c55a993",
+			"size": 7496
+		},
+		"sounds/dig/gravel3.ogg": {
+			"sha1": "287464814e0b4c8588ab9671108382642b103993",
+			"size": 8111
+		},
+		"sounds/dig/gravel4.ogg": {
+			"sha1": "d65ce565fe31279f6c624e823a496ca58dc32262",
+			"size": 7946
+		},
+		"sounds/dig/sand1.ogg": {
+			"sha1": "fbb8115856475678b59b9c923a17bb3c1c685629",
+			"size": 6058
+		},
+		"sounds/dig/sand2.ogg": {
+			"sha1": "faa54c39b08b83ed77c3ea076737778e7f92ead8",
+			"size": 6082
+		},
+		"sounds/dig/sand3.ogg": {
+			"sha1": "7ef725e8974a636a63cfd438c5829dc2bdbba354",
+			"size": 6056
+		},
+		"sounds/dig/sand4.ogg": {
+			"sha1": "4945ba65b8429e8ecb7e37a1fbcce386931accb7",
+			"size": 6024
+		},
 		"sounds/enchant/soulspeed/soulspeed1.ogg": {
 			"sha1": "e6c779bd9afddd64386267151d5be140378e5c2a",
 			"size": 32448
@@ -358,6 +2699,22 @@
 		"sounds/enchant/soulspeed/soulspeed9.ogg": {
 			"sha1": "0ea63ab9ae3849d51863299604e7fbbfed7cbfdb",
 			"size": 25763
+		},
+		"sounds/enchant/thorns/hit1.ogg": {
+			"sha1": "a7d2c7b475aa5e3de50699b73c075e54d27832e8",
+			"size": 7027
+		},
+		"sounds/enchant/thorns/hit2.ogg": {
+			"sha1": "3b9a1020e956a1ab334c518447b54146e8c6ed4d",
+			"size": 7722
+		},
+		"sounds/enchant/thorns/hit3.ogg": {
+			"sha1": "c9916def2cc8fb2e3f82b726ea6014730c3fb428",
+			"size": 8241
+		},
+		"sounds/enchant/thorns/hit4.ogg": {
+			"sha1": "a191d7d12d62e0d9a3a9e8628657f477f722370c",
+			"size": 8346
 		},
 		"sounds/entity/boat/paddle_land1.ogg": {
 			"sha1": "64bfe63e0e769c4048fc87a4e30e58836ef14cf1",
@@ -414,6 +2771,18 @@
 		"sounds/entity/boat/paddle_water8.ogg": {
 			"sha1": "742a002ecc284e8a474c4a36e71e3e89d04cdb8c",
 			"size": 11286
+		},
+		"sounds/entity/bobber/castfast.ogg": {
+			"sha1": "101a748961ca243023a09cf65b686f397f3d11d9",
+			"size": 7361
+		},
+		"sounds/entity/endereye/endereye_launch1.ogg": {
+			"sha1": "ff13ffdb77813d916bd2cc25c2f3ac3d872a6313",
+			"size": 16979
+		},
+		"sounds/entity/endereye/endereye_launch2.ogg": {
+			"sha1": "1825ee6ee58c2b237b00c5274496bff9e08aeeba",
+			"size": 16068
 		},
 		"sounds/entity/player/attack/crit1.ogg": {
 			"sha1": "caa8f5d2de3c3fa53eca358967e930a45cafca18",
@@ -654,6 +3023,786 @@
 		"sounds/item/armor/equip_leather6.ogg": {
 			"sha1": "f4f12db42aa3ae8138adbcaf7a2e2d236ab094b0",
 			"size": 7226
+		},
+		"sounds/item/hoe/till1.ogg": {
+			"sha1": "8c45f63f3b50b8445dee67dba0cccabe66e983be",
+			"size": 6561
+		},
+		"sounds/item/hoe/till2.ogg": {
+			"sha1": "0e8a8879477f2a286a0f5ca217a8e95700f239f1",
+			"size": 6353
+		},
+		"sounds/item/hoe/till3.ogg": {
+			"sha1": "fad8acc222de5de75fab16d2fa1698d3161a893e",
+			"size": 6237
+		},
+		"sounds/item/hoe/till4.ogg": {
+			"sha1": "0e9a4a2859f4ea0548460398f6a7e7cdd595ce08",
+			"size": 7028
+		},
+		"sounds/item/plant/netherwart1.ogg": {
+			"sha1": "8136a8c6e0ea3eb99377689d2652d41013731958",
+			"size": 8222
+		},
+		"sounds/item/plant/netherwart2.ogg": {
+			"sha1": "12fbc8ee4634f9f751d8d63d634ab441eac5e595",
+			"size": 8545
+		},
+		"sounds/item/plant/netherwart3.ogg": {
+			"sha1": "3b318c399b11e0adc81653a8372fd5ddf4daa14a",
+			"size": 9293
+		},
+		"sounds/item/plant/netherwart4.ogg": {
+			"sha1": "701f3e0a598b56cb35c691db5f0b17c2dc3d0368",
+			"size": 7638
+		},
+		"sounds/item/plant/netherwart5.ogg": {
+			"sha1": "83598a7d1de171a739adb97539d387707030e5f6",
+			"size": 7427
+		},
+		"sounds/item/plant/netherwart6.ogg": {
+			"sha1": "bcdb1977793eda739217da89aa7fef1cc9846115",
+			"size": 7704
+		},
+		"sounds/liquid/heavy_splash.ogg": {
+			"sha1": "c8c992df46642c5c27a8c713c6078a08da1693e2",
+			"size": 32263
+		},
+		"sounds/liquid/splash.ogg": {
+			"sha1": "264ae650cce4cea0cd4cb1757624a9d51653499b",
+			"size": 18026
+		},
+		"sounds/liquid/splash2.ogg": {
+			"sha1": "338e0b08a21e73dd5e7888c9c7e67e9a1a119dc1",
+			"size": 32985
+		},
+		"sounds/liquid/swim10.ogg": {
+			"sha1": "3c83854d50456a6cc9a4dde52975e71960da1688",
+			"size": 20349
+		},
+		"sounds/liquid/swim11.ogg": {
+			"sha1": "30a600a9e2cfef0400bbab062cbbd0be2755b5a0",
+			"size": 18242
+		},
+		"sounds/liquid/swim12.ogg": {
+			"sha1": "f9500ef831484ce2c2e69bbb02fe9ec23af93d9b",
+			"size": 13608
+		},
+		"sounds/liquid/swim13.ogg": {
+			"sha1": "ef6e9421377a64e4b25d8f60da356a60a39c16a4",
+			"size": 18223
+		},
+		"sounds/liquid/swim14.ogg": {
+			"sha1": "fd8953047707f4ab8fef40ed4e55bf07b2217df9",
+			"size": 18641
+		},
+		"sounds/liquid/swim15.ogg": {
+			"sha1": "80156c24f24360716ea24497c857fbba853ca5dd",
+			"size": 20445
+		},
+		"sounds/liquid/swim16.ogg": {
+			"sha1": "c8c78d167a008f5320cb7112e00345adf6eb39eb",
+			"size": 16378
+		},
+		"sounds/liquid/swim17.ogg": {
+			"sha1": "7d33a0653252f7f8b0ca57688c6eaf9e200ab37c",
+			"size": 18779
+		},
+		"sounds/liquid/swim18.ogg": {
+			"sha1": "b511c74ca73f54d9e698f560fdf7762f9af92f16",
+			"size": 19681
+		},
+		"sounds/liquid/swim5.ogg": {
+			"sha1": "7d467b1a379b73ebf64453402b46a4430a42657a",
+			"size": 21760
+		},
+		"sounds/liquid/swim6.ogg": {
+			"sha1": "11e7c4b42ab89941ee148bc84f10dfeee42c0925",
+			"size": 19724
+		},
+		"sounds/liquid/swim7.ogg": {
+			"sha1": "fa138f9ab5a15dd9507b033c5948b1de357ed1f8",
+			"size": 20288
+		},
+		"sounds/liquid/swim8.ogg": {
+			"sha1": "5fbcb419f46e58e1f5079abfa6099646a6f035e6",
+			"size": 13724
+		},
+		"sounds/liquid/swim9.ogg": {
+			"sha1": "f03d18b2bce2a3c51e6e831747cd8b944f5771f6",
+			"size": 21640
+		},
+		"sounds/mob/cat/baby_cat/ambient1.ogg": {
+			"sha1": "329af63ec1ff82353a42454238b9f5fafb7a4b46",
+			"size": 8587
+		},
+		"sounds/mob/cat/baby_cat/ambient2.ogg": {
+			"sha1": "4482537cce6d5fd727da4723b9928998cc34fc62",
+			"size": 10267
+		},
+		"sounds/mob/cat/baby_cat/ambient3.ogg": {
+			"sha1": "6b6a0832230217055a88c472a8fba7fa90f6250f",
+			"size": 9035
+		},
+		"sounds/mob/cat/baby_cat/ambient4.ogg": {
+			"sha1": "af32312a23f6873014be206ec6592739edc723f7",
+			"size": 12951
+		},
+		"sounds/mob/cat/baby_cat/ambient5.ogg": {
+			"sha1": "d81475e1945680ee127318620b73c12d0599614b",
+			"size": 11798
+		},
+		"sounds/mob/cat/baby_cat/ambient6.ogg": {
+			"sha1": "78cb2a2d05efa0d5311831e27d94e2c5dc1df0d0",
+			"size": 10561
+		},
+		"sounds/mob/cat/baby_cat/ambient7.ogg": {
+			"sha1": "351e94ade3d7708cc49c76af59bf7638aaeee2d7",
+			"size": 10210
+		},
+		"sounds/mob/cat/baby_cat/hurt1.ogg": {
+			"sha1": "95abe9dfc7724c71bc460ad2ceffa432e709ed5a",
+			"size": 9975
+		},
+		"sounds/mob/cat/baby_cat/hurt2.ogg": {
+			"sha1": "3aefaf3d1b5ea4c760465e24d4e0eb27e7963f8b",
+			"size": 7520
+		},
+		"sounds/mob/cat/baby_cat/hurt3.ogg": {
+			"sha1": "d6c81b9215012124475455cfb118245207e9998b",
+			"size": 7281
+		},
+		"sounds/mob/cat/hitt1.ogg": {
+			"sha1": "43900ed0dab4b45659688892d9b007749422555b",
+			"size": 8086
+		},
+		"sounds/mob/cat/hitt2.ogg": {
+			"sha1": "baf2cefc76fb045e9e42b52e7000945dbdf36a09",
+			"size": 9534
+		},
+		"sounds/mob/cat/hitt3.ogg": {
+			"sha1": "2ffe20140c099788da13857e58695526075e17ba",
+			"size": 7843
+		},
+		"sounds/mob/cat/meow1.ogg": {
+			"sha1": "ece06913c286fbff4c82fb3209ac768ad277e870",
+			"size": 10392
+		},
+		"sounds/mob/cat/meow2.ogg": {
+			"sha1": "97ad91936d0be05d3438d7e1f0ca61871cbfb5f5",
+			"size": 10063
+		},
+		"sounds/mob/cat/meow3.ogg": {
+			"sha1": "c66fd6530bb91335a153f4816641e28a3bb1c316",
+			"size": 9936
+		},
+		"sounds/mob/cat/meow4.ogg": {
+			"sha1": "d7eb1f30e029b5b1b36f0d60264257ccd793dc19",
+			"size": 10213
+		},
+		"sounds/mob/cat/purr1.ogg": {
+			"sha1": "bcd162867f2443cb8c7c6a3486ded73d97f089e9",
+			"size": 26737
+		},
+		"sounds/mob/cat/purr2.ogg": {
+			"sha1": "a396414ad4f8b797cc8c4b8f2f512ed96377b859",
+			"size": 27630
+		},
+		"sounds/mob/cat/purr3.ogg": {
+			"sha1": "faf7717be4970aa108ad24c4ce22257c09a06ee6",
+			"size": 33220
+		},
+		"sounds/mob/cat/purreow1.ogg": {
+			"sha1": "4e9be4db8317c7e096ef4f5cfe016f866e36f40c",
+			"size": 12102
+		},
+		"sounds/mob/cat/purreow2.ogg": {
+			"sha1": "3469e814a648321af9cfb3aa9985737fe53f5e43",
+			"size": 12081
+		},
+		"sounds/mob/chicken/baby_chicken/ambient1.ogg": {
+			"sha1": "f9878b1ef35b3f84a829ab74734e02448fc08e5f",
+			"size": 6229
+		},
+		"sounds/mob/chicken/baby_chicken/ambient2.ogg": {
+			"sha1": "21cc68a5c05d3a390c489afbcf6dc89892b2b17d",
+			"size": 8378
+		},
+		"sounds/mob/chicken/baby_chicken/hurt1.ogg": {
+			"sha1": "3fca74bdf99f381fa306caf74015c65b735be5ea",
+			"size": 7996
+		},
+		"sounds/mob/chicken/baby_chicken/hurt2.ogg": {
+			"sha1": "d75302a572694aca47274b9f9a64e6b06dccde01",
+			"size": 7130
+		},
+		"sounds/mob/chicken/baby_chicken/hurt3.ogg": {
+			"sha1": "382c4343d69aff836167e8d14ebcb4dd15f25fba",
+			"size": 7612
+		},
+		"sounds/mob/chicken/baby_chicken/hurt4.ogg": {
+			"sha1": "ee59fef4390d16c991ec80a41f1220f5859b8041",
+			"size": 7789
+		},
+		"sounds/mob/chicken/baby_chicken/step.ogg": {
+			"sha1": "4c78c65029d1943f9940f92b92c3cfa2b25b2608",
+			"size": 3788
+		},
+		"sounds/mob/chicken/plop.ogg": {
+			"sha1": "7a2066da814b01dede8e60f1b60915e0b8484055",
+			"size": 5244
+		},
+		"sounds/mob/chicken/say1.ogg": {
+			"sha1": "833f9b908db2f877e678c377b9f62f9b726d7b0c",
+			"size": 8526
+		},
+		"sounds/mob/chicken/say2.ogg": {
+			"sha1": "83c89769f6a4bf564df34990a6d4fea3fa90ae9d",
+			"size": 10420
+		},
+		"sounds/mob/chicken/say3.ogg": {
+			"sha1": "f6077e9c2465b000a8ec60a9bf0fd610ec2e2822",
+			"size": 7645
+		},
+		"sounds/mob/chicken/step1.ogg": {
+			"sha1": "e16352150262ab49686f6c0aeaffa7532d3157ea",
+			"size": 4199
+		},
+		"sounds/mob/chicken/step2.ogg": {
+			"sha1": "b893fcb8cd5a120eb443a6fb6cdf9ca1ff9ac2c4",
+			"size": 4364
+		},
+		"sounds/mob/guardian/guardian_idle1.ogg": {
+			"sha1": "9ada20da7c229e7598261d8a60c66e3dbc496507",
+			"size": 14992
+		},
+		"sounds/mob/guardian/guardian_idle2.ogg": {
+			"sha1": "f2cb23554501f00e0e714be37e02ac83eb906b83",
+			"size": 14667
+		},
+		"sounds/mob/guardian/guardian_idle3.ogg": {
+			"sha1": "ec7cb9a6aaba2f1d801039075c4e6a08176cd737",
+			"size": 13371
+		},
+		"sounds/mob/guardian/guardian_idle4.ogg": {
+			"sha1": "dfec4843eafefcca5b1aea40fe1639604ab7774a",
+			"size": 12703
+		},
+		"sounds/mob/horse/armor.ogg": {
+			"sha1": "4bc6be271666131b075137efc1bfc8e943e41482",
+			"size": 18358
+		},
+		"sounds/mob/horse/baby_horse/ambient1.ogg": {
+			"sha1": "be1e3f31216afa986a3a223a683321075b2c24dd",
+			"size": 10609
+		},
+		"sounds/mob/horse/baby_horse/ambient2.ogg": {
+			"sha1": "336d6d4dff512993cf56102a3351235aafd4d1f7",
+			"size": 8359
+		},
+		"sounds/mob/horse/baby_horse/ambient3.ogg": {
+			"sha1": "34893af93c201b3a7e09247c5fd512b46e28e1c0",
+			"size": 11507
+		},
+		"sounds/mob/horse/baby_horse/ambient4.ogg": {
+			"sha1": "efb0bd5501b77d909348125b76937579ceee9287",
+			"size": 8962
+		},
+		"sounds/mob/horse/baby_horse/ambient5.ogg": {
+			"sha1": "c83f77ec5ed50faf4ece8d075a01eff1e0961b03",
+			"size": 13321
+		},
+		"sounds/mob/horse/baby_horse/ambient6.ogg": {
+			"sha1": "160d6d8a4c2c0a47826c3af96d29afe9ee0b8834",
+			"size": 10470
+		},
+		"sounds/mob/horse/baby_horse/ambient7.ogg": {
+			"sha1": "a68d566e52f73cb0704c19686f1cd96bb1202ab0",
+			"size": 12813
+		},
+		"sounds/mob/horse/baby_horse/ambient8.ogg": {
+			"sha1": "621a0ae36c072ac5610748777ee15773dea5451b",
+			"size": 3927
+		},
+		"sounds/mob/horse/baby_horse/angry.ogg": {
+			"sha1": "c28280691570f4a4e52681278ccbe0bfde40b4a0",
+			"size": 14184
+		},
+		"sounds/mob/horse/baby_horse/death.ogg": {
+			"sha1": "725ea807f3b60ede2601173f853dedb668b8181e",
+			"size": 14362
+		},
+		"sounds/mob/horse/baby_horse/eat1.ogg": {
+			"sha1": "d4eb2df98d9e4f57cb1eb95e7119e9e1205767a8",
+			"size": 9114
+		},
+		"sounds/mob/horse/baby_horse/eat2.ogg": {
+			"sha1": "c6be75eba32cbbc7b4c83af6bf830ddbc3db9218",
+			"size": 7390
+		},
+		"sounds/mob/horse/baby_horse/eat3.ogg": {
+			"sha1": "479549c99cc06ff036ff28c1d3e4203c659204fa",
+			"size": 7490
+		},
+		"sounds/mob/horse/baby_horse/eat4.ogg": {
+			"sha1": "c5b982055f4c6769a704ff9fa3e219046b05f0f4",
+			"size": 7588
+		},
+		"sounds/mob/horse/baby_horse/eat5.ogg": {
+			"sha1": "b4288a552d5691b204da14744f0ff9cfd8d49db8",
+			"size": 6746
+		},
+		"sounds/mob/horse/baby_horse/hurt1.ogg": {
+			"sha1": "9808cc5dd22d0850438a104b7f82dec6fd834e7d",
+			"size": 8302
+		},
+		"sounds/mob/horse/baby_horse/hurt2.ogg": {
+			"sha1": "bde270d08042a51dc79b3b21ac849ee903d04dfa",
+			"size": 11173
+		},
+		"sounds/mob/horse/baby_horse/hurt3.ogg": {
+			"sha1": "fa0c3ef5f6bd5ef20cbd8092a7a5d691cd865e5c",
+			"size": 11999
+		},
+		"sounds/mob/horse/baby_horse/land.ogg": {
+			"sha1": "355827c1aad9cbddd72c911bb18edc36952929b7",
+			"size": 7670
+		},
+		"sounds/mob/horse/baby_horse/step1.ogg": {
+			"sha1": "885411559c1761ff82c57f269082e1c282ef606b",
+			"size": 6580
+		},
+		"sounds/mob/horse/baby_horse/step2.ogg": {
+			"sha1": "ff4e887f1d8cd2e9cc3dbb798b279c9cc4d8e45d",
+			"size": 7801
+		},
+		"sounds/mob/horse/baby_horse/step3.ogg": {
+			"sha1": "9599640e796a94f55e5d5fe42a4f27b4cf40313f",
+			"size": 7641
+		},
+		"sounds/mob/horse/baby_horse/step4.ogg": {
+			"sha1": "6bdf23b039a313bc7e1ce327c05aa321c74c79a0",
+			"size": 7708
+		},
+		"sounds/mob/horse/baby_horse/step5.ogg": {
+			"sha1": "01703b11feffa1aac8a1a106ae267e779c0fc68a",
+			"size": 7825
+		},
+		"sounds/mob/horse/baby_horse/step6.ogg": {
+			"sha1": "02bc596bfefa6b437db0d0509333e2843e7d8d4c",
+			"size": 8018
+		},
+		"sounds/mob/horse/breathe1.ogg": {
+			"sha1": "1afdcef47e76d36184f0e699bd2d6fc6418996c3",
+			"size": 9577
+		},
+		"sounds/mob/horse/breathe2.ogg": {
+			"sha1": "f9c910948d26f6e6fd92728aa259cde0f91ee421",
+			"size": 8990
+		},
+		"sounds/mob/horse/breathe3.ogg": {
+			"sha1": "84f2c608df1dedf9ad9ae385f38d4cc003e980d6",
+			"size": 6877
+		},
+		"sounds/mob/horse/eat1.ogg": {
+			"sha1": "4d788294e6a2e174f2d8fd1c462f20df97f9dabd",
+			"size": 9027
+		},
+		"sounds/mob/horse/eat2.ogg": {
+			"sha1": "e506848dc623f8a87ecc27f3f5d99d70d636ba43",
+			"size": 7507
+		},
+		"sounds/mob/horse/eat3.ogg": {
+			"sha1": "96729da0224ea09b3bbfe61dbb7c8668ddb96583",
+			"size": 7486
+		},
+		"sounds/mob/horse/eat4.ogg": {
+			"sha1": "de4b6161731ee4be81a74e2626ac018c0e465dd3",
+			"size": 7492
+		},
+		"sounds/mob/horse/eat5.ogg": {
+			"sha1": "d2361f1f549f8f1c8709e2ae5760e3325bf2cd80",
+			"size": 6723
+		},
+		"sounds/mob/horse/leather.ogg": {
+			"sha1": "246278736976219de64df5d7ef1ca905b5924efb",
+			"size": 12945
+		},
+		"sounds/mob/pig/baby_pig/ambient1.ogg": {
+			"sha1": "fbaf7f18482f336696aebe1f0ed8d114094f3980",
+			"size": 6776
+		},
+		"sounds/mob/pig/baby_pig/ambient2.ogg": {
+			"sha1": "82b18dfa274ca853b95ea7fe7df477fcdb765d4b",
+			"size": 6647
+		},
+		"sounds/mob/pig/baby_pig/ambient3.ogg": {
+			"sha1": "27f8b4f0c6512ad41f177fc5fe78949378280582",
+			"size": 11565
+		},
+		"sounds/mob/pig/baby_pig/ambient4.ogg": {
+			"sha1": "a82133b6b3c1279b635b43c5428efb40a4ed420e",
+			"size": 8147
+		},
+		"sounds/mob/pig/baby_pig/ambient5.ogg": {
+			"sha1": "a23eac66290907463b763af5a377b803719c68e1",
+			"size": 6674
+		},
+		"sounds/mob/pig/baby_pig/ambient6.ogg": {
+			"sha1": "c483ceb8c694367637f64ce88a1f453c9fc9c9fd",
+			"size": 18663
+		},
+		"sounds/mob/pig/baby_pig/death.ogg": {
+			"sha1": "0d36ea892f502b58d12dee6d3aeb972a3c131b1a",
+			"size": 8159
+		},
+		"sounds/mob/pig/baby_pig/hit1.ogg": {
+			"sha1": "3bb7c0eff4fe540479571a35ef48cb846ff88bc9",
+			"size": 7294
+		},
+		"sounds/mob/pig/baby_pig/hit2.ogg": {
+			"sha1": "efe0d93ba5493d69ef3d858b1cc9c25f77a6625b",
+			"size": 8228
+		},
+		"sounds/mob/pig/baby_pig/hit3.ogg": {
+			"sha1": "2bb94211db3be9bc0f36764eab830631e52cfc8e",
+			"size": 7986
+		},
+		"sounds/mob/pig/baby_pig/step1.ogg": {
+			"sha1": "66076bf14464b5cb34d71d817b0e9f1a4f439eda",
+			"size": 5818
+		},
+		"sounds/mob/pig/baby_pig/step2.ogg": {
+			"sha1": "e2ea2cb7ee36ff6212a1e400d04bdb3131e2ff2f",
+			"size": 5077
+		},
+		"sounds/mob/pig/baby_pig/step3.ogg": {
+			"sha1": "5e41b6eedbd163159e958c42c350d44b34ed8ef1",
+			"size": 5111
+		},
+		"sounds/mob/pig/baby_pig/step4.ogg": {
+			"sha1": "4c00175724f616a2ee77b852e807bd91b447b3fc",
+			"size": 4916
+		},
+		"sounds/mob/pig/baby_pig/step5.ogg": {
+			"sha1": "02dfe09d027ce70ee834bace34fe46b35c5eed7b",
+			"size": 5907
+		},
+		"sounds/mob/rabbit/attack1.ogg": {
+			"sha1": "461c8179c98984b384cce970ed567ce524afaff7",
+			"size": 7725
+		},
+		"sounds/mob/rabbit/attack2.ogg": {
+			"sha1": "4d625b1e04e3c3d35e16735e7c376a2e540be8b2",
+			"size": 7606
+		},
+		"sounds/mob/rabbit/attack3.ogg": {
+			"sha1": "4da41564cade0d4fa3e9babdf14142724c2d144a",
+			"size": 10021
+		},
+		"sounds/mob/rabbit/attack4.ogg": {
+			"sha1": "3667958768496b1600af15aa170dd24ec6c62fb5",
+			"size": 9129
+		},
+		"sounds/mob/slime/attack1.ogg": {
+			"sha1": "c79241eee16ad345aba39b93f6e35d46c679fb25",
+			"size": 8832
+		},
+		"sounds/mob/slime/attack2.ogg": {
+			"sha1": "5fb99bb93fb8a88844a7026b5ac3c906f053761e",
+			"size": 7975
+		},
+		"sounds/mob/wither_skeleton/death1.ogg": {
+			"sha1": "5c016e18ac7a942da00fa06522166b6210c8b3e6",
+			"size": 16193
+		},
+		"sounds/mob/wither_skeleton/death2.ogg": {
+			"sha1": "5f37a9b5e066526cf6cd755a74d48219799e16f6",
+			"size": 16987
+		},
+		"sounds/mob/wither_skeleton/hurt1.ogg": {
+			"sha1": "aca61491c1ed4f91b2f97ad221ba279cb7629579",
+			"size": 14341
+		},
+		"sounds/mob/wither_skeleton/hurt2.ogg": {
+			"sha1": "bbd08e5b85eed19819e376c79f01255b62ae52a1",
+			"size": 12684
+		},
+		"sounds/mob/wither_skeleton/hurt3.ogg": {
+			"sha1": "1b89e9af6ef35f52b41be1a3acbc0bafd8e7df40",
+			"size": 11526
+		},
+		"sounds/mob/wither_skeleton/hurt4.ogg": {
+			"sha1": "52219b8a45a0371ebd3601efd5deac6df63a8175",
+			"size": 12479
+		},
+		"sounds/mob/wither_skeleton/idle1.ogg": {
+			"sha1": "54b9403fc2362a9fc28b67e7f34f7c3efdfe0dce",
+			"size": 12111
+		},
+		"sounds/mob/wither_skeleton/idle2.ogg": {
+			"sha1": "63c3efe76ca17085f67edb073a762c5891dfe2d1",
+			"size": 13127
+		},
+		"sounds/mob/wither_skeleton/idle3.ogg": {
+			"sha1": "cdcd8fab475fd1b753231cc3f8d285e246f72c63",
+			"size": 11701
+		},
+		"sounds/mob/wither_skeleton/step1.ogg": {
+			"sha1": "c9fc431f36c1d5798bd8a6a28758dc81229fd3fa",
+			"size": 8990
+		},
+		"sounds/mob/wither_skeleton/step2.ogg": {
+			"sha1": "a6bc97e54bc4eaa1cbe8fd6b2d1c26359a481b7a",
+			"size": 8785
+		},
+		"sounds/mob/wither_skeleton/step3.ogg": {
+			"sha1": "ab4688cc0739633a0fe61ef747073fed02ec5f87",
+			"size": 9047
+		},
+		"sounds/mob/wither_skeleton/step4.ogg": {
+			"sha1": "6d45eef09a06f1c16bbb90c8f4a6be1fcb5a12df",
+			"size": 9542
+		},
+		"sounds/mob/wolf/baby/ambient1.ogg": {
+			"sha1": "4fcb96290a117a84edc73f6405e225dc9afb7a15",
+			"size": 6510
+		},
+		"sounds/mob/wolf/baby/ambient2.ogg": {
+			"sha1": "b9f3ea614d90c8cb4adbe2981772319b36cdd611",
+			"size": 6734
+		},
+		"sounds/mob/wolf/baby/ambient3.ogg": {
+			"sha1": "79ff1af8f62367137f39bfe13d54549a97595232",
+			"size": 6362
+		},
+		"sounds/mob/wolf/baby/ambient4.ogg": {
+			"sha1": "d635f508633610b066e05930578960a5556a8c1e",
+			"size": 7114
+		},
+		"sounds/mob/wolf/baby/ambient5.ogg": {
+			"sha1": "0d788cd6512fcb306acffc6aac6d7d3f7e2843fd",
+			"size": 6383
+		},
+		"sounds/mob/wolf/baby/ambient6.ogg": {
+			"sha1": "869ece7a2110f64a0dfdea51b949b7fcf635eef3",
+			"size": 6575
+		},
+		"sounds/mob/wolf/baby/ambient7.ogg": {
+			"sha1": "08f49f42d779a4a89f7e3779dcfd2f3eee679095",
+			"size": 8841
+		},
+		"sounds/mob/wolf/baby/ambient8.ogg": {
+			"sha1": "0368847a811a102139032fe7a07bedadc3a60371",
+			"size": 8259
+		},
+		"sounds/mob/wolf/baby/angry1.ogg": {
+			"sha1": "fca4452e8d168a4217f979f2ef2444d26d9ccc19",
+			"size": 15933
+		},
+		"sounds/mob/wolf/baby/angry2.ogg": {
+			"sha1": "88c7adabbc2606fb522c59c253f69757641f2d29",
+			"size": 16872
+		},
+		"sounds/mob/wolf/baby/angry3.ogg": {
+			"sha1": "52a2ec61ec242b2b3e0610a6377f9ae977260db6",
+			"size": 11758
+		},
+		"sounds/mob/wolf/baby/angry4.ogg": {
+			"sha1": "e64e0c65ca60c94e42177da7e56b27429c1c64b3",
+			"size": 15276
+		},
+		"sounds/mob/wolf/baby/death.ogg": {
+			"sha1": "eb3f9bfb75e3def5cf0bce10403ddfb67a402866",
+			"size": 14107
+		},
+		"sounds/mob/wolf/baby/hurt1.ogg": {
+			"sha1": "01e878517437166c8f2cb9295babed742e65d0d5",
+			"size": 9120
+		},
+		"sounds/mob/wolf/baby/hurt2.ogg": {
+			"sha1": "5ed009012193aee4789cf86989c9d46cf98c3f75",
+			"size": 6979
+		},
+		"sounds/mob/wolf/baby/hurt3.ogg": {
+			"sha1": "bc60ae6241aea42cb234bc6d763b9ce401353e02",
+			"size": 7139
+		},
+		"sounds/mob/wolf/baby/pant1.ogg": {
+			"sha1": "8f214379be88d59438696a9cf054c07e81e8bc1d",
+			"size": 12209
+		},
+		"sounds/mob/wolf/baby/pant2.ogg": {
+			"sha1": "4a6e430575215563f98bf04b0e6a9fd3dc7d64d5",
+			"size": 14017
+		},
+		"sounds/mob/wolf/baby/pant3.ogg": {
+			"sha1": "6d6ece0c651e9eb54ea4d4143fd62ce41cef3088",
+			"size": 8241
+		},
+		"sounds/mob/wolf/baby/step1.ogg": {
+			"sha1": "3aae3798791ea5c6addc3d0887112489a26b4e6e",
+			"size": 5223
+		},
+		"sounds/mob/wolf/baby/step2.ogg": {
+			"sha1": "d94121bffb40e65b5ca26fc7f3880e53470e7af6",
+			"size": 5200
+		},
+		"sounds/mob/wolf/baby/step3.ogg": {
+			"sha1": "d07ce6df4c0032677eaaf64e6ed7ba0200da5747",
+			"size": 5207
+		},
+		"sounds/mob/wolf/baby/step4.ogg": {
+			"sha1": "4d26570c5421adb4ddf1a9e57e340df251791f7e",
+			"size": 5321
+		},
+		"sounds/mob/wolf/baby/step5.ogg": {
+			"sha1": "d2491fa0504774eae03a7aae2630d23673a0bdae",
+			"size": 5581
+		},
+		"sounds/mob/wolf/baby/whine1.ogg": {
+			"sha1": "809e2dd6d2ede93fec23d84e48aac77fa87ebb6a",
+			"size": 10881
+		},
+		"sounds/mob/wolf/baby/whine2.ogg": {
+			"sha1": "10f9323f178d439e62c892d4b519b9c9e0dc44bd",
+			"size": 9002
+		},
+		"sounds/mob/zombie_villager/death.ogg": {
+			"sha1": "37da25a09c68c32a9b7ced845e8f384255ab732d",
+			"size": 10247
+		},
+		"sounds/mob/zombie_villager/hurt1.ogg": {
+			"sha1": "1e8409f4044b4f23bc6e2396a74f026795bbed4c",
+			"size": 12030
+		},
+		"sounds/mob/zombie_villager/hurt2.ogg": {
+			"sha1": "73799c114c80ae724e594dc4b636dc0100d134a0",
+			"size": 11904
+		},
+		"sounds/mob/zombie_villager/say1.ogg": {
+			"sha1": "0fe03055f98935b7564db033979648173be0bcc7",
+			"size": 13992
+		},
+		"sounds/mob/zombie_villager/say2.ogg": {
+			"sha1": "2de87d32e203d429bc3b13c3ec6060fe6a2f7e38",
+			"size": 13280
+		},
+		"sounds/mob/zombie_villager/say3.ogg": {
+			"sha1": "42f0cd5a2a4e294954bcd9c03ea80cee35cd06ad",
+			"size": 18493
+		},
+		"sounds/note/banjo.ogg": {
+			"sha1": "6a859c09d4960d1122947be21504ebcc7f37a8a4",
+			"size": 7642
+		},
+		"sounds/note/bell.ogg": {
+			"sha1": "a1e833dec61595dc79d0c672fcd7838579ca4b14",
+			"size": 6087
+		},
+		"sounds/note/bit.ogg": {
+			"sha1": "496a1bcb51a8a67b628d0d444fbac88994a4b231",
+			"size": 7340
+		},
+		"sounds/note/cow_bell.ogg": {
+			"sha1": "d6d79daa625442e143f9b2b9157e3d8af2800094",
+			"size": 5247
+		},
+		"sounds/note/didgeridoo.ogg": {
+			"sha1": "ed0556eeed6f8f8c48b06a34401592215fe80f60",
+			"size": 6780
+		},
+		"sounds/note/flute.ogg": {
+			"sha1": "0445f088325b39038df2b37a958ec6c987f5e714",
+			"size": 8349
+		},
+		"sounds/note/guitar.ogg": {
+			"sha1": "4c237fdb2ea5f970c73b18dc7d17df4c5439fbed",
+			"size": 7827
+		},
+		"sounds/note/harp2.ogg": {
+			"sha1": "4a2b2aca57376ac8daf67a9c339914d2ffbe9828",
+			"size": 7648
+		},
+		"sounds/note/icechime.ogg": {
+			"sha1": "2368ded1c164202a059876128e68b2e70ebcdff9",
+			"size": 11918
+		},
+		"sounds/note/iron_xylophone.ogg": {
+			"sha1": "f0c022a51c4e496fe8b57ee6a769e01e5b321e4d",
+			"size": 7385
+		},
+		"sounds/note/pling.ogg": {
+			"sha1": "774ae41e86f0b62a5cc961d1bc2e3d0aef9d229c",
+			"size": 7149
+		},
+		"sounds/random/anvil_break.ogg": {
+			"sha1": "6fa4895a44f671fd7c24c366f87ca908da6485a3",
+			"size": 16620
+		},
+		"sounds/random/anvil_land.ogg": {
+			"sha1": "781d4bfc6ee0aff2a61b0d78f0da34610a28aa62",
+			"size": 11646
+		},
+		"sounds/random/anvil_use.ogg": {
+			"sha1": "f789417f40eee40b4d8ae6422d78f0ce06a94211",
+			"size": 15836
+		},
+		"sounds/random/click.ogg": {
+			"sha1": "3455ca942556c7d5eac7dd5e458e7fb3bad564c9",
+			"size": 5468
+		},
+		"sounds/random/wood_click.ogg": {
+			"sha1": "cb7fd9405357f21decb5de0b373b837dadcbca9c",
+			"size": 5084
+		},
+		"sounds/step/gravel1.ogg": {
+			"sha1": "2cb1b36b8660308e06256e2e18b92205ab9abed1",
+			"size": 8402
+		},
+		"sounds/step/gravel2.ogg": {
+			"sha1": "1e9bf585117985f40a1e2c580231cdc36987854c",
+			"size": 8284
+		},
+		"sounds/step/gravel3.ogg": {
+			"sha1": "d7b294c94e41e8f8425e5e4aa50bd9600125e653",
+			"size": 8500
+		},
+		"sounds/step/gravel4.ogg": {
+			"sha1": "7539beb68238ebd44096de96956e310d111bbca3",
+			"size": 7947
+		},
+		"sounds/step/wood1.ogg": {
+			"sha1": "a120746451672bfebaf36c8dcf8844c13138fa80",
+			"size": 8202
+		},
+		"sounds/step/wood2.ogg": {
+			"sha1": "57eeddaae9d56b728be998abe56c43222620518c",
+			"size": 8578
+		},
+		"sounds/step/wood3.ogg": {
+			"sha1": "41488c54c1481440d911510405e7353717e06d5d",
+			"size": 8597
+		},
+		"sounds/step/wood4.ogg": {
+			"sha1": "d59466f80baac2b72fc3176709fdf3f370ecf71c",
+			"size": 8929
+		},
+		"sounds/step/wood5.ogg": {
+			"sha1": "3b706e6a8836326e165cbb24feed4dfde3bf5656",
+			"size": 10428
+		},
+		"sounds/step/wood6.ogg": {
+			"sha1": "c3ccd01c24a20096ac82f97e563f0192e3c58917",
+			"size": 8389
+		},
+		"sounds/tile/piston/in.ogg": {
+			"sha1": "089c6bbbbbc25235352d41b844cf7bb7b7136f71",
+			"size": 7948
+		},
+		"sounds/tile/piston/out.ogg": {
+			"sha1": "3901af42f72bbf980a1c7b05bc9a0022d6620c8f",
+			"size": 8061
 		},
 		"sounds/ui/hud/hud_bubble.ogg": {
 			"sha1": "08706ea135117fcc5b3385e817c3ad27765f03d7",
@@ -5686,6 +8835,1329 @@
 			"size": 101,
 			"offset": 14929451,
 			"compressed": 98
+		}
+	},
+	"songs": {
+		"music.creative": [
+			{
+				"name": "music.game",
+				"type": "event"
+			},
+			{
+				"name": "music/game/creative/aria_math",
+				"stream": true
+			},
+			{
+				"name": "music/game/creative/biome_fest",
+				"stream": true
+			},
+			{
+				"name": "music/game/creative/blind_spots",
+				"stream": true
+			},
+			{
+				"name": "music/game/creative/dreiton",
+				"stream": true
+			},
+			{
+				"name": "music/game/creative/haunt_muskie",
+				"stream": true
+			},
+			{
+				"name": "music/game/creative/taswell",
+				"stream": true
+			}
+		],
+		"music.credits": [
+			{
+				"name": "music/game/end/alpha",
+				"stream": true
+			}
+		],
+		"music.dragon": [
+			{
+				"name": "music/game/end/boss",
+				"stream": true
+			}
+		],
+		"music.end": [
+			{
+				"name": "music/game/end/the_end",
+				"stream": true
+			}
+		],
+		"music.game": [
+			{
+				"name": "music/game/a_familiar_room",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/below_and_above",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/broken_clocks",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/clark",
+				"stream": true
+			},
+			{
+				"name": "music/game/comforting_memories",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/dry_hands",
+				"stream": true
+			},
+			{
+				"name": "music/game/ebb",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/featherfall",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/fireflies",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/floating_dream",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/home",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/komorebi",
+				"stream": true,
+				"volume": 0.8
+			},
+			{
+				"name": "music/game/left_to_bloom",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/lilypad",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/memories",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/mice_on_venus",
+				"stream": true
+			},
+			{
+				"name": "music/game/minecraft",
+				"stream": true
+			},
+			{
+				"name": "music/game/nightly",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/one_more_day",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/os_piano",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/puzzlebox",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/shores",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			},
+			{
+				"name": "music/game/sweden",
+				"stream": true
+			},
+			{
+				"name": "music/game/watcher",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/wet_hands",
+				"stream": true
+			},
+			{
+				"name": "music/game/yakusoku",
+				"stream": true,
+				"volume": 0.8
+			}
+		],
+		"music.menu": [
+			{
+				"name": "music/game/ebb",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/home",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/memories",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/nightly",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/shores",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/menu/beginning_2",
+				"stream": true
+			},
+			{
+				"name": "music/menu/floating_trees",
+				"stream": true
+			},
+			{
+				"name": "music/menu/moog_city_2",
+				"stream": true
+			},
+			{
+				"name": "music/menu/mutation",
+				"stream": true
+			}
+		],
+		"music.nether.nether_wastes": [
+			{
+				"name": "music/game/nether/ballad_of_the_cats",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/concrete_halls",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/dead_voxel",
+				"stream": true
+			},
+			{
+				"name": "music/game/nether/nether_wastes/rubedo",
+				"stream": true,
+				"volume": 0.5,
+				"weight": 6
+			},
+			{
+				"name": "music/game/nether/warmth",
+				"stream": true
+			}
+		],
+		"music.overworld.badlands": [
+			{
+				"name": "music/game/crescent_dunes",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/dry_hands",
+				"stream": true
+			},
+			{
+				"name": "music/game/echo_in_the_wind",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/featherfall",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/memories",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/mice_on_venus",
+				"stream": true
+			},
+			{
+				"name": "music/game/one_more_day",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			},
+			{
+				"name": "music/game/wet_hands",
+				"stream": true
+			}
+		],
+		"music.overworld.desert": [
+			{
+				"name": "music/game/crescent_dunes",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/fireflies",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/memories",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/one_more_day",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			}
+		],
+		"music.overworld.flower_forest": [
+			{
+				"name": "music/game/bromeliad",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/echo_in_the_wind",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/featherfall",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/left_to_bloom",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/memories",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/shores",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			}
+		],
+		"music.overworld.forest": [
+			{
+				"name": "music/game/broken_clocks",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/bromeliad",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/clark",
+				"stream": true
+			},
+			{
+				"name": "music/game/comforting_memories",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/dry_hands",
+				"stream": true
+			},
+			{
+				"name": "music/game/floating_dream",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/left_to_bloom",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/memories",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/mice_on_venus",
+				"stream": true
+			},
+			{
+				"name": "music/game/minecraft",
+				"stream": true
+			},
+			{
+				"name": "music/game/one_more_day",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/shores",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			},
+			{
+				"name": "music/game/swamp/aerie",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/swamp/firebugs",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/swamp/labyrinthine",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/sweden",
+				"stream": true
+			},
+			{
+				"name": "music/game/wet_hands",
+				"stream": true
+			}
+		],
+		"music.overworld.jungle": [
+			{
+				"name": "music/game/bromeliad",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/dry_hands",
+				"stream": true
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/home",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/left_to_bloom",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/mice_on_venus",
+				"stream": true
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			},
+			{
+				"name": "music/game/wet_hands",
+				"stream": true
+			}
+		],
+		"music.overworld.old_growth_taiga": [
+			{
+				"name": "music/game/clark",
+				"stream": true
+			},
+			{
+				"name": "music/game/comforting_memories",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/dry_hands",
+				"stream": true
+			},
+			{
+				"name": "music/game/floating_dream",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/left_to_bloom",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/mice_on_venus",
+				"stream": true
+			},
+			{
+				"name": "music/game/minecraft",
+				"stream": true
+			},
+			{
+				"name": "music/game/one_more_day",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/shores",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			},
+			{
+				"name": "music/game/swamp/aerie",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/swamp/firebugs",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/swamp/labyrinthine",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/sweden",
+				"stream": true
+			},
+			{
+				"name": "music/game/wet_hands",
+				"stream": true
+			}
+		],
+		"music.overworld.sparse_jungle": [
+			{
+				"name": "music/game/bromeliad",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/danny",
+				"stream": true
+			},
+			{
+				"name": "music/game/dry_hands",
+				"stream": true
+			},
+			{
+				"name": "music/game/haggstrom",
+				"stream": true
+			},
+			{
+				"name": "music/game/home",
+				"stream": true,
+				"volume": 0.4,
+				"weight": 2
+			},
+			{
+				"name": "music/game/key",
+				"stream": true
+			},
+			{
+				"name": "music/game/left_to_bloom",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/living_mice",
+				"stream": true
+			},
+			{
+				"name": "music/game/mice_on_venus",
+				"stream": true
+			},
+			{
+				"name": "music/game/oxygene",
+				"stream": true
+			},
+			{
+				"name": "music/game/subwoofer_lullaby",
+				"stream": true
+			},
+			{
+				"name": "music/game/wet_hands",
+				"stream": true
+			}
+		],
+		"music.overworld.swamp": [
+			{
+				"name": "music/game/ebb",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/swamp/aerie",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/swamp/firebugs",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/swamp/labyrinthine",
+				"stream": true,
+				"volume": 0.4
+			}
+		],
+		"music.under_water": [
+			{
+				"name": "music/game/water/axolotl",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/water/dragon_fish",
+				"stream": true,
+				"volume": 0.4
+			},
+			{
+				"name": "music/game/water/shuniji",
+				"stream": true,
+				"volume": 0.4
+			}
+		]
+	},
+	"later": {
+		"lang/af_za.json": {
+			"sha1": "7a3978d0863b21fb70cb85766b2d86b2f2ce8b5c",
+			"size": 595680
+		},
+		"lang/ar_sa.json": {
+			"sha1": "d0071472e58f4a8048ec8fe92929b67da9a1f387",
+			"size": 710155
+		},
+		"lang/ast_es.json": {
+			"sha1": "3e86626207f55d95866a5b27f113112a633e32cf",
+			"size": 614738
+		},
+		"lang/az_az.json": {
+			"sha1": "d019d6f729cc0f7c2faf39077ead9bf7fc1d813f",
+			"size": 620694
+		},
+		"lang/bg_bg.json": {
+			"sha1": "a40a571707e33d8e41ae2a6446f816c9f7415d27",
+			"size": 782761
+		},
+		"lang/ca_es.json": {
+			"sha1": "bf3f9328d579c27f87bb5dc4559481f79c4496bc",
+			"size": 618025
+		},
+		"lang/cs_cz.json": {
+			"sha1": "a1c5a28dbdf50cf9f73a3445532b02eb45e78406",
+			"size": 626431
+		},
+		"lang/cy_gb.json": {
+			"sha1": "96553455e1a08fb82e866e653bb665ce4841f341",
+			"size": 598081
+		},
+		"lang/da_dk.json": {
+			"sha1": "fce2afaae478eee2a832d68052afce0b50718ad0",
+			"size": 596838
+		},
+		"lang/de_de.json": {
+			"sha1": "f7ed68223b568527cd1640f9fb20acc9491c6344",
+			"size": 625671
+		},
+		"lang/el_gr.json": {
+			"sha1": "7cbea7ef019fdbe765f3afa3290d97d1086a8f1b",
+			"size": 851599
+		},
+		"lang/en_au.json": {
+			"sha1": "44662de694d8f09313ae41824c98fe2a3dafa27b",
+			"size": 582823
+		},
+		"lang/en_ca.json": {
+			"sha1": "fdf4d06eb20baf1ecdb32991582b3339ef71b796",
+			"size": 582841
+		},
+		"lang/en_gb.json": {
+			"sha1": "27faabe3c2b03e318d2eda81ce76095176437614",
+			"size": 582940
+		},
+		"lang/en_pt.json": {
+			"sha1": "72a2f689b42b92563f4613bca3bc0e0ef41438c1",
+			"size": 602073
+		},
+		"lang/en_us.json": {
+			"sha1": "ff74a891c4f1336dbb58a34d1864deeaaed9c52d",
+			"size": 565097,
+			"offset": 14956615,
+			"compressed": 112492
+		},
+		"lang/eo_uy.json": {
+			"sha1": "7958e86e5b06376d3dff8724fb500060d8bfa329",
+			"size": 602106
+		},
+		"lang/es_ar.json": {
+			"sha1": "7e2d317ba056cb578ab5876f0de6fa811cb2aeae",
+			"size": 620989
+		},
+		"lang/es_es.json": {
+			"sha1": "f6bd58a73f4c0c8ce9878eb378025d07b2e1410a",
+			"size": 624613
+		},
+		"lang/es_mx.json": {
+			"sha1": "6c349a6ca6db732c04f82a3ceddf9e270e1adfe1",
+			"size": 619743
+		},
+		"lang/es_uy.json": {
+			"sha1": "33c8447e560a664acd163b0be873dbd5b34eb051",
+			"size": 621080
+		},
+		"lang/es_ve.json": {
+			"sha1": "6a39dd420c1008e50af7fdf467b730cf21d94a02",
+			"size": 622879
+		},
+		"lang/et_ee.json": {
+			"sha1": "35a8642eca187455ae0643a44c35894cb275b49b",
+			"size": 603839
+		},
+		"lang/eu_es.json": {
+			"sha1": "a480a3f4234e1d34fe1491fd1ce73be74c91b9da",
+			"size": 623405
+		},
+		"lang/fa_ir.json": {
+			"sha1": "2f0a383f5496d49a045d6efc116723871365a4ce",
+			"size": 742015
+		},
+		"lang/fi_fi.json": {
+			"sha1": "84c833a0b33b611ca6bf81ac2d3fb600a6336ff4",
+			"size": 616862
+		},
+		"lang/fil_ph.json": {
+			"sha1": "2f9bb25ec3ee74fb3102ad10dd1269dea6310f8e",
+			"size": 632825
+		},
+		"lang/fr_ca.json": {
+			"sha1": "da0b4a57d832f79d39cb484384b9dda5b8f38d8f",
+			"size": 643835
+		},
+		"lang/fr_fr.json": {
+			"sha1": "32c2214e2cee0445d7588cc019945e590efab61f",
+			"size": 640147
+		},
+		"lang/ga_ie.json": {
+			"sha1": "625d875962bfc39df84d0fc369b8d0a6a6c4190d",
+			"size": 629731
+		},
+		"lang/gl_es.json": {
+			"sha1": "ca402f17c7f62fbf97c83f6dc59679955dad1afc",
+			"size": 618702
+		},
+		"lang/he_il.json": {
+			"sha1": "0ac33134b23e513ec4746a5789823211f8cef742",
+			"size": 671332
+		},
+		"lang/hi_in.json": {
+			"sha1": "e775db684e3af9ddfa6e4e0b2f3fe8d24b87ea06",
+			"size": 845038
+		},
+		"lang/hr_hr.json": {
+			"sha1": "276e9a4605b6c9eae20c317ff19bf6ec1e87f384",
+			"size": 609925
+		},
+		"lang/hu_hu.json": {
+			"sha1": "7738e71792912dd7df1f97747415a387b632d340",
+			"size": 628155
+		},
+		"lang/hy_am.json": {
+			"sha1": "5741db940e0b57426ed16473ee2b14ee82316e4a",
+			"size": 792846
+		},
+		"lang/id_id.json": {
+			"sha1": "26c5c468c6e2964585459c3af53f1644515fa8fe",
+			"size": 603780
+		},
+		"lang/is_is.json": {
+			"sha1": "d4550061c19300cee86cf5a3c644533f980c72a4",
+			"size": 606335
+		},
+		"lang/it_it.json": {
+			"sha1": "9a07b41ffeda89590e902b023c1f9dc0ceceed84",
+			"size": 622435
+		},
+		"lang/ja_jp.json": {
+			"sha1": "d586218df1cba4602d41bed39998b59dad71837f",
+			"size": 700958
+		},
+		"lang/ka_ge.json": {
+			"sha1": "933f15f50c6c1cb8a9b3af15480a1b27134212cb",
+			"size": 980702
+		},
+		"lang/ko_kr.json": {
+			"sha1": "785f54a3a33691511a95a16c3a48c39375194e86",
+			"size": 656270
+		},
+		"lang/kw_gb.json": {
+			"sha1": "68265a381b5ce81e01bcc4c008ccbfadc911dc77",
+			"size": 587317
+		},
+		"lang/la_la.json": {
+			"sha1": "1e2e708e38a00d25722d8aa537ad380569fe647e",
+			"size": 607496
+		},
+		"lang/lb_lu.json": {
+			"sha1": "66c1982140caeaeb3866bd6a912a1ac04c57272a",
+			"size": 616548
+		},
+		"lang/lt_lt.json": {
+			"sha1": "4e331cde29836e97878b061401c83b74f30e28b8",
+			"size": 628584
+		},
+		"lang/lv_lv.json": {
+			"sha1": "c8f54ccb0cbfb6c0376986c515e10e79507608f6",
+			"size": 626032
+		},
+		"lang/ms_my.json": {
+			"sha1": "0e273b161551939c1805d1a8c5deed7e95b69841",
+			"size": 613660
+		},
+		"lang/mt_mt.json": {
+			"sha1": "22cc35b8f20adffdceba3f97e752dc3071803c21",
+			"size": 611327
+		},
+		"lang/nds_de.json": {
+			"sha1": "8e0d07c82fd20ea9b40db55eb38cda6efdde7ed4",
+			"size": 607643
+		},
+		"lang/nl_nl.json": {
+			"sha1": "44817547b868b2d94e7465fad7788c412806aaed",
+			"size": 607533
+		},
+		"lang/nn_no.json": {
+			"sha1": "9ee2e71a98a68172f1388ffb027a4afa3447044c",
+			"size": 589730
+		},
+		"lang/no_no.json": {
+			"sha1": "cd95b2e2fe708c33c217bffc897793394bef4a93",
+			"size": 593242
+		},
+		"lang/oc_fr.json": {
+			"sha1": "ac109704aa4ace3c810344af3a11d1499da09fe6",
+			"size": 626673
+		},
+		"lang/pl_pl.json": {
+			"sha1": "d75d0f2b838c8d664bb5adfba29970995a93fc1d",
+			"size": 629910
+		},
+		"lang/pt_br.json": {
+			"sha1": "c2a6272082b01ecbb312d531017709e7dc72adaf",
+			"size": 614556
+		},
+		"lang/pt_pt.json": {
+			"sha1": "e7167b1977294cb4621b9ed79466c4f9cf7f5ae2",
+			"size": 615106
+		},
+		"lang/qya_aa.json": {
+			"sha1": "67a33b94b3fc8873ba60f9370f746e05f4638676",
+			"size": 583990
+		},
+		"lang/ro_ro.json": {
+			"sha1": "e33699b2b99cd5b73237fbfc09eb451f8f1c04e6",
+			"size": 631585
+		},
+		"lang/ru_ru.json": {
+			"sha1": "2f31afb6a2e086f7bda8b21abf7cb7b0786a90e8",
+			"size": 788827
+		},
+		"lang/se_no.json": {
+			"sha1": "cecc24478576d18720ddf879628f3dacc3b77063",
+			"size": 623401
+		},
+		"lang/sk_sk.json": {
+			"sha1": "30ef1ef05f3faaeba98e4a7420c6caba77fc78e1",
+			"size": 619172
+		},
+		"lang/sl_si.json": {
+			"sha1": "98af4c7361060ded029cc29b384ade421cc7eb90",
+			"size": 604706
+		},
+		"lang/sr_sp.json": {
+			"sha1": "4746ba8805d094c1e6be56827662d5742205ca1e",
+			"size": 737717
+		},
+		"lang/sv_se.json": {
+			"sha1": "08c24cce1aff7c25a0dba80445b444db2f3ffe26",
+			"size": 606119
+		},
+		"lang/th_th.json": {
+			"sha1": "5be6942153a318b1e97148369298d59360b79053",
+			"size": 917790
+		},
+		"lang/tlh_aa.json": {
+			"sha1": "3fa575339fae6025f313be459ab9b4e9b1c69a5d",
+			"size": 592983
+		},
+		"lang/tr_tr.json": {
+			"sha1": "ff4cb3362a2cf1e2b5713db6618302d5db147273",
+			"size": 622914
+		},
+		"lang/uk_ua.json": {
+			"sha1": "0ae0843e737378cda174673984bfd6b97a2a48bc",
+			"size": 788429
+		},
+		"lang/val_es.json": {
+			"sha1": "4492a559daec4b45d45134ba4f665e53960ea513",
+			"size": 628392
+		},
+		"lang/vi_vn.json": {
+			"sha1": "06b1a020ea2660e095835574a85f8401aef5aa2c",
+			"size": 681380
+		},
+		"lang/zh_cn.json": {
+			"sha1": "9f450cda26dd5ecf227a049eaf23f9f5a28c10e7",
+			"size": 572716
+		},
+		"lang/zh_tw.json": {
+			"sha1": "a2b1d5a1ba3db3a00f8faed1a648627cbbbe585a",
+			"size": 576492
+		},
+		"sounds/music/game/a_familiar_room.ogg": {
+			"sha1": "7f77e186063198933a7dd67eb492ae4d74839dd9",
+			"size": 2325765
+		},
+		"sounds/music/game/below_and_above.ogg": {
+			"sha1": "29617ea7a07d4c3ed1b98b752b5740b8ca2e7cbf",
+			"size": 2587725
+		},
+		"sounds/music/game/broken_clocks.ogg": {
+			"sha1": "6095be3382a6b9897a7d0caf93131436e5cea4d6",
+			"size": 2960416
+		},
+		"sounds/music/game/bromeliad.ogg": {
+			"sha1": "4b7422b5e6324067f24ea7aee2b8f242ce46069b",
+			"size": 4498025
+		},
+		"sounds/music/game/clark.ogg": {
+			"sha1": "bbb301a6ed65e5e92eb97b601b9ea9979324bccf",
+			"size": 2145295
+		},
+		"sounds/music/game/comforting_memories.ogg": {
+			"sha1": "1c9aa4f2710ac7025a56f99feb132a29cf5a2b64",
+			"size": 3516383
+		},
+		"sounds/music/game/creative/aria_math.ogg": {
+			"sha1": "2cc340b0663cc0b2c64e88e6daf0fc1a9b35fc2d",
+			"size": 3935087
+		},
+		"sounds/music/game/creative/biome_fest.ogg": {
+			"sha1": "741249a89e97577f7a5acf30ece523fde0042650",
+			"size": 4601385
+		},
+		"sounds/music/game/creative/blind_spots.ogg": {
+			"sha1": "37ca3a11409c7a70d81499cfd34c37b2b982239c",
+			"size": 4044890
+		},
+		"sounds/music/game/creative/dreiton.ogg": {
+			"sha1": "2382caaea57324875b9873cf1d93c5b3ad28f547",
+			"size": 6395784
+		},
+		"sounds/music/game/creative/haunt_muskie.ogg": {
+			"sha1": "0824e1e9c8faa785a8fe975421fae67c651b7333",
+			"size": 4002465
+		},
+		"sounds/music/game/creative/taswell.ogg": {
+			"sha1": "4b84efdf7e8a4e45279bfe841ac98ba46c4cc5e0",
+			"size": 5897513
+		},
+		"sounds/music/game/crescent_dunes.ogg": {
+			"sha1": "3de85c831b083e10d906c3ac007d7ca9f36b4075",
+			"size": 3899916
+		},
+		"sounds/music/game/danny.ogg": {
+			"sha1": "603fd41ebe3eac0795ebfa0b31195be1866d1e9c",
+			"size": 2950673
+		},
+		"sounds/music/game/dry_hands.ogg": {
+			"sha1": "53976ed366c97ad86c1d7ce21497c9985f33d4f1",
+			"size": 634322
+		},
+		"sounds/music/game/ebb.ogg": {
+			"sha1": "5e1288786fa59686f2c000ed90c2e3b89d125460",
+			"size": 4113422
+		},
+		"sounds/music/game/echo_in_the_wind.ogg": {
+			"sha1": "5c97ac9788ab81e560bae32b0f5e4fc244e544b4",
+			"size": 3666137
+		},
+		"sounds/music/game/end/alpha.ogg": {
+			"sha1": "6d689e547efb849a3641c4eee912a395187197f5",
+			"size": 7082786
+		},
+		"sounds/music/game/end/boss.ogg": {
+			"sha1": "67e25166bfe3e0ce3ef45ce2680b2413f80ccc5a",
+			"size": 3761170
+		},
+		"sounds/music/game/end/the_end.ogg": {
+			"sha1": "853da2928e9ca37e6d7c9aeaad58d4cbfeca77d4",
+			"size": 11284337
+		},
+		"sounds/music/game/featherfall.ogg": {
+			"sha1": "0c62057c8a75b57a8f06e7c1bc1b21a7f88d4820",
+			"size": 4731149
+		},
+		"sounds/music/game/fireflies.ogg": {
+			"sha1": "154255dcccfcde8af7e3727a0ccaaa72ea359ff5",
+			"size": 2030553
+		},
+		"sounds/music/game/floating_dream.ogg": {
+			"sha1": "dec42f5a10b6a0018594bdb868882ddccf04f52e",
+			"size": 2239177
+		},
+		"sounds/music/game/haggstrom.ogg": {
+			"sha1": "c25705e16f1d51a56a2b0a4604250b3844ceadcf",
+			"size": 2178666
+		},
+		"sounds/music/game/home.ogg": {
+			"sha1": "c00e50dc3ac0d08faf529dff0e6e620a81221f47",
+			"size": 4718595
+		},
+		"sounds/music/game/key.ogg": {
+			"sha1": "8ee9d608f0bbb2d0513af7bfc1b55e591ada05ea",
+			"size": 656170
+		},
+		"sounds/music/game/komorebi.ogg": {
+			"sha1": "c3e6d3f34a7221360ad11d18335edd6709df4609",
+			"size": 3932384
+		},
+		"sounds/music/game/left_to_bloom.ogg": {
+			"sha1": "a971ae2004798c14bc3387cfd1b89420092b3263",
+			"size": 4663128
+		},
+		"sounds/music/game/lilypad.ogg": {
+			"sha1": "b023b1ddac5e027086ef04a9da7234e73a4502a6",
+			"size": 2911450
+		},
+		"sounds/music/game/living_mice.ogg": {
+			"sha1": "532fdae2fd43bc046f78a1b7b79f28161f25fc4c",
+			"size": 2008986
+		},
+		"sounds/music/game/memories.ogg": {
+			"sha1": "8a91604916a4b53e0a3a913917f5fec0539c6a2e",
+			"size": 3396348
+		},
+		"sounds/music/game/mice_on_venus.ogg": {
+			"sha1": "06a2f38a094573652977232abcc4f268cf6745ad",
+			"size": 2943549
+		},
+		"sounds/music/game/minecraft.ogg": {
+			"sha1": "7f7777e5d5b163c5d64201fd53e5682599548a49",
+			"size": 2860084
+		},
+		"sounds/music/game/nether/ballad_of_the_cats.ogg": {
+			"sha1": "fa2719bb68297a235f970cf1f7bc105a5acf90c9",
+			"size": 3225721
+		},
+		"sounds/music/game/nether/concrete_halls.ogg": {
+			"sha1": "bc11027f0c3aabe6da20bf3f4ef734f96c6d9de1",
+			"size": 2968827
+		},
+		"sounds/music/game/nether/dead_voxel.ogg": {
+			"sha1": "bc83ef53bf163e45854a4e619c2c8f20017be979",
+			"size": 3234589
+		},
+		"sounds/music/game/nether/nether_wastes/rubedo.ogg": {
+			"sha1": "54f37a73d613c9e2f9c303f7c3f2180cbf67912b",
+			"size": 4287088
+		},
+		"sounds/music/game/nether/warmth.ogg": {
+			"sha1": "df444dec6fc366f517bcee5995dfe7148bf0b436",
+			"size": 2797184
+		},
+		"sounds/music/game/nightly.ogg": {
+			"sha1": "aebe56d3016657dfeacfadb953424079c7e3d32c",
+			"size": 4267032
+		},
+		"sounds/music/game/one_more_day.ogg": {
+			"sha1": "324f58251829988ad3f4a5f7dc39b647fdcc2639",
+			"size": 4014339
+		},
+		"sounds/music/game/os_piano.ogg": {
+			"sha1": "a32d22b74e0a451083c99b68a0119b501652ccd8",
+			"size": 3454882
+		},
+		"sounds/music/game/oxygene.ogg": {
+			"sha1": "b99889832d7f9abe35725506e4cd48075e25f957",
+			"size": 765694
+		},
+		"sounds/music/game/puzzlebox.ogg": {
+			"sha1": "cb01089f7f2a4e84b36790efa99f3ed89ef08f5e",
+			"size": 4245980
+		},
+		"sounds/music/game/shores.ogg": {
+			"sha1": "974c6083c8de0de74185e966d664bf0a5841bc22",
+			"size": 4414349
+		},
+		"sounds/music/game/subwoofer_lullaby.ogg": {
+			"sha1": "0dbcd56e6d8a931818f0913a0e23f784106d4ad8",
+			"size": 2196234
+		},
+		"sounds/music/game/swamp/aerie.ogg": {
+			"sha1": "7d2d4b60ec51462992b7429aa861d03048cd43c1",
+			"size": 4081082
+		},
+		"sounds/music/game/swamp/firebugs.ogg": {
+			"sha1": "bea9b17990e1d513cab127ead72c8f655995109e",
+			"size": 4459869
+		},
+		"sounds/music/game/swamp/labyrinthine.ogg": {
+			"sha1": "c1a20b3df904eb16e6775b5624cbd3aa8619d3cb",
+			"size": 4702419
+		},
+		"sounds/music/game/sweden.ogg": {
+			"sha1": "be9b14926936c4509f7fe5002cdfbba3b2752d82",
+			"size": 2551609
+		},
+		"sounds/music/game/watcher.ogg": {
+			"sha1": "4878a57f39655fedb891c16425e55a3cd91a2d70",
+			"size": 4645995
+		},
+		"sounds/music/game/water/axolotl.ogg": {
+			"sha1": "12c0a5f206d75f11eaceb2395005038a496c8f11",
+			"size": 4228818
+		},
+		"sounds/music/game/water/dragon_fish.ogg": {
+			"sha1": "b6955f323aa2f2eb7f6b480c9d2f053f6a314b50",
+			"size": 4938753
+		},
+		"sounds/music/game/water/shuniji.ogg": {
+			"sha1": "94e5b3f27e93bd060066e3e8aa45aac7eeababf6",
+			"size": 3410016
+		},
+		"sounds/music/game/wet_hands.ogg": {
+			"sha1": "e8a73969b515a15df138a4d55b07f4ff573db25f",
+			"size": 986427
+		},
+		"sounds/music/game/yakusoku.ogg": {
+			"sha1": "e36444071568c3273ea00627ed5462275cd6828e",
+			"size": 4009698
+		},
+		"sounds/music/menu/beginning_2.ogg": {
+			"sha1": "fe440be99066e6efcdb809c00d706bc62a500184",
+			"size": 2176741
+		},
+		"sounds/music/menu/floating_trees.ogg": {
+			"sha1": "3cf507fd0a0288688962bd265839e4a706f5d24b",
+			"size": 2316450
+		},
+		"sounds/music/menu/moog_city_2.ogg": {
+			"sha1": "215583bfda553bb04b5b15ef27d643abfe5fa2f1",
+			"size": 2050243
+		},
+		"sounds/music/menu/mutation.ogg": {
+			"sha1": "f5d6381c34a8154bfd3fdbb67fa87d9fca6794f0",
+			"size": 2062591
 		}
 	}
 }

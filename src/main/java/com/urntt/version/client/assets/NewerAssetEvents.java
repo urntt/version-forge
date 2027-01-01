@@ -24,13 +24,17 @@ public final class NewerAssetEvents {
 	private final Minecraft minecraft;
 	private final NewerAssets assets;
 	private final NewerTextures newerTextures;
+	private final NewerSongs songs;
+	private final NewerNames names;
 	/** Whether the title screen has been drawn since the game started. */
 	private boolean titleDrawn;
 
-	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets, final NewerTextures newerTextures) {
+	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets, final NewerTextures newerTextures, final NewerNames names) {
 		this.minecraft = minecraft;
 		this.assets = assets;
 		this.newerTextures = newerTextures;
+		this.songs = new NewerSongs(assets);
+		this.names = names;
 	}
 
 	/** Looks for the files and adds them to the game's resources, before it loads them for the first time. */
@@ -43,15 +47,17 @@ public final class NewerAssetEvents {
 		NewerAssets assets = new NewerAssets(files, new NewerFileStore(game, files.minecraftVersion()), local,
 				new MojangServer(files.clientUrl(), files.objectsUrl(), minecraft.getProxy()), user -> isUsed(controller, user));
 		assets.findLocally();
+		NewerNames names = new NewerNames(minecraft, assets, () -> isUsed(controller, Features.NAMES.id()));
+		names.start();
 		// After the mods' own packs, which it goes over, and before those the player chooses.
 		List<IResourcePack> packs = ((MinecraftAccessor) minecraft).version$defaultResourcePacks();
-		packs.add(new NewerAssetPack(assets));
+		packs.add(new NewerAssetPack(assets, names));
 		// The game's own pack does not have to be the first of them: other mods, such as Essential, put theirs before it.
 		NewerTextures newerTextures = new NewerTextures(minecraft, assets, minecraft.mcDefaultResourcePack,
 				feature -> isUsed(controller, feature.id()));
 		packs.add(newerTextures.pack());
 		MinecraftForge.EVENT_BUS.register(newerTextures);
-		return new NewerAssetEvents(minecraft, assets, newerTextures);
+		return new NewerAssetEvents(minecraft, assets, newerTextures, names);
 	}
 
 	/**
@@ -85,9 +91,24 @@ public final class NewerAssetEvents {
 		return this.newerTextures;
 	}
 
+	/** The newer release's background music. */
+	public NewerSongs songs() {
+		return this.songs;
+	}
+
+	/** The newer release's names of blocks, items, and mobs. */
+	public NewerNames names() {
+		return this.names;
+	}
+
 	/** The files themselves, for the game test. */
 	NewerAssets assets() {
 		return this.assets;
+	}
+
+	/** How many blocks away the newer release's sound event {@code event} is heard if it is not louder than usual. */
+	public int range(final String event) {
+		return this.assets.files().range(event);
 	}
 
 	/** How many of the files are there. */
@@ -126,8 +147,12 @@ public final class NewerAssetEvents {
 
 	@SubscribeEvent
 	public void onClientTick(final TickEvent.ClientTickEvent event) {
-		if (event.phase == TickEvent.Phase.END && this.minecraft.theWorld != null) {
+		if (event.phase != TickEvent.Phase.END) {
+			return;
+		}
+		if (this.minecraft.theWorld != null) {
 			this.assets.tickInWorld();
 		}
+		this.names.tick();
 	}
 }

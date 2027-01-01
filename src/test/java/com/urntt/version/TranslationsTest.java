@@ -72,7 +72,7 @@ class TranslationsTest {
 			"tick.step.stop.success", "tick.step.success", "advancement.usage", "advancement.unknown", "advancement.unknown_criterion",
 			"advancement.nobody", "advancement.without_mod", "reload.usage");
 	/** The screen about the newer sounds and textures does the same. */
-	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("title", "question", "otherwise", "download", "retry",
+	private static final List<String> NEWER_ASSETS_KEYS = Arrays.asList("later", "title", "question", "otherwise", "download", "retry",
 			"decline", "progress", "failed", "complete");
 	/** The game builds the keys of enchantments and status effects from their names. */
 	private static final List<String> ENCHANTMENTS = Arrays.asList("mending", "sweeping_edge", "frost_walker", "soul_speed",

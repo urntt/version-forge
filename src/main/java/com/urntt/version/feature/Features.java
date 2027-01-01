@@ -645,6 +645,22 @@ public final class Features {
 	public static final Feature ARMOR_SOUNDS = Feature.display("armor_sounds", Category.BLOCKS);
 
 	/**
+	 * What the world sounds like: rain, chests, doors, note blocks, animals, and more. 1.8.9's own; now many newer
+	 * recordings.
+	 */
+	public static final Feature SOUNDS = Feature.display("sounds", Category.BLOCKS);
+
+	/**
+	 * What blocks of 1.8.9 sound like that share the sounds of stone, wood, grass, or sand; now they have their own.
+	 */
+	public static final Feature BLOCK_SOUNDS = Feature.display("block_sounds", Category.BLOCKS);
+
+	/**
+	 * The background music, and when it plays: 1.8.9's songs; now more, and other ones in some biomes and under water.
+	 */
+	public static final Feature MUSIC = Feature.display("music", Category.BLOCKS);
+
+	/**
 	 * How items sit in the hand in first person: in 1.8.9, fishing rods are held like other items, 0.1 blocks higher than
 	 * in 26.4.1, trapdoors and daylight detectors 0.0125 blocks lower, pressure plates in the middle of their space, and
 	 * blocks with a front show a side; 26.4.1 turns those by 90 degrees and fence gates back. 1.7.10 held flat
@@ -875,6 +891,12 @@ public final class Features {
 	/** The pictures of buttons, the title, and icons on screens that the newer release draws differently. */
 	public static final Feature SCREEN_TEXTURES = Feature.display("screen_textures", Category.HUD);
 
+	/**
+	 * What blocks, items, mobs, effects, and enchantments are called in the player's language: 1.8.9's names; now the newer
+	 * ones.
+	 */
+	public static final Feature NAMES = Feature.display("names", Category.HUD);
+
 	/** The sizes of the interface: three and "auto" in 1.8.9; now every one that fits on the screen, also odd ones in Chinese. */
 	public static final Feature GUI_SCALE = Feature.display("gui_scale", Category.HUD);
 
@@ -935,12 +957,12 @@ public final class Features {
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS,
 			BUCKET_AIM, WATERLOGGING, WATER_LIGHT, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
-			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
+			ARMOR_SOUNDS, SOUNDS, BLOCK_SOUNDS, MUSIC, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, EFFECT_PARTICLES, BLOCK_ITEM_TEXTURES,
 			MOB_TEXTURES, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, BREAK_PARTICLES, DAMAGE_HEARTS, BODY_TURN, CAPE, NAME_TAGS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, ITEM_NAME_COLOR, ACTION_BAR_SHADOW, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
-			BOSS_BARS, SCREEN_TEXTURES, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
+			BOSS_BARS, SCREEN_TEXTURES, NAMES, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
 			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS, SAVING_INDICATOR));
 
 	private static final Map<String, Feature> BY_ID = byId();

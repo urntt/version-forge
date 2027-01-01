@@ -1,7 +1,6 @@
 package com.urntt.version.client.assets;
 
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.urntt.version.VersionMod;
@@ -14,7 +13,6 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.resources.IResourcePack;
@@ -32,21 +30,20 @@ final class NewerAssetPack implements IResourcePack {
 	private static final String OWN_SOUNDS = "/assets/version/" + SOUNDS;
 
 	private final NewerAssets assets;
-	private final Map<String, NewerFile> files;
+	private final NewerNames names;
 
-	NewerAssetPack(final NewerAssets assets) {
+	NewerAssetPack(final NewerAssets assets, final NewerNames names) {
 		this.assets = assets;
-		Map<String, NewerFile> byPath = new HashMap<>();
-		for (NewerFile file : assets.files().all()) {
-			byPath.put(file.path(), file);
-		}
-		this.files = Collections.unmodifiableMap(byPath);
+		this.names = names;
 	}
 
 	@Override
 	public InputStream getInputStream(final ResourceLocation location) throws IOException {
 		if (this.isSounds(location)) {
 			return new ByteArrayInputStream(this.sounds().toString().getBytes(StandardCharsets.UTF_8));
+		}
+		if (this.isNames(location)) {
+			return new ByteArrayInputStream(this.names.file(location.getResourcePath()).getBytes(StandardCharsets.UTF_8));
 		}
 		NewerFile file = this.file(location);
 		if (file == null) {
@@ -57,20 +54,24 @@ final class NewerAssetPack implements IResourcePack {
 
 	@Override
 	public boolean resourceExists(final ResourceLocation location) {
-		return this.isSounds(location) || this.file(location) != null;
+		return this.isSounds(location) || this.isNames(location) || this.file(location) != null;
 	}
 
 	private boolean isSounds(final ResourceLocation location) {
 		return location.getResourceDomain().equals(VersionMod.MOD_ID) && location.getResourcePath().equals(SOUNDS);
 	}
 
+	private boolean isNames(final ResourceLocation location) {
+		return location.getResourceDomain().equals(VersionMod.MOD_ID) && this.names.has(location.getResourcePath());
+	}
+
 	/** The file at {@code location} if it is there, or {@code null}. */
 	private NewerFile file(final ResourceLocation location) {
-		NewerFile file = location.getResourceDomain().equals(VersionMod.MOD_ID) ? this.files.get(location.getResourcePath()) : null;
+		NewerFile file = location.getResourceDomain().equals(VersionMod.MOD_ID) ? this.assets.files().find(location.getResourcePath()) : null;
 		return file != null && this.assets.has(file) ? file : null;
 	}
 
-	/** Replaces the mod's own sounds of every event whose newer sounds are all there. */
+	/** Every event whose newer sounds are all there, in place of the mod's own sounds if it has some. */
 	private JsonObject sounds() throws IOException {
 		JsonObject own;
 		try (Reader reader = new InputStreamReader(NewerAssetPack.class.getResourceAsStream(OWN_SOUNDS), StandardCharsets.UTF_8)) {
@@ -83,11 +84,13 @@ final class NewerAssetPack implements IResourcePack {
 				complete &= this.assets.has(file);
 			}
 			if (complete) {
-				// 1.8.9 lists the volume slider of a sound here; the newer release's code chooses it.
-				JsonElement category = own.getAsJsonObject(event.getKey()).get("category");
 				JsonObject replaced = new JsonObject();
 				replaced.addProperty("replace", true);
-				replaced.add("category", category);
+				// 1.8.9 lists the volume slider of a sound here; the newer release's code chooses it. The sounds that take the
+				// place of 1.8.9's keep the slider of those.
+				if (own.has(event.getKey())) {
+					replaced.add("category", own.getAsJsonObject(event.getKey()).get("category"));
+				}
 				replaced.add("sounds", event.getValue());
 				events.add(event.getKey(), replaced);
 			}

@@ -2,6 +2,7 @@ package com.urntt.version.client.assets;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -31,6 +32,11 @@ final class FakeMojang implements AutoCloseable {
 	static final byte[] TEXTURE = bytes("a texture, a texture, a texture, a texture");
 	static final byte[] NEAR_TEXTURE = bytes("the texture right behind it");
 	static final byte[] FAR_TEXTURE = bytes("a texture further away");
+	/** The songs of the menu, of which the second plays three times as often, and the music of creative mode, with one more. */
+	static final byte[] FIRST_SONG = bytes("the first song");
+	static final byte[] SECOND_SONG = bytes("the second song");
+	static final byte[] CREATIVE_SONG = bytes("the song of creative mode");
+	static final byte[] GERMAN = bytes("{\"block.minecraft.stone\": \"Stein\"}");
 	/** Textures that no feature uses, one close to the one that Air Bubbles use and one not. */
 	static final String NEAR = "gui/sprites/hud/air_empty_too";
 	static final String FAR = "gui/sprites/hud/zombie";
@@ -59,7 +65,7 @@ final class FakeMojang implements AutoCloseable {
 		return new MojangServer(this.url("client.jar"), this.url("objects"), Proxy.NO_PROXY);
 	}
 
-	/** The lists that the mod's jar would have for this release: Attack Sounds use the event, Air Bubbles the texture. */
+	/** The lists that the mod's jar would have for this release: Attack Sounds use the event, Air Bubbles the texture, and Names German. */
 	NewerFiles files() {
 		JsonObject sounds = new JsonObject();
 		JsonArray event = new JsonArray();
@@ -79,16 +85,28 @@ final class FakeMojang implements AutoCloseable {
 		texture.addProperty("compressed", place[1]);
 		files.add("textures/" + TEXTURE_NAME + ".png", texture);
 
+		JsonObject later = new JsonObject();
+		later.add("sounds/music/menu1.ogg", file(FIRST_SONG));
+		later.add("sounds/music/menu2.ogg", file(SECOND_SONG));
+		later.add("sounds/music/creative1.ogg", file(CREATIVE_SONG));
+		later.add("lang/de_de.json", file(GERMAN));
+
 		JsonObject source = new JsonObject();
 		source.addProperty("minecraft", VERSION);
 		source.addProperty("client", this.url("client.jar"));
 		source.addProperty("objects", this.url("objects"));
 		source.add("sounds", sounds);
 		source.add("files", files);
+		source.add("songs", new JsonParser().parse("{\"music.menu\": [{\"name\": \"music/menu1\", \"stream\": true}, {\"name\": \"music/menu2\", "
+				+ "\"stream\": true, \"volume\": 0.4, \"weight\": 3}], \"music.creative\": [{\"name\": \"music.menu\", \"type\": \"event\"}, "
+				+ "{\"name\": \"music/creative1\", \"stream\": true}]}"));
+		source.add("later", later);
 
 		JsonObject features = new JsonObject();
 		features.add("attack_sounds", names("sounds", EVENT));
 		features.add("air_bubbles", names("textures", TEXTURE_NAME));
+		features.add("music", names("music", "music.creative"));
+		features.add("names", names("languages", "de_de"));
 		return new NewerFiles(features, source);
 	}
 
@@ -184,7 +202,7 @@ final class FakeMojang implements AutoCloseable {
 		if (path.equals("/client.jar")) {
 			return this.jar;
 		}
-		for (byte[] sound : Arrays.asList(FIRST_SOUND, SECOND_SOUND)) {
+		for (byte[] sound : Arrays.asList(FIRST_SOUND, SECOND_SOUND, FIRST_SONG, SECOND_SONG, CREATIVE_SONG, GERMAN)) {
 			String hash = Hashes.sha1(sound);
 			if (path.equals("/objects/" + hash.substring(0, 2) + "/" + hash)) {
 				return sound;

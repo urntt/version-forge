@@ -57,12 +57,12 @@ public final class Subtitles {
 	private static final int BACKGROUND = 0xCC000000;
 
 	private final Minecraft minecraft = Minecraft.getMinecraft();
-	/** What 1.8.9's sounds are called. */
+	/** What 1.8.9's sounds are called, and the newer ones that take the place of none. */
 	private final Map<String, String> names = names();
 	/** In the order in which they were first heard. */
 	private final List<Subtitle> subtitles = new ArrayList<>();
 
-	/** The name of each sound of 1.8.9 that has one, without the prefix of its translation key. */
+	/** The name of each sound that has one, without the prefix of its translation key. */
 	public static Map<String, String> names() {
 		try (Reader reader = new InputStreamReader(Subtitles.class.getResourceAsStream(FILE), StandardCharsets.UTF_8)) {
 			return new Gson().fromJson(reader, new TypeToken<Map<String, String>>() {

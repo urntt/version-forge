@@ -1073,6 +1073,28 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** The client notices the change (`ArmorSounds`), so it works on every server: for the player by comparing their armor in each tick, starting when the server has sent their inventory, and for others when the server tells about their equipment, except within 5 ticks after the entity appeared. A piece that only got more damaged is still the same piece. Armor of a mod's own material has the generic sound, unless the mod names another one (`OtherEquipment`).
 - **Measured.** The sound of each material, of a pumpkin, and of a head; of a piece that is worn out, repaired, enchanted, taken off, and in a slot where it does not belong; nothing after a respawn; and a zombie's armor when it appears, when it changes, and while the zombie is silent.
 
+### Sounds (`sounds`, display)
+
+- **1.8.9**: one sound for many things. `random.chestopen` is every chest, `random.door_open` every door, trapdoor, and fence gate, `random.click` buttons, plates, and levers, `mob.zombie.say` zombie villagers, too, and note blocks know five instruments.
+- **26.4.1**: the events were split and renamed (1.9), and many got other recordings, volumes, or pitches: rain, caves, pistons, wooden buttons and plates, chests, doors, anvils, grass, gravel, sand, wooden steps, hoes, cats, chickens, horses, guardians, swimming, thorns, and throwing fishing rods and eyes of ender. Young chickens, pigs, wolves, cats, and horses have sounds of their own. A note block plays another ten instruments on wool, gold, iron, clay, soul sand, glowstone, emerald, hay, packed ice, and pumpkins. Most other sounds are the same recordings under new names, so they are not here.
+- **Here.** `SoundReplacements` lets the game go on with 1.8.9's sound, by which other mods, `/playsound`, and the subtitles know it, but takes the newer file, its volume, and its range (`WorldSounds`). The block at the place of the sound or the nearest mob of that kind, within two blocks, tells which one it is. 1.8.9 plays some sounds that it does not have, such as a slime's attack; they are heard now, too. Mobs whose hurt and death sounds share one event cannot be told apart. If a resource pack of the player changes the file that 1.8.9 would play, it stays.
+- **Not covered.** What is silent in 1.8.9, such as filling a bucket or closing a brewing stand.
+- **Measured.** Which file plays, with its volume and pitch, for each of the rules, with the mob or the block there and without; that a sound of 1.8.9 plays while a newer file is missing, and that the resource pack's sound stays.
+
+### Block Sounds (`block_sounds`, display)
+
+- **1.8.9**: `Block.stepSound` has one sound for breaking, one for steps, hits, and falls, and one for placing, for each of about ten materials.
+- **26.4.1** (`SoundType`): the same five moments, with more materials. Those that 1.8.9's blocks got are for netherrack, soul sand, nether bricks, nether wart, quartz ore, ice, packed ice, cobwebs, sponges, vines, crops, lily pads, iron, and spawners. The slab of nether bricks and wet sponges have them, too. Placing crops, lily pads, and nether wart is silent in 1.8.9 and stays so.
+- **Here.** `BlockSounds` takes the newer file for 1.8.9's sound, as [Sounds](#sounds-sounds-display) does. The game plays a step's sound at 0.5 times the pitch for a hit and at 0.75 times for a fall, and that of placing at 0.8 times, which tells them apart. The sound of a block that another player places comes before the block, so it waits for a tick.
+- **Measured.** The files for breaking, placing, hitting, falling on, and walking on each of the blocks, with their volume and pitch; a block that another player places; and that stone slabs and dry sponges keep apart from the others.
+
+### Background Music (`music`, display)
+
+- **1.8.9** (`MusicTicker`): seven kinds of music by the dimension, the game mode, and the dragon. A song ends when another kind is due. The breaks are 10 to 20 minutes in survival mode, but only 1 to 3 in creative mode and in the Nether. A paused game pauses its sounds, and so the music.
+- **26.4.1** (`MusicManager`, `BackgroundMusic`): 59 songs for what 1.8.9's worlds have. Biomes choose the music, and oceans and rivers have some for under water (1.13, 1.18). The breaks are 10 to 20 minutes everywhere but in menus and the End. Only the menu, the credits, the End, and the dragon end a song that plays; others wait for its end. Music goes on while the game is paused (1.21.6).
+- **Here.** `NewerMusic` does the same and keeps `MusicTicker` quiet. The game takes a song for 1.8.9's music of that kind (`SongSound`), so the volume slider and other mods know it. The songs have 213 MB, so the mod gets each one when its turn comes, from the player's own copy of 26.4.1 or from Mojang's server; that takes the time of the download. If that fails, it is another song of the kind that is there, or else one of 1.8.9's. Nothing is downloaded while the music is turned down to nothing. If the player's resource pack has songs of its own for 1.8.9, they play at the newer times. The wither's boss bar in the End counts as the dragon's, as in 1.8.9.
+- **Measured.** The kind of music in the menu, in each biome with its own, under water, in creative mode, in the Nether, in the End, and with a dragon; the breaks; what ends a song; that a song plays from its file and goes on while the game is paused; and what plays without the file and without the permission to download it.
+
 ## Animations
 
 The Forge mod converts every place, whether of a held or a flying item, into 1.8.9's frames. The numbers of 26.4.1 and 1.7.10 were compared with 1.8.9's by calculating the matrices of all three, and the game tests compare what OpenGL gets with a table of them.
@@ -1372,6 +1394,13 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **Different.** The words on the button one points at stay yellow, as 1.8.9 writes them. Screens whose arrangement has changed keep 1.8.9's picture: the brewing stand (which burns blaze powder now), the inventory, the creative tabs, the enchanting table, and those of horses and beacons. [Trade List](#trade-list-trade_list-client-feel) has the newer villager's screen. The view behind the title stays 1.8.9's.
 - **Measured.** As Mob Textures. Unit tests check which pixels change.
 
+### Names (`names`, display)
+
+- **1.8.9**: the names of its language files. Some things share one, such as both mushrooms with their blocks ("Mushroom"), the two buttons, and the two golden apples.
+- **26.4.1**: about 100 of 1.8.9's blocks and items have another name in English, and about 130 in Simplified Chinese. All spawn eggs are items of their own, and wither skeletons, elder guardians, and zombie villagers have names.
+- **Here.** `names.json` says which of the newer texts is the name of what; it has only the keys. The texts are those of the language that the player has chosen, from their own copy of 26.4.1 or from Mojang's server. `NewerNames` gives them to the game as a language file of the mod, which it loads after 1.8.9's, but leaves out what a resource pack of the player changes. What a server writes into the chat itself keeps the server's names. The two languages that 26.4.1 does not have, Manx and Maori, keep 1.8.9's.
+- **Measured.** That every key in `names.json` is one of 1.8.9's; the names of items, blocks, mobs, effects, and enchantments in English and Chinese, of everything that shares a name, and with a resource pack that changes one; and that 1.8.9's come back.
+
 ### GUI Scales (`gui_scale`, display)
 
 - **1.8.9** (`GameSettings.setOptionValue`, `ScaledResolution`): small, normal, large, and auto, that is 1 to 3 and as large as fits. Languages that need the Unicode font, such as Chinese, only have even scales. 1.7.10 does the same.
@@ -1510,6 +1539,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 `assets/version/newer_assets/features.json` lists the features that use sounds and textures of 26.4.1 which 1.8.9 lacks, and the files of each. The jar contains none of them; `com.urntt.version.client.assets` finds or downloads them, and `NewerAssetPack` gives them to the game as a resource pack above the mod's own and below the player's. Until then the game uses the mod's own files under the same names; only the features about textures that 1.8.9 has itself, such as [Block and Item Textures](#block-and-item-textures-block_item_textures-display), have none. The sounds of 1.8.9 in the mod's `sounds.json` were chosen by comparing how the spectra of all of 1.8.9's sounds at several pitches change over time with those of the newer ones, and for armor by what they are the sound of.
 
+- **Later.** Songs and languages are not among the files that the mod asks for at once. `NewerAssets.fetch` gets one of them when it is needed, once the player has allowed downloads. Without an answer, the mod still has to ask (`undecided`).
 - **From an installed copy**, the sounds are found by their hash in the launcher's `assets/objects`, which all versions share, and the textures in the version's jar.
 - **From Mojang's servers**, sounds are single files. Of the client's jar, only the bytes of the wanted entries are requested (`Range`), and the mod unpacks them. One request gets entries that are close to each other, with what lies between them.
 - **Measured.** Unit tests cover damaged files, wrong answers, and an interrupted download with a server of their own. The game test sees the question, checks what the game uses without the files, downloads the real ones, and checks that the game then uses those.

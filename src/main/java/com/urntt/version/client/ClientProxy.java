@@ -34,7 +34,9 @@ import com.urntt.version.client.potion.Clouds;
 import com.urntt.version.client.potion.PotionModels;
 import com.urntt.version.client.screen.ScreenParts;
 import com.urntt.version.client.sound.ArmorSounds;
+import com.urntt.version.client.sound.NewerMusic;
 import com.urntt.version.client.sound.NewerSounds;
+import com.urntt.version.client.sound.SoundReplacements;
 import com.urntt.version.client.sound.Subtitles;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -74,6 +76,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final RawMouse RAW_MOUSE = RawMouse.create();
 	private static final BossBars BOSS_BARS = new BossBars();
 	private static final Subtitles SUBTITLES = new Subtitles();
+	private static final SoundReplacements SOUND_REPLACEMENTS = new SoundReplacements();
 	private static final SavingIndicator SAVING_INDICATOR = new SavingIndicator();
 	private static final LocatorBar LOCATOR_BAR = new LocatorBar();
 	private static final Toasts TOASTS = new Toasts(Minecraft::getSystemTime, NewerSounds::play);
@@ -84,6 +87,7 @@ public final class ClientProxy extends CommonProxy {
 	private static KeyBinding repeatKey;
 	private static SavedHotbars savedHotbars;
 	private static OwnHands ownHands;
+	private static NewerMusic newerMusic;
 
 	private static ClientEventHandler events;
 
@@ -108,6 +112,7 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new DebugKeys());
 		MinecraftForge.EVENT_BUS.register(new ScreenParts());
 		MinecraftForge.EVENT_BUS.register(SUBTITLES);
+		MinecraftForge.EVENT_BUS.register(SOUND_REPLACEMENTS);
 		MinecraftForge.EVENT_BUS.register(SAVING_INDICATOR);
 		advancementsKey = SharedKeys.register("key.version.advancements", Keyboard.KEY_L, KEY_CATEGORY);
 		repeatKey = SharedKeys.register("key.version.repeat_recipe", Keyboard.KEY_R, KEY_CATEGORY);
@@ -119,6 +124,8 @@ public final class ClientProxy extends CommonProxy {
 		CreativeItems.registerModels();
 		newerAssets = NewerAssetEvents.create(Minecraft.getMinecraft(), controller);
 		MinecraftForge.EVENT_BUS.register(newerAssets);
+		newerMusic = new NewerMusic(newerAssets.songs());
+		MinecraftForge.EVENT_BUS.register(newerMusic);
 		// Forge tells every server the client's channels while it logs in.
 		for (String channel : VersionNetworking.channels()) {
 			NetworkRegistry.INSTANCE.newEventDrivenChannel(channel).register(events);
@@ -246,6 +253,15 @@ public final class ClientProxy extends CommonProxy {
 
 	public static Subtitles subtitles() {
 		return SUBTITLES;
+	}
+
+	/** Must not be needed before the game has its blocks. */
+	public static SoundReplacements soundReplacements() {
+		return SOUND_REPLACEMENTS;
+	}
+
+	public static NewerMusic newerMusic() {
+		return newerMusic;
 	}
 
 	public static SavedHotbars savedHotbars() {

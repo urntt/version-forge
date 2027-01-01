@@ -1,6 +1,7 @@
 package com.urntt.version.client.assets;
 
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.feature.Features;
 import com.urntt.version.feature.Feature;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -133,6 +134,24 @@ public final class NewerAssetsAccess {
 		return paths;
 	}
 
+	/** The songs for the music event {@code event}, each as the game knows it, with its volume. */
+	public static List<String> songs(final String event) {
+		List<String> songs = new ArrayList<>();
+		for (Song song : assets().files().songs(event)) {
+			songs.add(song.location() + " " + (double) song.volume());
+		}
+		return songs;
+	}
+
+	/** How many of the songs the player has. */
+	public static int songsThere() {
+		int count = 0;
+		for (NewerFile file : assets().files().later().get(Features.MUSIC.id())) {
+			count += assets().has(file) ? 1 : 0;
+		}
+		return count;
+	}
+
 	/** Presses the button with {@code caption}. */
 	public static void press(final NewerAssetsScreen screen, final String caption) {
 		for (GuiButton button : buttons(screen)) {
@@ -150,6 +169,11 @@ public final class NewerAssetsAccess {
 			captions.add(button.displayString);
 		}
 		return captions;
+	}
+
+	/** The text of {@code screen}. */
+	public static List<String> lines(final NewerAssetsScreen screen) {
+		return screen.lines();
 	}
 
 	private static List<GuiButton> buttons(final NewerAssetsScreen screen) {

@@ -52,7 +52,7 @@ public final class NewerAssetsScreen extends GuiScreen {
 		int left = this.width / 2 - BUTTON_WIDTH - GAP / 2;
 		int right = this.width / 2 + GAP / 2;
 		int y = this.height * 3 / 4;
-		if (this.isDownloading() || this.assets.missing().isEmpty()) {
+		if (this.isDownloading() || this.assets.missing().isEmpty() && this.assets.undecided().isEmpty()) {
 			this.buttonList.add(new GuiButton(BACK_ID, this.width / 2 - BUTTON_WIDTH / 2, y, BUTTON_WIDTH, 20,
 					I18n.format(this.isDownloading() ? "gui.cancel" : "gui.done")));
 		} else {
@@ -131,7 +131,8 @@ public final class NewerAssetsScreen extends GuiScreen {
 		List<String> paragraphs = new ArrayList<>();
 		String version = this.assets.files().minecraftVersion();
 		List<NewerFile> missing = this.assets.missing();
-		if (missing.isEmpty()) {
+		boolean isUndecided = !this.assets.undecided().isEmpty();
+		if (missing.isEmpty() && !isUndecided) {
 			paragraphs.add(I18n.format(PREFIX + "complete", this.assets.files().all().size(), version));
 			return paragraphs;
 		}
@@ -146,7 +147,12 @@ public final class NewerAssetsScreen extends GuiScreen {
 		for (NewerFile file : missing) {
 			bytes += file.size();
 		}
-		paragraphs.add(I18n.format(PREFIX + "question", version, missing.size(), bytes / BYTES_PER_KILOBYTE));
+		if (!missing.isEmpty()) {
+			paragraphs.add(I18n.format(PREFIX + "question", version, missing.size(), bytes / BYTES_PER_KILOBYTE));
+		}
+		if (isUndecided) {
+			paragraphs.add(I18n.format(PREFIX + "later", version));
+		}
 		paragraphs.add(I18n.format(PREFIX + "otherwise"));
 		return paragraphs;
 	}

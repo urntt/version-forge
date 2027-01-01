@@ -121,3 +121,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Held Item Name: the name above the hotbar in the color of the item's rarity.
 - Action Bar Shadow: messages above the hotbar with a shadow.
 - Saving Indicator: a text in the corner while the game saves your own world.
+- Sounds: the newer recordings of rain, chests, doors, note blocks, animals, and more.
+- Block Sounds: more blocks with sounds of their own, such as netherrack and soul sand.
+- Background Music: the newer songs, with others in many biomes and under water, downloaded one at a time.
+- Names: what blocks, items, mobs, effects, and enchantments are called in 26.4.1, in your language.

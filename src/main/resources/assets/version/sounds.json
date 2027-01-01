@@ -1,4 +1,12 @@
 {
+	"enchant.thorns.hit": {
+		"category": "player",
+		"sounds": []
+	},
+	"entity.baby_horse.eat": {
+		"category": "neutral",
+		"sounds": []
+	},
 	"entity.boat.paddle_land": {
 		"category": "player",
 		"sounds": [
@@ -48,6 +56,14 @@
 				"pitch": 1.1
 			}
 		]
+	},
+	"entity.donkey.chest": {
+		"category": "neutral",
+		"sounds": []
+	},
+	"entity.horse.eat": {
+		"category": "neutral",
+		"sounds": []
 	},
 	"entity.player.attack.crit": {
 		"category": "player",
@@ -153,6 +169,14 @@
 				"pitch": 0.85
 			}
 		]
+	},
+	"entity.rabbit.attack": {
+		"category": "hostile",
+		"sounds": []
+	},
+	"entity.slime.attack": {
+		"category": "hostile",
+		"sounds": []
 	},
 	"item.armor.equip_chain": {
 		"category": "player",

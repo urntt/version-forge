@@ -12,6 +12,7 @@ import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
 import com.urntt.version.client.hud.AirBubbles;
 import com.urntt.version.client.sound.NewerSounds;
+import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import java.awt.image.BufferedImage;
@@ -51,6 +52,7 @@ final class VersionAssetsGameTest implements ClientGameTest {
 		checkQuestion(context);
 		checkDownload(context);
 		checkNewerFiles(context);
+		checkLaterQuestion(context);
 		Map<String, List<String>> events = context.computeOnClient(client -> NewerAssetsAccess.soundEvents());
 		Set<String> sounds = new TreeSet<>();
 		events.values().forEach(sounds::addAll);
@@ -80,6 +82,8 @@ final class VersionAssetsGameTest implements ClientGameTest {
 				"a player who declined should not be asked again");
 
 		context.runOnClient(client -> NewerAssetsAccess.forgetAnswer());
+		// With this feature, the question has the most text.
+		Settings.choose(context, Features.MUSIC, GameVersion.V26_4_1);
 		for (String language : new String[] {"zh_CN", "en_US"}) {
 			context.switchLanguage(language);
 			context.setScreen(() -> ClientProxy.newerAssets().screen(new GuiMainMenu()));
@@ -89,6 +93,7 @@ final class VersionAssetsGameTest implements ClientGameTest {
 			check(room > 0, "the question in " + language + " should end above the buttons, but " + room + " pixels are left");
 		}
 		context.setScreen(GuiMainMenu::new);
+		Settings.choose(context, Features.MUSIC, GameVersion.VANILLA);
 
 		context.runOnClient(client -> NewerAssetsAccess.askAgain());
 		openAndCloseSettings(context);
@@ -139,6 +144,35 @@ final class VersionAssetsGameTest implements ClientGameTest {
 		int total = context.computeOnClient(client -> ClientProxy.newerAssets().total());
 		check(caption.contains(total + "/" + total), "the settings should show that all files are there, was " + caption);
 		context.setScreen(GuiMainMenu::new);
+	}
+
+	/** Songs and names come when they are needed, so the mod still has to ask about them when it has everything else. */
+	private static void checkLaterQuestion(final ClientGameTestContext context) {
+		context.runOnClient(client -> NewerAssetsAccess.forgetAnswer());
+		context.runOnClient(client -> NewerAssetsAccess.askAgain());
+		openAndCloseSettings(context);
+		check(context.computeOnClient(client -> client.currentScreen instanceof GuiMainMenu), "nothing should ask without a reason");
+		for (Feature feature : new Feature[] {Features.MUSIC, Features.NAMES}) {
+			Settings.choose(context, feature, GameVersion.V26_4_1);
+			openAndCloseSettings(context);
+			check(context.computeOnClient(client -> client.currentScreen instanceof NewerAssetsScreen), "the mod should ask before it downloads for " + feature);
+			context.takeScreenshot("version-newer-assets-" + feature.id());
+			List<String> lines = context.computeOnClient(client -> NewerAssetsAccess.lines(screen()));
+			LOGGER.info("The question for {} is {}", feature, lines);
+			check(String.join(" ", lines).contains("Background music"), "the question should be about music and names, was " + lines);
+			if (feature == Features.MUSIC) {
+				context.runOnClient(client -> escape());
+				context.waitTick();
+				Settings.choose(context, feature, GameVersion.VANILLA);
+				context.runOnClient(client -> NewerAssetsAccess.askAgain());
+			}
+		}
+		press(context, "download");
+		// There is nothing to download now.
+		context.waitFor("the title screen", client -> client.currentScreen instanceof GuiMainMenu);
+		check(context.computeOnClient(client -> NewerAssetsAccess.areDownloadsAllowed()), "the answer should be saved");
+		Settings.choose(context, Features.NAMES, GameVersion.VANILLA);
+		context.runOnClient(client -> NewerAssetsAccess.askAgain());
 	}
 
 	private static void checkNewerFiles(final ClientGameTestContext context) {

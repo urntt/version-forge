@@ -77,6 +77,11 @@ final class LocalMinecraft {
 		return Optional.empty();
 	}
 
+	/** Whether {@code file} seems to be there, without reading it. */
+	boolean mayHave(final NewerFile file) {
+		return (file.isInJar() ? this.jars.stream() : this.objects.stream().map(place -> place.resolve(file.object()))).anyMatch(Files::isRegularFile);
+	}
+
 	private static byte[] readFile(final Path path) throws IOException {
 		return Files.isRegularFile(path) ? Files.readAllBytes(path) : null;
 	}

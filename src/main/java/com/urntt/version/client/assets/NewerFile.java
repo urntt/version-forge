@@ -1,12 +1,11 @@
 package com.urntt.version.client.assets;
 
 /**
- * A sound or a texture of the newer Minecraft release that a feature uses: what its content has to be, and where to
- * find it. Sounds are objects of the asset index, stored under their hash; textures are entries of the client's jar.
+ * A sound, a texture, or a language of the newer Minecraft release that a feature uses: what its content has to be, and
+ * where to find it. Textures and American English are entries of the client's jar; the others are objects of the asset
+ * index, stored under their hash.
  */
 public final class NewerFile {
-	private static final String TEXTURES = "textures/";
-
 	private final String path;
 	private final String sha1;
 	private final int size;
@@ -15,8 +14,8 @@ public final class NewerFile {
 
 	/**
 	 * @param path the path below {@code assets/minecraft} in the newer release, and below {@code assets/version} here
-	 * @param offset where the compressed content starts in the client's jar; unused for sounds
-	 * @param compressed how many bytes the compressed content has in the client's jar; unused for sounds
+	 * @param offset where the compressed content starts in the client's jar; 0 for an object of the asset index
+	 * @param compressed how many bytes the compressed content has in the client's jar; 0 for an object of the asset index
 	 */
 	NewerFile(final String path, final String sha1, final int size, final int offset, final int compressed) {
 		this.path = path;
@@ -32,7 +31,7 @@ public final class NewerFile {
 
 	/** Whether the file is an entry of the client's jar, and otherwise an object of the asset index. */
 	boolean isInJar() {
-		return this.path.startsWith(TEXTURES);
+		return this.compressed > 0;
 	}
 
 	/** The file's name in the client's jar. */

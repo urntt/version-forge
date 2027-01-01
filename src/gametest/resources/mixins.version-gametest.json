@@ -15,6 +15,7 @@
     "RenderItemMixin",
     "ScreenInvoker",
     "SoundHandlerMixin",
+    "SoundManagerMixin",
     "TessellatorMixin",
     "WindowFocusMixin"
   ],

@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collections;
+import java.util.stream.Collectors;
 import net.minecraft.util.ResourceLocation;
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.AfterEach;
@@ -59,6 +60,20 @@ class NewerAssetsTest {
 
 	private NewerAssets start() {
 		return this.start(this.directory.resolve("nothing"));
+	}
+
+	private NewerAssetPack pack() {
+		NewerAssets assets = this.start();
+		return new NewerAssetPack(assets, new NewerNames(null, assets, () -> false));
+	}
+
+	/** Puts {@code contents} where a launcher keeps them. */
+	private static void install(final Path installed, final byte[]... contents) throws IOException {
+		for (byte[] content : contents) {
+			String hash = Hashes.sha1(content);
+			Files.createDirectories(installed.resolve("assets/objects/" + hash.substring(0, 2)));
+			Files.write(installed.resolve("assets/objects/" + hash.substring(0, 2) + "/" + hash), content);
+		}
 	}
 
 	private static Download download(final NewerAssets assets) throws InterruptedException {
@@ -161,11 +176,7 @@ class NewerAssetsTest {
 	@Test
 	void anInstalledReleaseMakesTheDownloadNeedless() throws IOException {
 		Path installed = this.directory.resolve("installed");
-		for (byte[] sound : new byte[][] {FakeMojang.FIRST_SOUND, FakeMojang.SECOND_SOUND}) {
-			String hash = Hashes.sha1(sound);
-			Files.createDirectories(installed.resolve("assets/objects/" + hash.substring(0, 2)));
-			Files.write(installed.resolve("assets/objects/" + hash.substring(0, 2) + "/" + hash), sound);
-		}
+		install(installed, FakeMojang.FIRST_SOUND, FakeMojang.SECOND_SOUND);
 		Files.createDirectories(installed.resolve("versions/26.4.1"));
 		Files.write(installed.resolve("versions/26.4.1/26.4.1.jar"), this.mojang.jar);
 		this.choices = Choices.VANILLA.with(Features.ATTACK_SOUNDS, GameVersion.V26_4_1);
@@ -178,7 +189,7 @@ class NewerAssetsTest {
 	/** Half of an event's sounds would mix two versions, so the event only changes with all of them. */
 	@Test
 	void theGameGetsCompleteEventsOnly() throws IOException, InterruptedException {
-		NewerAssetPack without = new NewerAssetPack(this.start());
+		NewerAssetPack without = this.pack();
 		assertEquals("{}", read(without, SOUNDS).toString());
 		assertFalse(without.resourceExists(TEXTURE));
 
@@ -186,23 +197,112 @@ class NewerAssetsTest {
 		Path sound = this.directory.resolve("newer-assets/26.4.1/sounds/entity/player/attack/crit2.ogg");
 		byte[] content = Files.readAllBytes(sound);
 		Files.delete(sound);
-		NewerAssetPack half = new NewerAssetPack(this.start());
+		NewerAssetPack half = this.pack();
 		assertEquals("{}", read(half, SOUNDS).toString());
 		assertTrue(half.resourceExists(TEXTURE));
 
 		Files.write(sound, content);
-		NewerAssetPack complete = new NewerAssetPack(this.start());
+		NewerAssetPack complete = this.pack();
 		assertEquals("{\"replace\":true,\"category\":\"player\",\"sounds\":[\"entity/player/attack/crit1\","
 				+ "{\"name\":\"entity/player/attack/crit2\",\"volume\":0.7}]}", read(complete, SOUNDS).get(FakeMojang.EVENT).toString());
 		assertArrayEquals(FakeMojang.TEXTURE, IOUtils.toByteArray(complete.getInputStream(TEXTURE)));
 		assertFalse(complete.resourceExists(new ResourceLocation("minecraft", TEXTURE.getResourcePath())));
 	}
 
+	/** Songs and languages are large, so the mod must not get them before it needs them, nor count them as missing. */
+	@Test
+	void songsAreOnlyFetchedOneAtATime() throws IOException, InterruptedException {
+		NewerAssets assets = this.start();
+		NewerFile song = assets.files().find("sounds/music/menu2.ogg");
+		download(assets);
+		assertFalse(assets.has(song));
+		assertFalse(this.pack().resourceExists(new ResourceLocation("version", "sounds/music/menu2.ogg")));
+
+		int requests = this.mojang.requests.size();
+		assertFalse(assets.fetch(song), "nothing may be downloaded before the player allows it");
+		assertEquals(requests, this.mojang.requests.size());
+		assets.allow(true);
+		assertFalse(assets.find(song), "this should only look for what is there");
+		assertTrue(assets.fetch(song));
+		assertEquals("/objects/" + song.object(), this.mojang.requests.get(requests));
+		assertTrue(assets.fetch(song) && this.start().find(song));
+		assertEquals(requests + 1, this.mojang.requests.size(), "nothing should be downloaded again");
+		assertFalse(assets.has(assets.files().find("sounds/music/menu1.ogg")));
+	}
+
+	@Test
+	void aSongThatCannotBeDownloadedIsNotThere() {
+		NewerAssets assets = this.start();
+		assets.allow(true);
+		NewerFile song = assets.files().find("sounds/music/menu1.ogg");
+		this.mojang.status = 503;
+		assertFalse(assets.fetch(song));
+		this.mojang.status = 0;
+		this.mojang.damaged = true;
+		assertFalse(assets.fetch(song));
+		this.mojang.damaged = false;
+		assertTrue(assets.fetch(song));
+	}
+
+	@Test
+	void theNewerReleasesChoiceOfSongs() {
+		NewerFiles files = this.mojang.files();
+		assertEquals("[sounds/music/menu1.ogg, sounds/music/menu2.ogg, sounds/music/creative1.ogg]",
+				files.songs("music.creative").stream().map(Song::file).collect(Collectors.toList()).toString());
+		assertEquals("[1.0, 0.4, 1.0]", files.songs("music.creative").stream().map(Song::volume).collect(Collectors.toList()).toString());
+		assertEquals("[1, 3, 1]", files.songs("music.creative").stream().map(Song::weight).collect(Collectors.toList()).toString());
+
+		NewerAssets assets = this.start();
+		assets.allow(true);
+		NewerSongs songs = new NewerSongs(assets);
+		int often = 0;
+		int seldom = 0;
+		for (int i = 0; i < 400; i++) {
+			float volume = songs.next("music.creative").join().get().volume();
+			often += volume == 0.4F ? 1 : 0;
+			seldom += volume == 1.0F ? 1 : 0;
+		}
+		assertTrue(often > 200 && often < 280 && seldom == 400 - often, "3 of 5 times, the second song should play, but it was " + often + " of 400");
+	}
+
+	@Test
+	void anotherSongPlaysWhenOneCannotBeHad() throws IOException {
+		NewerAssets assets = this.start();
+		assertFalse(new NewerSongs(assets).next("music.menu").join().isPresent());
+		Path installed = this.directory.resolve("installed");
+		install(installed, FakeMojang.FIRST_SONG);
+		NewerSongs songs = new NewerSongs(this.start(installed));
+		for (int i = 0; i < 20; i++) {
+			assertEquals("version:sounds/music/menu1.ogg", songs.next("music.creative").join().get().location().toString());
+		}
+		assertTrue(this.mojang.requests.isEmpty());
+	}
+
+	@Test
+	void thePlayerIsAskedBeforeTheFirstSong() throws IOException, InterruptedException {
+		download(this.start());
+		assertFalse(this.start().shouldAsk());
+		this.choices = Choices.VANILLA.with(Features.MUSIC, GameVersion.V26_4_1);
+		assertTrue(this.start().shouldAsk());
+		assertEquals(3, this.start().undecided().size());
+		Path installed = this.directory.resolve("installed");
+		install(installed, FakeMojang.FIRST_SONG, FakeMojang.SECOND_SONG);
+		assertTrue(this.start(installed).shouldAsk());
+		install(installed, FakeMojang.CREATIVE_SONG);
+		assertFalse(this.start(installed).shouldAsk(), "the player has all songs");
+		this.choices = this.choices.with(Features.NAMES, GameVersion.V26_4_1);
+		assertTrue(this.start(installed).shouldAsk());
+		this.start().allow(true);
+		assertFalse(this.start().shouldAsk());
+		this.start().allow(false);
+		assertFalse(this.start().shouldAsk());
+	}
+
 	/** The game interrupts the thread that reads its sounds whenever there is another one to play. */
 	@Test
 	void anInterruptDoesNotStopTheReading() throws IOException, InterruptedException {
 		download(this.start());
-		NewerAssetPack pack = new NewerAssetPack(this.start());
+		NewerAssetPack pack = this.pack();
 		for (ResourceLocation location : new ResourceLocation[] {SOUND, TEXTURE}) {
 			byte[] expected = location == SOUND ? FakeMojang.FIRST_SOUND : FakeMojang.TEXTURE;
 			Thread.currentThread().interrupt();
