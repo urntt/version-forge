@@ -32,6 +32,8 @@ import org.lwjgl.openal.ALC10;
 import org.lwjgl.openal.ALC11;
 import org.lwjgl.openal.ALCcontext;
 import org.lwjgl.openal.ALCdevice;
+import paulscode.sound.Library;
+import paulscode.sound.SoundSystem;
 
 /** Checks where the sounds go: to which device, and with {@link NewerOption#DIRECTIONAL_AUDIO} into which ear. */
 final class VersionSoundOutputGameTest implements ClientGameTest {
@@ -51,6 +53,7 @@ final class VersionSoundOutputGameTest implements ClientGameTest {
 		context.createWorld();
 		try {
 			checkDevices(context);
+			checkLeftover(context);
 			checkSettingsFile(context);
 			checkScreen(context);
 			if (Platform.isLinux()) {
@@ -116,6 +119,21 @@ final class VersionSoundOutputGameTest implements ClientGameTest {
 		waitForSounds(context);
 		context.runOnClient(client -> ClientProxy.config().setSoundDevice(SoundOutput.DEFAULT));
 		waitForSounds(context);
+	}
+
+	/** After a song could not be read, 1.8.9 fails to close the device, and would stay silent until the next start. */
+	private static void checkLeftover(final ClientGameTestContext context) {
+		ALCcontext first = current(context);
+		context.runOnClient(client -> {
+			Object system = Internals.get(HeardSounds.engine(), SoundManager.class, "sndSystem");
+			Library library = (Library) Internals.get(system, SoundSystem.class, "soundLibrary");
+			((List<?>) Internals.get(library, Library.class, "streamingChannels")).add(0, null);
+			HeardSounds.engine().unloadSoundSystem();
+			check(AL.isCreated() && AL.getContext() == first, "1.8.9 should not have closed the device");
+			HeardSounds.engine().reloadSoundSystem();
+		});
+		check(waitForSounds(context).equals(NOWHERE) && current(context) != first, "the sounds should start again");
+		checkPlays(context, "after the device was left open");
 	}
 
 	private static String variable(final String name) {

@@ -92,6 +92,10 @@ public final class SoundOutput {
 
 	/** Opens the chosen device, or else the system's. The game's sounds call this on their own thread when they start. */
 	public void open() throws LWJGLException {
+		if (AL.isCreated()) {
+			// A song that began while the game loaded its resources again can keep 1.8.9 from closing the device, and there can only be one.
+			AL.destroy();
+		}
 		Choice choice = wanted();
 		this.current = choice;
 		this.mixForHeadphones(choice.isDirectional);
