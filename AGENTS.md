@@ -151,7 +151,7 @@ The mod version itself follows [Semantic Versioning](https://semver.org/); the `
 
 ### CI, releases, and changelog
 
-- GitHub Actions (`.github/workflows/build.yml`) builds the project and runs the client game tests on every push and pull request, in three jobs per variant (without extra mods, with ViaForge, and with OneConfig), each with a third of the game tests, and uploads the jar, the screenshots, and the logs of the test servers.
+- GitHub Actions (`.github/workflows/build.yml`) builds the project and runs the client game tests on every push and pull request, in four jobs per variant (without extra mods, with ViaForge, and with OneConfig), each with a quarter of the game tests, and uploads the jar, the screenshots, and the logs of the test servers.
 - Both workflows cache Gradle's dependencies through `actions/setup-java` and share that cache. The cache key covers the Gradle files and `gradle.properties` without `mod_version`, so a release build restores what the CI build of the same commit downloaded.
 - Maintain `CHANGELOG.md` following [Keep a Changelog](https://keepachangelog.com/). Record every user-visible change under `Unreleased` in the same change that introduces it.
 - `.github/workflows/release.yml` builds the mod and publishes a GitHub Release for the project version, with the jar attached and the matching `CHANGELOG.md` section as release notes. It runs when a tag `v<version>` (for example `v1.0.0+1.8.9`) is pushed, or when started manually on a branch, in which case it creates that tag on the branch's latest commit. It fails if a pushed tag does not match the project version, if the changelog has no section for the version, or if the release already exists.

@@ -11,10 +11,10 @@ jobs:
     strategy:
       # A failure with one optional mod says nothing about the others, so let every variant finish.
       fail-fast: false
-      # Each job builds the mod and runs a third of the client game tests, which take 40 minutes together.
+      # Each job builds the mod and runs a quarter of the client game tests, which take about an hour together.
       matrix:
         variant: [without extra mods, with ViaForge, with OneConfig]
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4]
         include:
           - variant: with ViaForge
             arguments: -PviaForgeRuntime=true
@@ -66,7 +66,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri x11-xserver-utils
       - name: run client game tests
         timeout-minutes: 30
-        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest -PgameTests=${{ matrix.part }}/3 ${{ matrix.arguments }}
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest -PgameTests=${{ matrix.part }}/4 ${{ matrix.arguments }}
       - name: capture client game test screenshots and server logs
         if: always()
         uses: actions/upload-artifact@v7
