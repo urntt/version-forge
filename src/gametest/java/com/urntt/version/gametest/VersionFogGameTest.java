@@ -396,13 +396,16 @@ final class VersionFogGameTest implements ClientGameTest {
 		});
 		for (int light : new int[] {15, 0}) {
 			for (GameVersion version : Features.DARK_FOG.versions()) {
-				context.runOnClient(client -> {
-					Settings.chooseNow(Features.DARK_FOG, version);
-					BlockPos feet = new BlockPos(client.thePlayer);
-					client.theWorld.setLightFor(EnumSkyBlock.SKY, feet, light);
-					client.theWorld.setLightFor(EnumSkyBlock.BLOCK, feet, 0);
-				});
-				context.waitTicks(SETTLED_TICKS);
+				Settings.choose(context, Features.DARK_FOG, version);
+				// While a chunk is new, the game goes through its blocks and corrects their light.
+				for (int tick = 0; tick < SETTLED_TICKS; tick++) {
+					context.runOnClient(client -> {
+						BlockPos feet = new BlockPos(client.thePlayer);
+						client.theWorld.setLightFor(EnumSkyBlock.SKY, feet, light);
+						client.theWorld.setLightFor(EnumSkyBlock.BLOCK, feet, 0);
+					});
+					context.waitTick();
+				}
 				context.runOnClient(client -> {
 					double expected = light == 15 || version == GameVersion.V26_4_1 ? 1.0 : version == GameVersion.V1_7_10 ? 0.5 : 0.25;
 					float[] now = Fog.colorNow(client);

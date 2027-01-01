@@ -48,7 +48,6 @@ import org.lwjgl.opengl.GL12;
  * without them, for blocks and items on the texture atlas too. Downloads the files from Mojang's servers if this computer lacks them.
  */
 final class VersionTexturesGameTest implements ClientGameTest {
-	private static final int DOWNLOAD_ATTEMPTS = 3;
 	private static final int BLUE = 0xFF0000FF;
 	private static final int CLOCK_FRAMES = 64;
 	private static final int COMPASS_FRAMES = 32;
@@ -61,7 +60,7 @@ final class VersionTexturesGameTest implements ClientGameTest {
 		Map<String, Integer> older = context.computeOnClient(client -> textures());
 		check(older.size() > MIN_ON_ATLAS, "there should be hundreds of textures, not " + older.size());
 		checkWithoutFiles(context, older);
-		download(context);
+		NewerAssetsDownload.run(context);
 		check(context.computeOnClient(client -> textures()).equals(older), "the files alone should not change a texture");
 
 		checkEachAlone(context, older);
@@ -93,16 +92,6 @@ final class VersionTexturesGameTest implements ClientGameTest {
 		}
 		chooseAll(context, GameVersion.VANILLA);
 		context.waitTick();
-	}
-
-	private static void download(final ClientGameTestContext context) {
-		for (int attempt = 1; !context.computeOnClient(client -> NewerAssetsAccess.missing()).isEmpty(); attempt++) {
-			check(attempt <= DOWNLOAD_ATTEMPTS, "the download should work, see the log for the reason");
-			long start = System.nanoTime();
-			context.runOnClient(client -> NewerAssetsAccess.startDownload());
-			context.waitFor("the download", client -> NewerAssetsAccess.isDownloadOver());
-			LOGGER.info("Downloading the newer textures and sounds took {} ms", (System.nanoTime() - start) / 1_000_000);
-		}
 	}
 
 	/** Loading everything again takes a while, so it waits until the player has left the settings. */

@@ -159,6 +159,7 @@ final class ClientGameTestContext {
 		long deadline = now() + TIMEOUT_MILLIS;
 		while (!this.computeOnClient(condition::test)) {
 			if (now() > deadline) {
+				logThreadDump();
 				throw new AssertionError("timed out waiting for " + description);
 			}
 			this.waitTick();

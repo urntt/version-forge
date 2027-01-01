@@ -28,6 +28,7 @@ final class VersionAngerGameTest implements ClientGameTest {
 	private static final int TICKS = 100;
 	/** Mobs look for players at random moments. None stays angry for a shorter time than this. */
 	private static final int LONGEST_TICKS = 390;
+	private static final String NOBODY = "nobody";
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -83,7 +84,7 @@ final class VersionAngerGameTest implements ClientGameTest {
 				player(server).setGameType(WorldSettings.GameType.CREATIVE);
 			}
 		});
-		String[] found = {"nobody", "nobody"};
+		String[] found = {NOBODY, NOBODY};
 		for (int i = 0; i < TICKS || i < LONGEST_TICKS && !expected.isEmpty() && !expected.equals(found[0] + " " + found[1]); i++) {
 			GameRuleValues.waitForServer(context, 1);
 			context.runOnServer(server -> {
@@ -131,8 +132,12 @@ final class VersionAngerGameTest implements ClientGameTest {
 		GameRuleValues.waitForServer(context, 30);
 		String before = goesFor(context, id);
 		context.runOnServer(server -> mob(server, id).attackEntityFrom(DamageSource.causePlayerDamage(player(server)), 1.0F));
-		GameRuleValues.waitForServer(context, 10);
-		String after = goesFor(context, id);
+		String after = NOBODY;
+		// In the sun, a spider gives up one time in a hundred in each tick.
+		for (int tick = 0; tick < 10 && after.equals(NOBODY); tick++) {
+			GameRuleValues.waitForServer(context, 1);
+			after = goesFor(context, id);
+		}
 		context.runOnServer(server -> mob(server, id).setDead());
 		return before + " " + after;
 	}
@@ -140,7 +145,7 @@ final class VersionAngerGameTest implements ClientGameTest {
 	private static String goesFor(final ClientGameTestContext context, final int id) {
 		return context.computeOnServer(server -> {
 			EntityLivingBase target = mob(server, id).getAttackTarget();
-			return target == null ? "nobody" : target == player(server) ? "player" : target.getName();
+			return target == null ? NOBODY : target == player(server) ? "player" : target.getName();
 		});
 	}
 

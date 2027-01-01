@@ -59,7 +59,11 @@ final class VersionNamesGameTest implements ClientGameTest {
 
 	@Override
 	public void run(final ClientGameTestContext context) {
-		context.runOnClient(client -> NewerAssetsAccess.allowDownloads(false));
+		context.runOnClient(client -> {
+			NewerAssetsAccess.allowDownloads(false);
+			// Another test may have got it.
+			NewerAssetsAccess.forgetLanguage(ENGLISH);
+		});
 		context.switchLanguage(ENGLISH);
 		context.createWorld();
 		checkNames(context, false, ENGLISH);

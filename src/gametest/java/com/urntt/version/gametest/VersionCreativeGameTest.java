@@ -7,10 +7,13 @@ import static com.urntt.version.gametest.GameRuleValues.waitForAnswer;
 import static com.urntt.version.gametest.VersionDamageGameTest.compare;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.creative.CreativePages;
+import com.urntt.version.client.hud.SavedHotbars;
 import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -52,6 +55,7 @@ public final class VersionCreativeGameTest implements ClientGameTest {
 
 	@Override
 	public void run(final ClientGameTestContext context) {
+		forgetHotbars(context);
 		context.createWorld();
 		context.runCommand("gamemode 1 @p");
 		context.waitFor("creative mode", client -> client.playerController.isInCreativeMode());
@@ -63,6 +67,15 @@ public final class VersionCreativeGameTest implements ClientGameTest {
 		checkOperator(context);
 		checkOtherMods(context);
 		context.leaveWorld();
+	}
+
+	/** Another test may have saved some, which would be on their page. */
+	private static void forgetHotbars(final ClientGameTestContext context) {
+		context.runOnClient(client -> {
+			File file = (File) Internals.get(ClientProxy.savedHotbars(), SavedHotbars.class, "file");
+			check(!file.exists() || file.delete(), "the saved hotbars should go away");
+			Internals.set(ClientProxy.savedHotbars(), SavedHotbars.class, "hotbars", null);
+		});
 	}
 
 	/** Goes to each tab with the mouse, which tells its name, and clicks it, which opens it. */

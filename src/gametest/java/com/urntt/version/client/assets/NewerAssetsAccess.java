@@ -5,9 +5,11 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.Feature;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -61,6 +63,28 @@ public final class NewerAssetsAccess {
 		return paths;
 	}
 
+	/** Makes it as if the mod had never got the names in {@code language}. */
+	public static void forgetLanguage(final String language) {
+		NewerFile file = assets().files().language(language.toLowerCase(Locale.ROOT));
+		NewerFileStore store = (NewerFileStore) field(assets(), "store");
+		((Set<?>) field(store, "present")).remove(file);
+		try {
+			Files.deleteIfExists(store.pathOf(file));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private static Object field(final Object owner, final String name) {
+		try {
+			Field field = owner.getClass().getDeclaredField(name);
+			field.setAccessible(true);
+			return field.get(owner);
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError(e);
+		}
+	}
+
 	/** Starts to download what is missing, without asking. */
 	public static void startDownload() {
 		assets().startDownload();
@@ -68,6 +92,11 @@ public final class NewerAssetsAccess {
 
 	public static boolean isDownloadOver() {
 		return assets().startDownload().isOver();
+	}
+
+	/** How many files the running download has got. */
+	public static int downloaded() {
+		return assets().startDownload().done();
 	}
 
 	/** Whether the newer textures of {@code feature} are in use. */

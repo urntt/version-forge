@@ -200,9 +200,7 @@ final class VersionSprintGameTest implements ClientGameTest {
 				context.holdKey(settings -> settings.keyBindForward);
 				context.waitTicks(10);
 				tap(context, settings -> settings.keyBindSneak);
-				tap(context, settings -> settings.keyBindSneak);
-				context.waitTick();
-				boolean releasingSneak = isSprinting(context);
+				boolean releasingSneak = isStartedByReleasingSneak(context);
 				stop(context);
 				check(releasingSneak == (version == GameVersion.V1_7_10), "letting go of sneaking twice should "
 						+ (version == GameVersion.V1_7_10 ? "" : "not ") + "start a sprint" + situation);
@@ -410,6 +408,17 @@ final class VersionSprintGameTest implements ClientGameTest {
 		context.holdKey(settings -> settings.keyBindForward);
 		context.waitTick();
 		return isSprinting(context);
+	}
+
+	/**
+	 * Looks after each of two ticks. The server tells the player that they no longer sneak with all that it knows of them, so
+	 * if its message comes right after the sprint has started, it ends it, as in vanilla.
+	 */
+	private static boolean isStartedByReleasingSneak(final ClientGameTestContext context) {
+		tap(context, settings -> settings.keyBindSneak);
+		boolean isStarted = isSprinting(context);
+		context.waitTick();
+		return isStarted || isSprinting(context);
 	}
 
 	private static void stop(final ClientGameTestContext context) {

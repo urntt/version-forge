@@ -50,7 +50,6 @@ import paulscode.sound.Source;
 /** {@link Features#SOUNDS} and {@link Features#BLOCK_SOUNDS}: which file the game plays, how loud, and how high. */
 final class VersionNewerSoundsGameTest implements ClientGameTest {
 	/** The download may fail for reasons outside the test. */
-	private static final int DOWNLOAD_ATTEMPTS = 3;
 	private static final int ANSWER_TICKS = 4;
 	/** Close to the player, but further from them than the mod looks for a mob. */
 	private static final int DISTANCE = 5;
@@ -97,11 +96,7 @@ final class VersionNewerSoundsGameTest implements ClientGameTest {
 	}
 
 	private static void download(final ClientGameTestContext context) {
-		for (int attempt = 1; !context.computeOnClient(client -> NewerAssetsAccess.missing()).isEmpty(); attempt++) {
-			check(attempt <= DOWNLOAD_ATTEMPTS, "the download should work, see the log for the reason");
-			context.runOnClient(client -> NewerAssetsAccess.startDownload());
-			context.waitFor("the download", client -> NewerAssetsAccess.isDownloadOver());
-		}
+		NewerAssetsDownload.run(context);
 		// The game reads the lists of sounds again when the player leaves the settings.
 		context.runOnClient(client -> client.refreshResources());
 	}
