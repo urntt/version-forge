@@ -105,3 +105,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Respawn Protection: whether you are safe for three seconds after you join or respawn.
 - Skeletons with Bows and Baby Zombies in Sunlight: whether skeletons circle around you, and whether baby zombies burn by day.
 - Light in Water: how dark it gets under water and ice.
+- Fog in the Distance: a clear view up to the last tenth of the view distance.
+- Fog in the Rain.
+- Nether and End Fog: a view of 96 blocks in the Nether, and a clear End.
+- Fog in Lava: a view of 5 blocks with Fire Resistance.
+- Fog in the Dark: fog that stays as bright in caves.
+- Colors of Light: warmer light of blocks, and darker, bluer nights.
+- Cloud Height: 192 instead of 128 blocks.
+- Sky Below the Horizon: the color of the fog instead of a dark blue plane.
+- Bits of Broken Blocks: bits that come from the shape of the block.
+- Damage Hearts: dark hearts that show how hard a hit was.
+- Body Turning: bodies that follow the head at once.
+- Capes: capes that lie over chestplates and follow the back.
+- Name Tags: names that are well seen through blocks.

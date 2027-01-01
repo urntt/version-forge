@@ -6,15 +6,10 @@ import static com.urntt.version.gametest.ClientGameTestContext.check;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.movement.PosedPlayer;
-import java.lang.reflect.Method;
-import java.nio.FloatBuffer;
 import java.util.Arrays;
-import java.util.function.IntPredicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.multiplayer.WorldClient;
-import net.minecraft.client.renderer.EntityRenderer;
-import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -28,16 +23,12 @@ import net.minecraftforge.client.IRenderHandler;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GLContext;
 import org.lwjgl.opengl.NVFogDistance;
 
 /** Reads the fog that the game sets up under water: while the eyes get used to it, in swamps, and with what else changes it. */
 final class VersionWaterFogGameTest implements ClientGameTest {
-	private static final Method SETUP_FOG = Internals.method(EntityRenderer.class, "setupFog", int.class, float.class);
-	private static final Method UPDATE_FOG_COLOR = Internals.method(EntityRenderer.class, "updateFogColor", float.class);
-	private static final Method RENDER_CLOUDS = Internals.method(EntityRenderer.class, "renderCloudsCheck", RenderGlobal.class, float.class, int.class);
 	private static final double X = 0.5;
 	private static final double Y = Course.GROUND + 1.0;
 	private static final double Z = 0.5;
@@ -45,13 +36,8 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 	private static final BlockPos HIGH = new BlockPos(3, Course.GROUND + 4, 3);
 	/** Out of the water, and near enough for the server to take the way there. */
 	private static final double ABOVE = 8.0;
-	private static final int SKY = -1;
-	private static final int WORLD = 0;
 	private static final float VIEW_DISTANCE = 128.0F;
-	/** How bright the game takes the light around the player for, which 1.8.9 darkens the fog with. */
-	private static final float LIGHT = 0.5F;
 	private static final double PRECISION = 1.0E-3;
-	private static final int SWAMP = BiomeGenBase.swampland.biomeID;
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -77,7 +63,7 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 			String[] found = new String[2];
 			for (int i = 0; i < found.length; i++) {
 				Settings.chooseNow(Features.WATER_FOG, i == 0 ? GameVersion.VANILLA : GameVersion.V26_4_1);
-				found[i] = describe(client, WORLD) + ", " + Arrays.toString(color(client));
+				found[i] = describe(client, Fog.WORLD) + ", " + Arrays.toString(Fog.color(client));
 			}
 			check(found[0].equals(found[1]) && found[0].startsWith("from 96.0 to 128.0"), "the fog of the air should stay " + found[0] + ", was " + found[1]);
 		});
@@ -92,17 +78,17 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 			context.waitTick();
 			int now = context.computeOnClient(client -> client.thePlayer.ticksExisted) - before;
 			double vision = now <= 100 ? now / 100.0 * 0.6 : 0.6 + (now - 100) / 500.0 * 0.4;
-			float[] fog = context.computeOnClient(client -> fog(client, WORLD));
+			float[] fog = context.computeOnClient(client -> fog(client, Fog.WORLD));
 			if (now % 25 == 0) {
 				ends.append(' ').append(now).append(": ").append(fog[1]);
 			}
 			check(Math.abs(fog[0] + 8.0) < PRECISION && Math.abs(fog[1] - 96.0 * Math.max(0.25, vision)) < PRECISION, "after " + now
-					+ " ticks under water the fog should end after " + 96.0 * Math.max(0.25, vision) + " blocks, but goes " + describe(fog));
+					+ " ticks under water the fog should end after " + 96.0 * Math.max(0.25, vision) + " blocks, but goes " + Fog.describe(fog));
 			if (now == 100) {
 				context.runOnClient(client -> {
-					expectColor("after 100 ticks under water", color(client), 17.0 / 255.0, 17.0 / 255.0, 173.4 / 255.0);
+					Fog.expectColor("after 100 ticks under water", Fog.color(client), 17.0 / 255.0, 17.0 / 255.0, 173.4 / 255.0);
 					client.thePlayer.addPotionEffect(new PotionEffect(Potion.nightVision.id, 1000));
-					expectColor("after 100 ticks under water with night vision", color(client), 17.0 / 255.0, 17.0 / 255.0, 173.4 / 255.0);
+					Fog.expectColor("after 100 ticks under water with night vision", Fog.color(client), 17.0 / 255.0, 17.0 / 255.0, 173.4 / 255.0);
 					client.thePlayer.removePotionEffect(Potion.nightVision.id);
 				});
 			}
@@ -113,17 +99,15 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 		context.waitFor("the player to be a spectator", client -> client.thePlayer.isSpectator());
 		context.waitTicks(49);
 		context.runOnClient(client -> {
-			expectFog("once a spectator is used to the water", fog(client, WORLD), -8.0, 96.0);
-			expectFog("in the sky", fog(client, SKY), 0.0, 96.0);
-			expectColor("once a spectator is used to the water", color(client), 5.0 / 51.0, 5.0 / 51.0, 1.0);
+			Fog.expect("once a spectator is used to the water", fog(client, Fog.WORLD), -8.0, 96.0);
+			Fog.expect("in the sky", fog(client, Fog.SKY), 0.0, 96.0);
+			Fog.expectColor("once a spectator is used to the water", Fog.color(client), 5.0 / 51.0, 5.0 / 51.0, 1.0);
 			if (GLContext.getCapabilities().GL_NV_fog_distance) {
 				GL11.glFogi(NVFogDistance.GL_FOG_DISTANCE_MODE_NV, NVFogDistance.GL_EYE_PLANE_ABSOLUTE_NV);
-				fog(client, WORLD);
+				fog(client, Fog.WORLD);
 				check(GL11.glGetInteger(NVFogDistance.GL_FOG_DISTANCE_MODE_NV) == NVFogDistance.GL_EYE_RADIAL_NV, "the fog should be as far on all sides");
 			}
-			Internals.set(client.entityRenderer, EntityRenderer.class, "farPlaneDistance", 48.0F);
-			Internals.call(SETUP_FOG, client.entityRenderer, WORLD, 1.0F);
-			expectFog("where the world ends earlier", readFog(), -8.0, 48.0);
+			Fog.expect("where the world ends earlier", Fog.of(client, Fog.WORLD, 48.0F), -8.0, 48.0);
 		});
 	}
 
@@ -132,7 +116,7 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 		float blue = context.computeOnClient(client -> {
 			check(((PosedPlayer) client.thePlayer).version$areEyesInWater(), "the player's eyes should be in the water");
 			// Its first 42 ticks look the same, so the color tells.
-			return color(client)[2];
+			return Fog.color(client)[2];
 		});
 		int ticks = Math.round((blue * 255.0F / 51.0F - 1.0F) / 4.0F / 0.6F * 100.0F);
 		check(ticks > 0 && ticks < 10, "the player should have been under water for a few ticks, but the blue " + blue + " tells of " + ticks);
@@ -144,7 +128,7 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 		context.waitTicks(20);
 		context.runOnClient(client -> client.thePlayer.setPosition(X, Y, Z));
 		context.waitTick();
-		context.runOnClient(client -> expectFog("a tick after 20 ticks out of the water", fog(client, WORLD), -8.0, 96.0 * (0.6 + 0.4 * 310.0 / 500.0)));
+		context.runOnClient(client -> Fog.expect("a tick after 20 ticks out of the water", fog(client, Fog.WORLD), -8.0, 96.0 * (0.6 + 0.4 * 310.0 / 500.0)));
 		context.waitTicks(30);
 	}
 
@@ -162,8 +146,8 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 				if (i == 2) {
 					player.addPotionEffect(new PotionEffect(Potion.waterBreathing.id, 1000));
 				}
-				fogs[i] = describe(client, WORLD);
-				colors[i] = color(client);
+				fogs[i] = describe(client, Fog.WORLD);
+				colors[i] = Fog.color(client);
 			}
 			player.removePotionEffect(Potion.waterBreathing.id);
 			String expected = newer ? "[from -8.0 to 96.0, from -8.0 to 96.0, from -8.0 to 96.0]"
@@ -173,13 +157,13 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 			check(Arrays.toString(fogs).equals(expected), "the fog should be " + expected + ", was " + Arrays.toString(fogs));
 			if (newer) {
 				for (float[] color : colors) {
-					expectColor("in 26.4.1", color, 5.0 / 51.0, 5.0 / 51.0, 1.0);
+					Fog.expectColor("in 26.4.1", color, 5.0 / 51.0, 5.0 / 51.0, 1.0);
 				}
 			} else {
-				expectColor("in " + version.id(), colors[0], 0.02 * LIGHT, 0.02 * LIGHT, 0.2 * LIGHT);
-				expectColor("with Respiration III in " + version.id(), colors[1], 0.62 * LIGHT, 0.62 * LIGHT, 0.8 * LIGHT);
+				Fog.expectColor("in " + version.id(), colors[0], 0.02 * Fog.LIGHT, 0.02 * Fog.LIGHT, 0.2 * Fog.LIGHT);
+				Fog.expectColor("with Respiration III in " + version.id(), colors[1], 0.62 * Fog.LIGHT, 0.62 * Fog.LIGHT, 0.8 * Fog.LIGHT);
 				double added = version == GameVersion.V1_7_10 ? 0.0 : 0.6;
-				expectColor("with Water Breathing in " + version.id(), colors[2], (0.02 + added) * LIGHT, (0.02 + added) * LIGHT, (0.2 + added) * LIGHT);
+				Fog.expectColor("with Water Breathing in " + version.id(), colors[2], (0.02 + added) * Fog.LIGHT, (0.02 + added) * Fog.LIGHT, (0.2 + added) * Fog.LIGHT);
 			}
 		}
 	}
@@ -187,12 +171,12 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 	/** Blindness and the fog of another mod come before that of the water. */
 	private static void checkOrder(final Minecraft client) {
 		client.thePlayer.addPotionEffect(new PotionEffect(Potion.blindness.id, 1000));
-		expectFog("of a blind player", fog(client, WORLD), 1.25, 5.0);
-		expectColor("of a blind player", color(client), 0.0, 0.0, 0.0);
+		Fog.expect("of a blind player", fog(client, Fog.WORLD), 1.25, 5.0);
+		Fog.expectColor("of a blind player", Fog.color(client), 0.0, 0.0, 0.0);
 		client.thePlayer.removePotionEffect(Potion.blindness.id);
 		OtherFog other = new OtherFog();
 		MinecraftForge.EVENT_BUS.register(other);
-		String found = describe(client, WORLD);
+		String found = describe(client, Fog.WORLD);
 		MinecraftForge.EVENT_BUS.unregister(other);
 		check(GL11.glGetFloat(GL11.GL_FOG_DENSITY) == OtherFog.DENSITY && found.equals("from 1.25 to 5.0"), "another mod's fog should stay, but was "
 				+ found + " and " + GL11.glGetFloat(GL11.GL_FOG_DENSITY) + " thick");
@@ -213,7 +197,7 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 		for (GameVersion version : Features.WATER_FOG.versions()) {
 			Settings.chooseNow(Features.WATER_FOG, version);
 			drawn[0] = 0;
-			Internals.call(RENDER_CLOUDS, client.entityRenderer, client.renderGlobal, 1.0F, 2);
+			Fog.drawClouds(client);
 			check(drawn[0] == (version == GameVersion.V26_4_1 ? 0 : 1), "the clouds were drawn " + drawn[0] + " times under water in " + version.id());
 		}
 		client.theWorld.provider.setCloudRenderer(null);
@@ -223,55 +207,30 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 
 	/** In a swamp, and at the border of one that ends right beside the player. */
 	private static void checkSwamp(final ClientGameTestContext context) {
-		byte[][] biomes = context.computeOnClient(client -> biomes(client.theWorld));
-		context.runOnClient(client -> makeSwamps(client.theWorld, chunkX -> true));
+		Biomes biomes = context.computeOnClient(client -> new Biomes(client.theWorld));
+		context.runOnClient(client -> biomes.set(BiomeGenBase.swampland, chunkX -> true));
 		context.waitTick();
 		context.runOnClient(client -> {
 			for (float partialTicks : new float[] {0.0F, 0.5F, 1.0F}) {
-				setUpFog(client, WORLD, partialTicks);
-				expectFog(partialTicks + " ticks into a swamp", readFog(), -8.0, 96.0 * (1.0 - 0.15 * partialTicks));
+				Fog.expect(partialTicks + " ticks into a swamp", Fog.of(client, Fog.WORLD, VIEW_DISTANCE, partialTicks), -8.0, 96.0 * (1.0 - 0.15 * partialTicks));
 			}
 		});
 		context.waitTick();
 		context.runOnClient(client -> {
-			expectFog("in a swamp", fog(client, WORLD), -8.0, 81.6);
-			expectColor("in a swamp", color(client), 1.0, 1.0, 23.0 / 35.0);
-			restore(client.theWorld, biomes);
-			makeSwamps(client.theWorld, chunkX -> chunkX < 0);
+			Fog.expect("in a swamp", fog(client, Fog.WORLD), -8.0, 81.6);
+			Fog.expectColor("in a swamp", Fog.color(client), 1.0, 1.0, 23.0 / 35.0);
+			biomes.restore();
+			biomes.set(BiomeGenBase.swampland, chunkX -> chunkX < 0);
 		});
 		context.waitTicks(2);
 		context.runOnClient(client -> {
 			double swamp = 7.25 / 16.0;
-			float[] fog = fog(client, WORLD);
-			LOGGER.info("Half a block from a swamp, the fog goes {}", describe(fog));
-			expectFog("half a block from a swamp", fog, -8.0, 96.0 * (1.0 - 0.15 * swamp));
-			restore(client.theWorld, biomes);
+			float[] fog = fog(client, Fog.WORLD);
+			LOGGER.info("Half a block from a swamp, the fog goes {}", Fog.describe(fog));
+			Fog.expect("half a block from a swamp", fog, -8.0, 96.0 * (1.0 - 0.15 * swamp));
+			biomes.restore();
 		});
 		context.waitTicks(2);
-	}
-
-	private static byte[][] biomes(final WorldClient world) {
-		byte[][] biomes = new byte[9][];
-		for (int i = 0; i < biomes.length; i++) {
-			biomes[i] = world.getChunkFromChunkCoords(i / 3 - 1, i % 3 - 1).getBiomeArray().clone();
-		}
-		return biomes;
-	}
-
-	private static void restore(final WorldClient world, final byte[][] biomes) {
-		for (int i = 0; i < biomes.length; i++) {
-			world.getChunkFromChunkCoords(i / 3 - 1, i % 3 - 1).setBiomeArray(biomes[i].clone());
-		}
-	}
-
-	private static void makeSwamps(final WorldClient world, final IntPredicate isSwamp) {
-		for (int x = -1; x <= 1; x++) {
-			for (int z = -1; z <= 1; z++) {
-				if (isSwamp.test(x)) {
-					Arrays.fill(world.getChunkFromChunkCoords(x, z).getBiomeArray(), (byte) SWAMP);
-				}
-			}
-		}
 	}
 
 	/** What the game itself has set up for its last picture. */
@@ -284,51 +243,13 @@ final class VersionWaterFogGameTest implements ClientGameTest {
 		}
 	}
 
-	// What the game sets up
-
 	/** Where the fog starts and ends, or how thick it is. */
 	private static float[] fog(final Minecraft client, final int pass) {
-		setUpFog(client, pass, 1.0F);
-		return readFog();
-	}
-
-	private static void setUpFog(final Minecraft client, final int pass, final float partialTicks) {
-		Internals.set(client.entityRenderer, EntityRenderer.class, "farPlaneDistance", VIEW_DISTANCE);
-		Internals.call(SETUP_FOG, client.entityRenderer, pass, partialTicks);
-	}
-
-	private static float[] readFog() {
-		return GL11.glGetInteger(GL11.GL_FOG_MODE) == GL11.GL_LINEAR
-				? new float[] {GL11.glGetFloat(GL11.GL_FOG_START), GL11.glGetFloat(GL11.GL_FOG_END)} : new float[] {GL11.glGetFloat(GL11.GL_FOG_DENSITY)};
+		return Fog.of(client, pass, VIEW_DISTANCE);
 	}
 
 	private static String describe(final Minecraft client, final int pass) {
-		return describe(fog(client, pass));
-	}
-
-	private static String describe(final float[] fog) {
-		return fog.length == 2 ? "from " + fog[0] + " to " + fog[1] : String.format("%.2f thick", fog[0]);
-	}
-
-	/** The color of the fog, half in the dark. */
-	private static float[] color(final Minecraft client) {
-		for (String light : new String[] {"fogColor1", "fogColor2"}) {
-			Internals.set(client.entityRenderer, EntityRenderer.class, light, LIGHT);
-		}
-		Internals.call(UPDATE_FOG_COLOR, client.entityRenderer, 1.0F);
-		FloatBuffer cleared = BufferUtils.createFloatBuffer(16);
-		GL11.glGetFloat(GL11.GL_COLOR_CLEAR_VALUE, cleared);
-		return new float[] {cleared.get(0), cleared.get(1), cleared.get(2)};
-	}
-
-	private static void expectFog(final String when, final float[] fog, final double start, final double end) {
-		check(fog.length == 2 && Math.abs(fog[0] - start) < PRECISION && Math.abs(fog[1] - end) < PRECISION, "the fog " + when
-				+ " should go from " + start + " to " + end + ", but goes " + describe(fog));
-	}
-
-	private static void expectColor(final String when, final float[] color, final double red, final double green, final double blue) {
-		check(Math.abs(color[0] - red) < PRECISION && Math.abs(color[1] - green) < PRECISION && Math.abs(color[2] - blue) < PRECISION, "the color of the"
-				+ " fog " + when + " should be " + red + " " + green + " " + blue + ", was " + Arrays.toString(color));
+		return Fog.describe(fog(client, pass));
 	}
 
 	/** Another mod that decides how thick the fog is. */

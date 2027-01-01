@@ -23,6 +23,7 @@ import com.urntt.version.client.creative.CreativeItems;
 import com.urntt.version.client.debug.DebugKeys;
 import com.urntt.version.client.entity.TeamCollisions;
 import com.urntt.version.client.hand.OwnHands;
+import com.urntt.version.client.fog.WorldFog;
 import com.urntt.version.client.hud.BossBars;
 import com.urntt.version.client.hud.GuiScales;
 import com.urntt.version.client.hud.LocatorBar;
@@ -67,6 +68,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final SneakCamera SNEAK_CAMERA = new SneakCamera();
 	private static final HurtTilt HURT_TILT = new HurtTilt();
 	private static final WaterFog WATER_FOG = new WaterFog();
+	private static final WorldFog WORLD_FOG = new WorldFog();
 	private static final CinematicCamera CINEMATIC_CAMERA = new CinematicCamera();
 	private static final RawMouse RAW_MOUSE = RawMouse.create();
 	private static final BossBars BOSS_BARS = new BossBars();
@@ -190,6 +192,10 @@ public final class ClientProxy extends CommonProxy {
 
 	public static WaterFog waterFog() {
 		return WATER_FOG;
+	}
+
+	public static WorldFog worldFog() {
+		return WORLD_FOG;
 	}
 
 	public static LocatorBar locatorBar() {

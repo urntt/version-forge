@@ -307,6 +307,63 @@ A server without the mod still moves every player as a standing one: it puts bac
 - **Limits.** 26.4.1 has a second fog, which hides the end of the world within the view distance. 1.8.9 can only have one, so with a view distance of 5 chunks or less the fog under water ends there. 26.4.1's clouds fade out like the sky's fog; here there are none under water.
 - **Measured.** Where the fog starts and ends in each of the first 125 ticks under water, once a spectator is used to it, after a while above the water, in a swamp and beside one, and with Respiration, Water Breathing, Night Vision, blindness, and another mod's fog, with their colors.
 
+### Fog in the Distance (`distance_fog`, display)
+
+- **1.8.9** (`EntityRenderer.setupFog`): fog grows evenly from three quarters of the view distance to its end, and the sky's from the camera to there. It is measured to the camera, or by the depth of the picture on graphics cards that cannot do the former. 1.7.10 does the same, and has black fog and particles near the bottom of the world besides, which 1.8 removed; the mod does not bring them back.
+- **26.4.1** (`FogRenderer`, `AtmosphericFogEnvironment`, and the shaders' `fog.glsl`): two fogs, of which the thicker one counts. One hides the end of the world: it grows over the last tenth of the view distance, but at least 4 and at most 64 blocks, and is measured along the ground, or up and down if that is farther. The other is that of the air: it grows from the camera to 1024 blocks away. The sky's ends after the view distance, but at most 512 blocks.
+- **Here.** 1.8.9's OpenGL knows one fog. `WorldFog` gives it the one of the air, and `TerrainFog`, a small shader that only works out how thick the fog is at each corner of a block, adds the other one. Entities and block entities that are so far away get the fog that is thicker there (`WorldFog.startFar`). Without support for shaders, and while OptiFine draws with a shader pack, only the end of the world has fog. Fog that another mod sets with Forge's events goes first.
+- **Limits.** Clouds keep 1.8.9's fog: they are only drawn about 400 blocks far there, so they have to end in it, while 26.4.1 draws them up to 2048 blocks away.
+- **Measured.** Where the fog starts and ends for the world, the sky, the clouds, and entities and chests far away, at view distances of 2, 8, 16, and 64 chunks; and, in pictures of the ground, how much of the color of the fog each pixel has, against the number that follows from 26.4.1's formulas.
+
+### Fog in the Rain (`rain_fog`, display)
+
+- **1.8.9**: rain changes the color of the fog, not where it is. 1.7.10 does the same.
+- **26.4.1** (`AtmosphericFogEnvironment`): the fog of the air starts up to 160 blocks behind the camera and ends up to 256 blocks nearer, but no nearer than after 96. How much of that there is follows the strength of the rain times the sky's light at the camera (none up to 8, all from 15 on), half of it in biomes without rain or snow, by a fifth of the way in each tick.
+- **Here.** `WorldFog`, which the 1.8.9 version of Fog in the Distance also uses while it rains. As that has clear air, it then gets the part of the fog that belongs to the rain: none while it is dry, and all of 26.4.1's once the rain is at its strongest.
+- **Measured.** Where the fog of the air starts and ends in each of the first 40 ticks of rain, below a roof, and in a desert, with both versions of Fog in the Distance.
+
+### Nether and End Fog (`nether_fog`, display)
+
+- **1.8.9** (`EntityRenderer.setupFog`, `WorldProvider.doesXZShowFog`): in the Nether and the End, fog grows from a twentieth of the view distance to half of it, at most 96 blocks. 1.7.10 does the same.
+- **26.4.1** (`DimensionTypes`, `FogRenderer`): the Nether's air has fog from 10 to 96 blocks, together with the fog that hides the end of the world. The End has the overworld's fog. A boss whose bar makes fog, which only the dragon's does, brings its end to 96 blocks.
+- **Here.** `WorldFog`. A server without the mod does not tell whether a bar makes fog, so the dragon counts from when the client knows of it until it is gone, which is as long as its bar shows.
+- **Measured.** Where the fog starts and ends in both dimensions at view distances of 2 and 16 chunks, with and without a dragon.
+
+### Fog in Lava (`lava_fog`, display)
+
+- **1.8.9** (`EntityRenderer.setupFog`, `updateFogColor`): fog gets thicker with the distance by a density of 2, so nine tenths of what is 1.15 blocks away are fog. Its color, 0.6, 0.1, 0, gets darker with the light around the player and near the bottom of the world, and black by blindness, which also takes the place of this fog. 1.7.10 does the same.
+- **26.4.1** (`LavaFogEnvironment`): fog grows from 0.25 to 1 block, with Fire Resistance from 0 to 5, and for spectators from 8 blocks behind the camera to half of the view distance. It goes before blindness, and only bosses darken the color.
+- **Here.** `WorldFogMixin` changes both once vanilla has set them. Fog that another mod sets with Forge's events goes first.
+- **Measured.** Where the fog starts and ends, and its color, without anything, with Fire Resistance, as a spectator, and with blindness.
+
+### Fog in the Dark (`dark_fog`, display)
+
+- **1.8.9** (`EntityRenderer.updateRenderer`): in each tick, the brightness of the fog goes a tenth of the way to that of the block at the player, of which a share as large as the view distance divided by 32 chunks is always there. The game counts the light of the sky as by day, so nights do not darken the fog more than their sky. 1.7.10 divides by 16 chunks, and so does OptiFine.
+- **26.4.1**: light changes no fog. Only the color of the sky does, and the bottom of the world.
+- **Here.** `FogLightMixin` works the brightness out again for 1.7.10, and `WaterFogMixin`, which already leaves out the light for 26.4.1's fog of water, does so for all fog.
+- **Measured.** The color of the fog with full light and with none around the player at a view distance of 8 chunks, after the 100 ticks that it takes to change.
+
+### Colors of Light (`lightmap`, display)
+
+- **1.8.9** (`EntityRenderer.updateLightmap`): the light of blocks and of the sky are added in a curve that starts at 0.1 in the Nether and at 0 elsewhere; that of blocks loses green and blue where it is weak, that of the sky red and green at night. The End has a gray of its own. A twenty-fifth of each color is then replaced with a dark gray, Night Vision scales the colors up to the brightest one, and the brightness option brightens each color by itself. 1.7.10 does the same.
+- **26.4.1** (`LightmapRenderStateExtractor`, `lightmap.fsh`, since 26.1): some light is everywhere, 0A0A0A in the overworld, 302821 in the Nether, and 3F473F in the End, or 999999 with Night Vision if that is brighter. To it come the light of the sky, which at night has 0.24 of its strength and the color 7A7AFF, and that of blocks, 1.4 times as strong and of the color FFD88C, which is mixed with white where it is very strong or very weak. Between day and night, both change evenly from tick 11270 to 13140 and from 22860 to 24730; rain takes them 5/16 and thunder 17/32 of the way to night, and lightning makes the sky as strong as by day. A boss darkens the colors, and the brightness option brightens them in the same ratio, so they keep their hue.
+- **Here.** `NewerLightmap` works out the 256 colors with these formulas, and `LightmapMixin` gives them to the game's texture. Light colors of a resource pack with OptiFine go first. 26.4.1 also darkens the picture with the Darkness effect, which 1.8.9 does not have.
+- **Measured.** All 256 colors by day, at dusk, at night, in rain, in a thunderstorm, with lightning, Night Vision, a boss, three values of the brightness option, and in the Nether and the End, against colors that a separate program made from 26.4.1's shader.
+
+### Cloud Height (`cloud_height`, display)
+
+- **1.8.9** (`WorldProvider.getCloudHeight`): 128, and the lower side of the clouds is 0.33 above that. 1.7.10 does the same.
+- **26.4.1** (the attribute `minecraft:visual/cloud_height`), since 1.17: 192.33.
+- **Here.** `CloudHeightMixin` for the clouds, and `CloudOrderMixin` for the height at which the game stops drawing them before the blocks and starts drawing them after. Worlds of other mods with clouds at another height keep it.
+- **Measured.** The heights of the vertices of both kinds of clouds, and when they are drawn for a player at a height of 150.
+
+### Sky Below the Horizon (`sky_below`, display)
+
+- **1.8.9** (`RenderGlobal.renderSky`): below the horizon, at a height of 63 or 0 in flat worlds, there is a plane in a fifth of the sky's red and green and three fifths of its blue, plus 0.04, 0.04, and 0.1. Whose eyes are below the horizon sees a black plane and a black box instead. 1.7.10 does the same.
+- **26.4.1** (`SkyRenderer`, `sky_occluder.fsh`): the color of the fog covers the sky, the sun, the moon, and the stars from 1 degree below the horizon on, and wholly from 8 degrees on. Below the bottom of the world that is from 15 to 10 degrees above the horizon, and in water from 40 to 20 degrees.
+- **Here.** `SkyBelow` draws rings of that color around the camera in place of what vanilla draws there. The End and worlds of other mods with a sky of their own keep theirs.
+- **Measured.** The color of the picture at 20 angles from −60 to 45 degrees above and below the sea level, in water, and below the bottom of the world, against the formula.
+
 ## Combat
 
 What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knocking back while the player sprints; critical by the rule of 1.8.9 (`EntityPlayer.attackTargetEntityWithCurrentItem`), under which a sprinting player's hit can be critical too; and without damage when `attackEntityFrom` refuses it, for example because the target was hurt within the last 10 ticks. Whether it has its full strength is up to Attack Cooldown. `PlayerAttackMixin` works it out on the server right before the target is hurt and acts on it right after.
@@ -1177,6 +1234,43 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **1.8.9**: they spin and have depth. 26.4.1 does the same.
 - **1.7.10** (`ItemRenderer`), only with fast graphics: they are sprites that face the camera, lit from above, with as many copies as blocks. That option was off by default, so its preset leaves this alone.
 - **Measured.** The corners of six dropped apples: three squares, which face the camera from two sides.
+
+### Bits of Broken Blocks (`break_particles`, display)
+
+- **1.8.9** (`EffectRenderer.addBlockDestroyEffects`): 4 bits in each direction, all over the cube, flying away from its middle. 1.7.10 does the same.
+- **26.4.1** (`ClientLevel.addDestroyBlockEffect`), since 1.13: for each box of the block's outline, a bit for every quarter of a block in each direction, but at least 2, flying away from the middle of that box. Fire and barriers have none.
+- **Here.** `BlockBits`. The shapes are 26.4.1's, also where the outline of 1.8.9 is chosen; blocks whose shape did not change, and those of other mods, give the box that players aim at. Blocks of other mods that make their own bits keep them.
+- **Measured.** How many bits there are of stone, a slab, stairs, a torch, a fence with and without neighbors, a carpet, and a barrier, the box they fill, and how fast they fly.
+
+### Damage Hearts (`damage_hearts`, display)
+
+- **1.8.9**: none. 1.7.10 neither.
+- **26.4.1** (`Player.damageStatsAndHearts`, `CritParticle.DamageIndicatorProvider`), since 1.9: if a player's hit takes more than 2 from the health of a living target, the server sends half as many particles as that to everyone within 32 blocks. They start around the middle of the target, jump up, and fall for 20 ticks while they turn red.
+- **Here.** `PlayerAttackMixin` measures the damage on the server, `HeartsPayload` tells clients with the mod, and `HeartParticle` moves as 26.4.1's. The picture comes from the newer game's files.
+- **Limits.** Servers without the mod do not tell the damage of a hit, so there are none.
+- **Measured.** How many hearts there are after hits of 1 to 9 damage on a pig, one with little health left, and an armored player, where they start, how large they are, and their color.
+
+### Body Turning (`body_turn`, display)
+
+- **1.8.9** (`EntityLivingBase.updateDistance`): in each tick, the body goes 0.3 of the way to where the player walks or attacks. The head is at most 75 degrees ahead of it, and where it is more than 50, the body goes on by a fifth of the difference. Who walks backwards turns their body towards that way, so that it is seen from the side. 1.7.10 does the same.
+- **26.4.1** (`LivingEntity.tickHeadTurn`, `Player.getMaxHeadRotationRelativeToBody`): the head is at most 50 degrees ahead, or 15 while the player blocks, and the body goes along at once. The first since 1.9, the second since 1.20. Where the way is more than 95 degrees away from where the player looks, the body turns the other way around, so that it faces ahead, since 1.12.
+- **Here.** `BodyTurnMixin`, for all players that the client shows. Mobs and armor stands have rules of their own, which did not change.
+- **Measured.** The angle of the body in each of the first ticks after a player turned by 60, 170, and -100 degrees, while walking sideways and backwards, and while blocking; and of the player of the game after 10 ticks.
+
+### Capes (`cape`, display)
+
+- **1.8.9** (`LayerCape`): a cape rises by half of how far its wearer goes ahead of it, and swings to the side by half of that, both without a limit. Sneaking raises it by another 25 degrees and lowers it by 2 pixels. It does not follow the body, which turns while the player swings an arm. 1.7.10 does the same.
+- **26.4.1** (`AvatarRenderer.extractCapeState`, `CapeLayer`, `PlayerCapeModel`): the numbers behind both angles are at most 150 and 20. A chestplate moves the cape 1.1 pixels back and 0.85 up. The cape is a part of the body, so it goes down by 3.2 pixels and bends forwards by half a radian with it, and turns with it during a swing.
+- **Here.** `NewerCape` draws the cape in vanilla's place, with OptiFine's capes too. OptiFine limits the first number to 165 by itself.
+- **Measured.** The place of the cape's corners for a player who stands, runs, falls, turns, and swings, with and without a chestplate and sneaking, against numbers worked out from 26.4.1's formulas.
+
+### Name Tags (`name_tags`, display)
+
+- **1.8.9** (`Render.renderLivingLabel`, `RendererLivingEntity.renderName`): each pixel of a name is 0.02667 blocks large. Through blocks, and for players who sneak, the text has an eighth of its strength. The names of the latter are a quarter of a block lower and have no score, and those of baby animals half the height of their body. The part that is seen through blocks comes first, so where nothing hides the name, all of it is white. 1.7.10 does the same.
+- **26.4.1** (`SubmitNodeCollection.submitNameTag`): 0.025 blocks, half of the strength, and no difference in height; sneaking players keep their score. A name is as bright as in a light of at least 2. The part that is seen through blocks comes last, without fog and darkness, so it also covers the name where nothing hides it, which makes that a little less white. The background, a quarter of black in both, can be changed in its options.
+- **Here.** `NameTags` draws all names in 26.4.1's way. Names that another mod draws itself stay.
+- **Limits.** 26.4.1 draws the part that is seen through blocks after everything else in the world. Here each name is drawn with its mob or player, so water or whoever is drawn later can cover it.
+- **Measured.** The size and the height of the names of a pig, a piglet, a player, one with a score, and one who sneaks; and in which order the text and the background are drawn, how strong and how lit they are, and whether blocks and fog hide them.
 
 ## HUD and screens
 

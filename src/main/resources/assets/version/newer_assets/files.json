@@ -5567,6 +5567,12 @@
 			"offset": 14698481,
 			"compressed": 173
 		},
+		"textures/particle/damage.png": {
+			"sha1": "5fc56377777b2c95231d6ea1abdfd21353aa8f17",
+			"size": 119,
+			"offset": 14877860,
+			"compressed": 115
+		},
 		"textures/particle/soul_0.png": {
 			"sha1": "d6a458105c7cfd4cce473d44ae34bf67c1f2188f",
 			"size": 136,

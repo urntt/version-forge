@@ -48,7 +48,7 @@ public final class VersionNetworking {
 			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
 			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL,
 			PotionPayload.CHANNEL, EffectsPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL, WaterPayload.CHANNEL, BossBarsPayload.CHANNEL, BiomesPayload.CHANNEL,
-			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL);
+			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL, HeartsPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -147,6 +147,15 @@ public final class VersionNetworking {
 		for (EntityPlayerMP player : attacker.mcServer.getConfigurationManager().getPlayerList()) {
 			if (player.worldObj == attacker.worldObj && player.getDistanceSqToEntity(attacker) < ATTACK_RANGE * ATTACK_RANGE) {
 				send(player, attack);
+			}
+		}
+	}
+
+	/** Tells every client with the mod near the hit of {@code attacker}, their own too, about the hearts it costs. */
+	public static void sendHearts(final EntityPlayerMP attacker, final HeartsPayload hearts) {
+		for (EntityPlayerMP player : attacker.mcServer.getConfigurationManager().getPlayerList()) {
+			if (player.worldObj == attacker.worldObj && player.getDistanceSq(hearts.x, hearts.y, hearts.z) < ATTACK_RANGE * ATTACK_RANGE) {
+				send(player, HeartsPayload.CHANNEL, hearts::write);
 			}
 		}
 	}

@@ -30,12 +30,19 @@ public final class DrawnTexts {
 
 	/** A text without its formatting, where it starts. */
 	static final class DrawnText {
+		private static final int ALPHA_SHIFT = 24;
+
 		final String text;
 		/** The same with its formatting. */
 		final String formatted;
 		final float x;
 		final float y;
 		final int color;
+		/** How strong the color is, which vanilla takes for 255 if it is hardly there. */
+		final int alpha;
+		final GlState state = new GlState();
+		/** How often something else was drawn before, if {@link DrawnVertices} notes that. */
+		final int batchesBefore = DrawnVertices.batchCount();
 
 		private DrawnText(final String text, final float x, final float y, final int color) {
 			this.text = EnumChatFormatting.getTextWithoutFormattingCodes(text);
@@ -43,6 +50,7 @@ public final class DrawnTexts {
 			this.x = x;
 			this.y = y;
 			this.color = color & 0xFFFFFF;
+			this.alpha = color >>> ALPHA_SHIFT;
 		}
 
 		@Override

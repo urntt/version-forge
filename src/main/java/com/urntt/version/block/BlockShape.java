@@ -5,12 +5,15 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.TreeSet;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockStairs;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 /** The shape of a block, made of boxes, which 1.8.9 has no class for. */
@@ -64,6 +67,30 @@ public final class BlockShape {
 		return new BlockShape(boxes);
 	}
 
+	/** The box that vanilla gives {@code block}. */
+	static BlockShape ofBounds(final IBlockAccess world, final BlockPos pos, final Block block) {
+		block.setBlockBoundsBasedOnState(world, pos);
+		return of(block);
+	}
+
+	/** The slab and the one or two steps of stairs, which vanilla only tells about blocks that are in the world. */
+	static BlockShape ofStairs(final IBlockAccess world, final BlockPos pos, final BlockStairs stairs) {
+		stairs.setBaseCollisionBounds(world, pos);
+		BlockShape shape = of(stairs);
+		boolean mayHaveSecond = stairs.func_176306_h(world, pos);
+		shape = of(shape, of(stairs));
+		if (mayHaveSecond && stairs.func_176304_i(world, pos)) {
+			shape = of(shape, of(stairs));
+		}
+		stairs.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+		return shape;
+	}
+
+	private static BlockShape of(final Block block) {
+		return new BlockShape(Collections.singletonList(new AxisAlignedBB(block.getBlockBoundsMinX(), block.getBlockBoundsMinY(),
+				block.getBlockBoundsMinZ(), block.getBlockBoundsMaxX(), block.getBlockBoundsMaxY(), block.getBlockBoundsMaxZ())));
+	}
+
 	/** This shape, whose walls count as {@code inside}'s top or side where a look goes through that before it meets them. */
 	BlockShape openInside(final BlockShape inside) {
 		return new BlockShape(this.boxes, inside);
@@ -109,6 +136,11 @@ public final class BlockShape {
 	/** The boxes, from the corner of the block. */
 	public List<AxisAlignedBB> boxes() {
 		return this.boxes;
+	}
+
+	/** The same shape as boxes that do not overlap, see {@link SeparateBoxes}. */
+	public List<AxisAlignedBB> separateBoxes() {
+		return SeparateBoxes.of(this.boxes);
 	}
 
 	/** The smallest box around the whole shape. */

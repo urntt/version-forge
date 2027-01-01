@@ -9,6 +9,7 @@ import com.urntt.version.combat.SweepAttack;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.network.AttackPayload;
+import com.urntt.version.network.HeartsPayload;
 import com.urntt.version.network.VersionNetworking;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
@@ -40,6 +41,9 @@ public abstract class PlayerAttackMixin {
 	private static final String AFTER_HURT = "Lnet/minecraft/entity/player/EntityPlayer;setLastAttacker(Lnet/minecraft/entity/Entity;)V";
 	@Unique
 	private static final float version$NEWER_EXHAUSTION = 0.1F;
+	/** Harder hits make hearts jump out of the target, see {@link Features#DAMAGE_HEARTS}. */
+	@Unique
+	private static final float version$LEAST_DAMAGE_SHOWN = 2.0F;
 
 	/** What the player's hit is, from before it hurts the target until the end of the attack; otherwise 0. */
 	@Unique
@@ -47,6 +51,10 @@ public abstract class PlayerAttackMixin {
 	/** The damage of the player and their weapon in the last attack, without enchantments. */
 	@Unique
 	private float version$damage;
+
+	/** The health of the target before the last attack. */
+	@Unique
+	private float version$health;
 
 	/** Vanilla asks once, for the damage of the player and their weapon, after it knows that there is an attack. */
 	@Redirect(method = "attackTargetEntityWithCurrentItem", at = @At(value = "INVOKE",
@@ -85,6 +93,7 @@ public abstract class PlayerAttackMixin {
 			float strength = this.version$strength();
 			this.version$attack = Attack.of(player.isSprinting(), Attack.isCritical(player, target, strength),
 					SweepAttack.applies((EntityPlayerMP) player, strength), true, AttackStrength.isFull(strength));
+			this.version$health = target instanceof EntityLivingBase ? ((EntityLivingBase) target).getHealth() : 0.0F;
 		}
 	}
 
@@ -120,6 +129,13 @@ public abstract class PlayerAttackMixin {
 			SweepAttack.sweep(player, target, this.version$strength(), this.version$damage);
 		}
 		VersionNetworking.sendAttack((EntityPlayerMP) player, new AttackPayload(attack, player));
+		if (target instanceof EntityLivingBase) {
+			float damage = this.version$health - ((EntityLivingBase) target).getHealth();
+			if (damage > version$LEAST_DAMAGE_SHOWN) {
+				VersionNetworking.sendHearts((EntityPlayerMP) player, new HeartsPayload(target.posX, target.posY + target.height / 2.0F,
+						target.posZ, (int) (damage / 2.0F)));
+			}
+		}
 	}
 
 	@ModifyArg(method = "attackTargetEntityWithCurrentItem",

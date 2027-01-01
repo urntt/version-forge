@@ -1,5 +1,6 @@
 package com.urntt.version.mixin.client.camera;
 
+import com.urntt.version.VersionRules;
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.camera.WaterFog;
 import com.urntt.version.feature.Features;
@@ -88,12 +89,12 @@ public abstract class WaterFogMixin {
 
 	@Redirect(method = "updateFogColor", at = @At(value = "FIELD", target = FOG_LIGHT, opcode = Opcodes.GETFIELD))
 	private float version$light(final EntityRenderer self) {
-		return this.version$colored == GameVersion.V26_4_1 ? 1.0F : this.fogColor1;
+		return this.version$isAsBrightInTheDark() ? 1.0F : this.fogColor1;
 	}
 
 	@Redirect(method = "updateFogColor", at = @At(value = "FIELD", target = FOG_LIGHT_BEFORE, opcode = Opcodes.GETFIELD))
 	private float version$lightBefore(final EntityRenderer self) {
-		return this.version$colored == GameVersion.V26_4_1 ? 1.0F : this.fogColor2;
+		return this.version$isAsBrightInTheDark() ? 1.0F : this.fogColor2;
 	}
 
 	@Redirect(method = "updateFogColor", at = @At(value = "INVOKE",
@@ -151,6 +152,12 @@ public abstract class WaterFogMixin {
 		if (WaterFog.around(this.mc.getRenderViewEntity(), partialTicks) == GameVersion.V26_4_1) {
 			info.cancel();
 		}
+	}
+
+	/** The light around the player darkens none of 26.4.1's fog, neither that of water nor, with {@link Features#DARK_FOG}, any other. */
+	@Unique
+	private boolean version$isAsBrightInTheDark() {
+		return this.version$colored == GameVersion.V26_4_1 || VersionRules.client(Features.DARK_FOG) == GameVersion.V26_4_1;
 	}
 
 	@Unique

@@ -39,6 +39,11 @@ public final class DrawnVertices {
 		}
 	}
 
+	/** How many batches {@link #batches} has seen by now. */
+	static int batchCount() {
+		return batches == null ? 0 : batches.size();
+	}
+
 	/** The game is about to draw what is in {@code buffer}. */
 	public static void record(final WorldRenderer buffer) {
 		if (recorded == null) {

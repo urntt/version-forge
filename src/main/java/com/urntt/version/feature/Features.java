@@ -200,6 +200,50 @@ public final class Features {
 	 */
 	public static final Feature WATER_FOG = Feature.displayAll("water_fog", Category.CAMERA);
 
+	/**
+	 * The fog that hides where the world ends: over the last quarter of the view distance in 1.8.9, over the last tenth of
+	 * it now, with a little haze before.
+	 */
+	public static final Feature DISTANCE_FOG = Feature.display("distance_fog", Category.CAMERA);
+
+	/**
+	 * Whether rain makes the air foggy: not in 1.8.9; now a little over all of the view, as long as the player sees the sky.
+	 */
+	public static final Feature RAIN_FOG = Feature.display("rain_fog", Category.CAMERA);
+
+	/**
+	 * The fog of the Nether and the End: from the camera to at most 96 blocks away in 1.8.9; now from 10 to 96 blocks in the
+	 * Nether, and none in the End unless its dragon lives.
+	 */
+	public static final Feature NETHER_FOG = Feature.display("nether_fog", Category.CAMERA);
+
+	/**
+	 * How far the player sees in lava: about a block in 1.8.9, whatever protects them; now 1 block, 5 with Fire Resistance,
+	 * and far for spectators.
+	 */
+	public static final Feature LAVA_FOG = Feature.display("lava_fog", Category.CAMERA);
+
+	/**
+	 * Whether the light around the player darkens the fog: in 1.8.9 it does, the more the shorter the view distance; less in
+	 * 1.7.10, and not at all now.
+	 */
+	public static final Feature DARK_FOG = Feature.displayAll("dark_fog", Category.CAMERA);
+
+	/**
+	 * The colors of light: yellowish light of blocks and gray nights in 1.8.9; now warmer light of blocks, and nights that
+	 * are darker and bluer.
+	 */
+	public static final Feature LIGHTMAP = Feature.display("lightmap", Category.CAMERA);
+
+	/** How high the clouds are: 128 blocks in 1.8.9, 192 since 1.17. */
+	public static final Feature CLOUD_HEIGHT = Feature.display("cloud_height", Category.CAMERA);
+
+	/**
+	 * What the sky is like below the horizon: a dark blue plane, and black for those below sea level, in 1.8.9; now the
+	 * color of the fog, which also hides the sun and the stars there.
+	 */
+	public static final Feature SKY_BELOW = Feature.display("sky_below", Category.CAMERA);
+
 	/** How much bigger than its box an entity is to aim at: 0.1 blocks on every side in 1.8.9, nothing now. */
 	public static final Feature TARGET_MARGIN = Feature.of("target_margin", Category.COMBAT_FEEL, Kind.CLIENT_FEEL, Protocol.V1_9);
 
@@ -732,6 +776,34 @@ public final class Features {
 			Feature.ofOldest("flat_dropped_items", Category.ANIMATIONS, Kind.DISPLAY).likeNewestIn(GameVersion.V1_7_10);
 
 	/**
+	 * Where the bits of a broken block come from: from all of the cube around it in 1.8.9, from its own shape now.
+	 */
+	public static final Feature BREAK_PARTICLES = Feature.display("break_particles", Category.ANIMATIONS);
+
+	/**
+	 * Whether dark hearts jump out of whom a player hits hard: not in 1.8.9, one for each heart of damage since 1.9.
+	 */
+	public static final Feature DAMAGE_HEARTS = Feature.display("damage_hearts", Category.ANIMATIONS);
+
+	/**
+	 * How far players turn their heads before the body follows: up to 75 degrees in 1.8.9, 50 since 1.9, and 15 while
+	 * blocking.
+	 */
+	public static final Feature BODY_TURN = Feature.display("body_turn", Category.ANIMATIONS);
+
+	/**
+	 * How capes hang: in 1.8.9 they swing as far as they like, cut into chestplates, and stay behind when their wearer
+	 * sneaks.
+	 */
+	public static final Feature CAPE = Feature.display("cape", Category.ANIMATIONS);
+
+	/**
+	 * How names above players and mobs are drawn: larger and hardly seen through blocks in 1.8.9, and lower for those who
+	 * sneak.
+	 */
+	public static final Feature NAME_TAGS = Feature.display("name_tags", Category.ANIMATIONS);
+
+	/**
 	 * The air bubbles above the hunger bar: in 1.8.9 only underwater and only those that are left; now also while the air
 	 * comes back, with empty ones for the air that is gone and a sound when one pops.
 	 */
@@ -836,7 +908,7 @@ public final class Features {
 			SNEAK_BOX, POSES, FLY_SPRINT, WATER_SINKING, WATER_SPRINT_DRAG, WATER_CURRENT, WATER_DESCEND, WATER_LADDER,
 			TRAPDOOR_LADDER, FLUID_BOX, FLUID_JUMP, FLUID_LEDGE, LAVA_MOVEMENT, LAVA_CURRENT, SOUL_SAND, BLOCK_PATH, ENTITY_PUSH,
 			SNEAK_CAMERA, BOB_PITCH, HURT_TILT, TARGET_LAG, MOUSE_INPUT, CINEMATIC_CAMERA, BOB_TIMING,
-			WATER_OVERLAY, WATER_FOG, TARGET_MARGIN, CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
+			WATER_OVERLAY, WATER_FOG, DISTANCE_FOG, RAIN_FOG, NETHER_FOG, LAVA_FOG, DARK_FOG, LIGHTMAP, CLOUD_HEIGHT, SKY_BELOW, TARGET_MARGIN, CREATIVE_REACH, MISS_DELAY, TARGET_BEHIND, MOB_MOTION, ENTITY_LERP, HAND_DIP, ATTACK_COOLDOWN, SWEEP, CRITS,
 			KNOCKBACK, ATTACK_EXHAUSTION, EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SPLASH_POTIONS, POTION_TIMES, SWORD_BLOCK,
 			ROD_HIT, HOOK_ITEMS, OPEN_WATER, PUNCH_RESISTANCE, SHOOTER_MOTION, PROJECTILE_SPREAD, WATER_FALL, FALL_DAMAGE, RESPAWN_PROTECTION, TRAMPLING, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD,
 			ENTITY_PRECISION, PEARL_COOLDOWN, SOFT_LANDING, BED_BOUNCE, SLIME_BOUNCE, BED_SPAWN, SPAWN_DARK, SKELETON_FIGHT, BABY_ZOMBIE_SUN, ORB_MERGE,
@@ -852,7 +924,7 @@ public final class Features {
 			ARMOR_SOUNDS, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, EFFECT_PARTICLES, BLOCK_ITEM_TEXTURES,
 			MOB_TEXTURES, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
-			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
+			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, BREAK_PARTICLES, DAMAGE_HEARTS, BODY_TURN, CAPE, NAME_TAGS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
 			BOSS_BARS, SCREEN_TEXTURES, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
 			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS));

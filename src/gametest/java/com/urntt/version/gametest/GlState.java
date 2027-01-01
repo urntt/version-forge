@@ -2,7 +2,9 @@ package com.urntt.version.gametest;
 
 import java.nio.FloatBuffer;
 import net.minecraft.client.renderer.GLAllocation;
+import net.minecraft.client.renderer.OpenGlHelper;
 import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL13;
 import org.lwjgl.util.vector.Matrix4f;
 
 /** How OpenGL draws at the moment when this is created. */
@@ -18,7 +20,10 @@ final class GlState {
 	final int depth = GL11.glGetInteger(GL11.GL_DEPTH_FUNC);
 	final int filter = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER);
 	final boolean hasDepth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+	final boolean hasFog = GL11.glIsEnabled(GL11.GL_FOG);
 	final float lineWidth = GL11.glGetFloat(GL11.GL_LINE_WIDTH);
+	/** The light from blocks and from the sky, or nothing if it does not matter. */
+	final String light = light();
 	/** Red, green, and blue. */
 	final float[] color = new float[3];
 	final float alpha;
@@ -28,5 +33,13 @@ final class GlState {
 		GL11.glGetFloat(GL11.GL_CURRENT_COLOR, buffer);
 		buffer.get(this.color);
 		this.alpha = buffer.get();
+	}
+
+	private static String light() {
+		int unit = GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE);
+		OpenGlHelper.setActiveTexture(OpenGlHelper.lightmapTexUnit);
+		boolean isLit = GL11.glIsEnabled(GL11.GL_TEXTURE_2D);
+		OpenGlHelper.setActiveTexture(unit);
+		return isLit ? String.format("%.0f %.0f", OpenGlHelper.lastBrightnessX, OpenGlHelper.lastBrightnessY) : "none";
 	}
 }

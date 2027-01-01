@@ -352,6 +352,20 @@ public final class BlockShapes {
 		return shapes == null || !shapes.use.isDrawn ? null : shape(shapes, world, pos, state);
 	}
 
+	/**
+	 * What 26.4.1 draws around {@code state}, whatever the player has chosen for the outline.
+	 *
+	 * @param pos where it is, or was until just now
+	 */
+	public static BlockShape newer(final World world, final BlockPos pos, final IBlockState state) {
+		if (state.getBlock() instanceof BlockStairs) {
+			return BlockShape.ofStairs(new StateInWorld(world, pos, state), pos, (BlockStairs) state.getBlock());
+		}
+		Shapes shapes = SHAPES.get(state.getBlock().getClass());
+		BlockShape shape = shapes == null || !shapes.use.isDrawn ? null : shapes.shape.of(world, pos, state);
+		return shape == null ? BlockShape.ofBounds(new StateInWorld(world, pos, state), pos, state.getBlock()) : shape;
+	}
+
 	private static BlockShape shape(final Shapes shapes, final World world, final BlockPos pos, final IBlockState state) {
 		return VersionRules.version(shapes.feature, world) == GameVersion.V1_8_9 ? null : shapes.shape.of(world, pos, state);
 	}

@@ -7,6 +7,8 @@ import com.urntt.version.combat.AttackStrength;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.network.AttackPayload;
+import com.urntt.version.network.HeartsPayload;
+import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -21,6 +23,9 @@ import net.minecraft.util.MathHelper;
 public final class AttackEffects {
 	/** Half of a player's height, where the sweep's particle is. */
 	private static final double MIDDLE = 0.9;
+	private static final double HEARTS_SPREAD = 0.1;
+	private static final double HEARTS_SPEED = 0.2;
+	private static final int MOST_HEARTS = 512;
 
 	/** Whether the server tells what hits are, so that the client does not play the player's own twice. */
 	private boolean reported;
@@ -43,6 +48,20 @@ public final class AttackEffects {
 			double cos = MathHelper.cos(payload.yaw() * (float) Math.PI / 180.0F);
 			minecraft.effectRenderer.addEffect(new SweepParticle(minecraft.theWorld, payload.x() - sin, payload.y() + MIDDLE,
 					payload.z() + cos));
+		}
+	}
+
+	/** The server told that a player's hit hurt someone. */
+	public static void onHearts(final HeartsPayload hearts) {
+		Minecraft minecraft = Minecraft.getMinecraft();
+		if (minecraft.theWorld == null || VersionRules.client(Features.DAMAGE_HEARTS) != GameVersion.V26_4_1) {
+			return;
+		}
+		Random random = minecraft.theWorld.rand;
+		// Nobody has more health than this, whatever a server tells.
+		for (int i = 0; i < Math.min(hearts.count, MOST_HEARTS); i++) {
+			minecraft.effectRenderer.addEffect(new HeartParticle(minecraft.theWorld, hearts.x + random.nextGaussian() * HEARTS_SPREAD, hearts.y,
+					hearts.z + random.nextGaussian() * HEARTS_SPREAD, random.nextGaussian() * HEARTS_SPEED, random.nextGaussian() * HEARTS_SPEED));
 		}
 	}
 

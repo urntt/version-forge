@@ -746,6 +746,11 @@
 			"gui/sprites/boss_bar/purple_progress"
 		]
 	},
+	"damage_hearts": {
+		"textures": [
+			"particle/damage"
+		]
+	},
 	"display_commands": {
 		"textures": [
 			"gui/sprites/boss_bar/blue_background",

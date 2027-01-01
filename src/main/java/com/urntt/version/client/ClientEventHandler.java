@@ -6,6 +6,7 @@ import com.urntt.version.client.boat.OwnBoat;
 import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
+import com.urntt.version.client.combat.AttackEffects;
 import com.urntt.version.client.effect.Outlines;
 import com.urntt.version.client.enchantment.SoulSpeedEffects;
 import com.urntt.version.client.entity.RemoteMovement;
@@ -30,6 +31,7 @@ import com.urntt.version.network.CollisionsPayload;
 import com.urntt.version.network.EffectsPayload;
 import com.urntt.version.network.GlowPayload;
 import com.urntt.version.network.HandsPayload;
+import com.urntt.version.network.HeartsPayload;
 import com.urntt.version.network.HurtPayload;
 import com.urntt.version.network.LocatorPayload;
 import com.urntt.version.network.MovePayload;
@@ -101,6 +103,7 @@ public final class ClientEventHandler {
 		}
 		ClientProxy.sneakCamera().afterTick(this.minecraft);
 		ClientProxy.waterFog().tick(this.minecraft);
+		ClientProxy.worldFog().tick(this.minecraft);
 		ClientProxy.ownHands().tick(this.minecraft);
 		ClientProxy.locatorBar().tick();
 		OwnBoat.tick(this.minecraft);
@@ -179,6 +182,10 @@ public final class ClientEventHandler {
 				case AttackPayload.CHANNEL:
 					final AttackPayload attack = AttackPayload.read(payload);
 					this.connectionChanges.add(() -> ClientProxy.attackEffects().onReported(attack));
+					break;
+				case HeartsPayload.CHANNEL:
+					final HeartsPayload hearts = HeartsPayload.read(payload);
+					this.connectionChanges.add(() -> AttackEffects.onHearts(hearts));
 					break;
 				case HurtPayload.CHANNEL:
 					// At once, because the client may draw the hit before its next tick.
