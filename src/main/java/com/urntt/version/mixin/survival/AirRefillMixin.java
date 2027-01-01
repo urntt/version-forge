@@ -3,6 +3,7 @@ package com.urntt.version.mixin.survival;
 import com.urntt.version.VersionRules;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.water.BubbleColumns;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,11 +31,12 @@ public abstract class AirRefillMixin {
 		return this.version$isNewer() ? this.version$nextAir() : full;
 	}
 
-	/** Right after vanilla has counted the air of a living entity. */
+	/** Right after vanilla has counted the air of a living entity, and filled it up in a bubble column. */
 	@Inject(method = "onEntityUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;isWet()Z"))
 	private void version$refillUnderWater(final CallbackInfo ci) {
 		EntityLivingBase self = (EntityLivingBase) (Object) this;
-		if (self.getAir() < FULL && this.version$isNewer() && !this.version$canDrown() && self.isInsideOfMaterial(Material.water)) {
+		if (self.getAir() < FULL && this.version$isNewer() && !this.version$canDrown() && self.isInsideOfMaterial(Material.water)
+				&& !BubbleColumns.canBreathe(self)) {
 			self.setAir(this.version$nextAir());
 		}
 	}

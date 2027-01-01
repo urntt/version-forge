@@ -960,10 +960,10 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 
 ### Placing Without Support (`free_placing`, server rule)
 
-- **1.8.9** (`BlockFenceGate`, `BlockPumpkin`, `BlockFlowerPot`, `ItemBed`): fence gates need a block of a solid material below them to be placed; pumpkins, jack o'lanterns, flower pots, and both halves of beds one with a solid top. Flower pots also fall when it goes. 1.7.10 does the same.
-- **26.4.1** (since 1.13): none of them need anything.
-- **Here.** `FreeFenceGateMixin`, `FreePumpkinMixin`, `FreeFlowerPotMixin`, and `FreeBedMixin`, on both sides, because 1.8.9's client checks the place itself before it tells the server.
-- **Measured.** Which of them a player places at the side of a block with nothing below, on both sides, and whether a flower pot stays when the block below it goes.
+- **1.8.9** (`BlockFenceGate`, `BlockPumpkin`, `BlockFlowerPot`, `ItemBed`): fence gates need a block of a solid material below them to be placed; pumpkins, jack o'lanterns, flower pots, and both halves of beds one with a solid top. Flower pots also fall when it goes. Beds and doors are only placed by clicking the top of a block (`ItemBed.onItemUse`, `ItemDoor.onItemUse`). 1.7.10 does the same.
+- **26.4.1** (since 1.13): none of them need anything, and beds and doors (since 1.9) also go next to a block whose side is clicked. Doors still need a block below them.
+- **Here.** `FreeFenceGateMixin`, `FreePumpkinMixin`, `FreeFlowerPotMixin`, `FreeBedMixin`, and `SidePlacingMixin`, on both sides, because 1.8.9's client checks the place itself before it tells the server.
+- **Measured.** Which of them a player places at the side of a block with nothing below, on both sides, whether a bed and a door go to the ground next to a block, and whether a flower pot stays when the block below it goes.
 
 ### Attaching to Glass (`attaching`, server rule)
 
@@ -994,6 +994,14 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **Here.** `LightOpacityMixin` and `LitChunkMixin` change the number where light is worked out. Grass still dies under water, for which 1.8.9 asks for the same number, and ice still melts from the same light around it (`MeltingIceMixin`).
 - Light is saved with chunks, so each chunk notes which version its light is of. `Relighting` works out the others again, the nearest ones first and for at most 10 milliseconds in each tick, once the two chunks around them are loaded, and the server sends them again. A client does so by itself where it follows another version than the server.
 - **Measured.** The light from the sky at depths of 1, 2, and 5 in a tank of water, and the light of glowstone behind ice, on both sides: for water placed with each version, after a change of the version, and after a world was saved with one version and loaded with the other.
+
+### Bubble Columns (`bubble_columns`, server rule)
+
+- **1.8.9**: water is water, whatever is below it.
+- **26.4.1** (`BubbleColumnBlock`, since 1.13): still water above soul sand turns into bubble columns, block by block up to the surface, and so does water above magma blocks, where they go down. In each tick, every block of a column that an entity is in changes its vertical speed: by 0.06 up to 0.7, or by -0.03 down to -0.3 (`Entity.onInsideBubbleColumn`). The block at the top, with nothing above it, does so by 0.1 up to 1.8, or by -0.03 down to -0.9, and splashes (`onAboveBubbleColumn`). Projectiles get the same without a limit; arrows in the ground, flying players, and spectators get nothing. Nobody drowns with their eyes in a column. A boat at the top rocks for 60 ticks; then it goes up at 0.6, or it goes down by 0.7 and loses its passengers.
+- **Here.** There is no new block. `BubbleColumns` looks down from the water that something is in: a column is there if only still water is between it and soul sand. Worlds stay as they are, and columns are there at once instead of 20 ticks later. Soul sand below a slab with water in it, or flowing water, has none, as in 26.4.1. Each side moves what it moves anyway: a client its own player and the boat that they row, the server mobs and other boats, and both sides items, arrows, and the like. This comes after the tick of an entity, as 26.4.1 does it after moving. The bubbles, their sounds, and the sound of getting into a column are the client's (`ColumnAmbience`).
+- **With [version-extra](https://github.com/urntt/version-extra)**, the water above its magma blocks pulls down.
+- **Measured.** The speed of a player, a pig, an item, an arrow, and an ender pearl in, at the top of, and next to a column, tick by tick; that a player gets up to the surface and is thrown out of it, and that flying players stay; the air under water; how long a boat rocks, how high it is thrown with and without a player in it, and that it sinks without its passengers above a block that pulls; that a column ends at flowing water and at blocks with water in them; and the bubbles and sounds.
 
 ### Aiming at Crops (`crop_outline`, client feel)
 
@@ -1490,7 +1498,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 | 1.11 | Sneak Edge, Targeting Delay, Attack Exhaustion, Natural Regeneration, Chat Length, Locate Command, Curses, Exhaustion |
 | 1.11.1 | Sweeping Edge |
 | 1.12 | Soft Landing, Bouncy Beds, Recipe Book, Advancements, Functions |
-| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side, Waterlogged Blocks, Execute Subcommands, Newer Target Selectors, Coordinates with ^, Newer Command Forms, Data, Item, and Tag Commands, World Commands, Team Commands, Diving, Aiming With Full Buckets, Baby Zombies in Sunlight, Light in Water |
+| 1.13 | Water Sinking, Sprinting in Water, Water Currents, Fluid Box, Jumping in Fluids, Air Refill, Fishing Rod Hits, End Portal Frame Shape, Brewing Stand Shape, Cauldron Shape, Hopper Shape, Anvil Shape, Aiming at Fences and Walls, Aiming at Redstone Wire, Aiming at Small Blocks, Levitation and Slow Falling, Placing Without Support, Attaching to Glass, Chests Side by Side, Waterlogged Blocks, Execute Subcommands, Newer Target Selectors, Coordinates with ^, Newer Command Forms, Data, Item, and Tag Commands, World Commands, Team Commands, Diving, Aiming With Full Buckets, Baby Zombies in Sunlight, Light in Water, Bubble Columns |
 | 1.14 | Collision Order, Ladder Jump, Sneak Eye Height, Sneak Hitbox, Swimming and Crawling, Ladders in Water, Trade List |
 | 1.14.2 | Sprint: Slow Input |
 | 1.15 | Ground Block, Sneak Slowdown, Soul Sand, Bed Respawn Point, Entity Commands |

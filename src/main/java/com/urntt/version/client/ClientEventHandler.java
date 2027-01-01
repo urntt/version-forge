@@ -16,6 +16,7 @@ import com.urntt.version.client.potion.CarriedPotions;
 import com.urntt.version.client.potion.EffectParticles;
 import com.urntt.version.client.sound.StoppedSounds;
 import com.urntt.version.client.water.ClientRelighting;
+import com.urntt.version.client.water.ColumnAmbience;
 import com.urntt.version.client.water.WaterView;
 import com.urntt.version.client.world.ChangedBiomes;
 import com.urntt.version.feature.Choices;
@@ -76,6 +77,7 @@ public final class ClientEventHandler {
 	private final KeyBinding toggleKey;
 	private final KeyBinding openSettingsKey;
 	private final ClientRelighting relighting = new ClientRelighting();
+	private final ColumnAmbience columnAmbience = new ColumnAmbience();
 	/**
 	 * Joins, disconnects, and what the server sends, reported on network threads, applied in their order on the client thread at
 	 * the start of the next tick. {@link Minecraft#addScheduledTask} is not used because it locks the task queue, which
@@ -114,6 +116,7 @@ public final class ClientEventHandler {
 			SoulSpeedEffects.tick(this.minecraft.theWorld);
 			if (Ticks.client().runs()) {
 				ClientProxy.clouds().tick(this.minecraft.theWorld);
+				this.columnAmbience.tick(this.minecraft);
 			}
 		}
 		while (this.toggleKey.isPressed()) {

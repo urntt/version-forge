@@ -61,6 +61,76 @@
 			"block/big_dripleaf/break5",
 			"block/big_dripleaf/break6"
 		],
+		"block.bubble_column.bubble_pop": [
+			{
+				"name": "block/bubble_column/bubble1",
+				"volume": 0.1
+			},
+			{
+				"name": "block/bubble_column/bubble2",
+				"volume": 0.1
+			},
+			{
+				"name": "block/bubble_column/bubble3",
+				"volume": 0.1
+			}
+		],
+		"block.bubble_column.upwards_ambient": [
+			{
+				"name": "block/bubble_column/upwards_ambient1",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/upwards_ambient2",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/upwards_ambient3",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/upwards_ambient4",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/upwards_ambient5",
+				"volume": 0.6
+			}
+		],
+		"block.bubble_column.upwards_inside": [
+			{
+				"name": "block/bubble_column/upwards_inside",
+				"volume": 0.7
+			}
+		],
+		"block.bubble_column.whirlpool_ambient": [
+			{
+				"name": "block/bubble_column/whirlpool_ambient1",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/whirlpool_ambient2",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/whirlpool_ambient3",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/whirlpool_ambient4",
+				"volume": 0.6
+			},
+			{
+				"name": "block/bubble_column/whirlpool_ambient5",
+				"volume": 0.6
+			}
+		],
+		"block.bubble_column.whirlpool_inside": [
+			{
+				"name": "block/bubble_column/whirlpool_inside",
+				"volume": 0.7
+			}
+		],
 		"block.chest.close": [
 			{
 				"attenuation_distance": 12,
@@ -1827,6 +1897,66 @@
 		"sounds/block/big_dripleaf/break6.ogg": {
 			"sha1": "325a713ca5fc3580f022bb73fb58b48afc24e501",
 			"size": 6630
+		},
+		"sounds/block/bubble_column/bubble1.ogg": {
+			"sha1": "631b1e3d64b315c432792ae015ba06083f34ef42",
+			"size": 8210
+		},
+		"sounds/block/bubble_column/bubble2.ogg": {
+			"sha1": "912f27c8f38db853b835421579b3423393ae6260",
+			"size": 6582
+		},
+		"sounds/block/bubble_column/bubble3.ogg": {
+			"sha1": "7b82612898e03ec61a3f49f809db703cfcd90c46",
+			"size": 7480
+		},
+		"sounds/block/bubble_column/upwards_ambient1.ogg": {
+			"sha1": "cb6465255dddd7a501b8592b5b68c1bb73511f79",
+			"size": 16009
+		},
+		"sounds/block/bubble_column/upwards_ambient2.ogg": {
+			"sha1": "5021730a7be8e2abed49649d545450ee44ac2112",
+			"size": 29385
+		},
+		"sounds/block/bubble_column/upwards_ambient3.ogg": {
+			"sha1": "e22edffc8b879d8f042010b237d13247f17d5552",
+			"size": 23479
+		},
+		"sounds/block/bubble_column/upwards_ambient4.ogg": {
+			"sha1": "6637a4756c12719f1dd59c2c2262fbb7f47875c5",
+			"size": 20704
+		},
+		"sounds/block/bubble_column/upwards_ambient5.ogg": {
+			"sha1": "441c5d664ce613a1eff8fe2034c0ba368c7f3eec",
+			"size": 41850
+		},
+		"sounds/block/bubble_column/upwards_inside.ogg": {
+			"sha1": "8868e83ebbdf92703f02eb8465520120f01c7ab6",
+			"size": 34182
+		},
+		"sounds/block/bubble_column/whirlpool_ambient1.ogg": {
+			"sha1": "228b652fbb8d9f3d982ead2d0ab07fbd061a6908",
+			"size": 38431
+		},
+		"sounds/block/bubble_column/whirlpool_ambient2.ogg": {
+			"sha1": "5492b1d8b471f403f7e2af774f2bfdee4e678889",
+			"size": 33918
+		},
+		"sounds/block/bubble_column/whirlpool_ambient3.ogg": {
+			"sha1": "b1d714df1dff66b11a3fb2bf95f56fd3de7ee542",
+			"size": 31166
+		},
+		"sounds/block/bubble_column/whirlpool_ambient4.ogg": {
+			"sha1": "7e985242c1b9b47ad6395daf23b9b23b6e57fac7",
+			"size": 29133
+		},
+		"sounds/block/bubble_column/whirlpool_ambient5.ogg": {
+			"sha1": "6741e6a76f59d61730042f7b9a5aabbcc440a77e",
+			"size": 22323
+		},
+		"sounds/block/bubble_column/whirlpool_inside.ogg": {
+			"sha1": "b74799d114c708694773ecabb007647c99973f35",
+			"size": 22686
 		},
 		"sounds/block/chest/close1.ogg": {
 			"sha1": "16aee7a90a37734ebf85cfb11dce1d3db39aad4e",
@@ -8727,6 +8857,36 @@
 			"size": 177,
 			"offset": 14698481,
 			"compressed": 173
+		},
+		"textures/particle/bubble_pop_0.png": {
+			"sha1": "60c0f3dc8276bb52c93e84eedfbc9821152058f8",
+			"size": 108,
+			"offset": 14874250,
+			"compressed": 105
+		},
+		"textures/particle/bubble_pop_1.png": {
+			"sha1": "33f44cde2ebaadb3cdcd51c236cd54898045c62f",
+			"size": 109,
+			"offset": 14874452,
+			"compressed": 106
+		},
+		"textures/particle/bubble_pop_2.png": {
+			"sha1": "d8dd8d22eb05a0261f3c6c4812b267e3171c9870",
+			"size": 99,
+			"offset": 14874655,
+			"compressed": 96
+		},
+		"textures/particle/bubble_pop_3.png": {
+			"sha1": "fca1f67e8bf9021f985b8b51ddd3d5311c192ae4",
+			"size": 84,
+			"offset": 14874848,
+			"compressed": 80
+		},
+		"textures/particle/bubble_pop_4.png": {
+			"sha1": "e03521501bfabc70a4ff89c69845a33f4095a923",
+			"size": 83,
+			"offset": 14875025,
+			"compressed": 79
 		},
 		"textures/particle/damage.png": {
 			"sha1": "5fc56377777b2c95231d6ea1abdfd21353aa8f17",

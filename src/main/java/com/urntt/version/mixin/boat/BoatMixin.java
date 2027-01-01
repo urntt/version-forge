@@ -1,6 +1,7 @@
 package com.urntt.version.mixin.boat;
 
 import com.urntt.version.boat.Boats;
+import com.urntt.version.boat.ColumnBoat;
 import com.urntt.version.boat.RowedBoat;
 import com.urntt.version.boat.RowedEntity;
 import com.urntt.version.feature.Features;
@@ -32,6 +33,8 @@ public abstract class BoatMixin extends Entity implements RowedEntity {
 
 	@Unique
 	private RowedBoat version$rowed;
+	@Unique
+	private ColumnBoat version$column;
 
 	private BoatMixin(final World world) {
 		super(world);
@@ -43,6 +46,14 @@ public abstract class BoatMixin extends Entity implements RowedEntity {
 			this.version$rowed = new RowedBoat((EntityBoat) (Object) this);
 		}
 		return this.version$rowed;
+	}
+
+	@Override
+	public ColumnBoat version$column() {
+		if (this.version$column == null) {
+			this.version$column = new ColumnBoat((EntityBoat) (Object) this);
+		}
+		return this.version$column;
 	}
 
 	@Override
@@ -66,8 +77,9 @@ public abstract class BoatMixin extends Entity implements RowedEntity {
 	}
 
 	@Inject(method = "entityInit", at = @At("RETURN"))
-	private void version$addOars(final CallbackInfo ci) {
+	private void version$addData(final CallbackInfo ci) {
 		this.dataWatcher.addObject(RowedBoat.OARS_DATA, (byte) 0);
+		this.dataWatcher.addObject(ColumnBoat.ROCKING_DATA, (byte) 0);
 	}
 
 	@Inject(method = "onUpdate", at = @At("HEAD"), cancellable = true)

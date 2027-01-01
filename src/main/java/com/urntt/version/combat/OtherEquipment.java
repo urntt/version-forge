@@ -2,6 +2,8 @@ package com.urntt.version.combat;
 
 import com.urntt.version.VersionRules;
 import com.urntt.version.effect.NewerEffect;
+import com.urntt.version.enchantment.FrostWalker;
+import com.urntt.version.enchantment.NewerEnchantment;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.hand.TwoHandedItems;
@@ -75,6 +77,11 @@ public final class OtherEquipment {
 	 */
 	public static void addArrowNames(final IntFunction<String> names) {
 		TipNames.add(names);
+	}
+
+	/** Whether the boots of {@code walker} are enchanted with Frost Walker, so that no hot ground hurts them. */
+	public static boolean standsHeat(final EntityLivingBase walker) {
+		return NewerEnchantment.FROST_WALKER.level(walker.getEquipmentInSlot(FrostWalker.BOOTS), walker.worldObj) > 0;
 	}
 
 	/** Makes {@code entity} glow for {@code ticks} if there is glowing in its world. */

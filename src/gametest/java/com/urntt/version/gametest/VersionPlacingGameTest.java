@@ -249,6 +249,19 @@ public final class VersionPlacingGameTest implements ClientGameTest {
 			clear(test);
 			return placed + ", " + bed;
 		}, "nothing, tallgrass air", "fence_gate pumpkin lit_pumpkin flower_pot, then fence_gate pumpkin lit_pumpkin flower_pot, bed bed");
+		compare(context, Features.FREE_PLACING, "whether a bed and a door go to the ground next to a block whose side is clicked", test -> {
+			List<String> placed = new ArrayList<>();
+			for (Item item : new Item[] {Items.bed, Items.oak_door}) {
+				setBlock(test, BASE, Blocks.stone.getDefaultState());
+				setBlock(test, BASE.east().down(), Blocks.stone.getDefaultState());
+				setBlock(test, BASE.east().south().down(), Blocks.stone.getDefaultState());
+				setHeld(test, new ItemStack(item));
+				click(test, BASE, EnumFacing.EAST);
+				placed.add(blockAt(test, BASE.east()));
+				clear(test);
+			}
+			return String.join(" ", placed);
+		}, "air air", "bed wooden_door");
 		compare(context, Features.FREE_PLACING, "whether a flower pot stays without the block below it", test -> {
 			setBlock(test, BASE, Blocks.stone.getDefaultState());
 			setBlock(test, BASE.up(), Blocks.flower_pot.getDefaultState());

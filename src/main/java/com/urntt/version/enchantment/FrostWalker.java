@@ -18,7 +18,7 @@ import net.minecraft.world.WorldServer;
 public final class FrostWalker {
 	private static final int BASE_RADIUS = 2;
 	/** The slot of the boots, after the held item. */
-	static final int BOOTS = 1;
+	public static final int BOOTS = 1;
 
 	private FrostWalker() {
 	}

@@ -588,6 +588,9 @@ public final class Features {
 	/** How much light a block of water or ice takes away: 3 levels in 1.8.9, 1 since 1.13. */
 	public static final Feature WATER_LIGHT = Feature.of("water_light", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
 
+	/** What the water above soul sand does: nothing in 1.8.9; now it lifts what is in it and lets it breathe. */
+	public static final Feature BUBBLE_COLUMNS = Feature.of("bubble_columns", Category.BLOCKS, Kind.SERVER_RULE, Protocol.V1_13);
+
 	/**
 	 * How much of a crop the player aims at: in 1.8.9 the lowest 4/16 of the block at any age, and stems 4/16 wide; now as
 	 * high as the crop looks, and stems 2/16 wide.
@@ -955,7 +958,7 @@ public final class Features {
 			TIPPED_ARROWS, LADDER_SHAPE, LILY_PAD_SHAPE,
 			FARMLAND_SHAPE, PANE_SHAPE, END_PORTAL_FRAME_SHAPE, BREWING_STAND_SHAPE, CAULDRON_SHAPE, HOPPER_SHAPE,
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS,
-			BUCKET_AIM, WATERLOGGING, WATER_LIGHT, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
+			BUCKET_AIM, WATERLOGGING, WATER_LIGHT, BUBBLE_COLUMNS, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
 			ARMOR_SOUNDS, SOUNDS, BLOCK_SOUNDS, MUSIC, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, EFFECT_PARTICLES, BLOCK_ITEM_TEXTURES,

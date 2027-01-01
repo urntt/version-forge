@@ -784,6 +784,22 @@
 			"gui/sprites/boss_bar/purple_progress"
 		]
 	},
+	"bubble_columns": {
+		"sounds": [
+			"block.bubble_column.bubble_pop",
+			"block.bubble_column.upwards_ambient",
+			"block.bubble_column.upwards_inside",
+			"block.bubble_column.whirlpool_ambient",
+			"block.bubble_column.whirlpool_inside"
+		],
+		"textures": [
+			"particle/bubble_pop_0",
+			"particle/bubble_pop_1",
+			"particle/bubble_pop_2",
+			"particle/bubble_pop_3",
+			"particle/bubble_pop_4"
+		]
+	},
 	"damage_hearts": {
 		"textures": [
 			"particle/damage"

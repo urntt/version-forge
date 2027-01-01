@@ -81,7 +81,7 @@ class NewerFilesTest {
 				assertTrue(Arrays.asList("player", "hostile", "neutral").contains(sounds.get("category").getAsString()), event.getKey());
 				continue;
 			}
-			assertEquals(event.getKey().startsWith("ui.toast.") ? "master" : "player", sounds.get("category").getAsString());
+			assertEquals(category(event.getKey()), sounds.get("category").getAsString(), event.getKey());
 			assertTrue(sounds.getAsJsonArray("sounds").size() > 0, event.getKey());
 			for (JsonElement sound : sounds.getAsJsonArray("sounds")) {
 				assertTrue(sound.getAsJsonObject().get("name").getAsString().startsWith("minecraft:"), event.getKey());
@@ -92,6 +92,14 @@ class NewerFilesTest {
 		for (Field field : NewerSounds.class.getFields()) {
 			assertTrue(own.has((String) field.get(null)), field.getName());
 		}
+	}
+
+	/** Which slider changes the volume of {@code event}. Most are of the player, such as the sound of getting into a column of bubbles. */
+	private static String category(final String event) {
+		if (event.startsWith("ui.toast.")) {
+			return "master";
+		}
+		return event.startsWith("block.") && !event.endsWith("_inside") ? "block" : "player";
 	}
 
 	/** The sound events whose files are used by one of the features that {@code users} takes. */

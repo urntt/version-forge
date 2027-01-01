@@ -126,3 +126,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Block Sounds: more blocks with sounds of their own, such as netherrack and soul sand.
 - Background Music: the newer songs, with others in many biomes and under water, downloaded one at a time.
 - Names: what blocks, items, mobs, effects, and enchantments are called in 26.4.1, in your language.
+- Bubble Columns: the water above soul sand lifts players, mobs, items, and boats, and lets them breathe.
