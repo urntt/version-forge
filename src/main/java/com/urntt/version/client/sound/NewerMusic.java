@@ -108,7 +108,7 @@ public final class NewerMusic {
 				this.stop();
 				this.delay = Math.min(this.random.nextInt(wanted.shortestDelay() / 2 + 1),
 						MusicFrequency.delay(this.random, wanted.shortestDelay(), wanted.longestDelay()));
-			} else if (!this.minecraft.getSoundHandler().isSoundPlaying(this.playing)) {
+			} else if (!PlayingSongs.isPlaying(this.minecraft.getSoundHandler(), this.playing)) {
 				this.playing = null;
 				this.delay = Math.min(this.delay, MusicFrequency.delay(this.random, wanted.shortestDelay(), wanted.longestDelay()));
 			}

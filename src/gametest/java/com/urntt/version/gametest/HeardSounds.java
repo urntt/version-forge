@@ -82,6 +82,15 @@ public final class HeardSounds {
 		return null;
 	}
 
+	/** Makes {@code sound} as new as at its start, when the engine does not play it yet. */
+	@SuppressWarnings("unchecked")
+	static void holdStart(final ISound sound) {
+		String name = (String) ((Map<?, ?>) Internals.get(engine(), SoundManager.class, "invPlayingSounds")).get(sound);
+		Map<String, Integer> keptUntil = (Map<String, Integer>) Internals.get(engine(), SoundManager.class, "playingSoundsStopTime");
+		keptUntil.put(name, (int) Internals.get(engine(), SoundManager.class, "playTime") + 20);
+		((SoundSystem) Internals.get(engine(), SoundManager.class, "sndSystem")).stop(name);
+	}
+
 	/** Something the engine got to play. */
 	static final class Heard {
 		private final ISound sound;

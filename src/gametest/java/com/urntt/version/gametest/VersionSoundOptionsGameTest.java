@@ -57,6 +57,7 @@ final class VersionSoundOptionsGameTest implements ClientGameTest {
 			context.createWorld();
 			for (GameVersion version : Features.MUSIC.versions()) {
 				Settings.choose(context, Features.MUSIC, version);
+				checkSlowStart(context, version == GameVersion.V26_4_1);
 				checkFrequency(context, version == GameVersion.V26_4_1);
 				checkToast(context, version == GameVersion.V26_4_1);
 			}
@@ -144,6 +145,18 @@ final class VersionSoundOptionsGameTest implements ClientGameTest {
 			}
 			return song == null;
 		});
+	}
+
+	/** The engine begins a song in its own thread. If that takes longer than a tick, the song is not over yet. */
+	private static void checkSlowStart(final ClientGameTestContext context, final boolean isNewer) {
+		// Music of a test before this one can still play.
+		endSong(context, isNewer);
+		ISound song = waitForSong(context, isNewer);
+		context.runOnClient(client -> HeardSounds.holdStart(song));
+		context.waitFor("silence", client -> !HeardSounds.source(song).playing());
+		context.waitTicks(3);
+		check(context.computeOnClient(client -> playing(client, isNewer)) == song, "a song that the engine has yet to begin should not be taken for over");
+		context.waitFor("the end of the song", client -> playing(client, isNewer) != song);
 	}
 
 	/** The breaks after a song and after a change of the option. */

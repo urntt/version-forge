@@ -18,4 +18,15 @@ public interface PlayingSoundsAccessor {
 
 	@Accessor("delayedSounds")
 	Map<ISound, Integer> version$delayed();
+
+	@Accessor("invPlayingSounds")
+	Map<ISound, String> version$names();
+
+	/** Until when each sound is kept in any case, by its name. */
+	@Accessor("playingSoundsStopTime")
+	Map<String, Integer> version$keptUntil();
+
+	/** How many ticks the sounds have run. */
+	@Accessor("playTime")
+	int version$time();
 }

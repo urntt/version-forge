@@ -2,9 +2,12 @@ package com.urntt.version.mixin.client.sound;
 
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.sound.MusicFrequency;
+import com.urntt.version.client.sound.PlayingSongs;
 import com.urntt.version.feature.Features;
 import java.util.Random;
+import net.minecraft.client.audio.ISound;
 import net.minecraft.client.audio.MusicTicker;
+import net.minecraft.client.audio.SoundHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,6 +22,12 @@ public abstract class MusicTickerMixin {
 		if (ClientProxy.newerMusic().isOn()) {
 			ci.cancel();
 		}
+	}
+
+	@Redirect(method = "update", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/client/audio/SoundHandler;isSoundPlaying(Lnet/minecraft/client/audio/ISound;)Z"))
+	private boolean version$keepStartingSong(final SoundHandler sounds, final ISound song) {
+		return PlayingSongs.isPlaying(sounds, song);
 	}
 
 	/** The break after a song; the first of the two is the one after a song that another kind of music has ended. */
