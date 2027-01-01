@@ -6628,6 +6628,12 @@
 			"offset": 14173231,
 			"compressed": 84
 		},
+		"textures/gui/sprites/icon/music_notes.png": {
+			"sha1": "7e013b54c2876298c1f4137416627631cbf5f9b0",
+			"size": 295,
+			"offset": 14175725,
+			"compressed": 297
+		},
 		"textures/gui/sprites/recipe_book/button.png": {
 			"sha1": "3431ab665968df7c34bb633f8205832dc63c82b3",
 			"size": 247,
@@ -6771,6 +6777,12 @@
 			"size": 157,
 			"offset": 14208648,
 			"compressed": 148
+		},
+		"textures/gui/sprites/toast/now_playing.png": {
+			"sha1": "86da9ffe5533b571ad940d2d0099df264b17543c",
+			"size": 158,
+			"offset": 14209431,
+			"compressed": 150
 		},
 		"textures/gui/sprites/widget/button_highlighted.png": {
 			"sha1": "d2fbd6d805506112eef3fc314571e1c6b7318f99",

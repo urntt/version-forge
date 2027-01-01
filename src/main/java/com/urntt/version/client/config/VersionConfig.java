@@ -7,6 +7,7 @@ import com.urntt.version.VersionMod;
 import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.client.option.OptionValues;
+import com.urntt.version.client.sound.SoundOutput;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
@@ -31,6 +32,8 @@ import org.apache.logging.log4j.Logger;
  */
 public final class VersionConfig implements EditableSettings {
 	private static final Logger LOGGER = LogManager.getLogger(VersionMod.MOD_ID);
+	/** What the file calls whether the game starts in black, which {@code DarkStart} reads before there are mods. */
+	public static final String DARK_START = "darkStart";
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private final Path path;
@@ -84,6 +87,24 @@ public final class VersionConfig implements EditableSettings {
 		VersionConfig config = new VersionConfig(path, settings);
 		config.write();
 		return config;
+	}
+
+	/** The device the sounds go to, or {@link SoundOutput#DEFAULT}. It belongs to the computer, so it is the same in every mode. */
+	public String soundDevice() {
+		return this.settings.soundDevice == null ? SoundOutput.DEFAULT : this.settings.soundDevice;
+	}
+
+	public void setSoundDevice(final String device) {
+		this.settings.soundDevice = device;
+		this.write();
+	}
+
+	/** Writes down for the next start whether the game shows a black screen first, as the setting may be in another file. */
+	public void setDarkStart(final boolean isDark) {
+		if (this.settings.darkStart != isDark) {
+			this.settings.darkStart = isDark;
+			this.write();
+		}
 	}
 
 	/** Sets what runs after every saved change. */
@@ -294,6 +315,8 @@ public final class VersionConfig implements EditableSettings {
 		private Map<String, FeatureSetting> features = new LinkedHashMap<>();
 		/** Each option's value by id, of which those the mod no longer has are kept, too. */
 		private Map<String, Integer> options = new LinkedHashMap<>();
+		private String soundDevice;
+		private boolean darkStart;
 		private boolean recipeBookOpen;
 		private boolean recipeBookFiltering;
 		private boolean singleplayerDefault = SceneRules.DEFAULTS.singleplayerDefault();

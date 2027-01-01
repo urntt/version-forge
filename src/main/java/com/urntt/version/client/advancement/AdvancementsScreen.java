@@ -3,6 +3,7 @@ package com.urntt.version.client.advancement;
 import com.urntt.version.VersionMod;
 import com.urntt.version.advancement.Shown;
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.input.MouseWheel;
 import com.urntt.version.feature.Features;
 import java.io.IOException;
 import java.util.Collections;
@@ -203,9 +204,9 @@ public final class AdvancementsScreen extends GuiScreen {
 	@Override
 	public void handleMouseInput() throws IOException {
 		super.handleMouseInput();
-		int wheel = Integer.signum(Mouse.getEventDWheel());
-		if (wheel != 0 && this.selected() != null) {
-			this.selected().scroll(0.0, wheel * WHEEL_STEP);
+		double turned = MouseWheel.turned();
+		if (turned != 0.0 && this.selected() != null) {
+			this.selected().scroll(0.0, turned * WHEEL_STEP);
 		}
 	}
 

@@ -1,11 +1,14 @@
 package com.urntt.version.mixin.client.sound;
 
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.sound.MusicFrequency;
 import com.urntt.version.feature.Features;
+import java.util.Random;
 import net.minecraft.client.audio.MusicTicker;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** {@link Features#MUSIC}: leaves the background music to the mod. The credits start theirs themselves. */
@@ -16,5 +19,12 @@ public abstract class MusicTickerMixin {
 		if (ClientProxy.newerMusic().isOn()) {
 			ci.cancel();
 		}
+	}
+
+	/** The break after a song; the first of the two is the one after a song that another kind of music has ended. */
+	@Redirect(method = "update", at = @At(value = "INVOKE", ordinal = 1,
+			target = "Lnet/minecraft/util/MathHelper;getRandomIntegerInRange(Ljava/util/Random;II)I"))
+	private int version$chooseDelay(final Random random, final int shortest, final int longest) {
+		return MusicFrequency.delay(random, shortest, longest);
 	}
 }

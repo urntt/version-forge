@@ -1,11 +1,10 @@
 package com.urntt.version.client.debug;
 
-import com.google.common.collect.ImmutableSet;
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.GameKey;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
-import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
@@ -33,10 +32,8 @@ public final class DebugKeys {
 	/** How long F3 and C have to be held for a crash, in milliseconds; 1.8.9 only waits for 6000 of them. */
 	public static final long CRASH_MILLIS = 10_000L;
 
-	private static final int MODIFIER = Keyboard.KEY_F3;
-	/** What does something together with F3 in 1.8.9. */
-	private static final Set<Integer> OLDER_COMBINATIONS = ImmutableSet.of(Keyboard.KEY_A, Keyboard.KEY_B, Keyboard.KEY_D,
-			Keyboard.KEY_F, Keyboard.KEY_H, Keyboard.KEY_P, Keyboard.KEY_S, Keyboard.KEY_T);
+	/** Does the same as {@link GameKey#RELOAD_RESOURCES} in 1.8.9, and is no key to choose in 26.4.1. */
+	private static final int OLDER_RELOAD_KEY = Keyboard.KEY_S;
 	private static final long COUNTDOWN_STEP_MILLIS = 1_000L;
 
 	private final Minecraft minecraft = Minecraft.getMinecraft();
@@ -63,20 +60,20 @@ public final class DebugKeys {
 	public void onKey(final InputEvent.KeyInputEvent event) {
 		int key = Keyboard.getEventKey();
 		boolean isPressed = Keyboard.getEventKeyState();
-		if (key == MODIFIER) {
+		if (GameKey.COMBINATION.is(key)) {
 			if (!isPressed) {
 				this.release();
-			} else if (isNewer(Features.DEBUG_KEYS) || isNewer(Features.MODE_SWITCHER)) {
+			} else if (GameKey.DEBUG_SCREEN.is(key) && (isNewer(Features.DEBUG_KEYS) || isNewer(Features.MODE_SWITCHER))) {
 				// The game has already shown or hidden the debug screen.
 				this.next = new DebugView(this.minecraft.gameSettings);
 				this.shown.apply(this.minecraft.gameSettings);
 				this.wasCombined = false;
 			}
-		} else if (isPressed && Keyboard.isKeyDown(MODIFIER)) {
+		} else if (isPressed && GameKey.COMBINATION.isHeld()) {
 			if (this.combine(key)) {
 				this.wasCombined = true;
 				this.forgetPress(key);
-			} else if (OLDER_COMBINATIONS.contains(key)) {
+			} else if (GameKey.isCombined(key) || key == OLDER_RELOAD_KEY) {
 				this.wasCombined = true;
 			}
 		}
@@ -89,7 +86,7 @@ public final class DebugKeys {
 			this.shown = new DebugView(this.minecraft.gameSettings);
 			return;
 		}
-		if (!Keyboard.isKeyDown(MODIFIER)) {
+		if (!GameKey.COMBINATION.isHeld()) {
 			// Released in a screen, which keeps its keys to itself.
 			this.release();
 		}
@@ -117,9 +114,7 @@ public final class DebugKeys {
 
 	/** Does what a key does together with F3, and returns whether there is anything. */
 	private boolean combine(final int key) {
-		if (key == Keyboard.KEY_F4 && isNewer(Features.MODE_SWITCHER) && this.minecraft.currentScreen == null) {
-			// In 1.8.9, F4 also turns off how a spectated mob sees the world, each time it is pressed.
-			this.minecraft.entityRenderer.switchUseShader();
+		if (GameKey.SWITCH_MODE.is(key) && isNewer(Features.MODE_SWITCHER) && this.minecraft.currentScreen == null) {
 			if (this.mayChangeMode()) {
 				this.minecraft.displayGuiScreen(new ModeSwitcherScreen(this, this.previousMode));
 			} else {
@@ -127,32 +122,32 @@ public final class DebugKeys {
 			}
 			return true;
 		}
-		if (key == Keyboard.KEY_N && isNewer(Features.MODE_SWITCHER)) {
+		if (GameKey.SPECTATE.is(key) && isNewer(Features.MODE_SWITCHER)) {
 			this.spectate();
 			return true;
 		}
-		if (key == Keyboard.KEY_Q && isNewer(Features.DEBUG_KEYS)) {
+		if (GameKey.HELP.is(key) && isNewer(Features.DEBUG_KEYS)) {
 			this.tellHelp();
 			return true;
 		}
 		if (!isNewer(Features.DEBUG_KEYS) || this.isReduced()) {
 			return false;
 		}
-		switch (key) {
-			case Keyboard.KEY_G:
-				this.areBordersShown = !this.areBordersShown;
-				this.tell(this.areBordersShown ? DebugTexts.BORDERS_SHOWN : DebugTexts.BORDERS_HIDDEN);
-				return true;
-			case Keyboard.KEY_C:
-				CopiedCommands.copyLocation(this.minecraft.thePlayer);
-				this.tell(DebugTexts.LOCATION_COPIED);
-				return true;
-			case Keyboard.KEY_I:
-				CopiedCommands.copyTarget(this.minecraft, this::tell);
-				return true;
-			default:
-				return false;
+		if (GameKey.CHUNK_BORDERS.is(key)) {
+			this.areBordersShown = !this.areBordersShown;
+			this.tell(this.areBordersShown ? DebugTexts.BORDERS_SHOWN : DebugTexts.BORDERS_HIDDEN);
+			return true;
 		}
+		if (GameKey.COPY_LOCATION.is(key)) {
+			CopiedCommands.copyLocation(this.minecraft.thePlayer);
+			this.tell(DebugTexts.LOCATION_COPIED);
+			return true;
+		}
+		if (GameKey.COPY_TARGET.is(key)) {
+			CopiedCommands.copyTarget(this.minecraft, this::tell);
+			return true;
+		}
+		return false;
 	}
 
 	/** Lets the player spectate, or do again what they did before. */
@@ -198,7 +193,7 @@ public final class DebugKeys {
 
 	/** Tells how long it takes until the crash that F3 and C cause when they are held, and causes it. */
 	private void countDown() {
-		if (!isNewer(Features.DEBUG_KEYS) || !Keyboard.isKeyDown(MODIFIER) || !Keyboard.isKeyDown(Keyboard.KEY_C)) {
+		if (!isNewer(Features.DEBUG_KEYS) || !GameKey.COMBINATION.isHeld() || !GameKey.CRASH.isHeld()) {
 			this.crashKeysTime = 0L;
 			return;
 		}
@@ -213,7 +208,7 @@ public final class DebugKeys {
 		}
 		if (time - this.crashToldTime >= COUNTDOWN_STEP_MILLIS) {
 			if (this.crashToldTime == this.crashKeysTime) {
-				this.tell(DebugTexts.CRASH_ANNOUNCED);
+				this.tell(EnumChatFormatting.YELLOW, DebugTexts.CRASH_ANNOUNCED, GameKey.COMBINATION.keyName(), GameKey.CRASH.keyName());
 			} else {
 				this.tell(EnumChatFormatting.RED, DebugTexts.CRASH_COUNTDOWN,
 						MathHelper.ceiling_float_int(left / (float) COUNTDOWN_STEP_MILLIS));

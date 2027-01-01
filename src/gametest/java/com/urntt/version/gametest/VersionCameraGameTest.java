@@ -295,6 +295,8 @@ final class VersionCameraGameTest implements ClientGameTest {
 				EntityPlayerSP player = client.thePlayer;
 				MouseHelper own = client.mouseHelper;
 				client.mouseHelper = mouse;
+				// And so does a frame, of which there may not have been one since then.
+				client.entityRenderer.updateCameraAndRender(1.0F, System.nanoTime());
 				client.gameSettings.smoothCamera = true;
 				float yaw = player.rotationYaw;
 				float pitch = player.rotationPitch;
@@ -445,23 +447,5 @@ final class VersionCameraGameTest implements ClientGameTest {
 
 	private static EntityRendererInvoker renderer(final Minecraft client) {
 		return (EntityRendererInvoker) client.entityRenderer;
-	}
-
-	/** A mouse that moves only when a test says so. */
-	private static final class ScriptedMouse extends MouseHelper {
-		private int right;
-		private int up;
-
-		private void move(final int newRight, final int newUp) {
-			this.right = newRight;
-			this.up = newUp;
-		}
-
-		@Override
-		public void mouseXYChange() {
-			this.deltaX = this.right;
-			this.deltaY = this.up;
-			this.move(0, 0);
-		}
 	}
 }

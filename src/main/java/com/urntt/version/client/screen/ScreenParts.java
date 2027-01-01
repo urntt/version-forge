@@ -1,5 +1,6 @@
 package com.urntt.version.client.screen;
 
+import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.recipe.RecipeBook;
 import java.io.IOException;
 import java.util.Optional;
@@ -136,8 +137,8 @@ public final class ScreenParts {
 		}
 		int x = Mouse.getEventX() * event.gui.width / this.minecraft.displayWidth;
 		int y = event.gui.height - Mouse.getEventY() * event.gui.height / this.minecraft.displayHeight - 1;
-		int wheel = Mouse.getEventDWheel();
-		if (this.hear(x, y, Mouse.getEventButton(), Mouse.getEventButtonState(), Integer.signum(wheel))) {
+		int lines = ClientProxy.mouseWheel().steps();
+		if (this.hear(x, y, Mouse.getEventButton(), Mouse.getEventButtonState(), lines)) {
 			event.setCanceled(true);
 		}
 	}

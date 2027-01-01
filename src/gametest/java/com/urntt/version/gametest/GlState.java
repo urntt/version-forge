@@ -21,6 +21,7 @@ final class GlState {
 	final int filter = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER);
 	final boolean hasDepth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
 	final boolean hasFog = GL11.glIsEnabled(GL11.GL_FOG);
+	final boolean hasTexture = GL11.glIsEnabled(GL11.GL_TEXTURE_2D);
 	final float lineWidth = GL11.glGetFloat(GL11.GL_LINE_WIDTH);
 	/** The light from blocks and from the sky, or nothing if it does not matter. */
 	final String light = light();

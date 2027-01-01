@@ -1,34 +1,34 @@
 package com.urntt.version.client.debug;
 
+import com.urntt.version.client.GameKey;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import java.util.Locale;
-import org.lwjgl.input.Keyboard;
 
 /**
  * What F3 does together with other keys, in the order in which F3 and Q list it. The game had such a list from 1.12 on; 26.1
  * no longer has it.
  */
 public enum DebugHelp {
-	RELOAD_CHUNKS(null, Keyboard.KEY_A),
-	HITBOXES(null, Keyboard.KEY_B),
-	COPY_LOCATION(Features.DEBUG_KEYS, Keyboard.KEY_C),
-	CLEAR_CHAT(null, Keyboard.KEY_D),
-	RENDER_DISTANCE(null, Keyboard.KEY_F),
-	CHUNK_BORDERS(Features.DEBUG_KEYS, Keyboard.KEY_G),
-	ADVANCED_TOOLTIPS(null, Keyboard.KEY_H),
-	COPY_TARGET(Features.DEBUG_KEYS, Keyboard.KEY_I),
-	SPECTATE(Features.MODE_SWITCHER, Keyboard.KEY_N),
-	PAUSE(null, Keyboard.KEY_P),
-	HELP(null, Keyboard.KEY_Q),
-	RELOAD_RESOURCES(null, Keyboard.KEY_T),
-	SWITCH_MODE(Features.MODE_SWITCHER, Keyboard.KEY_F4);
+	RELOAD_CHUNKS(null, GameKey.RELOAD_CHUNKS),
+	HITBOXES(null, GameKey.HITBOXES),
+	COPY_LOCATION(Features.DEBUG_KEYS, GameKey.COPY_LOCATION),
+	CLEAR_CHAT(null, GameKey.CLEAR_CHAT),
+	RENDER_DISTANCE(null, GameKey.RENDER_DISTANCE),
+	CHUNK_BORDERS(Features.DEBUG_KEYS, GameKey.CHUNK_BORDERS),
+	ADVANCED_TOOLTIPS(null, GameKey.ADVANCED_TOOLTIPS),
+	COPY_TARGET(Features.DEBUG_KEYS, GameKey.COPY_TARGET),
+	SPECTATE(Features.MODE_SWITCHER, GameKey.SPECTATE),
+	PAUSE(null, GameKey.PAUSE),
+	HELP(null, GameKey.HELP),
+	RELOAD_RESOURCES(null, GameKey.RELOAD_RESOURCES),
+	SWITCH_MODE(Features.MODE_SWITCHER, GameKey.SWITCH_MODE);
 
 	private final Feature feature;
-	private final int key;
+	private final GameKey key;
 
 	/** @param feature what has to be newer for it to work, or {@code null} if 1.8.9 has it, too */
-	DebugHelp(final Feature feature, final int key) {
+	DebugHelp(final Feature feature, final GameKey key) {
 		this.feature = feature;
 		this.key = key;
 	}
@@ -45,6 +45,6 @@ public enum DebugHelp {
 
 	/** What the line says to press. */
 	String keys() {
-		return "F3 + " + Keyboard.getKeyName(this.key);
+		return GameKey.COMBINATION.keyName() + " + " + this.key.keyName();
 	}
 }

@@ -105,7 +105,7 @@ class NewerFilesTest {
 	/** Songs and languages are too large to get them all at once. */
 	@Test
 	void songsAndLanguagesComeLater() {
-		assertEquals(new HashSet<>(Arrays.asList(Features.MUSIC.id(), Features.NAMES.id())), this.files.later().keySet());
+		assertEquals(new HashSet<>(Arrays.asList(Features.MUSIC.id(), Features.NAMES.id(), "music_toast")), this.files.later().keySet());
 		Set<NewerFile> later = new HashSet<>();
 		this.files.later().values().forEach(later::addAll);
 		for (NewerFile file : later) {

@@ -26,6 +26,11 @@ public final class Sprites {
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 
+	/** Draws one of {@code frames} square pictures that are below each other, whose white parts get {@code color}. */
+	public static void drawFrame(final String name, final int x, final int y, final int size, final int frame, final int frames, final int color) {
+		drawPart(name, x, y, 0, frame * size, size, size, size, frames * size, color);
+	}
+
 	/** Draws the part of a picture that starts at {@code u} and {@code v}. */
 	public static void drawPart(final String name, final int x, final int y, final int u, final int v, final int width, final int height,
 			final int wholeWidth, final int wholeHeight) {

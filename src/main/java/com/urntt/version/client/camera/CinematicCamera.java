@@ -41,7 +41,7 @@ public final class CinematicCamera {
 		double base = settings.mouseSensitivity * 0.6F + 0.2F;
 		double sensitivity = base * base * base * 8.0;
 		double share = this.frameSeconds * sensitivity;
-		double yawTurn = this.yaw.next(mouse.deltaX * sensitivity, share);
+		double yawTurn = this.yaw.next(MouseTurn.sideways(mouse) * sensitivity, share);
 		double pitchTurn = this.pitch.next(mouse.deltaY * sensitivity, share);
 		player.setAngles((float) yawTurn, (float) (settings.invertMouse ? -pitchTurn : pitchTurn));
 		return true;

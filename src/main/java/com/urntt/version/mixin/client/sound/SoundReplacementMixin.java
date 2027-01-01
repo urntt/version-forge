@@ -4,6 +4,7 @@ import com.urntt.version.client.ClientProxy;
 import com.urntt.version.feature.Features;
 import java.util.Map;
 import net.minecraft.client.audio.ISound;
+import net.minecraft.client.audio.SoundCategory;
 import net.minecraft.client.audio.SoundEventAccessorComposite;
 import net.minecraft.client.audio.SoundManager;
 import net.minecraft.client.audio.SoundPoolEntry;
@@ -38,7 +39,11 @@ public abstract class SoundReplacementMixin {
 	@Redirect(method = "playSound", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/audio/SoundEventAccessorComposite;cloneEntry()Lnet/minecraft/client/audio/SoundPoolEntry;"))
 	private SoundPoolEntry version$takeNewerFile(final SoundEventAccessorComposite event, final ISound sound) {
-		return ClientProxy.soundReplacements().entry(sound, event.cloneEntry());
+		SoundPoolEntry entry = ClientProxy.soundReplacements().entry(sound, event.cloneEntry());
+		if (event.getSoundCategory() == SoundCategory.MUSIC) {
+			ClientProxy.songToast().onSong(sound, entry.getSoundPoolEntryLocation().getResourcePath());
+		}
+		return entry;
 	}
 
 	@ModifyArg(method = "playSound", index = 9, at = @At(value = "INVOKE", remap = false,

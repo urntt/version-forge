@@ -1,6 +1,7 @@
 package com.urntt.version.client.debug;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.client.GameKey;
 import com.urntt.version.feature.Features;
 import java.io.IOException;
 import net.minecraft.client.Minecraft;
@@ -67,8 +68,8 @@ public final class ModeSwitcherScreen extends GuiScreen {
 		this.drawTexture(PANEL, middle - PANEL_LEFT, centerY - PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT, PANEL_FILE_SIZE);
 		this.drawCenteredString(this.fontRendererObj, I18n.format("gameMode." + this.selected.type.getName()), middle,
 				centerY - NAME_TOP, WHITE);
-		this.drawCenteredString(this.fontRendererObj, I18n.format(DebugTexts.NEXT_MODE, EnumChatFormatting.AQUA + "[ F4 ]"
-				+ EnumChatFormatting.RESET), middle, centerY + HINT_TOP, WHITE);
+		this.drawCenteredString(this.fontRendererObj, I18n.format(DebugTexts.NEXT_MODE, EnumChatFormatting.AQUA
+				+ "[ " + GameKey.SWITCH_MODE.keyName() + " ]" + EnumChatFormatting.RESET), middle, centerY + HINT_TOP, WHITE);
 
 		if (!this.knowsMouse) {
 			this.firstMouseX = mouseX;
@@ -112,7 +113,7 @@ public final class ModeSwitcherScreen extends GuiScreen {
 
 	@Override
 	protected void keyTyped(final char typed, final int key) throws IOException {
-		if (key == Keyboard.KEY_F4) {
+		if (GameKey.SWITCH_MODE.is(key)) {
 			this.knowsMouse = false;
 			this.selected = this.selected.next();
 		} else {
@@ -123,7 +124,7 @@ public final class ModeSwitcherScreen extends GuiScreen {
 	@Override
 	public void handleKeyboardInput() throws IOException {
 		super.handleKeyboardInput();
-		if (Keyboard.getEventKey() == Keyboard.KEY_F3 && !Keyboard.getEventKeyState()) {
+		if (GameKey.COMBINATION.is(Keyboard.getEventKey()) && !Keyboard.getEventKeyState()) {
 			if (this.selected.type != this.mc.playerController.getCurrentGameType()) {
 				this.keys.changeMode(this.selected.type);
 			}

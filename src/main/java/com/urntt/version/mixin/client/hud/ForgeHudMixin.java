@@ -5,6 +5,7 @@ import com.urntt.version.boat.Boats;
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.hud.EffectIcons;
 import com.urntt.version.client.hud.LocatorBar;
+import com.urntt.version.client.option.TextBackground;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import net.minecraft.client.Minecraft;
@@ -124,6 +125,7 @@ public abstract class ForgeHudMixin extends GuiIngame {
 	@Redirect(method = "renderRecordOverlay", at = @At(value = "INVOKE", remap = true,
 			target = "Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I"))
 	private int version$shadeMessage(final FontRenderer font, final String message, final int x, final int y, final int color) {
+		TextBackground.draw(font, message, x, y, color);
 		return VersionRules.client(Features.ACTION_BAR_SHADOW) == GameVersion.V26_4_1
 				? font.drawStringWithShadow(message, x, y, color) : font.drawString(message, x, y, color);
 	}

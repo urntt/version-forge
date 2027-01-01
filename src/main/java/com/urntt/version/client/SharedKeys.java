@@ -40,7 +40,10 @@ public final class SharedKeys {
 
 	/** Whether the key itself is down, no matter which binding hears of it. */
 	public static boolean isHeld(final KeyBinding binding) {
-		int key = binding.getKeyCode();
+		return isHeld(binding.getKeyCode());
+	}
+
+	static boolean isHeld(final int key) {
 		return key < 0 ? Mouse.isButtonDown(key - FIRST_MOUSE_BUTTON) : key != Keyboard.KEY_NONE && Keyboard.isKeyDown(key);
 	}
 }

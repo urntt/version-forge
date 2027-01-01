@@ -25,9 +25,15 @@ public final class SettingKeys {
 	public static final String FOLLOW_SERVER = PREFIX + "follow_server";
 	public static final String SUGGESTED = PREFIX + "suggested";
 
-	/** How a percentage and a number of blocks, seen across, are written. */
+	/** How a percentage, a time, and a number of blocks, seen across, are written. */
 	public static final String PERCENT = PREFIX + "percent";
+	public static final String SECONDS = PREFIX + "seconds";
+	public static final String BLOCKS = PREFIX + "blocks";
+	public static final String CHUNKS = PREFIX + "chunks";
 	public static final String SQUARE = PREFIX + "square";
+
+	public static final String SOUND_DEVICE = PREFIX + "sound_device";
+	public static final String SOUND_DEVICE_DEFAULT = SOUND_DEVICE + ".default";
 
 	public static final String NEWER_ASSETS = PREFIX + "newer_assets";
 

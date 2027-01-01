@@ -12,6 +12,10 @@ public interface PlayingSoundsAccessor {
 	@Accessor("playingSounds")
 	Map<String, ISound> version$playing();
 
+	/** Whether the sounds have started. */
+	@Accessor("loaded")
+	boolean version$isLoaded();
+
 	@Accessor("delayedSounds")
 	Map<ISound, Integer> version$delayed();
 }

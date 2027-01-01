@@ -4,11 +4,9 @@ import static com.urntt.version.gametest.ClientGameTestContext.LOGGER;
 
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
-import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 import java.util.function.ToDoubleFunction;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -113,28 +111,10 @@ final class FogPicture {
 
 	/** The colors of the picture, from the bottom left. */
 	private int[] draw() {
-		EntityRenderer renderer = this.client.entityRenderer;
 		int clouds = this.client.gameSettings.clouds;
-		boolean isBobbing = this.client.gameSettings.viewBobbing;
 		this.client.gameSettings.clouds = 0;
-		this.client.gameSettings.viewBobbing = false;
-		Internals.set(renderer, EntityRenderer.class, "renderHand", false);
-		this.client.thePlayer.rotationYaw = this.yaw;
-		this.client.thePlayer.prevRotationYaw = this.yaw;
-		this.client.thePlayer.rotationPitch = PITCH;
-		this.client.thePlayer.prevRotationPitch = PITCH;
-		this.client.getFramebuffer().bindFramebuffer(true);
-		renderer.renderWorld(1.0F, System.nanoTime());
-		ByteBuffer bytes = BufferUtils.createByteBuffer(this.width * this.height * 4);
-		GL11.glReadPixels(0, 0, this.width, this.height, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, bytes);
-		int[] colors = new int[this.width * this.height * COLORS];
-		for (int i = 0; i < colors.length; i++) {
-			colors[i] = bytes.get(i / COLORS * 4 + i % COLORS) & BYTE;
-		}
-		Internals.set(renderer, EntityRenderer.class, "renderHand", true);
+		int[] colors = WorldPicture.draw(this.client, this.yaw, PITCH);
 		this.client.gameSettings.clouds = clouds;
-		this.client.gameSettings.viewBobbing = isBobbing;
-		GlStateManager.disableFog();
 		return colors;
 	}
 

@@ -26,15 +26,18 @@ public final class NewerAssetEvents {
 	private final NewerTextures newerTextures;
 	private final NewerSongs songs;
 	private final NewerNames names;
+	private final SongNames songNames;
 	/** Whether the title screen has been drawn since the game started. */
 	private boolean titleDrawn;
 
-	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets, final NewerTextures newerTextures, final NewerNames names) {
+	private NewerAssetEvents(final Minecraft minecraft, final NewerAssets assets, final NewerTextures newerTextures, final NewerNames names,
+			final SongNames songNames) {
 		this.minecraft = minecraft;
 		this.assets = assets;
 		this.newerTextures = newerTextures;
 		this.songs = new NewerSongs(assets);
 		this.names = names;
+		this.songNames = songNames;
 	}
 
 	/** Looks for the files and adds them to the game's resources, before it loads them for the first time. */
@@ -57,7 +60,8 @@ public final class NewerAssetEvents {
 				feature -> isUsed(controller, feature.id()));
 		packs.add(newerTextures.pack());
 		MinecraftForge.EVENT_BUS.register(newerTextures);
-		return new NewerAssetEvents(minecraft, assets, newerTextures, names);
+		return new NewerAssetEvents(minecraft, assets, newerTextures, names,
+				new SongNames(minecraft, assets, () -> isUsed(controller, NewerOption.MUSIC_TOAST.id())));
 	}
 
 	/**
@@ -99,6 +103,11 @@ public final class NewerAssetEvents {
 	/** The newer release's names of blocks, items, and mobs. */
 	public NewerNames names() {
 		return this.names;
+	}
+
+	/** What the background music is called. */
+	public SongNames songNames() {
+		return this.songNames;
 	}
 
 	/** The files themselves, for the game test. */
@@ -154,5 +163,6 @@ public final class NewerAssetEvents {
 			this.assets.tickInWorld();
 		}
 		this.names.tick();
+		this.songNames.tick();
 	}
 }

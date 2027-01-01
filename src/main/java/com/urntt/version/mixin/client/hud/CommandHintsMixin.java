@@ -2,6 +2,7 @@ package com.urntt.version.mixin.client.hud;
 
 import com.google.common.collect.ObjectArrays;
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.ClientProxy;
 import com.urntt.version.client.hud.CommandHints;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
@@ -84,12 +85,12 @@ public abstract class CommandHintsMixin extends GuiScreen {
 		}
 	}
 
-	/** Each turn of the wheel moves the list by a line. It never comes together with a button. */
+	/** Each step of the wheel moves the list by a line. It never comes together with a button. */
 	@Inject(method = "handleMouseInput", at = @At("HEAD"), cancellable = true)
 	private void version$scroll(final CallbackInfo ci) {
-		int wheel = Mouse.getEventDWheel();
-		if (this.version$hints != null && wheel != 0 && this.version$hints.onWheel(Mouse.getEventX() * this.width / this.mc.displayWidth,
-				this.height - Mouse.getEventY() * this.height / this.mc.displayHeight - 1, Integer.signum(wheel))) {
+		int lines = this.version$hints == null ? 0 : ClientProxy.mouseWheel().steps();
+		if (lines != 0 && this.version$hints.onWheel(Mouse.getEventX() * this.width / this.mc.displayWidth,
+				this.height - Mouse.getEventY() * this.height / this.mc.displayHeight - 1, lines)) {
 			ci.cancel();
 		}
 	}

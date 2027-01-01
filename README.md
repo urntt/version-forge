@@ -293,19 +293,43 @@ The menus of 26.4.1 have options that 1.8.9 lacks. They and Swing on Clicks, whi
 | --- | --- |
 | FOV Effects | How much sprinting, flying, speed, drawing a bow, water, and dying change the field of view. 1.8.9: 100%. |
 | Distortion Effects | How much nausea and Nether portals distort the view. Below 100%, a green light at the edges of the screen shows nausea. 1.8.9: 100%. |
+| Damage Tilt | How far your view tilts when you are hurt. 1.8.9: 100%. |
+| Hide Sky Flashes | Lightning does not light up the sky and the world. You still see the bolt and hear the thunder. |
 | Glint Speed, Glint Strength | How fast and how bright the enchantment glint is, while [Enchantment Glint](docs/behavior.md#enchantment-glint-glint-display) is 26.4.1's. |
 | Attack Indicator | Where a bar or a sword shows how far your attack has charged, while [Attack Cooldown](docs/behavior.md#attack-cooldown-attack_cooldown-server-rule) is 26.4.1's: below the crosshair, next to the hotbar, or nowhere. |
 | Swing on Clicks | Clicks while you block, eat, or draw a bow swing your arm too, on your screen only: they hit nothing, and the server is not told. Needs 1.7.10's [Swing While Using Items](docs/behavior.md#swing-while-using-items-swing_while_using-display). |
 | Biome Blend | How many blocks around the colors of grass, leaves, and water are mixed from. 1.8.9: 3x3, up to 15x15. |
+| Entity Distance | From how far away entities are drawn, from 50% to 500% of 1.8.9's distance. More than 100% also needs a server that tells of entities that far away, as your own worlds do. |
+| Chunk Fade | New chunks appear out of the fog, over up to 2 seconds. |
+| Simulation Distance | In your own world, entities move and plants grow only this many chunks around you, from 5 to 32, even if you see farther. 1.8.9: everywhere within the render distance. |
+| Cloud Distance | How far clouds are drawn, up to 128 chunks; they fade the farther away they are. 1.8.9: about 25 chunks, without fading. |
+| Weather Effect Radius | How many blocks around you rain and snow are drawn, from 3 to 10. 1.8.9: 10, or 5 with fast graphics. |
+| Reduce FPS When | Fewer frames to save power: 10 per second while the window is minimized, or also 30 after a minute without mouse and keyboard and 10 after ten. |
 | Bold Outline | A bright line with a black border around the block you aim at. |
 | Subtitles | The names of the sounds around you in the bottom right corner, with an arrow to those that are not in front of you. Works with the volume at zero. Sounds of other mods have no names unless those mods bring them. |
 | Chat Drafts | A message you did not send is there again when you open the chat, in gray. Backspace deletes it at once. |
+| Chat Line Spacing | More room between the lines of the chat. |
+| Chat Delay | When many players write at once, the chat shows their messages one after the other, up to 6 seconds apart. A line below the chat tells how many are waiting; click it to see the next one now. |
+| Text Background, Text Background Opacity | How dark the background of the chat is, or also that of names, scores, the list of players, subtitles, titles, and messages above the hotbar. 1.8.9: 50%, only the chat. |
 | Toggle Sneak, Toggle Sprint | You sneak until you press the key again, or sprint whenever you can. |
 | Sprint Window | Within how many ticks a second tap on the forward key starts a sprint. 1.8.9: 7, up to 10. Off: double-tapping never does. |
 | Toggle Attack, Toggle Use | The keys for attacking and using stay down until you press them again. Client feel: on servers without the mod only where the [multiplayer mode](#usage) allows it. |
+| Invert Mouse X | The view turns left when you move the mouse to the right, and right when you move it to the left. |
+| Scroll Sensitivity | How far each step of the mouse wheel scrolls, from 0.01 to 10. 1.8.9: 1. |
+| Discrete Scrolling | On, as in 1.8.9: every movement of the wheel counts as a whole step. Off: the small movements of a touchpad add up to steps. |
 | Left Main Hand | You hold things in your left hand, and the offhand is the right one. Other players with the mod see it if the server has the mod too. |
 | Auto-Jump | You jump by yourself when you walk against something that is up to one block high. Client feel: on servers without the mod only where the [multiplayer mode](#usage) allows it. |
 | Operator Items Tab | The creative inventory has another page with the command block, the minecart with one, and the barrier. |
+| Interface Volume | How loud buttons and the messages of advancements are. |
+| Music Frequency | How long the breaks between songs are: at most 10 minutes, or always 5 seconds. For the music of both versions. |
+| Music Toast | The name of the song that plays in the upper left corner: in the pause menu, or also for some seconds when it starts. |
+| Sound Device | Where the sounds go, for example to your headphones or your speakers. 1.8.9: always to the device of the system. |
+| Directional Audio | The sounds are mixed for headphones (HRTF), so that you hear better where they come from. |
+| Menu Background Blur | How blurred the world behind menus is, from 0 to 10. 1.8.9: 0. |
+| High Contrast | Buttons, menus, lists, and tooltips are black with bright edges, also over resource packs. |
+| Monochrome Logo | The game starts with a white logo on black instead of a red and black one on white. |
+| Hide Splash Texts | The title screen has no yellow text beside the logo. |
+| Panorama Speed | How fast the landscape behind the title screen turns, from 0 to 100%. 1.8.9: 100%. |
 
 ## Installation
 
@@ -329,6 +353,8 @@ The mod adds these key bindings in **Options → Controls**; the first two are u
 - **Swap Item With [Offhand](docs/behavior.md#offhand-offhand-server-rule)** (F) lets the hands change their items while Offhand is 26.4.1's on the server, and swaps a slot with the offhand if the cursor is on one. It leaves the key to other bindings too.
 - **Repeat Last Recipe or Trade** (R) puts in what the recipe or trade you chose last takes once more, while [Recipe Book](docs/behavior.md#recipe-book-recipe_book-client-feel) or [Trade List](docs/behavior.md#trade-list-trade_list-client-feel) is 26.4.1's and that window is open. It leaves the key to other bindings too.
 - **[Advancements](docs/behavior.md#advancements-advancements-server-rule)** (L) opens the advancements while they are 26.4.1's on the server, and also leaves the key to other bindings.
+- **Hide Interface** (F1), **How a Spectated Mob Sees** (F4), and **Spectator Menu** (middle mouse button), which 1.8.9 has without letting you change their keys.
+- Everything under **Debug**: the debug screen, the key you hold for the others, and each key that does something with it, such as F3+A. Each is on its usual key until you change it, and never takes that key away from another binding.
 
 The configuration screen, from top to bottom:
 
@@ -754,19 +780,43 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | --- | --- |
 | 视场角效果 | 疾跑、飞行、速度、拉弓、水和死亡改变视野的程度。1.8.9：100%。 |
 | 屏幕扭曲效果 | 反胃和下界传送门扭曲画面的程度。低于 100% 时，屏幕边缘的绿光会表示反胃。1.8.9：100%。 |
+| 受伤抖动效果 | 受伤时视角倾斜的幅度。1.8.9：100%。 |
+| 隐藏天空闪烁效果 | 闪电不会照亮天空和世界，闪电本身和雷声不变。 |
 | 附魔光效速度、附魔光效强度 | 附魔光效移动的快慢和亮度，在“[附魔光效](docs/behavior.md#enchantment-glint-glint-display)”选 26.4.1 时有效。 |
 | 攻击指示器 | 在哪里显示攻击蓄力的进度：准星下方、快捷栏旁，或者不显示。在“[攻击冷却](docs/behavior.md#attack-cooldown-attack_cooldown-server-rule)”选 26.4.1 时有效。 |
 | 点击时也挥手 | 格挡、吃喝或拉弓时点击也会挥手，只显示在你自己的画面上：打不到任何东西，也不会告诉服务器。“[使用物品时挥手](docs/behavior.md#swing-while-using-items-swing_while_using-display)”设为 1.7.10 时才有效。 |
 | 生物群系过渡 | 草、树叶和水的颜色按周围多少格混合。1.8.9：3×3，最大 15×15。 |
+| 实体渲染距离 | 多远以内的实体会显示：1.8.9 距离的 50% 到 500%。超过 100% 时还需要服务器告诉客户端更远的实体，自己的世界会这样做。 |
+| 区块淡入 | 新区块从雾里慢慢变清楚，最长 2 秒。 |
+| 模拟距离 | 在自己的世界里，只有你周围这么多个区块内的实体会活动、植物会生长，5 到 32 个，看得更远也一样。1.8.9：渲染距离以内都会。 |
+| 云层距离 | 多远以内的云会显示，最多 128 个区块，越远越淡。1.8.9：约 25 个区块，不会变淡。 |
+| 天气效果半径 | 你周围多少格以内会画出雨和雪，3 到 10 格。1.8.9：10 格，流畅画质下 5 格。 |
+| 降低帧率 | 少画一些帧来省电：窗口最小化时每秒 10 帧；选“无操作时”的话，一分钟没有动鼠标和键盘后是 30 帧，十分钟后是 10 帧。 |
 | 醒目线框 | 瞄准的方块用带黑边的亮色线框。 |
 | 声音字幕 | 在右下角用文字显示周围的声音，不在前方的用箭头指出方向。音量为零时也有效。别的模组的声音没有名字，除非那个模组自带。 |
 | 保存聊天草稿 | 没发出的消息在下次打开聊天栏时还在，显示为灰色。按一次退格键就会全部删除。 |
+| 聊天行距 | 聊天栏里各行之间多留一些空隙。 |
+| 聊天延迟 | 很多玩家同时说话时，消息一条一条地显示，最多隔 6 秒。聊天栏下面有一行写着还有几条，点击它可以马上看下一条。 |
+| 文本背景、文本背景不透明度 | 聊天栏背景的深浅，也可以用在名字、记分板、玩家列表、字幕、标题和快捷栏上方的文字上。1.8.9：50%，只有聊天栏。 |
 | 潜行：切换、疾跑：切换 | 按一下开始潜行，再按一下停止；疾跑则是按一下后，能疾跑时就一直疾跑。 |
 | 疾跑间隔 | 双击前进键时，第二下要在多少刻之内按下才会开始疾跑。1.8.9 是 7，最多 10。关闭后双击不会开始疾跑。 |
 | 攻击：切换、使用：切换 | 攻击键和使用键按一下就一直按着，直到再按一下。属于客户端手感：在没装本模组的服务器上，只有[多人游戏模式](#使用)允许时才有效。 |
+| 反转鼠标X轴 | 鼠标往右移时视角向左转，往左移时向右转。 |
+| 滚轮灵敏度 | 滚轮每动一格滚动多远，0.01 到 10。1.8.9：1。 |
+| 离散滚动 | 打开时和 1.8.9 一样，滚轮每次转动都算一整格。关闭后，触摸板的小移动会攒够一格才算。 |
 | 主手为左手 | 用左手拿东西，副手在右边。服务器也装了模组时，其他装了模组的玩家也会看到。 |
 | 自动跳跃 | 客户端手感：走到不超过一格高的东西前面时自动跳上去。没装模组的服务器上，要[多人游戏模式](#使用)允许才有效。 |
 | 管理员用品标签页 | 创造模式物品栏多一页，放命令方块、命令方块矿车和屏障。 |
+| 用户界面音量 | 按钮和进度提示的音量。 |
+| 音乐播放频率 | 两首音乐之间停多久：最多 10 分钟，或者总是 5 秒。两个版本的音乐都有效。 |
+| 音乐弹窗 | 在左上角显示正在播放的音乐的名字：在暂停菜单里，或者开始播放时也显示几秒。 |
+| 声音设备 | 声音从哪里出来，比如耳机或音箱。1.8.9：总是用系统的默认设备。 |
+| 定向音频 | 按耳机来混合声音(HRTF)，更容易听出声音从哪里来。 |
+| 菜单背景模糊 | 菜单后面的世界有多模糊，0 到 10。1.8.9：0。 |
+| 高对比度 | 按钮、菜单、列表和提示框变成黑底加亮边，装了材质包也有效。 |
+| 黑白徽标 | 启动画面是黑底白色的徽标，而不是白底的红黑徽标。 |
+| 隐藏闪烁标语 | 主菜单的标题旁边不显示黄色的字。 |
+| 全景图速度 | 主菜单后面的风景转得多快，0 到 100%。1.8.9：100%。 |
 
 ## 安装
 
@@ -790,6 +840,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 - **与副手交换物品**(F)让两只手互换物品，服务器上的“[副手](docs/behavior.md#offhand-offhand-server-rule)”是 26.4.1 时有效；在物品栏里指着一个格子按，会把那格的物品和副手互换。别的功能也用这个键时同样不受影响。
 - **重复上次的配方或交易**(R)把上次选的配方或交易需要的物品再放一次，“[配方书](docs/behavior.md#recipe-book-recipe_book-client-feel)”或“[交易列表](docs/behavior.md#trade-list-trade_list-client-feel)”是 26.4.1 并且开着那个界面时有效，同样不影响用这个键的别的功能。
 - **进度**(L)打开进度界面，服务器上的“[进度](docs/behavior.md#advancements-advancements-server-rule)”是 26.4.1 时有效，同样不影响用这个键的别的功能。
+- **隐藏界面**(F1)、**旁观生物时的视觉效果**(F4)和**旁观者菜单**(鼠标中键)：1.8.9 本来就有，但不能改键。
+- “**调试**”里的全部按键：调试屏幕、和其他键一起按住的组合键，以及 F3+A 这样的每一个组合。改之前都是原来的键，也不会抢走别的功能用的键。
 
 设置界面从上到下依次是：
 

@@ -1,5 +1,6 @@
 package com.urntt.version.mixin.entity;
 
+import com.urntt.version.VersionMod;
 import com.urntt.version.VersionRules;
 import com.urntt.version.combat.KeptSpeed;
 import com.urntt.version.entity.Bouncing;
@@ -42,6 +43,8 @@ public abstract class EntityTrackerEntryMixin {
 	private static final double LEAST_SPEED = Math.sqrt(1.0E-7);
 
 	@Shadow
+	public int trackingDistanceThreshold;
+	@Shadow
 	public Entity trackedEntity;
 	@Shadow
 	public Set<EntityPlayerMP> trackingPlayers;
@@ -58,6 +61,13 @@ public abstract class EntityTrackerEntryMixin {
 	private void version$startTick(final List<EntityPlayer> players, final CallbackInfo info) {
 		this.version$report.startTick(this.trackedEntity, ((Bouncing) this.trackedEntity).version$takeBounce());
 		this.version$reported = false;
+	}
+
+	/** The host of a world can choose to see entities from farther away, and then has to know of them. */
+	@Redirect(method = "func_180233_c", at = @At(value = "FIELD", opcode = Opcodes.GETFIELD,
+			target = "Lnet/minecraft/entity/EntityTrackerEntry;trackingDistanceThreshold:I"))
+	private int version$scaleDistance(final EntityTrackerEntry entry) {
+		return (int) (this.trackingDistanceThreshold * VersionMod.proxy.entityDistance());
 	}
 
 	@ModifyConstant(method = "updatePlayerList", constant = @Constant(intValue = 4))

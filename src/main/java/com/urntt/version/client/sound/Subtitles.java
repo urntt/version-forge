@@ -5,6 +5,7 @@ import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 import com.urntt.version.VersionMod;
 import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.client.option.TextBackground;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -141,7 +142,8 @@ public final class Subtitles {
 			Vec3 direction = last.position.subtract(ears).normalize();
 			int brightness = subtitle.brightness(last);
 			int color = brightness << 16 | brightness << 8 | brightness;
-			Gui.drawRect(x - halfWidth - 1, y - HALF_TEXT_HEIGHT - 1, x + halfWidth + 1, y + HALF_TEXT_HEIGHT + 1, BACKGROUND);
+			Gui.drawRect(x - halfWidth - 1, y - HALF_TEXT_HEIGHT - 1, x + halfWidth + 1, y + HALF_TEXT_HEIGHT + 1,
+					TextBackground.of(BACKGROUND));
 			GlStateManager.enableBlend();
 			if (forwards.dotProduct(direction) <= IN_VIEW) {
 				double rightness = right.dotProduct(direction);

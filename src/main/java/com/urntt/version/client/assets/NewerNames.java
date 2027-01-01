@@ -12,11 +12,8 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IResource;
@@ -25,8 +22,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import org.apache.commons.io.IOUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * {@link Features#NAMES}: the newer release's names of blocks, items, mobs, effects, and enchantments in the player's
@@ -34,7 +29,6 @@ import org.apache.logging.log4j.Logger;
  * as a language file of the mod, but not over those that the player's resource packs change.
  */
 public final class NewerNames {
-	private static final Logger LOGGER = LogManager.getLogger();
 	private static final String LIST = "/assets/version/newer_assets/names.json";
 	/** What the names of things are called that have none of their own in 1.8.9, such as the two mushrooms. */
 	private static final String OWN = "version.name.";
@@ -49,15 +43,9 @@ public final class NewerNames {
 	}
 
 	private final Minecraft minecraft;
-	private final NewerAssets assets;
-	private final BooleanSupplier isOn;
+	private final NewerTexts texts;
 	/** The newer release's names for the texts by the keys that they have here. */
 	private final Map<String, String> newerKeys = new HashMap<>();
-	/** The language whose names the mod last looked for, or {@code null} for none, and how often the player had answered then. */
-	private String language;
-	private int answers;
-	/** The names that are being read or downloaded, or {@code null}. */
-	private CompletableFuture<Map<String, String>> search;
 	/** The names by the keys here, which the game's server in a single player world reads on its own thread. */
 	private volatile Map<String, String> names = Collections.emptyMap();
 	/** The keys that the player's resource packs have texts for. */
@@ -65,8 +53,7 @@ public final class NewerNames {
 
 	NewerNames(final Minecraft minecraft, final NewerAssets assets, final BooleanSupplier isOn) {
 		this.minecraft = minecraft;
-		this.assets = assets;
-		this.isOn = isOn;
+		this.texts = new NewerTexts(minecraft, assets, isOn, this::select);
 		JsonObject list = this.list();
 		list.getAsJsonObject("translations").entrySet().forEach(name -> this.newerKeys.put(name.getKey(), name.getValue().getAsString()));
 		for (String kind : new String[] {"items", "entities"}) {
@@ -88,60 +75,18 @@ public final class NewerNames {
 
 	/** Takes the names that are there already, before the game loads its languages for the first time. */
 	void start() {
-		this.language = this.wanted();
-		NewerFile file = this.file();
-		if (file != null && this.assets.find(file)) {
-			this.names = this.read(file);
-		}
+		this.names = this.texts.findNow();
 	}
 
-	/** The language whose names should show, or {@code null} for those of 1.8.9. */
-	private String wanted() {
-		return this.isOn.getAsBoolean() ? this.minecraft.gameSettings.language : null;
-	}
-
-	/** The newer release's file for the language, or {@code null} if it does not have that language. */
-	private NewerFile file() {
-		return this.language == null ? null : this.assets.files().language(this.language.toLowerCase(Locale.ROOT));
-	}
-
-	/** Looks for the names after a change of the settings, and shows them once they are there. */
+	/** Shows the names once they are there, or no longer. */
 	void tick() {
-		String wanted = this.wanted();
-		boolean canTryAgain = this.names.isEmpty() && this.answers != this.assets.answers();
-		if (!Objects.equals(wanted, this.language) || canTryAgain) {
-			this.language = wanted;
-			this.answers = this.assets.answers();
-			NewerFile file = this.file();
-			this.search = file == null ? CompletableFuture.completedFuture(Collections.emptyMap())
-					: this.assets.later(() -> this.assets.fetch(file) ? this.read(file) : Collections.emptyMap());
-		}
-		if (this.search != null && this.search.isDone()) {
-			Map<String, String> found = this.search.handle(this::orNone).join();
-			this.search = null;
-			if (!found.equals(this.names)) {
-				this.names = found;
-				this.minecraft.getLanguageManager().onResourceManagerReload(this.minecraft.getResourceManager());
-			}
-		}
+		this.texts.tick().ifPresent(found -> {
+			this.names = found;
+			this.minecraft.getLanguageManager().onResourceManagerReload(this.minecraft.getResourceManager());
+		});
 	}
 
-	private Map<String, String> orNone(final Map<String, String> found, final Throwable problem) {
-		if (problem != null) {
-			LOGGER.warn("Could not get the newer names", problem);
-			return Collections.emptyMap();
-		}
-		return found;
-	}
-
-	private Map<String, String> read(final NewerFile file) {
-		JsonObject texts;
-		try (Reader reader = new InputStreamReader(this.assets.open(file), StandardCharsets.UTF_8)) {
-			texts = new JsonParser().parse(reader).getAsJsonObject();
-		} catch (IOException e) {
-			LOGGER.warn("Could not read the newer names", e);
-			return Collections.emptyMap();
-		}
+	private Map<String, String> select(final JsonObject texts) {
 		Map<String, String> found = new HashMap<>();
 		for (Map.Entry<String, String> name : this.newerKeys.entrySet()) {
 			if (texts.has(name.getValue())) {
@@ -156,12 +101,12 @@ public final class NewerNames {
 						text.getValue().getAsString());
 			}
 		}
-		return Collections.unmodifiableMap(found);
+		return found;
 	}
 
 	/** Whether the names are there for the language file at {@code path}. */
 	boolean has(final String path) {
-		return this.language != null && !this.names.isEmpty() && path.equals("lang/" + this.language + ".lang");
+		return this.texts.has(path);
 	}
 
 	/** The content of the language file. */

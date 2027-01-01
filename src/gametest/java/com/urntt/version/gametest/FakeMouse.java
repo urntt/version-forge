@@ -62,6 +62,12 @@ final class FakeMouse {
 		send(context, x, y, 1, false, 0);
 	}
 
+	/** Presses and releases any button, while no screen is open. */
+	static void tap(final ClientGameTestContext context, final int button) {
+		send(context, 0, 0, button, true, 0);
+		send(context, 0, 0, button, false, 0);
+	}
+
 	/** Drags with the left button from {@code fromY} to each of {@code toY}. */
 	static void drag(final ClientGameTestContext context, final int x, final int fromY, final int... toY) {
 		send(context, x, fromY, 0, true, 0);
@@ -76,13 +82,26 @@ final class FakeMouse {
 		send(context, x, y, NO_BUTTON, false, steps * WHEEL_STEP);
 	}
 
+	/** Moves the wheel by {@code parts} of what an ordinary one moves at once, which is {@value #WHEEL_STEP}. */
+	static void turnWheelPartly(final ClientGameTestContext context, final int x, final int y, final int parts) {
+		send(context, x, y, NO_BUTTON, false, parts);
+	}
+
+	/** Moves the wheel for something that reads the mouse itself while it is drawn. */
+	static void turnWheelNow(final int parts) {
+		install();
+		EVENTS.add(new int[] {NO_BUTTON, 0, 0, 0, parts});
+		Mouse.poll();
+	}
+
 	private static void send(final ClientGameTestContext context, final int x, final int y, final int button, final boolean isPressed,
 			final int wheel) {
 		context.runOnClient(client -> {
 			install();
 			GuiScreen screen = client.currentScreen;
-			EVENTS.add(new int[] {button, isPressed ? 1 : 0, middle(x, client.displayWidth, screen.width),
-					client.displayHeight - 1 - middle(y, client.displayHeight, screen.height), wheel});
+			// Without a screen, the place does not matter.
+			EVENTS.add(new int[] {button, isPressed ? 1 : 0, screen == null ? 0 : middle(x, client.displayWidth, screen.width),
+					screen == null ? 0 : client.displayHeight - 1 - middle(y, client.displayHeight, screen.height), wheel});
 		});
 		// The game polls the mouse at the end of a frame, and screens read it at the start of a tick.
 		context.waitForFrames(1);

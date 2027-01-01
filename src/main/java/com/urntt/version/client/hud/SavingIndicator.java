@@ -1,6 +1,7 @@
 package com.urntt.version.client.hud;
 
 import com.urntt.version.VersionRules;
+import com.urntt.version.client.option.TextBackground;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import net.minecraft.client.Minecraft;
@@ -76,8 +77,11 @@ public final class SavingIndicator {
 		GlStateManager.disableLighting();
 		GlStateManager.enableBlend();
 		GlStateManager.tryBlendFuncSeparate(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO);
-		font.drawStringWithShadow(text, screen.getScaledWidth() - font.getStringWidth(text) - DISTANCE,
-				screen.getScaledHeight() - font.FONT_HEIGHT - DISTANCE, alpha << ALPHA_SHIFT | WHITE);
+		int x = screen.getScaledWidth() - font.getStringWidth(text) - DISTANCE;
+		int y = screen.getScaledHeight() - font.FONT_HEIGHT - DISTANCE;
+		int color = alpha << ALPHA_SHIFT | WHITE;
+		TextBackground.draw(font, text, x, y, color);
+		font.drawStringWithShadow(text, x, y, color);
 		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 }

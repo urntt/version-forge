@@ -228,6 +228,8 @@ public final class VersionOneConfig extends Config implements EditableSettings {
 							option.valueKeys().stream().map(this.english::text).toArray(String[]::new), getter, setter));
 				}
 			}
+			section.addButton(SettingKeys.SOUND_DEVICE, SettingKeys.SOUND_DEVICE + SettingKeys.DESCRIPTION,
+					this.english.text(SettingKeys.ONECONFIG_OPEN), () -> GuiUtils.displayScreen(new VersionConfigScreen(null)));
 		}
 
 		/** The options under one header of a tab. */

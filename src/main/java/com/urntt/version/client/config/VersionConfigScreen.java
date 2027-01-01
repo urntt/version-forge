@@ -6,6 +6,7 @@ import com.urntt.version.client.assets.NewerAssetEvents;
 import com.urntt.version.client.compat.OneConfigBridge;
 import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.client.option.OptionValues;
+import com.urntt.version.client.sound.SoundOutput;
 import com.urntt.version.feature.Category;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
@@ -16,9 +17,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -29,7 +32,6 @@ import net.minecraft.client.gui.GuiListExtended;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.MathHelper;
 import org.lwjgl.input.Keyboard;
 
 /**
@@ -43,6 +45,9 @@ import org.lwjgl.input.Keyboard;
 public final class VersionConfigScreen extends GuiScreen {
 	private static final int DONE_BUTTON_ID = 200;
 	private static final int ROW_WIDTH = 310;
+	/** What stays free beside the text on a button. */
+	private static final int BUTTON_MARGIN = 4;
+	private static final String ELLIPSIS = "...";
 	private static final int HALF_WIDTH = 150;
 	/** Three presets share a row. */
 	private static final int PRESET_WIDTH = 100;
@@ -63,6 +68,7 @@ public final class VersionConfigScreen extends GuiScreen {
 	/** The buttons in the list by the translation key of their caption, with the version for presets. */
 	private final Map<String, Option> options = new LinkedHashMap<>();
 	private OptionList optionList;
+	private final List<String> soundDevices = ClientProxy.soundOutput().devices();
 
 	/**
 	 * Creates the screen. Forge's mod list calls this constructor reflectively.
@@ -178,6 +184,32 @@ public final class VersionConfigScreen extends GuiScreen {
 		for (int first = 0; first < options.size(); first += 2) {
 			entries.add(this.row(options.subList(first, Math.min(first + 2, options.size())).toArray(new Option[0])));
 		}
+		this.addSoundDevice(entries);
+	}
+
+	/** Adds the button that goes through the devices for the sounds, which also works in OneConfig mode. */
+	private void addSoundDevice(final List<Entry> entries) {
+		String chosen = this.config.soundDevice();
+		Set<String> devices = new LinkedHashSet<>();
+		devices.add(SoundOutput.DEFAULT);
+		devices.addAll(this.soundDevices);
+		// It may not be plugged in right now.
+		devices.add(chosen);
+		entries.add(this.row(new CycleOption<>(SettingKeys.SOUND_DEVICE, ROW_WIDTH, new ArrayList<>(devices), chosen,
+				this.config.mode() != ConfigMode.DISABLED,
+				device -> device.equals(SoundOutput.DEFAULT) ? I18n.format(SettingKeys.SOUND_DEVICE_DEFAULT) : this.shorten(device),
+				device -> {
+					String description = I18n.format(SettingKeys.SOUND_DEVICE + SettingKeys.DESCRIPTION);
+					return device.equals(this.shorten(device)) ? Collections.singletonList(description) : Arrays.asList(device, description);
+				},
+				this.config::setSoundDevice)));
+	}
+
+	/** Leaves out the end of a name that does not fit on its button, which the tooltip then has. */
+	private String shorten(final String device) {
+		int room = ROW_WIDTH - 2 * BUTTON_MARGIN - this.fontRendererObj.getStringWidth(Texts.labelled(SettingKeys.SOUND_DEVICE, ""));
+		return this.fontRendererObj.getStringWidth(device) <= room ? device
+				: this.fontRendererObj.trimStringToWidth(device, room - this.fontRendererObj.getStringWidth(ELLIPSIS)) + ELLIPSIS;
 	}
 
 	/** Adds the button that opens the screen about the newer sounds and textures, which works in every mode. */
@@ -574,17 +606,11 @@ public final class VersionConfigScreen extends GuiScreen {
 
 		private void drag(final int mouseX) {
 			float place = (mouseX - this.button.xPosition - HANDLE_WIDTH / 2) / (float) (this.button.width - HANDLE_WIDTH);
-			float share = Math.max(0.0F, Math.min(place, 1.0F));
-			if (this.option.isFineWhenSmall()) {
-				share *= share;
-			}
-			this.value = this.option.limit(Math.round(this.option.minimum() + share * (this.option.maximum() - this.option.minimum())));
+			this.value = this.option.valueAt(Math.max(0.0F, Math.min(place, 1.0F)));
 		}
 
 		private int handleX() {
-			float share = (this.value - this.option.minimum()) / (float) (this.option.maximum() - this.option.minimum());
-			float place = this.option.isFineWhenSmall() ? MathHelper.sqrt_float(share) : share;
-			return this.button.xPosition + Math.round(place * (this.button.width - HANDLE_WIDTH));
+			return this.button.xPosition + Math.round(this.option.place(this.value) * (this.button.width - HANDLE_WIDTH));
 		}
 	}
 

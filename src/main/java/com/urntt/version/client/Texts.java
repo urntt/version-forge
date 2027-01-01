@@ -2,6 +2,8 @@ package com.urntt.version.client;
 
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.option.NewerOption;
+import com.urntt.version.feature.GameVersion;
+import java.util.Locale;
 import net.minecraft.client.resources.I18n;
 
 /**
@@ -19,15 +21,26 @@ public final class Texts {
 	}
 
 	/**
-	 * Returns how a number of {@code option} is written: a percentage or a number of ticks, or "Off" for none, the blocks
-	 * from one side to the other, or the name that the value has.
+	 * Returns how a number of {@code option} is written: a percentage, a time, or "Off" for none, the blocks from one side to
+	 * the other, a share of the usual, or the name that the value has.
 	 */
 	public static String optionValue(final NewerOption option, final int value) {
 		switch (option.unit()) {
 			case PERCENT:
 				return value == 0 ? I18n.format(OFF) : I18n.format(SettingKeys.PERCENT, value);
 			case TICKS:
+			case STEPS:
 				return value == 0 ? I18n.format(OFF) : Integer.toString(value);
+			case TENTHS_OF_SECONDS:
+				return value == 0 ? I18n.format(OFF) : I18n.format(SettingKeys.SECONDS, String.format(Locale.ROOT, "%.1f", value / 10.0));
+			case TWENTIETHS_OF_SECONDS:
+				return value == 0 ? I18n.format(OFF) : I18n.format(SettingKeys.SECONDS, String.format(Locale.ROOT, "%.2f", value / 20.0));
+			case HUNDREDTHS:
+				return String.format(Locale.ROOT, "%.2f", value / 100.0);
+			case BLOCKS:
+				return I18n.format(SettingKeys.BLOCKS, value);
+			case CHUNKS:
+				return value == option.defaultValue() ? GameVersion.V1_8_9.id() : I18n.format(SettingKeys.CHUNKS, value);
 			case BLOCKS_AROUND:
 				int width = 2 * value + 1;
 				return I18n.format(SettingKeys.SQUARE, width, width);

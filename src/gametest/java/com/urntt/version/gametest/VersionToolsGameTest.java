@@ -533,7 +533,7 @@ final class VersionToolsGameTest implements ClientGameTest {
 		String reduced = help(context);
 		context.runOnClient(client -> client.gameSettings.reducedDebugInfo = false);
 		LOGGER.info("F3 and Q list {}, without the game mode switcher {}, and with reduced debug info {}", all, withoutModes, reduced);
-		check(all.equals("A B C D F G H I N P Q T F4") && withoutModes.equals("A B C D F G H I P Q T") && reduced.equals("A B D F H N P Q T F4"),
+		check(all.equals("A B C D G H I N P Q T F4") && withoutModes.equals("A B C D G H I P Q T") && reduced.equals("A B D H N P Q T F4"),
 				"F3 and Q should list what works, but list " + all + ", " + withoutModes + ", and " + reduced);
 		Settings.choose(context, Features.MODE_SWITCHER, GameVersion.VANILLA);
 		Settings.choose(context, Features.DEBUG_KEYS, GameVersion.VANILLA);

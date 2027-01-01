@@ -3,19 +3,21 @@ package com.urntt.version.client.sound;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.assets.NewerSongs;
 import com.urntt.version.client.assets.Song;
+import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.mixin.client.sound.MusicTickerAccessor;
 import com.urntt.version.mixin.client.sound.SoundPoolAccessor;
 import java.util.Optional;
 import java.util.Random;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
+import net.minecraft.client.audio.MusicTicker;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.audio.SoundCategory;
 import net.minecraft.client.audio.SoundEventAccessorComposite;
 import net.minecraft.client.gui.GuiDownloadTerrain;
-import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
@@ -31,6 +33,7 @@ public final class NewerMusic {
 	private final NewerSongs songs;
 	private final Random random = new Random();
 	private boolean wasOn;
+	private int frequency = NewerOption.MUSIC_FREQUENCY.value();
 	/** The song that plays, or {@code null}, and what kind of music it is. */
 	private ISound playing;
 	private BackgroundMusic kind;
@@ -46,6 +49,11 @@ public final class NewerMusic {
 	/** Whether this chooses the music, and not 1.8.9. */
 	public boolean isOn() {
 		return VersionRules.client(Features.MUSIC) == GameVersion.V26_4_1;
+	}
+
+	/** The song that plays, or {@code null}. */
+	public ISound playing() {
+		return this.playing;
 	}
 
 	/** Whether {@code sound} goes on while the game is paused. */
@@ -65,8 +73,24 @@ public final class NewerMusic {
 			this.minecraft.getMusicTicker().func_181557_a();
 			this.delay = FIRST_DELAY;
 		}
+		if (this.frequency != NewerOption.MUSIC_FREQUENCY.value()) {
+			this.frequency = NewerOption.MUSIC_FREQUENCY.value();
+			this.chooseDelay();
+		}
 		if (isOn) {
 			this.tick(BackgroundMusic.current(this.minecraft));
+		}
+	}
+
+	/** The break that goes on is another one, too, after a change of the option. */
+	private void chooseDelay() {
+		if (this.isOn()) {
+			BackgroundMusic wanted = BackgroundMusic.current(this.minecraft);
+			this.delay = MusicFrequency.delay(this.random, wanted.shortestDelay(), wanted.longestDelay());
+		} else {
+			MusicTicker.MusicType wanted = this.minecraft.getAmbientMusicType();
+			((MusicTickerAccessor) this.minecraft.getMusicTicker())
+					.version$setDelay(MusicFrequency.delay(this.random, wanted.getMinDelay(), wanted.getMaxDelay()));
 		}
 	}
 
@@ -82,10 +106,11 @@ public final class NewerMusic {
 			if (wanted.replaces() && !wanted.event().equals(this.kind.event())) {
 				// The engine never ends a song that is stopped before it has read any of it.
 				this.stop();
-				this.delay = this.random.nextInt(wanted.shortestDelay() / 2 + 1);
+				this.delay = Math.min(this.random.nextInt(wanted.shortestDelay() / 2 + 1),
+						MusicFrequency.delay(this.random, wanted.shortestDelay(), wanted.longestDelay()));
 			} else if (!this.minecraft.getSoundHandler().isSoundPlaying(this.playing)) {
 				this.playing = null;
-				this.delay = Math.min(this.delay, MathHelper.getRandomIntegerInRange(this.random, wanted.shortestDelay(), wanted.longestDelay()));
+				this.delay = Math.min(this.delay, MusicFrequency.delay(this.random, wanted.shortestDelay(), wanted.longestDelay()));
 			}
 		}
 		this.delay = Math.min(this.delay, wanted.longestDelay());

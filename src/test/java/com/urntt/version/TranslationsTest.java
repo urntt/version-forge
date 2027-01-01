@@ -9,13 +9,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.urntt.version.advancement.Frame;
 import com.urntt.version.client.ClientEventHandler;
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.GameKey;
 import com.urntt.version.client.config.ConfigMode;
 import com.urntt.version.client.config.MultiplayerMode;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.creative.CreativeCategory;
 import com.urntt.version.client.debug.DebugHelp;
 import com.urntt.version.client.debug.DebugTexts;
+import com.urntt.version.client.hud.DelayedChat;
 import com.urntt.version.client.hud.SavedHotbars;
+import com.urntt.version.client.hud.SavingIndicator;
 import com.urntt.version.client.hud.TooltipTexts;
 import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.client.sound.Subtitles;
@@ -133,7 +136,11 @@ class TranslationsTest {
 		TreeSet<String> keys = new TreeSet<>(Arrays.asList(ClientProxy.KEY_CATEGORY, ClientProxy.TOGGLE_KEY_NAME,
 				ClientProxy.OPEN_SETTINGS_KEY_NAME, ClientEventHandler.LIMITED_MESSAGE_KEY,
 				ClientEventHandler.UNAVAILABLE_MESSAGE_KEY, SavedHotbars.SAVE_KEY_NAME, SavedHotbars.LOAD_KEY_NAME,
-				SavedHotbars.SAVED_MESSAGE_KEY));
+				SavedHotbars.SAVED_MESSAGE_KEY, SavingIndicator.TEXT_KEY, DelayedChat.WAITING_KEY));
+		for (GameKey key : GameKey.values()) {
+			keys.add(key.nameKey());
+		}
+		keys.add(GameKey.DEBUG_CATEGORY);
 		keys.addAll(constants(SettingKeys.class));
 		keys.remove(SettingKeys.DESCRIPTION);
 		keys.addAll(constants(ServerTexts.class));
@@ -147,7 +154,7 @@ class TranslationsTest {
 		for (String key : Arrays.asList(SettingKeys.PRESET, SettingKeys.ENABLED, SettingKeys.FOLLOW_SERVER,
 				SettingKeys.SINGLEPLAYER_DEFAULT, SettingKeys.MULTIPLAYER_DEFAULT, SettingKeys.RESET_ON_WORLD_EXIT,
 				SettingKeys.RESET_ON_GAME_EXIT, SettingKeys.EDIT_SERVERS, SettingKeys.NEWER_ASSETS,
-				SettingKeys.OPEN_ONECONFIG, SettingKeys.ONECONFIG_PRESET)) {
+				SettingKeys.SOUND_DEVICE, SettingKeys.OPEN_ONECONFIG, SettingKeys.ONECONFIG_PRESET)) {
 			keys.add(key + SettingKeys.DESCRIPTION);
 		}
 		for (ConfigMode mode : ConfigMode.values()) {

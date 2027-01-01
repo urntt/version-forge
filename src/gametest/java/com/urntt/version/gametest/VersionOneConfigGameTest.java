@@ -194,7 +194,7 @@ final class VersionOneConfigGameTest implements ClientGameTest {
 	private static void checkOptions(final ClientGameTestContext context) {
 		context.runOnClient(client -> {
 			for (NewerOption option : NewerOption.values()) {
-				Object expected = option.isSwitch() ? (Object) false : (Object) option.defaultValue();
+				Object expected = option.isSwitch() ? (Object) (option.defaultValue() == option.maximum()) : (Object) option.defaultValue();
 				Object shown = OneConfigAccess.optionFor(option).get();
 				check(shown.equals(expected), option + " should start with " + expected + ", but does with " + shown);
 			}
@@ -256,13 +256,17 @@ final class VersionOneConfigGameTest implements ClientGameTest {
 		});
 	}
 
-	/** The mod's own screen shows OneConfig's settings without letting the player change them, and leads to the page. */
+	/**
+	 * The mod's own screen shows OneConfig's settings without letting the player change them, and leads to the page. Only the
+	 * device for the sounds is chosen here, because the page's lists cannot change.
+	 */
 	private static void checkScreens(final ClientGameTestContext context) {
 		context.setScreen(() -> new VersionConfigScreen(null));
 		context.moveCursor(0, 0);
 		Map<String, GuiButton> buttons = context.computeOnClient(client ->
 				ConfigScreenAccess.buttons((VersionConfigScreen) client.currentScreen));
-		List<String> usable = Arrays.asList(SettingKeys.MODE, SettingKeys.OPEN_ONECONFIG, SettingKeys.NEWER_ASSETS);
+		List<String> usable = Arrays.asList(SettingKeys.MODE, SettingKeys.OPEN_ONECONFIG, SettingKeys.NEWER_ASSETS,
+				SettingKeys.SOUND_DEVICE);
 		for (Map.Entry<String, GuiButton> button : buttons.entrySet()) {
 			check(button.getValue().enabled == usable.contains(button.getKey()), "only OneConfig should change its settings, but "
 					+ button.getKey() + " was " + (button.getValue().enabled ? "enabled" : "disabled"));
