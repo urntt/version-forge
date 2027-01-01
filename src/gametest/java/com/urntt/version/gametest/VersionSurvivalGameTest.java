@@ -264,7 +264,8 @@ final class VersionSurvivalGameTest implements ClientGameTest {
 			player(server).setHealth(10.0F);
 			player(server).getFoodStats().setFoodLevel(10);
 		});
-		waitForServer(context, 60);
+		// The server updates a player when their client says something. Food comes back twice as often as health, if it does.
+		context.waitFor("the player to heal", client -> player(client.getIntegratedServer()).getHealth() > 11.0F);
 		return context.computeOnServer(server -> {
 			String result = (player(server).getHealth() > 10.0F) + " " + (player(server).getFoodStats().getFoodLevel() > 10);
 			player(server).getFoodStats().setFoodLevel(20);

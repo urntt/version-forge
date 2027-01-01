@@ -336,6 +336,7 @@
     "client.hud.KeyBindingAccessor",
     "client.hud.PlayerListMixin",
     "client.hud.PlayerOrderMixin",
+    "client.hud.SavingMixin",
     "client.hud.ScreenSizeMixin",
     "client.hud.SentChatMixin",
     "client.hud.TextFieldAccessor",

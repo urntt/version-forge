@@ -37,7 +37,7 @@ public final class VersionGameTestMod {
 			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionShapesGameTest(), new VersionBlockBoxesGameTest(),
 			new VersionBlockEntitiesGameTest(), new VersionCombatGameTest(),
 			new VersionDamageGameTest(), new VersionKnockbackGameTest(), new VersionCooldownGameTest(), new VersionSurvivalGameTest(), new VersionProjectilesGameTest(), new VersionMobsGameTest(), new VersionLightGameTest(),
-			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionInterfaceGameTest(), new VersionHeldItemsGameTest(), new VersionItemUsesGameTest(),
+			new VersionSoundsGameTest(), new VersionHudGameTest(), new VersionHudTextsGameTest(), new VersionInterfaceGameTest(), new VersionHeldItemsGameTest(), new VersionItemUsesGameTest(),
 			new VersionItemLooksGameTest(), new VersionHandsGameTest(), new VersionOffhandUsesGameTest(), new VersionOptionsGameTest(), new VersionToolsGameTest(), new VersionNewerRulesGameTest(), new VersionPlacingGameTest(), new VersionWaterloggingGameTest(), new VersionCommandsGameTest(), new VersionExecuteGameTest(), new VersionNewerCommandsGameTest(), new VersionEnchantmentsGameTest(), new VersionPotionsGameTest(), new VersionEffectsGameTest(),
 			new VersionRecipeBookGameTest(), new VersionAdvancementsGameTest(), new VersionTriggersGameTest(), new VersionScreensGameTest(), new VersionCreativeGameTest(), new VersionLocatorGameTest(), new VersionRowingGameTest(), new VersionBoatsGameTest(), new VersionOtherEquipmentGameTest(),
 			new VersionWorldRulesGameTest(),

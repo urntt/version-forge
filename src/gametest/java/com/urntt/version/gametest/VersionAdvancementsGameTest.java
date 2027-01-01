@@ -18,6 +18,7 @@ import com.urntt.version.gametest.DrawnTexts.DrawnText;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.HashMap;
@@ -27,8 +28,10 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiIngameMenu;
+import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.gui.achievement.GuiAchievement;
 import net.minecraft.client.gui.achievement.GuiAchievements;
+import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.client.network.NetHandlerPlayClient;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -38,7 +41,10 @@ import net.minecraft.network.play.server.S37PacketStatistics;
 import net.minecraft.stats.AchievementList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Vec3;
+import net.minecraftforge.fml.common.FMLCommonHandler;
+import org.lwjgl.BufferUtils;
 import org.lwjgl.input.Keyboard;
+import org.lwjgl.opengl.GL11;
 
 /** Tests what players see of advancements, the command, the data packs, and what is saved. */
 final class VersionAdvancementsGameTest implements ClientGameTest {
@@ -50,6 +56,12 @@ final class VersionAdvancementsGameTest implements ClientGameTest {
 	private static final int INSIDE_Y = WINDOW_Y + 18;
 	private static final int ACHIEVEMENTS_X = 213 - 50;
 	private static final int NOTICE_TICKS = 3;
+	/** After these, a message has come in as a whole. */
+	private static final int SLIDE_TICKS = 15;
+	private static final int TOAST_WIDTH = 160;
+	private static final int TOAST_HEIGHT = 32;
+	private static final int TOAST_EDGE = 4;
+	private static final int SAME_COLOR = 2;
 	private static final int DARKENING_TICKS = 8;
 
 	@Override
@@ -187,6 +199,7 @@ final class VersionAdvancementsGameTest implements ClientGameTest {
 		check(PlayedSounds.takeNames(context, "ui.toast.").equals("in"), "the message should be heard");
 		context.waitFor("the whole message", client -> toast(client).equals("Advancement Made! 30 7 ffff00, Stone Age 30 18 ffffff, wooden_pickaxe 283 16"));
 		context.tryTakeScreenshot("version-advancements-toast");
+		checkOverInventory(context);
 		context.waitFor("the end of the message", client -> ClientProxy.toasts().visible().isEmpty());
 		check(PlayedSounds.takeNames(context, "ui.toast.").equals("out"), "its end should be heard");
 		// A challenge has a purple name and its own sound, and gives experience.
@@ -198,6 +211,37 @@ final class VersionAdvancementsGameTest implements ClientGameTest {
 		check(context.computeOnServer(server -> player(server).experienceTotal) == experience + 50, "a challenge should give experience");
 		context.runCommand("advancement revoke @p only adventure/sniper_duel");
 		context.waitFor("the end of the message", client -> ClientProxy.toasts().visible().isEmpty());
+	}
+
+	/** The message looks the same over a screen with items, after which the light is on. */
+	private static void checkOverInventory(final ClientGameTestContext context) {
+		context.waitTicks(SLIDE_TICKS);
+		int changed = context.computeOnClient(client -> {
+			ByteBuffer alone = toastPixels(client);
+			client.displayGuiScreen(new GuiInventory(client.thePlayer));
+			ByteBuffer over = toastPixels(client);
+			client.displayGuiScreen(null);
+			int different = 0;
+			for (int i = 0; i < alone.capacity(); i++) {
+				different += Math.abs((alone.get(i) & 0xFF) - (over.get(i) & 0xFF)) > SAME_COLOR ? 1 : 0;
+			}
+			return different;
+		});
+		check(changed == 0, changed + " colors of the message changed over the inventory");
+	}
+
+	/** What a frame shows of the first message, without its edge. */
+	private static ByteBuffer toastPixels(final Minecraft client) {
+		client.entityRenderer.updateCameraAndRender(1.0F, System.nanoTime());
+		FMLCommonHandler.instance().onRenderTickEnd(1.0F);
+		int scale = new ScaledResolution(client).getScaleFactor();
+		int width = (TOAST_WIDTH - 2 * TOAST_EDGE) * scale;
+		int height = (TOAST_HEIGHT - 2 * TOAST_EDGE) * scale;
+		ByteBuffer pixels = BufferUtils.createByteBuffer(width * height * 3);
+		GL11.glPixelStorei(GL11.GL_PACK_ALIGNMENT, 1);
+		GL11.glReadPixels(client.displayWidth - (TOAST_WIDTH - TOAST_EDGE) * scale, client.displayHeight - (TOAST_HEIGHT - TOAST_EDGE) * scale, width, height,
+				GL11.GL_RGB, GL11.GL_UNSIGNED_BYTE, pixels);
+		return pixels;
 	}
 
 	private static String toasts(final Minecraft client) {

@@ -260,6 +260,8 @@ A preset sets every feature to how one version behaved: **All 1.7.10**, **All 1.
 | [Effect List in the Inventory](docs/behavior.md#effect-list-in-the-inventory-inventory_effects-display) | Display | As 1.8.9. | The inventory moves right while you have effects, and the list fills its left side. | The inventory stays in the middle, and the list is on its right, shortened when there is little room. |
 | [Durability Bar](docs/behavior.md#durability-bar-durability_bar-display) | Display | As 1.8.9. | A damaged item's bar goes from red to green through olive, over a dark track. | It goes from red to green through yellow. |
 | [Tooltip Attributes](docs/behavior.md#tooltip-attributes-tooltip_attributes-display) | Display | As 1.8.9. | Tooltips list attributes as blue "+N" lines, the item's own amounts with Sharpness counted, and say nothing about armor. | Green lines under a heading for the slot, with your own damage added; the attack speed, if Attack Cooldown is 26.4.1's; and the points of armor. |
+| [Held Item Name](docs/behavior.md#held-item-name-item_name_color-display) | Display | As 1.8.9. | The name that shows above the hotbar when you switch items is white. | It has the color of the item's rarity, as in the tooltip: enchanted items are light blue, for example. |
+| [Action Bar Shadow](docs/behavior.md#action-bar-shadow-action_bar_shadow-display) | Display | As 1.8.9. | Messages above the hotbar, such as what a jukebox plays, have no shadow. | They have one, so you can read them in front of something bright. |
 | [Heart Flash](docs/behavior.md#heart-flash-heart_flash-display) | Display | Your hearts flash twice within half a second of damage, without the hearts you lost, and not when you heal. | Your hearts flash for a second after damage, and half a second if you heal in that time, with the lost hearts shown. | As 1.8.9. |
 | [Hunger Bar in Vehicles](docs/behavior.md#hunger-bar-in-vehicles-boat_food-display) | Display | As 1.8.9. | The hunger bar is hidden in every vehicle, also in boats and minecarts. | Only the health of a mount takes its place. |
 | [Crosshair in Third Person](docs/behavior.md#crosshair-in-third-person-crosshair_f5-display) | Display | As 1.8.9. | The crosshair is drawn in third person too. | Only in first person. |
@@ -277,6 +279,7 @@ A preset sets every feature to how one version behaved: **All 1.7.10**, **All 1.
 | [Trade List](docs/behavior.md#trade-list-trade_list-client-feel) | Client feel | As 1.8.9. | The arrows go through the trades one by one, and you put in the items yourself. | Click a trade in the list to select it. What it costs is put in for you, with the clicks you would need for it. A key (R) does so again. |
 | [Recipe Book](docs/behavior.md#recipe-book-recipe_book-client-feel) | Client feel | As 1.8.9. | There is no such book. | A button opens the book. You can search it, and a click on a recipe puts what it takes into the grid, with the clicks you would need for it. A key (R) does so again. All recipes are known from the start. |
 | [Command Hints](docs/behavior.md#command-hints-command_hints-display) | Display | As 1.8.9. | The Tab key asks for the words that fit. | The list opens by itself once you pause. Up and Down select, Tab or a click fills in, Escape closes it. |
+| [Saving Indicator](docs/behavior.md#saving-indicator-saving_indicator-display) | Display | As 1.8.9. | Nothing tells you that the game saves your own world. | "Saving world" appears in the bottom right corner for a moment, every 45 seconds and when you pause. |
 
 ## Options
 
@@ -713,6 +716,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | [物品栏里的效果列表](docs/behavior.md#effect-list-in-the-inventory-inventory_effects-display) | 显示 | 和 1.8.9 一样。 | 有效果时物品栏右移，效果列在它的左边。 | 物品栏留在中间，效果列在右边，空间不够时缩短。 |
 | [耐久条](docs/behavior.md#durability-bar-durability_bar-display) | 显示 | 和 1.8.9 一样。 | 受损物品的耐久条从红到绿，中间是橄榄色，下面有暗色底条。 | 从红到绿，中间是黄色。 |
 | [物品提示的属性](docs/behavior.md#tooltip-attributes-tooltip_attributes-display) | 显示 | 和 1.8.9 一样。 | 物品提示用蓝色的“+N”行列出属性，是物品本身的数值并算上锋利；护甲没有说明。 | 绿色的行放在对应栏位的标题下，加上你自己的伤害；攻击冷却选 26.4.1 时还列出攻击速度；护甲列出护甲值。 |
+| [手持物品的名字](docs/behavior.md#held-item-name-item_name_color-display) | 显示 | 和 1.8.9 一样。 | 切换物品时，快捷栏上方显示的名字是白色的。 | 名字按稀有度上色，和物品提示里一样，例如附魔的物品是淡蓝色。 |
+| [快捷栏上方消息的阴影](docs/behavior.md#action-bar-shadow-action_bar_shadow-display) | 显示 | 和 1.8.9 一样。 | 快捷栏上方的消息没有阴影，例如唱片机正在播放什么。 | 有阴影，亮的背景上也看得清。 |
 | [血条闪烁](docs/behavior.md#heart-flash-heart_flash-display) | 显示 | 受伤后半秒内血条闪两下，不显示刚失去的心，回血时不闪。 | 受伤后闪一秒，这期间回血则再闪半秒，并显示刚失去的心。 | 和 1.8.9 一样。 |
 | [乘坐时的饱食度](docs/behavior.md#hunger-bar-in-vehicles-boat_food-display) | 显示 | 和 1.8.9 一样。 | 坐在任何东西上都不显示饱食度，船和矿车也一样。 | 只有坐骑的血量会取代它。 |
 | [第三人称的准星](docs/behavior.md#crosshair-in-third-person-crosshair_f5-display) | 显示 | 和 1.8.9 一样。 | 第三人称下也显示准星。 | 只在第一人称显示。 |
@@ -730,6 +735,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | [交易列表](docs/behavior.md#trade-list-trade_list-client-feel) | 客户端手感 | 和 1.8.9 一样。 | 用箭头逐个翻看，物品要自己放。 | 点列表里的一笔就能选中，需要的物品会自动放进去，也就是替你依次点那些格子。按 R 键可以再来一次。 |
 | [配方书](docs/behavior.md#recipe-book-recipe_book-client-feel) | 客户端手感 | 和 1.8.9 一样。 | 没有这本书。 | 点按钮打开，可以搜索，点一下配方就会把材料摆进格子，也就是替你依次点那些格子。按 R 键可以再来一次。所有配方一开始就全部列出。 |
 | [命令提示](docs/behavior.md#command-hints-command_hints-display) | 显示 | 和 1.8.9 一样。 | 按 Tab 才会给出能用的词。 | 停下输入后列表会自己出现。上下方向键选择，按 Tab 或点击填入，按 Esc 关闭。 |
+| [自动保存的提示](docs/behavior.md#saving-indicator-saving_indicator-display) | 显示 | 和 1.8.9 一样。 | 保存你自己的世界时没有提示。 | 右下角短暂显示“保存世界中”，每 45 秒一次，暂停时也有。 |
 
 ## 选项
 

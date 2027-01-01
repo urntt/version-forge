@@ -128,6 +128,8 @@ public final class Toasts {
 		}
 		long now = this.clock.getAsLong();
 		client.entityRenderer.setupOverlayRendering();
+		// Screens with items leave it on.
+		GlStateManager.disableLighting();
 		int right = new ScaledResolution(client).getScaledWidth();
 		for (int place = 0; place < PLACES; place++) {
 			Toast toast = this.places[place];

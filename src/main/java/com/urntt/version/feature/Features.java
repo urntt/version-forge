@@ -834,6 +834,15 @@ public final class Features {
 	public static final Feature TOOLTIP_ATTRIBUTES = Feature.display("tooltip_attributes", Category.HUD);
 
 	/**
+	 * The color of the name that shows when the player switches items: white in 1.8.9; now that of the rarity, as in the
+	 * tooltip.
+	 */
+	public static final Feature ITEM_NAME_COLOR = Feature.display("item_name_color", Category.HUD);
+
+	/** Whether messages above the hotbar, such as what a jukebox plays, have a shadow: not in 1.8.9; now they do. */
+	public static final Feature ACTION_BAR_SHADOW = Feature.display("action_bar_shadow", Category.HUD);
+
+	/**
 	 * How the hearts flash: in 1.7.10 twice within 10 ticks after damage, never after healing, and without the hearts just
 	 * lost; since 1.8 for 20 ticks after damage and 10 after healing, with the lost hearts shown.
 	 */
@@ -890,6 +899,11 @@ public final class Features {
 	public static final Feature COMMAND_HINTS = Feature.display("command_hints", Category.HUD);
 
 	/**
+	 * What tells that the game saves the player's own world: nothing in 1.8.9; now a text in the corner of the screen.
+	 */
+	public static final Feature SAVING_INDICATOR = Feature.display("saving_indicator", Category.HUD);
+
+	/**
 	 * The second hand of players, which holds an item of its own, swaps with the main hand, and does something when that
 	 * does not. It came with 1.9.
 	 */
@@ -925,9 +939,9 @@ public final class Features {
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, EFFECT_PARTICLES, BLOCK_ITEM_TEXTURES,
 			MOB_TEXTURES, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, BREAK_PARTICLES, DAMAGE_HEARTS, BODY_TURN, CAPE, NAME_TAGS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
-			TOOLTIP_ATTRIBUTES, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
+			TOOLTIP_ATTRIBUTES, ITEM_NAME_COLOR, ACTION_BAR_SHADOW, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
 			BOSS_BARS, SCREEN_TEXTURES, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
-			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS));
+			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS, SAVING_INDICATOR));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

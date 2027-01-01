@@ -28,6 +28,7 @@ import com.urntt.version.client.hud.BossBars;
 import com.urntt.version.client.hud.GuiScales;
 import com.urntt.version.client.hud.LocatorBar;
 import com.urntt.version.client.hud.SavedHotbars;
+import com.urntt.version.client.hud.SavingIndicator;
 import com.urntt.version.client.option.BiomeBlend;
 import com.urntt.version.client.potion.Clouds;
 import com.urntt.version.client.potion.PotionModels;
@@ -73,6 +74,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final RawMouse RAW_MOUSE = RawMouse.create();
 	private static final BossBars BOSS_BARS = new BossBars();
 	private static final Subtitles SUBTITLES = new Subtitles();
+	private static final SavingIndicator SAVING_INDICATOR = new SavingIndicator();
 	private static final LocatorBar LOCATOR_BAR = new LocatorBar();
 	private static final Toasts TOASTS = new Toasts(Minecraft::getSystemTime, NewerSounds::play);
 	private static final Clouds CLOUDS = new Clouds();
@@ -106,6 +108,7 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new DebugKeys());
 		MinecraftForge.EVENT_BUS.register(new ScreenParts());
 		MinecraftForge.EVENT_BUS.register(SUBTITLES);
+		MinecraftForge.EVENT_BUS.register(SAVING_INDICATOR);
 		advancementsKey = SharedKeys.register("key.version.advancements", Keyboard.KEY_L, KEY_CATEGORY);
 		repeatKey = SharedKeys.register("key.version.repeat_recipe", Keyboard.KEY_R, KEY_CATEGORY);
 		MinecraftForge.EVENT_BUS.register(new AdvancementsMenu());
@@ -192,6 +195,10 @@ public final class ClientProxy extends CommonProxy {
 
 	public static WaterFog waterFog() {
 		return WATER_FOG;
+	}
+
+	public static SavingIndicator savingIndicator() {
+		return SAVING_INDICATOR;
 	}
 
 	public static WorldFog worldFog() {

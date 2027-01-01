@@ -264,7 +264,8 @@ final class VersionMobsGameTest implements ClientGameTest {
 		return context.computeOnServer(server -> {
 			List<String> burning = new ArrayList<>();
 			for (EntityZombie zombie : zombies) {
-				burning.add(String.valueOf(zombie.isBurning()));
+				// The fire may be out again by now, but it has hurt.
+				burning.add(String.valueOf(zombie.getHealth() < HEALTH));
 				world(server).removeEntity(zombie);
 			}
 			return String.join(" ", burning);

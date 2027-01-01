@@ -9,6 +9,7 @@ import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
+import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
@@ -23,13 +24,15 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * What Forge draws around the screen: {@link Features#HUD_EFFECTS}, {@link Features#HEART_FLASH}, {@link
- * Features#BOAT_FOOD}, {@link Features#CHAT_POSITION}, and the game rule for {@link LocatorBar}.
+ * Features#BOAT_FOOD}, {@link Features#CHAT_POSITION}, {@link Features#ITEM_NAME_COLOR}, {@link Features#ACTION_BAR_SHADOW},
+ * and the game rule for {@link LocatorBar}.
  */
 @Mixin(value = GuiIngameForge.class, remap = false)
 public abstract class ForgeHudMixin extends GuiIngame {
@@ -108,6 +111,21 @@ public abstract class ForgeHudMixin extends GuiIngame {
 			this.post(rides ? RenderGameOverlayEvent.ElementType.JUMPBAR : RenderGameOverlayEvent.ElementType.EXPERIENCE);
 			ci.cancel();
 		}
+	}
+
+	/** The formatting codes of a renamed item have to follow the color, which would end them. */
+	@ModifyArg(method = "renderToolHightlight", index = 1, at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/item/Item;getHighlightTip(Lnet/minecraft/item/ItemStack;Ljava/lang/String;)Ljava/lang/String;"))
+	private String version$colorItemName(final String name) {
+		return VersionRules.client(Features.ITEM_NAME_COLOR) == GameVersion.V26_4_1
+				? this.highlightingItemStack.getRarity().rarityColor + name : name;
+	}
+
+	@Redirect(method = "renderRecordOverlay", at = @At(value = "INVOKE", remap = true,
+			target = "Lnet/minecraft/client/gui/FontRenderer;drawString(Ljava/lang/String;III)I"))
+	private int version$shadeMessage(final FontRenderer font, final String message, final int x, final int y, final int color) {
+		return VersionRules.client(Features.ACTION_BAR_SHADOW) == GameVersion.V26_4_1
+				? font.drawStringWithShadow(message, x, y, color) : font.drawString(message, x, y, color);
 	}
 
 	@ModifyConstant(method = "renderChat", constant = @Constant(intValue = 48))

@@ -13,6 +13,6 @@ public abstract class FontRendererMixin {
 	@Inject(method = "drawString(Ljava/lang/String;FFIZ)I", at = @At("HEAD"))
 	private void version$record(final String text, final float x, final float y, final int color, final boolean hasShadow,
 			final CallbackInfoReturnable<Integer> info) {
-		DrawnTexts.record(text, x, y, color);
+		DrawnTexts.record(text, x, y, color, hasShadow);
 	}
 }

@@ -1,6 +1,7 @@
 key.category.version.general=version
 key.version.toggle=切换 version
 key.version.open_settings=打开 version 设置
+hud.version.saving=保存世界中
 
 message.version.limited=%s(在这个服务器上，移动和服务端相关的功能保持关闭)
 message.version.unavailable=version 已在设置中禁用
@@ -883,6 +884,14 @@ feature.version.tooltip_attributes=物品提示的属性
 feature.version.tooltip_attributes.description=物品提示怎么列出属性，比如攻击伤害。
 feature.version.tooltip_attributes.1.8.9=1.8.9：蓝色的“+N”行，算上锋利，护甲没有说明。
 feature.version.tooltip_attributes.26.4.1=26.4.1：绿色的行放在标题下，加上你自己的伤害，还列出护甲值。
+feature.version.item_name_color=手持物品的名字
+feature.version.item_name_color.description=切换物品时，快捷栏上方名字的颜色。
+feature.version.item_name_color.1.8.9=1.8.9：白色。
+feature.version.item_name_color.26.4.1=26.4.1：按稀有度上色，和物品提示里一样。
+feature.version.action_bar_shadow=快捷栏上方消息的阴影
+feature.version.action_bar_shadow.description=快捷栏上方的消息有没有阴影，例如唱片机正在播放什么。
+feature.version.action_bar_shadow.1.8.9=1.8.9：没有。
+feature.version.action_bar_shadow.26.4.1=26.4.1：有，和其他文字一样。
 feature.version.heart_flash=血条闪烁
 feature.version.heart_flash.description=受伤或回血时，血条怎么闪烁。
 feature.version.heart_flash.1.7.10=1.7.10：受伤后半秒内闪两下，不显示刚失去的心，回血时不闪。
@@ -951,6 +960,10 @@ feature.version.command_hints=命令提示
 feature.version.command_hints.description=输入命令时，在输入框上方列出可选的词。
 feature.version.command_hints.1.8.9=1.8.9：按 Tab 才会给出能用的词。
 feature.version.command_hints.26.4.1=26.4.1：停下输入后列表会自己出现。上下方向键选择，按 Tab 或点击填入，按 Esc 关闭。
+feature.version.saving_indicator=自动保存的提示
+feature.version.saving_indicator.description=保存你自己的世界时有没有提示。
+feature.version.saving_indicator.1.8.9=1.8.9：没有。
+feature.version.saving_indicator.26.4.1=26.4.1：右下角短暂显示“保存世界中”。
 
 gamerule.version.tnt_disabled=TNT爆炸已禁用
 gamerule.version.players_sleeping=%s/%s名玩家已入睡

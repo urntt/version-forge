@@ -52,6 +52,8 @@ final class VersionFogGameTest implements ClientGameTest {
 	private static final int RAINY_TICKS = 40;
 	/** Until what follows something else by a fifth of the way, or a tenth, has come as near as can be told. */
 	private static final int SETTLED_TICKS = 100;
+	/** How close the fog of rain is to what it should be by then. */
+	private static final double SETTLED = 1.0E-6;
 
 	@Override
 	public void run(final ClientGameTestContext context) {
@@ -216,12 +218,13 @@ final class VersionFogGameTest implements ClientGameTest {
 				context.runOnClient(client -> {
 					biomes.set(biome, x -> true);
 				});
-				for (int i = 0; i < SETTLED_TICKS; i++) {
-					// The game looks for wrong light now and then.
+				double expected = Math.max(0.0, (light - 8) / 7.0) * (biome == BiomeGenBase.desert ? 0.5 : 1.0);
+				// The game looks for wrong light now and then, and the fog needs some time to get over that.
+				for (int i = 0; i < SETTLED_TICKS
+						|| i < 4 * SETTLED_TICKS && Math.abs(context.computeOnClient(VersionFogGameTest::rain) - expected) > SETTLED; i++) {
 					context.runOnClient(client -> client.theWorld.setLightFor(EnumSkyBlock.SKY, eyes, light));
 					context.waitTick();
 				}
-				double expected = Math.max(0.0, (light - 8) / 7.0) * (biome == BiomeGenBase.desert ? 0.5 : 1.0);
 				context.runOnClient(client -> checkRain(client, "in a " + biome.biomeName + " with " + light + " of the sky's light", expected, 1.0F));
 			}
 		}

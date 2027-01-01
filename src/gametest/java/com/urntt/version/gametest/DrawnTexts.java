@@ -22,9 +22,9 @@ public final class DrawnTexts {
 		}
 	}
 
-	public static void record(final String text, final float x, final float y, final int color) {
+	public static void record(final String text, final float x, final float y, final int color, final boolean hasShadow) {
 		if (recorded != null) {
-			recorded.add(new DrawnText(text, x, y, color));
+			recorded.add(new DrawnText(text, x, y, color, hasShadow));
 		}
 	}
 
@@ -40,17 +40,19 @@ public final class DrawnTexts {
 		final int color;
 		/** How strong the color is, which vanilla takes for 255 if it is hardly there. */
 		final int alpha;
+		final boolean hasShadow;
 		final GlState state = new GlState();
 		/** How often something else was drawn before, if {@link DrawnVertices} notes that. */
 		final int batchesBefore = DrawnVertices.batchCount();
 
-		private DrawnText(final String text, final float x, final float y, final int color) {
+		private DrawnText(final String text, final float x, final float y, final int color, final boolean hasShadow) {
 			this.text = EnumChatFormatting.getTextWithoutFormattingCodes(text);
 			this.formatted = text;
 			this.x = x;
 			this.y = y;
 			this.color = color & 0xFFFFFF;
 			this.alpha = color >>> ALPHA_SHIFT;
+			this.hasShadow = hasShadow;
 		}
 
 		@Override

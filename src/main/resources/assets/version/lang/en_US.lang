@@ -1,6 +1,7 @@
 key.category.version.general=version
 key.version.toggle=Toggle version
 key.version.open_settings=Open version Settings
+hud.version.saving=Saving world
 
 message.version.limited=%s (movement and server features stay off on this server)
 message.version.unavailable=version is disabled in its settings
@@ -883,6 +884,14 @@ feature.version.tooltip_attributes=Tooltip Attributes
 feature.version.tooltip_attributes.description=How tooltips list an item's attributes, such as its attack damage.
 feature.version.tooltip_attributes.1.8.9=1.8.9: blue "+N" lines with Sharpness counted, and nothing about armor.
 feature.version.tooltip_attributes.26.4.1=26.4.1: green lines under a heading, with your own damage added, and armor's points.
+feature.version.item_name_color=Held Item Name
+feature.version.item_name_color.description=The color of the name above the hotbar when you switch items.
+feature.version.item_name_color.1.8.9=1.8.9: white.
+feature.version.item_name_color.26.4.1=26.4.1: the color of the item's rarity, as in its tooltip.
+feature.version.action_bar_shadow=Action Bar Shadow
+feature.version.action_bar_shadow.description=The shadow of messages above the hotbar, such as what a jukebox plays.
+feature.version.action_bar_shadow.1.8.9=1.8.9: none.
+feature.version.action_bar_shadow.26.4.1=26.4.1: the same as that of other texts.
 feature.version.heart_flash=Heart Flash
 feature.version.heart_flash.description=How your hearts flash when you take damage or heal.
 feature.version.heart_flash.1.7.10=1.7.10: twice within half a second of damage, without the hearts you lost, and not when healing.
@@ -951,6 +960,10 @@ feature.version.command_hints=Command Hints
 feature.version.command_hints.description=Adds a list of possible words above the text field while you type a command.
 feature.version.command_hints.1.8.9=1.8.9: the Tab key asks for the words that fit.
 feature.version.command_hints.26.4.1=26.4.1: the list opens by itself once you pause. Up and Down select, Tab or a click fills in, Escape closes it.
+feature.version.saving_indicator=Saving Indicator
+feature.version.saving_indicator.description=What tells you that the game saves your own world.
+feature.version.saving_indicator.1.8.9=1.8.9: nothing.
+feature.version.saving_indicator.26.4.1=26.4.1: "Saving world" in the bottom right corner for a moment.
 
 gamerule.version.tnt_disabled=TNT explosions are disabled
 gamerule.version.players_sleeping=%s/%s players sleeping

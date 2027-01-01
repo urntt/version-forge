@@ -1309,6 +1309,19 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **Here.** `AttributeLines`. It lists what this game does: the attack speed only if Attack Cooldown is 26.4.1's, the damage of Weapon Damage's version, and armor toughness only if Armor is 26.4.1's. Armor of other mods that resists knockback says so, if their mod told `OtherEquipment` of it. Modifiers that a command gave an item are under "When equipped:", because 1.8.9 lets them apply in any slot. 26.4.1 also lists the attributes of some enchantments, such as Efficiency's; 1.8.9 has no such attributes, so they are left out.
 - **Measured.** Every line and color of the tooltips of weapons, a hoe, an apple, armor, a sword with hidden modifiers, and a chestplate with modifiers of its own, with the related features at both versions.
 
+### Held Item Name (`item_name_color`, display)
+
+- **1.8.9** (`GuiIngame.renderSelectedItem`, and Forge's `renderToolHightlight` in its place): the name is white, and in italics if a player gave it. A color code in it still counts. 1.7.10 does the same.
+- **26.4.1** (`Hud.extractSelectedItemName`, since 1.13): the name has the color of the item's rarity.
+- **Here.** The color goes in front of the name that Forge asks the item for, so mods can still change the text. 1.8.9 decides how rare an item is, just as for the tooltip.
+- **Measured.** The text that is drawn for a common, a rare, an enchanted, and a renamed item.
+
+### Action Bar Shadow (`action_bar_shadow`, display)
+
+- **1.8.9** (`GuiIngame.renderGameOverlay`, and Forge's `renderRecordOverlay` in its place): the text is drawn without a shadow. 1.7.10 does the same.
+- **26.4.1** (`Hud.extractOverlayMessage`, since 1.16): with one. The color, the place, and the time are the same.
+- **Measured.** Whether the text is drawn with a shadow, and where.
+
 ### Heart Flash (`heart_flash`, display)
 
 - **1.8.9** (`GuiIngame.renderPlayerStats`, in Forge `GuiIngameForge.renderHealth`): the hearts flash for 20 ticks after damage, or for 10 after healing within that time, 3 ticks at a time, and those lost since the last second are shown lighter. 26.4.1 does the same.
@@ -1429,6 +1442,13 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 - **26.4.1** (`CommandSuggestions`, since 1.13): the server tells the client all commands on joining, so that the list above the text field opens and changes with every letter. It has ten lines. Up and Down select, Tab uses the selected word and then goes on to the next, a click uses a word, and Escape closes the list. The rest of the selected word is shown in gray behind the cursor.
 - **Here.** `CommandHints` works like that with 1.8.9's question to the server. It asks 4 ticks after the last letter and never before the last answer has come, so that no server takes it for spam. More letters of the same word only make the list shorter. The usage of a command and the colors of its parts are missing, because 1.8.9's servers do not tell them.
 - **Measured.** What the client asks and when, what the list shows, and what each key, the wheel, and a click do.
+
+### Saving Indicator (`saving_indicator`, display)
+
+- **1.8.9**: none. A single player world is saved every 900 ticks and when the game pauses. 1.7.10 does the same.
+- **26.4.1** (`Hud.extractSavingIndicator`, since 1.18; the option "Autosave Indicator" turns it off): in each tick, the text goes a fifth of the way to full strength while the server saves, and back afterwards. It is in the bottom right corner, over screens, too. Worlds are saved every 5 minutes.
+- **Here.** `SavingIndicator` does the same. 1.8.9 often saves within less than a tick, so a save that ended since the last tick counts as one. When the world is saved is up to 1.8.9, which writes the chunks to the disk only afterwards.
+- **Measured.** The strength of the text in each tick after a save, where it is, and that it is there in front of a screen.
 
 ## Servers of other versions
 

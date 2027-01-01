@@ -118,3 +118,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Body Turning: bodies that follow the head at once.
 - Capes: capes that lie over chestplates and follow the back.
 - Name Tags: names that are well seen through blocks.
+- Held Item Name: the name above the hotbar in the color of the item's rarity.
+- Action Bar Shadow: messages above the hotbar with a shadow.
+- Saving Indicator: a text in the corner while the game saves your own world.
