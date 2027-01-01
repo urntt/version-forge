@@ -188,15 +188,25 @@ final class VersionSpectatorChunksGameTest implements ClientGameTest {
 		fly(context, x - 2000);
 		waitUntilLoaded(context);
 		int edge = x - 16 * (context.computeOnServer(server -> server.getConfigurationManager().getViewDistance()) + 1);
+		// The game only sends chunks whose light is finished, and finishes it once the chunks next to them are loaded. It may
+		// load these for grass that spreads, and lets go of them when it saves.
+		context.runOnServer(server -> {
+			world(server).disableLevelSaving = true;
+			for (int j = -REACH - 1; j <= REACH + 1; j++) {
+				world(server).theChunkProviderServer.loadChunk(edge >> 4, j);
+			}
+		});
+		GameRuleValues.waitForAnswer(context, TICKS);
 		int before = context.computeOnServer(server -> loadedAround(server, edge));
 		fly(context, edge);
 		int loaded = context.computeOnServer(server -> loadedAround(server, edge));
 		int seen = context.computeOnClient(client -> seenAround(client, edge));
 		int row = 2 * REACH + 1;
 		LOGGER.info("Chunks: {} are around a place just outside what another player loads, {} once a spectator is there, who sees {}", before, loaded, seen);
-		// Whenever the game saves, it lets go of those that nobody gets.
-		check(loaded >= row && loaded <= before, "a spectator should load nothing, but there are " + loaded + " chunks instead of " + before);
+		check(before == 2 * row, "the chunks next to those of the other player should be loaded too, but there are " + before);
+		check(loaded == before, "a spectator should load nothing, but there are " + loaded + " chunks instead of " + before);
 		check(seen == row, "a spectator just outside should see the " + row + " chunks next to them, but sees " + seen);
+		context.runOnServer(server -> world(server).disableLevelSaving = false);
 	}
 
 	private static void checkModes(final ClientGameTestContext context) {
