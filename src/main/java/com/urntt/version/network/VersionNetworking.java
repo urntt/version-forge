@@ -48,7 +48,7 @@ public final class VersionNetworking {
 			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
 			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL,
 			PotionPayload.CHANNEL, EffectsPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL, WaterPayload.CHANNEL, BossBarsPayload.CHANNEL, BiomesPayload.CHANNEL,
-			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL, HeartsPayload.CHANNEL);
+			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL, HeartsPayload.CHANNEL, RecipesPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -187,6 +187,12 @@ public final class VersionNetworking {
 	/** Tells the client of {@code player}, if it has the mod, where others are. */
 	public static void sendWaypoints(final EntityPlayerMP player, final LocatorPayload waypoints) {
 		send(player, LocatorPayload.CHANNEL, waypoints::write);
+	}
+
+	/** Tells the client of {@code player} what they can craft. Returns whether it has the mod. */
+	public static boolean sendRecipes(final EntityPlayerMP player, final RecipesPayload recipes) {
+		send(player, RecipesPayload.CHANNEL, recipes::write);
+		return accepts(player, RecipesPayload.CHANNEL);
 	}
 
 	/** Tells the client of {@code player}, who rows a newer boat, where it is. */

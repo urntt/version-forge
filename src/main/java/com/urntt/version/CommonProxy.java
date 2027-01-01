@@ -5,6 +5,7 @@ import com.urntt.version.feature.GameVersion;
 import com.urntt.version.world.SimulationDistance;
 import java.io.File;
 import net.minecraft.entity.Entity;
+import net.minecraft.item.crafting.IRecipe;
 
 /** What the mod does on one side only: nothing on a dedicated server. */
 public class CommonProxy {
@@ -38,6 +39,16 @@ public class CommonProxy {
 	/** How many chunks around players entities move, or {@link SimulationDistance#UNLIMITED}. */
 	public int simulationDistance() {
 		return SimulationDistance.UNLIMITED;
+	}
+
+	/** Whether the server lets the player of this client make only what they know. */
+	public boolean isCraftingLimited() {
+		return false;
+	}
+
+	/** Whether the player of this client knows {@code recipe}, or does not have to. */
+	public boolean knowsRecipe(final IRecipe recipe) {
+		return true;
 	}
 
 	/** Lets the client hear an oar of a newer boat in water or on land. */

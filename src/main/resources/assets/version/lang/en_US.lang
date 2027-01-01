@@ -12,7 +12,6 @@ key.version.reload_chunks=Reload Chunks
 key.version.hitboxes=Hitboxes
 key.version.copy_location=Copy Location
 key.version.clear_chat=Clear Chat
-key.version.render_distance=Render Distance
 key.version.chunk_borders=Chunk Borders
 key.version.advanced_tooltips=Advanced Tooltips
 key.version.copy_target=Copy Block or Entity
@@ -213,7 +212,7 @@ kind.version.display=Display: applies everywhere.
 kind.version.client_feel=Client feel: off on servers without this mod unless allowed.
 kind.version.server_rule=Server rule: on servers with this mod, the server decides.
 
-commands.version.usage=/version <rules | set <feature> <version> | preset <version> | reload>
+commands.version.usage=/version <rules | set <feature> <version> | preset <version> | reload | gamerules <version>>
 commands.version.rules.header=Versions this server applies:
 commands.version.rules.header.hosted=Versions this world applies (the host's settings):
 commands.version.rules.entry=%s: %s
@@ -224,6 +223,9 @@ commands.version.set.unsupported=%s has no version %s
 commands.version.preset.success=Every feature now follows %s on this server
 commands.version.preset.unchanged=Every feature already follows %s
 commands.version.preset.unknown=There is no preset for version %s
+commands.version.gamerules.success=This world's newer game rules are now as in %s: %s
+commands.version.gamerules.unchanged=This world's newer game rules are already as in %s
+commands.version.gamerules.unknown=There are no game rules of version %s
 commands.version.reload.changed=Reloaded the server's versions
 commands.version.reload.unchanged=Reloaded the server's versions; nothing changed
 commands.version.hosted=In singleplayer and LAN worlds, the server follows the host's settings. Change them on the host's version settings screen.
@@ -1106,7 +1108,6 @@ debug.version.help.reload_chunks=%s = Reload chunks
 debug.version.help.hitboxes=%s = Show or hide hitboxes
 debug.version.help.copy_location=%s = Copy your location as a /tp command. Hold for 10 seconds to crash the game
 debug.version.help.clear_chat=%s = Clear the chat
-debug.version.help.render_distance=%s = Raise the render distance, or lower it with Shift
 debug.version.help.chunk_borders=%s = Show or hide chunk borders
 debug.version.help.advanced_tooltips=%s = Show or hide advanced item tooltips
 debug.version.help.copy_target=%s = Copy the block or entity you look at as a command

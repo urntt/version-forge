@@ -39,6 +39,7 @@ import com.urntt.version.effect.NewerEffect;
 import com.urntt.version.enchantment.EnchantmentEvents;
 import com.urntt.version.enchantment.NewerEnchantment;
 import com.urntt.version.gamerule.GameRuleEvents;
+import com.urntt.version.gamerule.NeutralMobs;
 import com.urntt.version.hand.HandEvents;
 import com.urntt.version.locator.Locator;
 import com.urntt.version.network.ClientMessages;
@@ -46,6 +47,7 @@ import com.urntt.version.network.VersionNetworking;
 import com.urntt.version.potion.PotionCloud;
 import com.urntt.version.potion.PotionEvents;
 import com.urntt.version.potion.TippedArrowRecipe;
+import com.urntt.version.recipe.RecipeEvents;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.survival.WorldRuleEvents;
 import com.urntt.version.tick.TickEvents;
@@ -90,6 +92,8 @@ public final class VersionMod {
 	public void preInit(final FMLPreInitializationEvent event) {
 		MinecraftForge.EVENT_BUS.register(new VersionNetworking());
 		MinecraftForge.EVENT_BUS.register(new GameRuleEvents());
+		MinecraftForge.EVENT_BUS.register(new NeutralMobs());
+		MinecraftForge.EVENT_BUS.register(new RecipeEvents());
 		MinecraftForge.EVENT_BUS.register(new BlockBoxEvents());
 		MinecraftForge.EVENT_BUS.register(new WorldRuleEvents());
 		MinecraftForge.EVENT_BUS.register(new TickEvents());

@@ -1462,7 +1462,7 @@ The Forge mod converts every place, whether of a held or a flying item, into 1.8
 
 - **1.8.9**: none. 1.7.10 does the same.
 - **26.4.1** (`RecipeBookComponent`, since 1.12): a button in the inventory and the crafting table opens a book to the left of the window, which moves to the right; on screens less than 379 wide, the book takes the window's place and closes after a click. It has five tabs, a search field, a button that leaves out what the player cannot craft, and pages of twenty. Recipes of one group share a place, and a right-click on it shows all of them. A click puts what the recipe takes into the grid, once more with each click, and as often as possible with Shift; worn, enchanted, and named items are left alone. If something is missing, the grid is emptied and shows the recipe. The server does the moving (`ServerPlaceRecipe`), and the book only lists recipes that the player has unlocked.
-- **Here.** `RecipeBook` is laid out the same and uses 1.8.9's recipes, all of them from the start, also those of other mods, except the ones that depend on what is put in, such as those of fireworks. `recipe_book.json` holds 26.4.1's order and groups for them; other mods' recipes come last in the tab that fits to their creative tab, as in 1.12. `GridFiller` moves the items with the clicks that a player would need (`playerController.windowClick`), so any server accepts it, which is why it counts as client feel. What was in the grid therefore goes where a shift-click puts it. Whether the book is open and filters is remembered in `config/version.json`, not by the server. While the book is open, 1.8.9's own list of status effects is hidden, as in 1.12. The key R chooses the last recipe of this window again, with Shift as often as possible (since 26.4); held down, it counts once, because 1.8.9's windows do not repeat keys. Furnaces have no book, and fences, doors, and the like have the ingredients of 1.8.9.
+- **Here.** `RecipeBook` is laid out the same and uses 1.8.9's recipes, all of them from the start unless [`doLimitedCrafting`](#limited-crafting) is on, also those of other mods, except the ones that depend on what is put in, such as those of fireworks. `recipe_book.json` holds 26.4.1's order and groups for them; other mods' recipes come last in the tab that fits to their creative tab, as in 1.12. `GridFiller` moves the items with the clicks that a player would need (`playerController.windowClick`), so any server accepts it, which is why it counts as client feel. What was in the grid therefore goes where a shift-click puts it. Whether the book is open and filters is remembered in `config/version.json`, not by the server. While the book is open, 1.8.9's own list of status effects is hidden, as in 1.12. The key R chooses the last recipe of this window again, with Shift as often as possible (since 26.4); held down, it counts once, because 1.8.9's windows do not repeat keys. Furnaces have no book, and fences, doors, and the like have the ingredients of 1.8.9.
 - **Measured.** What each tab, the search, and the filter list; the place of the window and the book; and the grid and the inventory on both sides after clicks on recipes: once, again, with Shift, with several kinds and stacks of an ingredient, with a full hand, a full inventory, and too few items; the key, also with Shift, as a mouse button, while searching, and in a new window; and the small screen.
 
 ### Command Hints (`command_hints`, display)
@@ -1562,7 +1562,7 @@ With ViaForge, a server takes this client for one of its own version. `Choices.e
 
 26.4.1 lets the player change keys that 1.8.9 has fixed in `Minecraft.runTick`: F1, F3, F4, each key that does something while F3 is held, and the middle mouse button that opens the menu of spectators. `GameKey` adds them to the controls, those with F3 in a category of their own, and tells vanilla the key that it expects. 1.8.9 has room for only one binding of each key, so they are not in its table, and take no key away from other bindings. The controls warn of a key that two of them have only if one can get in the way of the other: what needs F3 and what does not never can, and neither do the usual keys.
 
-- F3+F, which changes the render distance, does not exist in 26.4.1 anymore, but can be changed here, too. F3+S does the same as F3+T in 1.8.9 and stays as it is.
+- F3+F, which should change the render distance, does nothing in 1.8.9 (`GameSettings.setOptionValue` has no case for it), and does not exist in 26.4.1 anymore, so there is no key for it. F3+S does the same as F3+T in 1.8.9 and stays as it is.
 - If the key for the debug screen is another one than the one held for the others, it shows the screen when pressed, as in 26.4.1.
 - While the mod is off, the usual keys count.
 
@@ -1587,6 +1587,7 @@ The rules of 26.4.1 that 1.8.9 lacks (`NewerGameRule`). They are game rules in 2
 | `commandModificationBlockLimit` | `max_block_modifications` | `CommandFill.processCommand`, `CommandClone.processCommand` |
 | `disablePlayerMovementCheck` | `player_movement_check`, the other way around | `NetHandlerPlayServer.processPlayer`: more than 10 blocks farther than the speed allows |
 | `doImmediateRespawn` | `immediate_respawn` | The server acts at the end of the tick as if the player had clicked "Respawn"; 26.4.1 tells the client to skip the screen |
+| `doLimitedCrafting` | `limited_crafting` | `ContainerWorkbench.onCraftMatrixChanged`, `ContainerPlayer.onCraftMatrixChanged`, see [Limited crafting](#limited-crafting) |
 | `doVinesSpread` | `spread_vines` | `BlockVine.updateTick` |
 | `doWeatherCycle` | `advance_weather` | `World.updateWeatherBody`, `WorldServer.resetRainAndThunder` |
 | `drowningDamage` | `drowning_damage` | Forge's `LivingAttackEvent`, for players |
@@ -1594,6 +1595,7 @@ The rules of 26.4.1 that 1.8.9 lacks (`NewerGameRule`). They are game rules in 2
 | `fallDamage` | `fall_damage` | Forge's `LivingAttackEvent`, for players. Landing with an ender pearl counts as falling |
 | `fireDamage` | `fire_damage` | Forge's `LivingAttackEvent`, for players |
 | `fireSpreadRadiusAroundPlayer` | `fire_spread_radius_around_player` | `BlockFire.updateTick`, `BlockStaticLiquid.updateTick`. Fire out of reach waits instead of going out |
+| `forgiveDeadPlayers` | `forgive_dead_players` | `EntityPigZombie.updateAITasks`, see [Angry mobs](#angry-mobs) |
 | `globalSoundEvents` | `global_sound_events` | `WorldManager.broadcastSound`. In 26.4.1 the sound is then played near its source instead; its client has no such sound for the wither and the dragon, so nobody hears them there either |
 | `lavaSourceConversion` | `lava_source_conversion` | `BlockDynamicLiquid.updateTick`, which only turns water into sources |
 | `locatorBar` | `locator_bar`, since 1.21.6 | Nowhere, see [Locator bar](#locator-bar) |
@@ -1607,13 +1609,37 @@ The rules of 26.4.1 that 1.8.9 lacks (`NewerGameRule`). They are game rules in 2
 | `spawnMonsters` | `spawn_monsters` | `WorldServer.tick` (natural spawning and village sieges), `BlockPortal.updateTick`, `EntityEnderPearl.onImpact`, and Forge's `ZombieEvent.SummonAidEvent` |
 | `spawnRadius` | `respawn_radius` | `WorldProvider.getRandomizedSpawnPoint`, which Forge changed: players appear beside the spawn point, not around it |
 | `spawnerBlocksEnabled` | `spawner_blocks_work` | `MobSpawnerBaseLogic.isActivated` |
+| `spectatorsGenerateChunks` | `spectators_generate_chunks` | `PlayerManager`, see [Spectators and chunks](#spectators-and-chunks) |
 | `tntExplodes` | `tnt_explodes` | `BlockTNT`, `EntityTNTPrimed.explode`, `EntityMinecartTNT`, and `BlockDispenser.dispense` |
 | `tntExplosionDropDecay` | `tnt_explosion_drop_decay` | As `blockExplosionDropDecay`, for TNT and TNT minecarts |
+| `universalAnger` | `universal_anger` | `EntityAIHurtByTarget.shouldExecute`, see [Angry mobs](#angry-mobs) |
 | `waterSourceConversion` | `water_source_conversion` | `BlockDynamicLiquid.updateTick` |
 
 - **Differences.** With `tntExplodes` off, flint and steel used on TNT lights a fire next to it; in 26.4.1 it does nothing. A hardcore world has no immediate respawn, because "Respawn" deletes the world in 1.8.9.
-- **Not here.** Rules about things 1.8.9 does not have (raids, patrols, wandering traders, wardens, phantoms, freezing, elytra, chains of command blocks, angry neutral mobs, recipes to unlock), rules 1.8.9 has already (such as `keepInventory`, and for `show_advancement_messages` the setting `announce-player-achievements`), and `spectators_generate_chunks`, `max_minecart_speed`, and `projectiles_can_break_blocks`.
+- **Not here.** Rules about things 1.8.9 does not have (raids, patrols, wandering traders, wardens, phantoms, freezing, elytra, chains of command blocks), rules 1.8.9 has already (such as `keepInventory`, and for `show_advancement_messages` the setting `announce-player-achievements`), and `max_minecart_speed` and `projectiles_can_break_blocks`.
 - **Measured.** Each rule on and off: for example, TNT, a TNT minecart, a creeper, a ghast's fireball, and a bed drop between a sixth and a third of the blocks they destroy, and all of them once their own rule is off.
+
+- **All at once.** `/version gamerules <version>` sets all of them to what 26.4.1 or 1.8.9 starts with (`NewerGameRule.newerDefaultValue`, `defaultValue`). The presets of the settings screen leave the rules alone, because these belong to the world.
+
+### Limited crafting
+
+- **26.4.1** (`RecipeCraftingHolder.setRecipeUsed`, `ServerRecipeBook`): with the rule, nothing comes out of a grid whose recipe the player has not unlocked. An advancement for each recipe unlocks it, nearly always when the player gets one of the ingredients; a boat's when they enter water, a chest's when 10 slots of their inventory are in use, and a crafting table's at once. Making something unlocks it, too. Recipes that depend on what is put in, such as those of fireworks and repairs, need no unlocking. Players unlock recipes with and without the rule.
+- **Here.** `recipe_unlocks.json` holds what 26.4.1's advancements ask for, for 1.8.9's recipes. Recipes that it does not list, such as those of other mods and that of the enchanted golden apple, are unlocked by any of their ingredients (`Unlocks`). Forge keeps the unlocked ones with the player (`KnownRecipes`). `LimitedCraftingMixin` takes the result out of the grids of the inventory and the crafting table, and tells the client, which finds the result by itself. A client with the mod knows what is unlocked (`RecipesPayload`), so it shows no result, and its [Recipe Book](#recipe-book-recipe_book-client-feel) lists only that while the rule is on. 26.4.1's book always does, and a message there tells of new recipes, which is left out like `/recipe`. Crafting windows of other mods are not limited.
+- **Measured.** That each of 1.8.9's recipes can be unlocked; what comes out of the grid on both sides without the rule, for a locked recipe, after getting what unlocks it, for repairs and fireworks, and with a client without the mod; a boat, a chest, and making something; the book; and what is still unlocked after a death and in the world that is opened again.
+
+### Angry mobs
+
+- **1.8.9**: wolves, iron golems, endermen, and zombie pigmen go for whoever hurts them (`EntityAIHurtByTarget`), and forget players who die. Only zombie pigmen remember for 20 to 40 seconds who it was, even after a respawn, and while they are angry, they also go for the nearest player (`EntityPigZombie.AITargetAggressor`).
+- **26.4.1** (`NeutralMob`, `ResetUniversalAngerTargetGoal`): with `universal_anger`, a mob that a player hurts forgets who it was and goes for any player it sees for the next 20 to 39 seconds, and then stays with that one. Wolves and zombified piglins make others of their kind within their range angry, too. No other mob goes for the player who hurt it then, either (`HurtByTargetGoal`). With `forgive_dead_players`, all angry mobs within 32 blocks calm down when the player they are after dies.
+- **Here.** `NeutralMobs` gives the four mobs the same goals (`UniversalAnger`); zombie pigmen keep 1.8.9's count. The one that endermen get comes before their own goals, because `AIFindPlayer` takes up whoever they see in every third tick and lets go of them in the next, so that no goal after it ever gets its turn. 26.4.1 saves the anger with the mob; here, only that of zombie pigmen is, as in 1.8.9.
+- **Measured.** Whom two mobs of each kind go for when a player hits one of them and is then out of reach while another player stands next to them, with and without the rule; and whether a mob hunts a player who died and is back.
+
+### Spectators and chunks
+
+- **1.8.9** (`PlayerManager`): a spectator loads and generates chunks like anyone else.
+- **26.4.1** (`ChunkMap.skipPlayer`): without `spectators_generate_chunks`, spectators do not count. They only see what is loaded for others.
+- **Here.** `WatchedChunkMixin` puts off loading a chunk (`PlayerManager.PlayerInstance`) for as long as only ignored spectators would see it, and lets go of it when the last other player leaves; spectators then see it no longer. What is loaded without players stays visible, such as the chunks around the spawn. Chances for blocks to grow and [Simulation Distance](#options) leave these spectators out, too. 1.8.9 does not expect players where nothing is loaded: it loads a chunk to look for lava in it, takes players out of the world with the chunk that they are in, and only updates those with chunks around them, which also sends them chunks. `SpectatorMoveMixin`, `LoadedChunksMixin`, `UnloadedChunkMixin`, and `SpectatorUpdateMixin` change that for these spectators. Who joins or changes the world far out still loads the one chunk they are in.
+- **Measured.** What the server has loaded and the client sees: for a spectator who flies far out with and without the rule, around the spawn, next to another player who comes, leaves, and returns, just outside what that player keeps loaded, and after changes of the game mode and the rule; what something loads only for a moment, and what a spectator who joins far out does; that a flight makes no new chunks; and that the server still updates a spectator where nothing is loaded.
 
 ### Locator bar
 

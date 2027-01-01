@@ -13,12 +13,12 @@ final class RecipeShelf {
 		this.recipes.add(recipe);
 	}
 
-	/** Finds out which of the recipes fit into a grid, and for which of them there is enough. */
+	/** Finds out which of the recipes that the player knows fit into a grid, and for which of them there is enough. */
 	void sort(final Supplies supplies, final int gridWidth, final int gridHeight) {
 		this.fitting = new ArrayList<>();
 		this.craftable = new ArrayList<>();
 		for (BookRecipe recipe : this.recipes) {
-			if (recipe.fits(gridWidth, gridHeight)) {
+			if (recipe.fits(gridWidth, gridHeight) && recipe.isKnown()) {
 				this.fitting.add(recipe);
 				if (supplies.choose(recipe, 1) != null) {
 					this.craftable.add(recipe);

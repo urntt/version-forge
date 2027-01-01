@@ -1,6 +1,7 @@
 package com.urntt.version.mixin.advancement;
 
 import com.urntt.version.advancement.Trigger;
+import com.urntt.version.recipe.KnownRecipes;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -29,6 +30,7 @@ public abstract class PlayerNewsMixin {
 		EntityPlayerMP self = (EntityPlayerMP) (Object) this;
 		if (!(slot instanceof SlotCrafting) && slot.inventory == self.inventory) {
 			Trigger.INVENTORY_CHANGED.fire(self, stack);
+			KnownRecipes.of(self).onItem(stack);
 		}
 	}
 

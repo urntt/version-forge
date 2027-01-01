@@ -31,7 +31,6 @@ public enum GameKey {
 	HITBOXES(Keyboard.KEY_B, Role.COMBINED),
 	COPY_LOCATION(Keyboard.KEY_C, Features.DEBUG_KEYS),
 	CLEAR_CHAT(Keyboard.KEY_D, Role.COMBINED),
-	RENDER_DISTANCE(Keyboard.KEY_F, Role.COMBINED),
 	CHUNK_BORDERS(Keyboard.KEY_G, Features.DEBUG_KEYS),
 	ADVANCED_TOOLTIPS(Keyboard.KEY_H, Role.COMBINED),
 	COPY_TARGET(Keyboard.KEY_I, Features.DEBUG_KEYS),

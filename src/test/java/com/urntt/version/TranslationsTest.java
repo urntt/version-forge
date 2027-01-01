@@ -66,7 +66,7 @@ class TranslationsTest {
 	private static final Pattern TRANSLATION = Pattern.compile("\"translate\": \"([^\"]+)\"");
 	private static final List<String> COMMAND_KEYS = Arrays.asList("usage", "rules.header", "rules.header.hosted",
 			"rules.entry", "set.success", "set.unchanged", "set.unknown_feature", "set.unsupported", "preset.success",
-			"preset.unchanged", "preset.unknown", "reload.changed", "reload.unchanged", "hosted",
+			"preset.unchanged", "preset.unknown", "gamerules.success", "gamerules.unchanged", "gamerules.unknown", "reload.changed", "reload.unchanged", "hosted",
 			"locate.usage", "locate.invalid", "locate.not_found", "locate.success", "locate.teleport", "tick.usage",
 			"tick.invalid_unit", "tick.query.percentiles", "tick.query.rate", "tick.query.rate.reference",
 			"tick.query.time", "tick.query.time.sprinting", "tick.rate.success", "tick.sprint.report",

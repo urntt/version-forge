@@ -4,6 +4,7 @@ import com.urntt.version.VersionMod;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.gamerule.NewerGameRule;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.text.ServerTexts;
 import java.util.ArrayList;
@@ -15,10 +16,12 @@ import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.IChatComponent;
+import net.minecraft.world.GameRules;
 
 /**
  * {@code /version rules}, {@code set <feature> <version>}, {@code preset <version>}, and {@code reload}, as urntt/version
- * adds them to the {@code /version} of newer releases. Everyone may read the rules; the subcommands that change them
+ * adds them to the {@code /version} of newer releases, and {@code gamerules <version>}, which sets the
+ * {@link NewerGameRule}s of a world to what that version starts with. Everyone may read the rules; the subcommands that change them
  * require an operator, like vanilla's commands that change the game.
  */
 public final class VersionCommand extends CommandBase {
@@ -26,6 +29,7 @@ public final class VersionCommand extends CommandBase {
 	private static final String SET = "set";
 	private static final String PRESET = "preset";
 	private static final String RELOAD = "reload";
+	private static final String GAME_RULES = "gamerules";
 	private static final int EVERYONE = 0;
 	/** The permission level vanilla asks for commands such as {@code /gamerule}. */
 	private static final int OPERATOR = 2;
@@ -56,7 +60,7 @@ public final class VersionCommand extends CommandBase {
 		String subcommand = args.length == 0 ? "" : args[0];
 		if (args.length == 1 && subcommand.equals(RULES)) {
 			showRules(sender);
-		} else if (!this.mayChange(sender) && Arrays.asList(SET, PRESET, RELOAD).contains(subcommand)) {
+		} else if (!this.mayChange(sender) && Arrays.asList(SET, PRESET, RELOAD, GAME_RULES).contains(subcommand)) {
 			Replies.fail(sender, "commands.generic.permission");
 		} else if (args.length == 3 && subcommand.equals(SET)) {
 			this.set(sender, args[1], args[2]);
@@ -64,6 +68,8 @@ public final class VersionCommand extends CommandBase {
 			this.preset(sender, args[1]);
 		} else if (args.length == 1 && subcommand.equals(RELOAD)) {
 			this.reload(sender);
+		} else if (args.length == 2 && subcommand.equals(GAME_RULES)) {
+			setGameRules(sender, args[1]);
 		} else {
 			Replies.fail(sender, "commands.generic.usage", ServerTexts.translatable(sender, this.getCommandUsage(sender)));
 		}
@@ -75,7 +81,7 @@ public final class VersionCommand extends CommandBase {
 		if (args.length == 1) {
 			options.add(RULES);
 			if (this.mayChange(sender)) {
-				Collections.addAll(options, SET, PRESET, RELOAD);
+				Collections.addAll(options, SET, PRESET, RELOAD, GAME_RULES);
 			}
 		} else if (args.length == 2 && args[0].equals(SET)) {
 			for (Feature feature : Features.ALL) {
@@ -86,6 +92,8 @@ public final class VersionCommand extends CommandBase {
 			addIds(options, feature.isPresent() ? feature.get().versions() : Collections.<GameVersion>emptyList());
 		} else if (args.length == 2 && args[0].equals(PRESET)) {
 			addIds(options, GameVersion.NEWEST_FIRST);
+		} else if (args.length == 2 && args[0].equals(GAME_RULES)) {
+			addIds(options, Arrays.asList(GameVersion.V26_4_1, GameVersion.VANILLA));
 		}
 		return getListOfStringsMatchingLastWord(args, options);
 	}
@@ -155,6 +163,29 @@ public final class VersionCommand extends CommandBase {
 		Optional<ServerRules> rules = dedicated(sender);
 		if (rules.isPresent()) {
 			Replies.announce(sender, KEY_PREFIX + (rules.get().reload() ? "reload.changed" : "reload.unchanged"));
+		}
+	}
+
+	/** Game rules belong to the world, so this also works in one that a player hosts. */
+	private static void setGameRules(final ICommandSender sender, final String versionId) {
+		boolean isNewer = versionId.equals(GameVersion.V26_4_1.id());
+		if (!isNewer && !versionId.equals(GameVersion.VANILLA.id())) {
+			Replies.fail(sender, KEY_PREFIX + "gamerules.unknown", versionId);
+			return;
+		}
+		GameRules rules = sender.getEntityWorld().getGameRules();
+		List<String> changed = new ArrayList<>();
+		for (NewerGameRule rule : NewerGameRule.values()) {
+			String value = isNewer ? rule.newerDefaultValue() : rule.defaultValue();
+			if (!rules.getString(rule.id()).equals(value)) {
+				rules.setOrCreateGameRule(rule.id(), value);
+				changed.add(rule.id() + " = " + value);
+			}
+		}
+		if (changed.isEmpty()) {
+			Replies.fail(sender, KEY_PREFIX + "gamerules.unchanged", versionId);
+		} else {
+			Replies.announce(sender, KEY_PREFIX + "gamerules.success", versionId, String.join(", ", changed));
 		}
 	}
 

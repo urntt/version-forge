@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.urntt.version.VersionMod;
+import com.urntt.version.recipe.Ingredients;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -20,7 +21,6 @@ import java.util.Objects;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.item.crafting.IRecipe;
@@ -111,19 +111,14 @@ final class RecipeCatalog {
 		return list;
 	}
 
-	private static String name(final ItemStack stack) {
-		String name = String.valueOf(Item.itemRegistry.getNameForObject(stack.getItem()));
-		return name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;
-	}
-
 	/** The name that the order has for a recipe: that of what it makes, and of what it takes if there are several of them. */
 	private static String place(final BookRecipe recipe, final Map<String, RecipeShelf> places) {
 		ItemStack result = recipe.result();
-		String made = name(result) + (result.getMetadata() == 0 ? "" : "@" + result.getMetadata());
+		String made = Ingredients.nameOfResult(result);
 		for (int cell = 0; cell < recipe.cellCount(); cell++) {
 			ItemStack taken = recipe.shown(cell, 0);
-			if (taken != null && places.containsKey(made + FROM + name(taken))) {
-				return made + FROM + name(taken);
+			if (taken != null && places.containsKey(made + FROM + Ingredients.name(taken.getItem()))) {
+				return made + FROM + Ingredients.name(taken.getItem());
 			}
 		}
 		return made;

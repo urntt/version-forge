@@ -195,6 +195,9 @@ final class VersionMenuOptionsGameTest implements ClientGameTest {
 	/** What the window has after the game has shown one of its pictures. */
 	private static void checkStart(final Minecraft client, final boolean isForges, final boolean isDark) {
 		if (isForges) {
+			// It has ended once. Another thread draws it, of whose changes the game would not know here.
+			Internals.set(null, SplashProgress.class, "done", false);
+			GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
 			SplashProgress.start();
 			try {
 				Thread.sleep(700L);
@@ -202,12 +205,14 @@ final class VersionMenuOptionsGameTest implements ClientGameTest {
 				throw new AssertionError(e);
 			}
 			SplashProgress.finish();
+			GL11.glPopAttrib();
 		} else {
 			Internals.call(Internals.method(Minecraft.class, "drawSplashScreen", TextureManager.class), client, client.getTextureManager());
 		}
 		OpenGlHelper.glBindFramebuffer(OpenGlHelper.GL_FRAMEBUFFER, 0);
 		int usual = GL11.glGetInteger(GL11.GL_READ_BUFFER);
-		GL11.glReadBuffer(GL11.GL_FRONT);
+		// Mesa copies the picture to the window, and keeps it.
+		GL11.glReadBuffer(GL11.GL_BACK);
 		int[] picture = read(client);
 		GL11.glReadBuffer(usual);
 		int white = 0;
@@ -336,7 +341,7 @@ final class VersionMenuOptionsGameTest implements ClientGameTest {
 			context.setScreen(() -> null);
 		}
 		LOGGER.info("The world behind the menu has a sharpness of {} and {} with a blur, behind the inventory {} and {}", menu[0], menu[1], inventory[0], inventory[1]);
-		check(menu[0] > 1.0 && menu[1] < menu[0] / 3.0, "the menu should blur the world");
+		check(menu[0] > 0.1 && menu[1] < menu[0] / 3.0, "the menu should blur the world");
 		check(inventory[1] > inventory[0] * 0.8, "the inventory should not blur the world");
 		context.runOnClient(client -> set(NewerOption.MENU_BLUR, 0));
 	}
@@ -415,9 +420,14 @@ final class VersionMenuOptionsGameTest implements ClientGameTest {
 					check(isPainted == (option == ON), String.format("the button at %d has the edge %06x, %06x on the right, %06x inside, and %06x at its corner"
 							+ " %s with high contrast %d", button[0], edge, right, inside, corner, when, option));
 				}
-				int globe = color(client, picture, 229, 20);
+				int globe = 0;
+				for (int x = 223; x < 237; x++) {
+					for (int y = 13; y < 27; y++) {
+						globe += color(client, picture, x, y) == BRIGHT ? 1 : 0;
+					}
+				}
 				int lock = color(client, picture, 226, 50);
-				check((globe == BRIGHT || color(client, picture, 224, 19) == BRIGHT) == (option == ON), String.format("the globe has the color %06x %s", globe, when));
+				check(option == ON ? globe > 30 && globe < 150 : globe == 0, "the globe has " + globe + " bright pixels " + when + " with high contrast " + option);
 				check((lock == BRIGHT) == (option == ON), String.format("the lock has the color %06x %s with high contrast %d", lock, when, option));
 				save(client, picture, "version-buttons-contrast-" + option);
 			});

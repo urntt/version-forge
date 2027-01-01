@@ -43,7 +43,7 @@ import org.lwjgl.input.Keyboard;
 /** Tests the book with the recipes next to the inventory and the crafting table. */
 final class VersionRecipeBookGameTest implements ClientGameTest {
 	private static final int GROUND = 4;
-	private static final BlockPos TABLE = new BlockPos(1, GROUND, 1);
+	static final BlockPos TABLE = new BlockPos(1, GROUND, 1);
 	/** Where 26.4.1 has the book and the window next to it on a screen of 427 by 240. */
 	private static final int BOOK_X = 54;
 	private static final int BOOK_Y = 37;
@@ -365,26 +365,26 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 		context.waitForFrames(2);
 	}
 
-	private static void openTable(final ClientGameTestContext context) {
+	static void openTable(final ClientGameTestContext context) {
 		context.runOnServer(server -> player(server).displayGui(new BlockWorkbench.InterfaceCraftingTable(world(server), TABLE)));
 		context.waitFor("the crafting table", client -> client.currentScreen instanceof GuiContainer);
 		context.moveCursor(0, 0);
 		context.waitForFrames(2);
 	}
 
-	private static void close(final ClientGameTestContext context) {
+	static void close(final ClientGameTestContext context) {
 		context.runOnClient(client -> client.thePlayer.closeScreen());
 		context.waitTicks(NOTICE_TICKS);
 	}
 
 	/** Closes the window and removes what the player drops out of the grid. */
-	private static void closeFilled(final ClientGameTestContext context) {
+	static void closeFilled(final ClientGameTestContext context) {
 		close(context);
 		context.runCommand("kill @e[type=Item]");
 	}
 
 	/** Empties the inventory and puts these into its first slots. */
-	private static void give(final ClientGameTestContext context, final ItemStack... stacks) {
+	static void give(final ClientGameTestContext context, final ItemStack... stacks) {
 		context.runOnServer(server -> {
 			player(server).inventory.clear();
 			for (int slot = 0; slot < stacks.length; slot++) {
@@ -438,7 +438,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 
 	// What the test looks at
 
-	private static void expect(final ClientGameTestContext context, final String expected, final Function<Minecraft, String> value,
+	static void expect(final ClientGameTestContext context, final String expected, final Function<Minecraft, String> value,
 			final String message, final Runnable... before) {
 		for (Runnable action : before) {
 			action.run();
@@ -459,7 +459,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 				"expected " + grid + " / " + inventory + ", but found " + onServer);
 	}
 
-	private static String grid(final EntityPlayer player) {
+	static String grid(final EntityPlayer player) {
 		Container window = player.openContainer;
 		return window.inventorySlots.stream().filter(slot -> slot.inventory instanceof InventoryCrafting).map(slot -> describe(slot.getStack()))
 				.collect(Collectors.joining(", "));
@@ -470,7 +470,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 				.map(VersionRecipeBookGameTest::describe).collect(Collectors.joining(", "));
 	}
 
-	private static String describe(final ItemStack stack) {
+	static String describe(final ItemStack stack) {
 		return stack == null ? "-" : stack.stackSize + " " + name(stack) + (stack.hasTagCompound() ? "+" : "");
 	}
 
@@ -498,7 +498,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 		return name((ItemStack) Internals.call(Internals.method(recipe.getClass(), "result"), recipe));
 	}
 
-	private static String page(final Minecraft client) {
+	static String page(final Minecraft client) {
 		return firstOnPage(client, PLACES);
 	}
 
@@ -509,7 +509,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 				.map(VersionRecipeBookGameTest::firstOf).collect(Collectors.toList()).toString();
 	}
 
-	private static String pageNumber(final Minecraft client) {
+	static String pageNumber(final Minecraft client) {
 		return DrawnTexts.of(() -> draw(client, 0, 0)).stream().map(text -> text.text).filter(text -> text.matches("\\d+/\\d+")).findFirst()
 				.orElse("none");
 	}

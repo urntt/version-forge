@@ -40,6 +40,7 @@ import com.urntt.version.client.option.NewerOption;
 import com.urntt.version.client.option.ReducedFrames;
 import com.urntt.version.client.potion.Clouds;
 import com.urntt.version.client.potion.PotionModels;
+import com.urntt.version.client.recipe.OwnRecipes;
 import com.urntt.version.client.screen.ScreenParts;
 import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.client.sound.NewerMusic;
@@ -58,6 +59,7 @@ import java.io.File;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.Entity;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Loader;
@@ -98,6 +100,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final MouseWheel MOUSE_WHEEL = new MouseWheel();
 	private static final ReducedFrames REDUCED_FRAMES = new ReducedFrames();
 	private static final LocatorBar LOCATOR_BAR = new LocatorBar();
+	private static final OwnRecipes OWN_RECIPES = new OwnRecipes();
 	private static final Toasts TOASTS = new Toasts(Minecraft::getSystemTime, NewerSounds::play);
 	private static final MenuBlur MENU_BLUR = new MenuBlur();
 	private static final ChunkFade CHUNK_FADE = new ChunkFade();
@@ -198,6 +201,16 @@ public final class ClientProxy extends CommonProxy {
 	}
 
 	@Override
+	public boolean isCraftingLimited() {
+		return OWN_RECIPES.isLimited();
+	}
+
+	@Override
+	public boolean knowsRecipe(final IRecipe recipe) {
+		return OWN_RECIPES.allows(recipe);
+	}
+
+	@Override
 	public int simulationDistance() {
 		return hostSimulationDistance;
 	}
@@ -265,6 +278,10 @@ public final class ClientProxy extends CommonProxy {
 
 	public static WorldFog worldFog() {
 		return WORLD_FOG;
+	}
+
+	public static OwnRecipes ownRecipes() {
+		return OWN_RECIPES;
 	}
 
 	public static LocatorBar locatorBar() {

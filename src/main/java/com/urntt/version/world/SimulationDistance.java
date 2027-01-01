@@ -1,6 +1,7 @@
 package com.urntt.version.world;
 
 import com.urntt.version.VersionMod;
+import com.urntt.version.gamerule.SpectatorChunks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.MathHelper;
@@ -49,7 +50,7 @@ public final class SimulationDistance {
 		for (EntityPlayer player : world.playerEntities) {
 			int awayX = Math.abs((MathHelper.floor_double(player.posX) >> 4) - x);
 			int awayZ = Math.abs((MathHelper.floor_double(player.posZ) >> 4) - z);
-			if (Math.max(awayX, awayZ) <= distance) {
+			if (Math.max(awayX, awayZ) <= distance && !SpectatorChunks.isIgnored(player)) {
 				return true;
 			}
 		}

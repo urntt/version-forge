@@ -117,6 +117,8 @@ public final class RecipeBook implements ScreenPart {
 	private int page;
 	private RecipeVariants variants;
 	private Supplies supplies;
+	/** What {@link OwnRecipes#state} was when the list was made. */
+	private Object known;
 	private int time;
 	/** The recipe in the grid, or null. */
 	private BookRecipe lastPlaced;
@@ -221,7 +223,7 @@ public final class RecipeBook implements ScreenPart {
 			this.time++;
 		}
 		this.search.updateCursorCounter();
-		if (!this.filler.supplies().isSameAs(this.supplies)) {
+		if (!this.filler.supplies().isSameAs(this.supplies) || ClientProxy.ownRecipes().state() != this.known) {
 			this.refresh(false);
 		}
 		if (this.screen instanceof GuiInventory) {
@@ -233,6 +235,7 @@ public final class RecipeBook implements ScreenPart {
 	/** Finds out what to list. */
 	private void refresh(final boolean isFromFirstPage) {
 		this.supplies = this.filler.supplies();
+		this.known = ClientProxy.ownRecipes().state();
 		RecipeCatalog catalog = RecipeCatalog.get();
 		for (RecipeShelf shelf : catalog.shelves(RecipeCatalog.Tab.ALL)) {
 			shelf.sort(this.supplies, this.filler.width(), this.filler.height());

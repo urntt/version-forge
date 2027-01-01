@@ -20,6 +20,7 @@ import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
+import com.urntt.version.gamerule.NewerGameRule;
 import com.urntt.version.server.ServerRules;
 import com.urntt.version.text.ServerTexts;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -47,6 +48,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
+import net.minecraft.world.GameRules;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.fml.client.IModGuiFactory;
 import net.minecraftforge.fml.common.Loader;
@@ -353,7 +355,38 @@ final class VersionClientGameTest implements ClientGameTest {
 		}
 		check(ServerRules.version(Features.MINING_FATIGUE) == GameVersion.V1_7_10, "the command should change nothing here");
 		checkCompletions(context);
+		checkGameRules(context);
 		Settings.choose(context, Features.MINING_FATIGUE, GameVersion.VANILLA);
+	}
+
+	/** One command sets all newer game rules to what a version starts with, and leaves 1.8.9's own alone. */
+	private static void checkGameRules(final ClientGameTestContext context) {
+		for (String version : new String[] {"26.4.1", "1.8.9"}) {
+			context.runCommand("version gamerules " + version);
+			context.runOnServer(server -> {
+				GameRules rules = server.getEntityWorld().getGameRules();
+				StringBuilder found = new StringBuilder();
+				int differing = 0;
+				for (NewerGameRule rule : NewerGameRule.values()) {
+					String expected = version.equals("1.8.9") ? rule.defaultValue() : rule.newerDefaultValue();
+					check(rules.getString(rule.id()).equals(expected), rule.id() + " should be " + expected + " as in " + version + ", but is "
+							+ rules.getString(rule.id()));
+					if (!rule.defaultValue().equals(rule.newerDefaultValue())) {
+						found.append(' ').append(rule.id()).append('=').append(expected);
+						differing++;
+					}
+				}
+				LOGGER.info("The game rules as in {}:{}", version, found);
+				check(differing == 6, differing + " rules should start differently");
+				check(!rules.getBoolean("doMobSpawning"), "the command should leave 1.8.9's rules alone");
+			});
+		}
+		try (ChatRecorder chat = new ChatRecorder()) {
+			context.sendChat("/version gamerules 26.4.1");
+			context.waitFor("the refusal in the chat", client -> chat.contains(I18n.format("commands.generic.permission")));
+		}
+		check(context.computeOnServer(server -> server.getEntityWorld().getGameRules().getString("locatorBar")).equals("false"),
+				"players without permission should change no rules");
 	}
 
 	/** Everyone can read the rules, so the tab key offers players only that, and operators and the console the rest. */
@@ -361,7 +394,8 @@ final class VersionClientGameTest implements ClientGameTest {
 		context.runOnServer(server -> {
 			EntityPlayerMP host = server.getConfigurationManager().getPlayerList().get(0);
 			checkCompletions(server, host, "version ", "rules");
-			checkCompletions(server, server, "version ", "rules", "set", "preset", "reload");
+			checkCompletions(server, server, "version ", "rules", "set", "preset", "reload", "gamerules");
+			checkCompletions(server, server, "version gamerules ", "1.8.9", "26.4.1");
 			checkCompletions(server, server, "version set mining_f", "mining_fatigue");
 			checkCompletions(server, server, "version set velocity_cutoff ", "1.8.9", "26.4.1");
 			checkCompletions(server, server, "version preset 1.", "1.8.9", "1.7.10");

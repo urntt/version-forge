@@ -332,10 +332,14 @@ final class ClientGameTestContext {
 	}
 
 	/**
-	 * Opens the last world again after {@link #leaveWorld}. The client only goes on once the server has sent the player's
-	 * world and inventory, as on a slow computer, so it handles these before anything the network threads reported.
+	 * Opens the last world again, and leaves it before if that did not happen yet. The client only goes on once the
+	 * server has sent the player's world and inventory, as on a slow computer, so it handles these before anything the
+	 * network threads reported.
 	 */
 	void reopenWorld() {
+		if (this.computeOnClient(client -> client.theWorld != null)) {
+			this.leaveWorld();
+		}
 		String name = "version-test-" + this.worldCount;
 		this.runOnClient(client -> {
 			client.launchIntegratedServer(name, name, null);
@@ -347,7 +351,7 @@ final class ClientGameTestContext {
 			sleep(PACKETS_MILLIS);
 		});
 		this.waitForPlayer(name);
-		this.waitFor("the player on the ground", client -> client.thePlayer.onGround);
+		this.waitFor("the player on the ground", client -> client.thePlayer.onGround || client.thePlayer.isSpectator());
 	}
 
 	private void waitForPlayer(final String world) {

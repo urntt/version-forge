@@ -1,19 +1,17 @@
 package com.urntt.version.client.recipe;
 
+import com.urntt.version.client.ClientProxy;
 import com.urntt.version.mixin.client.recipe.ShapedOreRecipeAccessor;
+import com.urntt.version.recipe.Ingredients;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.ShapedRecipes;
-import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 /** A recipe that {@link RecipeBook} can show: what it takes, where that goes, and what comes out. */
 final class BookRecipe {
@@ -26,55 +24,33 @@ final class BookRecipe {
 	/** What to show in each cell, in turns. */
 	private final List<List<ItemStack>> shown;
 
-	private BookRecipe(final IRecipe recipe, final boolean isShaped, final int width, final int height, final List<?> ingredients) {
+	private BookRecipe(final IRecipe recipe, final boolean isShaped, final int width, final int height, final List<List<ItemStack>> cells) {
 		this.recipe = recipe;
 		this.isShaped = isShaped;
 		this.width = width;
 		this.height = height;
-		this.cells = new ArrayList<>();
+		this.cells = cells;
 		this.shown = new ArrayList<>();
-		for (Object ingredient : ingredients) {
-			List<ItemStack> choices = choices(ingredient);
-			this.cells.add(choices);
+		for (List<ItemStack> choices : cells) {
 			this.shown.add(kinds(choices));
 		}
 	}
 
 	/** Returns null for the recipes that depend on what is put in, such as those of fireworks. The newer book has none of them. */
 	static BookRecipe of(final IRecipe recipe) {
-		if (recipe.getRecipeOutput() == null) {
+		List<List<ItemStack>> cells = Ingredients.of(recipe);
+		if (cells == null) {
 			return null;
 		}
 		if (recipe instanceof ShapedRecipes) {
 			ShapedRecipes shaped = (ShapedRecipes) recipe;
-			return new BookRecipe(recipe, true, shaped.recipeWidth, shaped.recipeHeight, Arrays.asList(shaped.recipeItems));
+			return new BookRecipe(recipe, true, shaped.recipeWidth, shaped.recipeHeight, cells);
 		}
 		if (recipe instanceof ShapedOreRecipe) {
 			ShapedOreRecipeAccessor size = (ShapedOreRecipeAccessor) recipe;
-			return new BookRecipe(recipe, true, size.version$getWidth(), size.version$getHeight(),
-					Arrays.asList(((ShapedOreRecipe) recipe).getInput()));
+			return new BookRecipe(recipe, true, size.version$getWidth(), size.version$getHeight(), cells);
 		}
-		if (recipe instanceof ShapelessRecipes) {
-			return new BookRecipe(recipe, false, 0, 0, ((ShapelessRecipes) recipe).recipeItems);
-		}
-		if (recipe instanceof ShapelessOreRecipe) {
-			return new BookRecipe(recipe, false, 0, 0, ((ShapelessOreRecipe) recipe).getInput());
-		}
-		return null;
-	}
-
-	/** An ingredient is an item, a list of items from Forge's ore dictionary, or nothing. */
-	private static List<ItemStack> choices(final Object ingredient) {
-		if (ingredient instanceof ItemStack) {
-			return Collections.singletonList((ItemStack) ingredient);
-		}
-		List<ItemStack> choices = new ArrayList<>();
-		if (ingredient instanceof List) {
-			for (Object choice : (List<?>) ingredient) {
-				choices.add((ItemStack) choice);
-			}
-		}
-		return choices;
+		return new BookRecipe(recipe, false, 0, 0, cells);
 	}
 
 	/** Replaces what stands for all kinds of an item with these kinds. */
@@ -120,6 +96,11 @@ final class BookRecipe {
 	ItemStack shown(final int cell, final int time) {
 		List<ItemStack> kinds = this.shown.get(cell);
 		return kinds.isEmpty() ? null : kinds.get(time % kinds.size());
+	}
+
+	/** Whether the player knows it, or does not have to. */
+	boolean isKnown() {
+		return ClientProxy.ownRecipes().allows(this.recipe);
 	}
 
 	boolean fits(final int gridWidth, final int gridHeight) {

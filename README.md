@@ -390,9 +390,10 @@ A dedicated server with the mod applies the [server rule](#kinds) features to ev
 | `/version rules` | Lists the server's version of each feature it suggests. Everyone may use it. |
 | `/version set <feature> <version>` | Sets one feature, for example `/version set velocity_cutoff 26.4.1`. |
 | `/version preset <version>` | Sets every feature to how `26.4.1`, `1.8.9`, or `1.7.10` behaved. |
+| `/version gamerules <version>` | Sets the [newer game rules](#game-rules) of the world to what they are in `26.4.1` or `1.8.9` at the start. Works in any world. |
 | `/version reload` | Reads `config/version-server.json` again. |
 
-In singleplayer and LAN worlds, the world follows the host's settings screen instead, and the commands that change settings say so.
+In singleplayer and LAN worlds, the world follows the host's settings screen instead, and `set`, `preset`, and `reload` say so.
 
 ## Advancements and Data Packs
 
@@ -413,7 +414,7 @@ If a server supports 1.8.9 by itself, for example with [ViaVersion](https://gith
 
 ## Game Rules
 
-Newer versions control much of what a world does with game rules. The mod adds those that 1.8.9 lacks to `/gamerule`, for each world. Except for `locatorBar`, they work without mods on the players' side, and the versions chosen for the features do not change them. Every rule starts on 1.8.9's behavior; the third column shows 26.4.1's default. For example, `/gamerule tntExplosionDropDecay false` makes TNT drop every block it destroys.
+Newer versions control much of what a world does with game rules. The mod adds those that 1.8.9 lacks to `/gamerule`, for each world. Except for `locatorBar`, they work without mods on the players' side, and the versions chosen for the features do not change them. Every rule starts on 1.8.9's behavior; the third column shows 26.4.1's default. For example, `/gamerule tntExplosionDropDecay false` makes TNT drop every block it destroys. `/version gamerules 26.4.1` sets all of these rules of a world to the third column at once, and `/version gamerules 1.8.9` back to the second; only operators may use it, and in singleplayer it needs cheats.
 
 | Rule | Default | 26.4.1 | Effect |
 | --- | --- | --- | --- |
@@ -423,6 +424,7 @@ Newer versions control much of what a world does with game rules. The mod adds t
 | `commandModificationBlockLimit` | `32768` | same | The most blocks one `/fill` or `/clone` may cover. |
 | `disablePlayerMovementCheck` | `false` | same | The server no longer puts back players who move too far at once. |
 | `doImmediateRespawn` | `false` | same | Players respawn without the death screen, except in hardcore. |
+| `doLimitedCrafting` | `false` | same | Players can only make what they have learned to make. As in 26.4.1, they learn a recipe when they get something it takes, such as planks for a door, and keep it for good. [Recipe Book](docs/behavior.md#recipe-book-recipe_book-client-feel) then only lists those recipes. |
 | `doVinesSpread` | `true` | same | Vines grow. |
 | `doWeatherCycle` | `true` | same | The weather changes. |
 | `drowningDamage` | `true` | same | Drowning hurts players. |
@@ -430,6 +432,7 @@ Newer versions control much of what a world does with game rules. The mod adds t
 | `fallDamage` | `true` | same | Falling hurts players. |
 | `fireDamage` | `true` | same | Fire and lava hurt players. |
 | `fireSpreadRadiusAroundPlayer` | `-1` | `128` | Fire only spreads this close to a player; `-1` is everywhere. |
+| `forgiveDeadPlayers` | `false` | `true` | Zombie pigmen calm down when the player they are angry at dies nearby. In 1.8.9, they still hunt that player after the respawn; wolves, iron golems, and endermen forget them either way. |
 | `globalSoundEvents` | `true` | same | Everyone hears a wither appear and the ender dragon die. |
 | `lavaSourceConversion` | `false` | same | Lava between two sources becomes a source. |
 | `locatorBar` | `false` | `true` | Players with the mod see where the others are, in the place of the experience bar. The server tells them only the direction of players far away, and nothing about those who sneak, are invisible, or wear a pumpkin or a head. |
@@ -443,8 +446,10 @@ Newer versions control much of what a world does with game rules. The mod adds t
 | `spawnMonsters` | `true` | same | Monsters appear, except from spawners. |
 | `spawnRadius` | `-1` | `10` | How far from the world's spawn point players appear; `-1` keeps the area Forge uses. |
 | `spawnerBlocksEnabled` | `true` | same | Spawners work. |
+| `spectatorsGenerateChunks` | `true` | same | The server loads and creates chunks for players in spectator mode. Turn it off and they only see the chunks that are loaded for others, and those around the spawn. |
 | `tntExplodes` | `true` | same | TNT can be lit and explodes. |
 | `tntExplosionDropDecay` | `true` | `false` | Blocks that TNT blows up may drop nothing. Turn it off and TNT drops every block, as in 26.4.1. |
+| `universalAnger` | `false` | same | Wolves, iron golems, endermen, and zombie pigmen that a player hurts attack any player near them, not only that one. |
 | `waterSourceConversion` | `true` | same | Water between two sources becomes a source. |
 
 The names are written like those of 1.8.9's own rules; 26.4.1 writes them differently, for example `tnt_explosion_drop_decay`. Worlds keep the rules even if you remove the mod; they do nothing then.
@@ -877,9 +882,10 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `/version rules` | 列出服务器为每项建议的功能使用的版本。所有人都能用。 |
 | `/version set <功能> <版本>` | 设置一项功能，例如 `/version set velocity_cutoff 26.4.1`。 |
 | `/version preset <版本>` | 让所有功能都和 `26.4.1`、`1.8.9` 或 `1.7.10` 一样。 |
+| `/version gamerules <版本>` | 把这个世界[新增的游戏规则](#游戏规则)全部设成 `26.4.1` 或 `1.8.9` 一开始的样子。在任何世界里都能用。 |
 | `/version reload` | 重新读取 `config/version-server.json`。 |
 
-在单人游戏和局域网世界里，世界跟随房主的设置界面，修改设置的命令会提示这一点。
+在单人游戏和局域网世界里，世界跟随房主的设置界面，`set`、`preset` 和 `reload` 会提示这一点。
 
 ## 进度和数据包
 
@@ -900,7 +906,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 
 ## 游戏规则
 
-更新的版本用游戏规则控制世界的很多行为。本模组把 1.8.9 没有的这些规则加进 `/gamerule`，每个世界单独设置。除 `locatorBar` 外，玩家不需要装本模组；它们也和各项功能选择的版本无关。每条规则默认都保持 1.8.9 的行为，第三列是 26.4.1 的默认值。例如 `/gamerule tntExplosionDropDecay false` 会让 TNT 掉落它炸掉的全部方块。
+更新的版本用游戏规则控制世界的很多行为。本模组把 1.8.9 没有的这些规则加进 `/gamerule`，每个世界单独设置。除 `locatorBar` 外，玩家不需要装本模组；它们也和各项功能选择的版本无关。每条规则默认都保持 1.8.9 的行为，第三列是 26.4.1 的默认值。例如 `/gamerule tntExplosionDropDecay false` 会让 TNT 掉落它炸掉的全部方块。`/version gamerules 26.4.1` 把这个世界的这些规则一次全部设成第三列的值，`/version gamerules 1.8.9` 则全部改回第二列；只有管理员能用，单人游戏里需要开启作弊。
 
 | 规则 | 默认值 | 26.4.1 | 作用 |
 | --- | --- | --- | --- |
@@ -910,6 +916,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `commandModificationBlockLimit` | `32768` | 相同 | 一条 `/fill` 或 `/clone` 最多能覆盖多少个方块。 |
 | `disablePlayerMovementCheck` | `false` | 相同 | 服务器不再拉回一次移动太远的玩家。 |
 | `doImmediateRespawn` | `false` | 相同 | 玩家死亡后直接重生，不显示死亡界面（极限模式除外）。 |
+| `doLimitedCrafting` | `false` | 相同 | 玩家只能合成学会了的东西。和 26.4.1 一样，得到某个配方用到的材料就会学会它（例如得到木板就会做门），学会后一直有效。这时[配方书](docs/behavior.md#recipe-book-recipe_book-client-feel)也只列出学会了的配方。 |
 | `doVinesSpread` | `true` | 相同 | 藤蔓会生长。 |
 | `doWeatherCycle` | `true` | 相同 | 天气会变化。 |
 | `drowningDamage` | `true` | 相同 | 溺水会伤害玩家。 |
@@ -917,6 +924,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `fallDamage` | `true` | 相同 | 摔落会伤害玩家。 |
 | `fireDamage` | `true` | 相同 | 火和熔岩会伤害玩家。 |
 | `fireSpreadRadiusAroundPlayer` | `-1` | `128` | 火只在玩家周围这么多格内蔓延；`-1` 表示任何地方。 |
+| `forgiveDeadPlayers` | `false` | `true` | 惹怒僵尸猪人的玩家在附近死亡后，它们会消气。在 1.8.9 里，它们会继续追杀重生后的玩家；狼、铁傀儡和末影人本来就会忘掉。 |
 | `globalSoundEvents` | `true` | 相同 | 所有人都能听到凋灵生成和末影龙死亡的声音。 |
 | `lavaSourceConversion` | `false` | 相同 | 两个熔岩源之间的熔岩会变成熔岩源。 |
 | `locatorBar` | `false` | `true` | 装有本模组的玩家会在经验条的位置看到其他玩家的方位。对远处的玩家，服务器只告知方向；潜行、隐身、戴着南瓜或头颅的玩家不会显示。 |
@@ -930,8 +938,10 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `spawnMonsters` | `true` | 相同 | 怪物会生成（刷怪笼不受影响）。 |
 | `spawnRadius` | `-1` | `10` | 玩家出现在世界出生点周围多少格内；`-1` 使用 Forge 原本的范围。 |
 | `spawnerBlocksEnabled` | `true` | 相同 | 刷怪笼能工作。 |
+| `spectatorsGenerateChunks` | `true` | 相同 | 服务器会为旁观模式的玩家加载和生成区块。关闭后，他们只能看到因其他玩家而加载的区块，以及出生点周围的区块。 |
 | `tntExplodes` | `true` | 相同 | TNT 可以点燃并爆炸。 |
 | `tntExplosionDropDecay` | `true` | `false` | TNT 炸掉的方块可能什么都不掉落。关闭后 TNT 会掉落全部方块，和 26.4.1 一样。 |
+| `universalAnger` | `false` | 相同 | 被玩家打伤的狼、铁傀儡、末影人和僵尸猪人会攻击附近的任何玩家，而不只是打它的那个。 |
 | `waterSourceConversion` | `true` | 相同 | 两个水源之间的水会变成水源。 |
 
 规则的名字按 1.8.9 自己的规则那样书写；26.4.1 的写法不同，例如 `tnt_explosion_drop_decay`。移除本模组后，世界仍会保留这些规则，但它们不再起作用。

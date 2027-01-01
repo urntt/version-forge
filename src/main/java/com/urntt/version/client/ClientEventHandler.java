@@ -3,10 +3,10 @@ package com.urntt.version.client;
 import com.urntt.version.VersionMod;
 import com.urntt.version.block.ChestPairs;
 import com.urntt.version.client.boat.OwnBoat;
+import com.urntt.version.client.combat.AttackEffects;
 import com.urntt.version.client.compat.ViaForgeBridge;
 import com.urntt.version.client.config.SettingKeys;
 import com.urntt.version.client.config.VersionConfigScreen;
-import com.urntt.version.client.combat.AttackEffects;
 import com.urntt.version.client.effect.Outlines;
 import com.urntt.version.client.enchantment.SoulSpeedEffects;
 import com.urntt.version.client.entity.RemoteMovement;
@@ -36,6 +36,7 @@ import com.urntt.version.network.HurtPayload;
 import com.urntt.version.network.LocatorPayload;
 import com.urntt.version.network.MovePayload;
 import com.urntt.version.network.PotionPayload;
+import com.urntt.version.network.RecipesPayload;
 import com.urntt.version.network.StopSoundPayload;
 import com.urntt.version.network.SuggestionsPayload;
 import com.urntt.version.network.TickPayload;
@@ -165,6 +166,7 @@ public final class ClientEventHandler {
 		ClientProxy.hurtTilt().reset();
 		ClientProxy.ownHands().reset();
 		ClientProxy.locatorBar().reset();
+		ClientProxy.ownRecipes().reset();
 		ClientProxy.advancements().reset();
 		ClientProxy.toasts().reset();
 		ClientProxy.clouds().reset();
@@ -251,6 +253,10 @@ public final class ClientEventHandler {
 				case LocatorPayload.CHANNEL:
 					final LocatorPayload waypoints = LocatorPayload.read(payload);
 					this.connectionChanges.add(() -> ClientProxy.locatorBar().onTold(waypoints));
+					break;
+				case RecipesPayload.CHANNEL:
+					final RecipesPayload recipes = RecipesPayload.read(payload);
+					this.connectionChanges.add(() -> ClientProxy.ownRecipes().onTold(recipes));
 					break;
 				case AdvancementsPayload.CHANNEL:
 					final AdvancementsPayload advancements = AdvancementsPayload.read(payload);

@@ -14,6 +14,7 @@ import com.urntt.version.client.sound.SoundOutput;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -30,6 +31,7 @@ import org.lwjgl.openal.AL;
 import org.lwjgl.openal.ALC10;
 import org.lwjgl.openal.ALC11;
 import org.lwjgl.openal.ALCcontext;
+import org.lwjgl.openal.ALCdevice;
 
 /** Checks where the sounds go: to which device, and with {@link NewerOption#DIRECTIONAL_AUDIO} into which ear. */
 final class VersionSoundOutputGameTest implements ClientGameTest {
@@ -38,7 +40,8 @@ final class VersionSoundOutputGameTest implements ClientGameTest {
 	private static final String MISSING = "Headphones (2- A Rather Long Name of a USB Headset)";
 	private static final String SETTINGS = "ALSOFT_CONF";
 	private static final String DRIVERS = "ALSOFT_DRIVERS";
-	private static final int SAMPLE_BYTES = 2;
+	/** Where the file says how many bits each number has: 16 for whole numbers, 32 for others. */
+	private static final int BITS = 34;
 	/** How long after one ear the other one hears something from the side, in samples of 44100 Hz. */
 	private static final int SHORTEST_DELAY = 15;
 	private static final int LONGEST_DELAY = 45;
@@ -67,7 +70,16 @@ final class VersionSoundOutputGameTest implements ClientGameTest {
 	private static String waitForSounds(final ClientGameTestContext context) {
 		context.waitTicks(3);
 		context.waitFor("the sounds", client -> (boolean) Internals.get(HeardSounds.engine(), SoundManager.class, "loaded") && AL.isCreated());
-		return context.computeOnClient(client -> ALC10.alcGetString(AL.getDevice(), ALC11.ALC_ALL_DEVICES_SPECIFIER));
+		return context.computeOnClient(client -> device());
+	}
+
+	/** LWJGL takes the name of one device for a list of names, and reads past its end. */
+	private static String device() {
+		long device = (long) Internals.get(AL.getDevice(), ALCdevice.class, "device");
+		ByteBuffer names = (ByteBuffer) Internals.call(Internals.method(ALC10.class, "nalcGetString", long.class, int.class), null, device,
+				ALC11.ALC_ALL_DEVICES_SPECIFIER);
+		return (String) ((List<?>) Internals.call(Internals.method(SoundOutput.class, "split", ByteBuffer.class, Charset.class), null, names,
+				StandardCharsets.UTF_8)).get(0);
 	}
 
 	private static ALCcontext current(final ClientGameTestContext context) {
@@ -215,12 +227,14 @@ final class VersionSoundOutputGameTest implements ClientGameTest {
 	private static void checkEars(final boolean isDirectional, final byte[] file) {
 		ByteBuffer bytes = ByteBuffer.wrap(file).order(ByteOrder.LITTLE_ENDIAN);
 		int start = new String(file, 0, 200, StandardCharsets.ISO_8859_1).indexOf("data") + 8;
-		int samples = (file.length - start) / SAMPLE_BYTES / 2;
+		int sampleBytes = bytes.getShort(BITS) / 8;
+		int samples = (file.length - start) / sampleBytes / 2;
 		double[][] ears = new double[2][samples];
 		double[] loudness = new double[2];
 		for (int i = 0; i < samples; i++) {
 			for (int ear = 0; ear < 2; ear++) {
-				ears[ear][i] = bytes.getShort(start + (i * 2 + ear) * SAMPLE_BYTES);
+				int place = start + (i * 2 + ear) * sampleBytes;
+				ears[ear][i] = sampleBytes == 2 ? bytes.getShort(place) : bytes.getFloat(place) * Short.MAX_VALUE;
 				loudness[ear] = Math.max(loudness[ear], Math.abs(ears[ear][i]));
 			}
 		}

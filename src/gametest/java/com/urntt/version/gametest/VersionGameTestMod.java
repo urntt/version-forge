@@ -42,6 +42,7 @@ public final class VersionGameTestMod {
 			new VersionItemLooksGameTest(), new VersionHandsGameTest(), new VersionOffhandUsesGameTest(), new VersionOptionsGameTest(), new VersionViewOptionsGameTest(), new VersionChatOptionsGameTest(), new VersionSoundOptionsGameTest(), new VersionSoundOutputGameTest(), new VersionWorldOptionsGameTest(), new VersionMenuOptionsGameTest(), new VersionToolsGameTest(), new VersionKeysGameTest(), new VersionNewerRulesGameTest(), new VersionPlacingGameTest(), new VersionWaterloggingGameTest(), new VersionCommandsGameTest(), new VersionExecuteGameTest(), new VersionNewerCommandsGameTest(), new VersionEnchantmentsGameTest(), new VersionPotionsGameTest(), new VersionEffectsGameTest(),
 			new VersionRecipeBookGameTest(), new VersionAdvancementsGameTest(), new VersionTriggersGameTest(), new VersionScreensGameTest(), new VersionCreativeGameTest(), new VersionLocatorGameTest(), new VersionRowingGameTest(), new VersionBoatsGameTest(), new VersionOtherEquipmentGameTest(),
 			new VersionWorldRulesGameTest(),
+			new VersionAngerGameTest(), new VersionLimitedCraftingGameTest(), new VersionSpectatorChunksGameTest(),
 			new VersionPlayerRulesGameTest(), new VersionMobRulesGameTest(), new VersionEverythingGameTest(), new VersionServerGameTest(),
 			new VersionViaForgeGameTest());
 	/** Upper bound for the whole run, so a hanging test cannot block CI. */

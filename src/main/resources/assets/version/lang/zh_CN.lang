@@ -12,7 +12,6 @@ key.version.reload_chunks=重新加载区块
 key.version.hitboxes=碰撞箱
 key.version.copy_location=复制坐标
 key.version.clear_chat=清空聊天栏
-key.version.render_distance=渲染距离
 key.version.chunk_borders=区块边界
 key.version.advanced_tooltips=高级提示框
 key.version.copy_target=复制方块或实体
@@ -213,7 +212,7 @@ kind.version.display=显示：在哪里都生效。
 kind.version.client_feel=客户端手感：在没装这个模组的服务器上默认关闭。
 kind.version.server_rule=服务端规则：在装了这个模组的服务器上由服务器决定。
 
-commands.version.usage=/version <rules | set <功能> <版本> | preset <版本> | reload>
+commands.version.usage=/version <rules | set <功能> <版本> | preset <版本> | reload | gamerules <版本>>
 commands.version.rules.header=这个服务器使用的版本：
 commands.version.rules.header.hosted=这个世界使用的版本(房主的设置)：
 commands.version.rules.entry=%s：%s
@@ -224,6 +223,9 @@ commands.version.set.unsupported=%s 没有 %s 这个版本
 commands.version.preset.success=所有功能在这个服务器上现在使用 %s
 commands.version.preset.unchanged=所有功能已经在使用 %s
 commands.version.preset.unknown=没有 %s 的预设
+commands.version.gamerules.success=这个世界新增的游戏规则现在和 %s 一样：%s
+commands.version.gamerules.unchanged=这个世界新增的游戏规则已经和 %s 一样了
+commands.version.gamerules.unknown=没有 %s 的游戏规则
 commands.version.reload.changed=已重新读取服务器的版本设置
 commands.version.reload.unchanged=已重新读取服务器的版本设置，没有变化
 commands.version.hosted=在单人游戏和局域网世界里，服务器跟随房主的设置。请在房主的 version 设置界面里修改。
@@ -1106,7 +1108,6 @@ debug.version.help.reload_chunks=%s = 重新加载区块
 debug.version.help.hitboxes=%s = 显示或隐藏碰撞箱
 debug.version.help.copy_location=%s = 将坐标复制为 /tp 命令，按住 10 秒会让游戏崩溃
 debug.version.help.clear_chat=%s = 清空聊天栏
-debug.version.help.render_distance=%s = 增大渲染距离，加按 Shift 则减小
 debug.version.help.chunk_borders=%s = 显示或隐藏区块边界
 debug.version.help.advanced_tooltips=%s = 显示或隐藏高级物品提示
 debug.version.help.copy_target=%s = 将所看的方块或实体复制为命令

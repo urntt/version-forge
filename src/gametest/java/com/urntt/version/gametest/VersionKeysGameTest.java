@@ -40,6 +40,8 @@ final class VersionKeysGameTest implements ClientGameTest {
 		context.createWorld();
 		try {
 			checkTable(context);
+			// One of the keys pauses the game without the focus, which the window does not have here.
+			context.runOnClient(client -> WindowFocus.pretend(client, true));
 			for (GameVersion version : new GameVersion[] {GameVersion.VANILLA, GameVersion.V26_4_1}) {
 				Settings.choose(context, Features.DEBUG_KEYS, version);
 				checkUsualKeys(context, "with the debug keys of " + version.id());
@@ -99,7 +101,7 @@ final class VersionKeysGameTest implements ClientGameTest {
 		return "gui=" + client.gameSettings.hideGUI + " shader=" + Internals.get(client.entityRenderer, EntityRenderer.class, "useShader")
 				+ " debug=" + client.gameSettings.showDebugInfo + " chart=" + client.gameSettings.showDebugProfilerChart
 				+ " boxes=" + client.getRenderManager().isDebugBoundingBox() + " tooltips=" + client.gameSettings.advancedItemTooltips
-				+ " pause=" + client.gameSettings.pauseOnLostFocus + " distance=" + client.gameSettings.renderDistanceChunks
+				+ " pause=" + client.gameSettings.pauseOnLostFocus
 				+ " chunks=" + System.identityHashCode(Internals.get(client.renderGlobal, RenderGlobal.class, "viewFrustum"))
 				+ " chat=" + ((List<?>) Internals.get(client.ingameGUI.getChatGUI(), GuiNewChat.class, "chatLines")).isEmpty();
 	}
@@ -152,13 +154,12 @@ final class VersionKeysGameTest implements ClientGameTest {
 		choose(context, GameKey.TOGGLE_GUI, Keyboard.KEY_J);
 		choose(context, GameKey.TOGGLE_SHADER, Keyboard.KEY_K);
 		choose(context, GameKey.COMBINATION, OTHER_COMBINATION);
-		choose(context, GameKey.DEBUG_SCREEN, Keyboard.KEY_F6);
+		choose(context, GameKey.DEBUG_SCREEN, Keyboard.KEY_F9);
 		// These two change places.
 		choose(context, GameKey.HITBOXES, Keyboard.KEY_A);
 		choose(context, GameKey.RELOAD_CHUNKS, Keyboard.KEY_B);
-		choose(context, GameKey.ADVANCED_TOOLTIPS, Keyboard.KEY_U);
+		choose(context, GameKey.ADVANCED_TOOLTIPS, Keyboard.KEY_F1);
 		choose(context, GameKey.PAUSE, Keyboard.KEY_J);
-		choose(context, GameKey.RENDER_DISTANCE, Keyboard.KEY_F1);
 		choose(context, GameKey.CLEAR_CHAT, NOTHING);
 	}
 
@@ -169,21 +170,19 @@ final class VersionKeysGameTest implements ClientGameTest {
 		expect(context, when, NOTHING, Keyboard.KEY_F1, "");
 		expect(context, when, NOTHING, Keyboard.KEY_K, "shader");
 		expect(context, when, NOTHING, Keyboard.KEY_F4, "");
-		expect(context, when, NOTHING, Keyboard.KEY_F6, "debug");
-		expect(context, when, NOTHING, Keyboard.KEY_F6, "debug");
+		expect(context, when, NOTHING, Keyboard.KEY_F9, "debug");
+		expect(context, when, NOTHING, Keyboard.KEY_F9, "debug");
 		expect(context, when, NOTHING, Keyboard.KEY_F3, "");
 		expect(context, when, NOTHING, OTHER_COMBINATION, "");
 		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_A, "boxes");
 		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_B, "chunks");
-		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_U, "tooltips");
+		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_F1, "tooltips");
 		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_H, "");
 		// The same key does something else without the one for combinations.
 		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_J, "pause");
-		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_F1, "distance");
-		context.runOnClient(client -> client.gameSettings.renderDistanceChunks--);
 		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_D, "");
 		expect(context, when, Keyboard.KEY_F3, Keyboard.KEY_A, "");
-		expect(context, when, Keyboard.KEY_F3, Keyboard.KEY_U, "");
+		expect(context, when, Keyboard.KEY_F3, Keyboard.KEY_F1, "");
 	}
 
 	private static void checkOff(final ClientGameTestContext context) {
@@ -192,7 +191,7 @@ final class VersionKeysGameTest implements ClientGameTest {
 		expect(context, when, NOTHING, Keyboard.KEY_F1, "gui");
 		expect(context, when, NOTHING, Keyboard.KEY_F1, "gui");
 		expect(context, when, NOTHING, Keyboard.KEY_J, "");
-		expect(context, when, NOTHING, Keyboard.KEY_F6, "");
+		expect(context, when, NOTHING, Keyboard.KEY_F9, "");
 		expect(context, when, Keyboard.KEY_F3, Keyboard.KEY_B, "debug boxes");
 		expect(context, when, Keyboard.KEY_F3, Keyboard.KEY_H, "debug tooltips");
 		expect(context, when, OTHER_COMBINATION, Keyboard.KEY_B, "");
@@ -215,7 +214,7 @@ final class VersionKeysGameTest implements ClientGameTest {
 		effect(context, OTHER_COMBINATION, Keyboard.KEY_Y);
 		String keys = chat(context).stream().filter(line -> line.contains(" = ")).map(line -> line.substring(0, line.indexOf(" = "))).collect(Collectors.joining(", "));
 		LOGGER.info("The list of the keys has {}", keys);
-		check(keys.startsWith("GRAVE + B, GRAVE + A, GRAVE + C, GRAVE + NONE, GRAVE + F1, GRAVE + G, GRAVE + U, GRAVE + I, GRAVE + J, GRAVE + Y, "),
+		check(keys.startsWith("GRAVE + B, GRAVE + A, GRAVE + C, GRAVE + NONE, GRAVE + G, GRAVE + F1, GRAVE + I, GRAVE + J, GRAVE + Y, GRAVE + T"),
 				"the list should have the chosen keys, but has " + keys);
 		reset(context);
 	}

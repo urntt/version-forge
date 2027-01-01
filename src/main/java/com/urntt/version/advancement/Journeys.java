@@ -1,6 +1,7 @@
 package com.urntt.version.advancement;
 
 import com.urntt.version.effect.NewerEffect;
+import com.urntt.version.entity.PersistentData;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.Vec3;
@@ -40,7 +41,7 @@ final class Journeys {
 
 	/** Remembers where the player enters the Nether. {@code entrance} is the last place in the other world. */
 	static void leave(final EntityPlayerMP player, final int to, final Vec3 entrance) {
-		NBTTagCompound data = persistent(player);
+		NBTTagCompound data = PersistentData.of(player);
 		if (to == NETHER && player.dimension == OVERWORLD) {
 			NBTTagCompound place = new NBTTagCompound();
 			place.setDouble("x", entrance.xCoord);
@@ -52,7 +53,7 @@ final class Journeys {
 
 	static void arrive(final EntityPlayerMP player, final int from, final int to) {
 		Trigger.CHANGED_DIMENSION.fire(player, new DimensionChange(from, to));
-		NBTTagCompound data = persistent(player);
+		NBTTagCompound data = PersistentData.of(player);
 		if (from == NETHER && to == OVERWORLD && data.hasKey(NETHER_ENTRANCE)) {
 			NBTTagCompound place = data.getCompoundTag(NETHER_ENTRANCE);
 			Trigger.NETHER_TRAVEL.fire(player, new Travel(new Vec3(place.getDouble("x"), place.getDouble("y"), place.getDouble("z")), 0));
@@ -60,14 +61,5 @@ final class Journeys {
 		if (to != NETHER) {
 			data.removeTag(NETHER_ENTRANCE);
 		}
-	}
-
-	/** What Forge keeps for a player, even when they die. */
-	private static NBTTagCompound persistent(final EntityPlayerMP player) {
-		NBTTagCompound data = player.getEntityData();
-		if (!data.hasKey(EntityPlayerMP.PERSISTED_NBT_TAG)) {
-			data.setTag(EntityPlayerMP.PERSISTED_NBT_TAG, new NBTTagCompound());
-		}
-		return data.getCompoundTag(EntityPlayerMP.PERSISTED_NBT_TAG);
 	}
 }
