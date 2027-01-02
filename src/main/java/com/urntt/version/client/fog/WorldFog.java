@@ -121,13 +121,20 @@ public final class WorldFog {
 	 * Sets up the fog of the air, or leaves vanilla's.
 	 *
 	 * @param part what is drawn next
+	 * @param viewer whose eyes the picture is drawn for
 	 * @param isThick whether vanilla has a thick fog here, as in the Nether and the End
 	 * @param distance how far the player sees
 	 * @param olderStart where vanilla's fog of the distance starts, which OptiFine lets players choose
 	 * @return whether this is all of the fog, so that vanilla must not change it
 	 */
-	public boolean setUp(final World world, final Part part, final boolean isThick, final float distance, final float olderStart,
-			final float partialTicks) {
+	public boolean setUp(final World world, final Entity viewer, final Part part, final boolean isThick, final float distance,
+			final float olderStart, final float partialTicks) {
+		float voidEnd = VoidFog.end(world, viewer, distance, partialTicks);
+		if (voidEnd < distance) {
+			// It is always the thickest one, and starts at the same part of its way as vanilla's.
+			set(part == Part.SKY ? 0.0F : olderStart * voidEnd / distance, voidEnd);
+			return true;
+		}
 		boolean isNewer = isNewer(Features.DISTANCE_FOG);
 		boolean isThickNewer = isNewer(Features.NETHER_FOG);
 		float falling = isNewer(Features.RAIN_FOG) ? this.previousRain + (this.rain - this.previousRain) * partialTicks : 0.0F;

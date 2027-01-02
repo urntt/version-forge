@@ -32,7 +32,7 @@ public final class VersionGameTestMod {
 	private static final List<ClientGameTest> TESTS = Arrays.asList(new VersionOneConfigGameTest(),
 			new VersionClientGameTest(), new VersionAssetsGameTest(), new VersionTexturesGameTest(), new VersionMovementGameTest(), new VersionCollisionGameTest(),
 			new VersionSprintGameTest(), new VersionFluidGameTest(), new VersionTouchedBlocksGameTest(),
-			new VersionPoseGameTest(), new VersionPoseLooksGameTest(), new VersionCameraGameTest(), new VersionWaterFogGameTest(), new VersionFogGameTest(), new VersionSkyGameTest(), new VersionLooksGameTest(),
+			new VersionPoseGameTest(), new VersionPoseLooksGameTest(), new VersionCameraGameTest(), new VersionWaterFogGameTest(), new VersionFogGameTest(), new VersionVoidGameTest(), new VersionSkyGameTest(), new VersionLooksGameTest(),
 			new VersionAimGameTest(), new VersionEntitiesGameTest(),
 			new VersionServerRulesGameTest(), new VersionBlocksGameTest(), new VersionShapesGameTest(), new VersionBlockBoxesGameTest(),
 			new VersionBlockEntitiesGameTest(), new VersionCombatGameTest(),

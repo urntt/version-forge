@@ -111,6 +111,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Nether and End Fog: a view of 96 blocks in the Nether, and a clear End.
 - Fog in Lava: a view of 5 blocks with Fire Resistance.
 - Fog in the Dark: fog that stays as bright in caves.
+- Void Fog and Void Particles: 1.7.10's black fog and gray specks near the bottom of the world.
 - Colors of Light: warmer light of blocks, and darker, bluer nights.
 - Cloud Height: 192 instead of 128 blocks.
 - Sky Below the Horizon: the color of the fog instead of a dark blue plane.

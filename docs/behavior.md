@@ -309,7 +309,7 @@ A server without the mod still moves every player as a standing one: it puts bac
 
 ### Fog in the Distance (`distance_fog`, display)
 
-- **1.8.9** (`EntityRenderer.setupFog`): fog grows evenly from three quarters of the view distance to its end, and the sky's from the camera to there. It is measured to the camera, or by the depth of the picture on graphics cards that cannot do the former. 1.7.10 does the same, and has black fog and particles near the bottom of the world besides, which 1.8 removed; the mod does not bring them back.
+- **1.8.9** (`EntityRenderer.setupFog`): fog grows evenly from three quarters of the view distance to its end, and the sky's from the camera to there. It is measured to the camera, or by the depth of the picture on graphics cards that cannot do the former. 1.7.10 does the same, and has [Void Fog](#void-fog-void_fog-display) besides.
 - **26.4.1** (`FogRenderer`, `AtmosphericFogEnvironment`, and the shaders' `fog.glsl`): two fogs, of which the thicker one counts. One hides the end of the world: it grows over the last tenth of the view distance, but at least 4 and at most 64 blocks, and is measured along the ground, or up and down if that is farther. The other is that of the air: it grows from the camera to 1024 blocks away. The sky's ends after the view distance, but at most 512 blocks.
 - **Here.** 1.8.9's OpenGL knows one fog. `WorldFog` gives it the one of the air, and `TerrainFog`, a small shader that only works out how thick the fog is at each corner of a block, adds the other one. Entities and block entities that are so far away get the fog that is thicker there (`WorldFog.startFar`). Without support for shaders, and while OptiFine draws with a shader pack, only the end of the world has fog. Fog that another mod sets with Forge's events goes first.
 - **Limits.** Clouds keep 1.8.9's fog: they are only drawn about 400 blocks far there, so they have to end in it, while 26.4.1 draws them up to 2048 blocks away. With [Cloud Distance](#options), they fade instead.
@@ -342,6 +342,20 @@ A server without the mod still moves every player as a standing one: it puts bac
 - **26.4.1**: light changes no fog. Only the color of the sky does, and the bottom of the world.
 - **Here.** `FogLightMixin` works the brightness out again for 1.7.10, and `WaterFogMixin`, which already leaves out the light for 26.4.1's fog of water, does so for all fog.
 - **Measured.** The color of the fog with full light and with none around the player at a view distance of 8 chunks, after the 100 ticks that it takes to change.
+
+### Void Fog (`void_fog`, display)
+
+- **1.7.10** (`GameRenderer.setupFog`): near the bottom of the world the player sees 100·(s/16 + (y + 4)/32)² blocks far, at least 5, where s is the light of the sky, from 0 to 15, at two thirds of their height, and y how high their eyes are. From 1 in the brackets on, which is at a height of 28 without light and everywhere in full light, and wherever the view distance is shorter, nothing changes. The fog grows from three quarters of the way to there, and the sky's from the camera. Blindness, water, and lava go first. There is none in creative mode, in superflat worlds, in the Nether, and in the End. Whoever watches another entity sees as far as from that one's feet.
+- **1.8.9**: none. 26.4.1 has none either. The color of the fog gets darker near the bottom of the world in all versions.
+- **Here.** `VoidFog` works the distance out, and `WorldFog` uses it instead of all other fog of the air while it is the nearer one. Heights count from the bottom of the world, which is lower with the greater world height of [version-extra](https://github.com/urntt/version-extra). OptiFine's setting of where the fog starts also applies to this one. Spectators, whom 1.7.10 did not have, see through it like players in creative mode.
+- **Measured.** Where the fog of the world and the sky starts and ends below the world, 1, 5, 20, and 27 blocks above its bottom, with a light of 0, 8, and 15, between two ticks, for a pig, in creative mode, in a superflat world, in the End, in a deeper world, and with both versions of Fog in the Distance.
+
+### Void Particles (`void_particles`, display)
+
+- **1.7.10** (`ClientWorld.doRandomDisplayTicks`): 1000 times in a tick, the game looks at a random block up to 15 blocks away from the player in each direction, nearby ones more often. If that is air, a random number from 0 to 7 is greater than its height, and the world is neither superflat nor the Nether or the End, a gray speck appears in it, also in creative mode and below the world. Specks drift slowly and are gone after 1 to 5 seconds.
+- **1.8.9** (`WorldClient.doVoidFogParticles`): none, though the method and the particle (`SUSPENDED_DEPTH`) are still there. 26.4.1 has none either.
+- **Here.** `VoidParticlesMixin` lets `VoidFog` look at blocks after vanilla did, if the player is near enough to the bottom of the world.
+- **Measured.** How many specks appear above and below the bottom of the world in 1000 ticks, how high they are, and that there are none further up, in a superflat world, and in the End.
 
 ### Colors of Light (`lightmap`, display)
 

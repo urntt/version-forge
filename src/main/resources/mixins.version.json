@@ -322,6 +322,7 @@
     "client.fog.FarEntityFogMixin",
     "client.fog.FogLightMixin",
     "client.fog.TerrainFogMixin",
+    "client.fog.VoidParticlesMixin",
     "client.fog.WorldFogMixin",
     "client.hand.BookScreenMixin",
     "client.hand.CreativeScreenMixin",

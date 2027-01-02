@@ -67,8 +67,8 @@ public abstract class WorldFogMixin {
 	@Redirect(method = "setupFog", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/WorldProvider;doesXZShowFog(II)Z"))
 	private boolean version$setUpAir(final WorldProvider provider, final int x, final int z, final int pass, final float partialTicks) {
 		boolean isThick = provider.doesXZShowFog(x, z);
-		return !ClientProxy.worldFog().setUp(this.mc.theWorld, this.version$part(pass), isThick, this.farPlaneDistance, this.version$start,
-				partialTicks) && isThick;
+		return !ClientProxy.worldFog().setUp(this.mc.theWorld, this.mc.getRenderViewEntity(), this.version$part(pass), isThick, this.farPlaneDistance,
+				this.version$start, partialTicks) && isThick;
 	}
 
 	@Inject(method = "setupFog", at = {@At(value = "INVOKE", target = SET_FOG, ordinal = 0), @At(value = "INVOKE", target = SET_FOG, ordinal = 3)})
