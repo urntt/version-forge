@@ -196,6 +196,11 @@ class TranslationsTest {
 				}
 			}
 		}
+		for (String key : new String[] {"give.failed", "give.success.multiple", "give.success.single", "take.failed", "take.success.multiple",
+				"take.success.single", "unknown"}) {
+			keys.add("commands.version.recipe." + key);
+		}
+		keys.addAll(Arrays.asList("toast.version.recipes", "toast.version.recipes.where"));
 		for (Frame frame : Frame.values()) {
 			keys.addAll(Arrays.asList("advancements.toast." + frame.id(), "chat.type.advancement." + frame.id()));
 		}

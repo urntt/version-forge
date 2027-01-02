@@ -10,6 +10,7 @@ import com.google.gson.JsonParser;
 import com.urntt.version.advancement.Advancement;
 import com.urntt.version.advancement.Advancements;
 import com.urntt.version.client.ClientProxy;
+import com.urntt.version.client.toast.AdvancementToast;
 import com.urntt.version.client.advancement.AdvancementsScreen;
 import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
@@ -245,7 +246,7 @@ final class VersionAdvancementsGameTest implements ClientGameTest {
 	}
 
 	private static String toasts(final Minecraft client) {
-		return ClientProxy.toasts().visible().stream().map(shown -> shown.id.getResourcePath()).collect(Collectors.toList()).toString();
+		return ClientProxy.toasts().visible().stream().map(toast -> ((AdvancementToast) toast).advancement().id.getResourcePath()).collect(Collectors.toList()).toString();
 	}
 
 	/** The texts of the messages with their places in the message, and their items with their places on the screen. */

@@ -164,6 +164,7 @@ A preset sets every feature to how one version behaved: **All 1.7.10**, **All 1.
 | [Locate Command](docs/behavior.md#locate-command-locate_command-server-rule) | Server rule | As 1.8.9. | There is no such command. | /locate structure tells where the nearest village, stronghold, or other structure is. |
 | [Tick Command](docs/behavior.md#tick-command-tick_command-server-rule) | Server rule | As 1.8.9. | There is no such command. | /tick freezes the world, moves it step by step, slows it down, or speeds it up. Players can still move. |
 | [Advancements](docs/behavior.md#advancements-advancements-server-rule) | Server rule | As 1.8.9. | A fixed list of achievements. | Trees of advancements, which data packs can add to. The key L opens them. Players without the mod keep the achievements. |
+| [Recipe Command](docs/behavior.md#recipe-command-recipe_command-server-rule) | Server rule | As 1.8.9. | There is no such command. | `/recipe give` and `/recipe take` teach players recipes or take them away. They matter for [New Recipes](docs/behavior.md#new-recipes-new_recipes-display) and the game rule [`doLimitedCrafting`](docs/behavior.md#limited-crafting). |
 | [Execute Subcommands](docs/behavior.md#execute-subcommands-execute_command-server-rule) | Server rule | As 1.8.9. | /execute <entity> <x> <y> <z> [detect ...] <command>. | Also as, at, positioned, facing, if, unless, store, and run, in any combination, and @s for the one who runs the command. |
 | [Newer Target Selectors](docs/behavior.md#newer-target-selectors-target_selectors-server-rule) | Server rule | As 1.8.9. | @p, @a, @r, and @e with options such as r=5, c=1, and lm=10. | Also @s and @n, and options such as distance=..5, limit, sort, tag, nbt, and scores. They can have spaces. |
 | [Coordinates with ^](docs/behavior.md#coordinates-with--local_coordinates-server-rule) | Server rule | As 1.8.9. | Only numbers and ~. | ^left ^up ^forward also go where the one who runs the command looks. The old form of /execute does not have them. |
@@ -284,7 +285,8 @@ A preset sets every feature to how one version behaved: **All 1.7.10**, **All 1.
 | [Saved Hotbars](docs/behavior.md#saved-hotbars-saved_hotbars-display) | Display | As 1.8.9. | Hotbars cannot be saved. | Hold C and press a number to save the hotbar, hold X and press it to load it. The keys can be changed in the controls. |
 | [Creative Tabs](docs/behavior.md#creative-tabs-creative_tabs-display) | Display | As 1.8.9. | Building blocks, decorations, redstone, transportation, and so on. | Building blocks, colored blocks, natural blocks, and so on, in 26.4.1's order. Saved hotbars have a page if Saved Hotbars is 26.4.1's, and tooltips name an item's pages. |
 | [Trade List](docs/behavior.md#trade-list-trade_list-client-feel) | Client feel | As 1.8.9. | The arrows go through the trades one by one, and you put in the items yourself. | Click a trade in the list to select it. What it costs is put in for you, with the clicks you would need for it. A key (R) does so again. |
-| [Recipe Book](docs/behavior.md#recipe-book-recipe_book-client-feel) | Client feel | As 1.8.9. | There is no such book. | A button opens the book. You can search it, and a click on a recipe puts what it takes into the grid, with the clicks you would need for it. A key (R) does so again. All recipes are known from the start. |
+| [Recipe Book](docs/behavior.md#recipe-book-recipe_book-client-feel) | Client feel | As 1.8.9. | There is no such book. | A button opens the book. You can search it, and a click on a recipe puts what it takes into the grid, with the clicks you would need for it. A key (R) does so again. Which recipes it has is up to [New Recipes](docs/behavior.md#new-recipes-new_recipes-display). |
+| [New Recipes](docs/behavior.md#new-recipes-new_recipes-display) | Display | As 1.8.9. | There is no such book. Here, it has all recipes from the start. | It only has recipes you have learned, such as those for what you have picked up. A message tells of new ones, and the book points them out once. Servers need the mod for that. |
 | [Command Hints](docs/behavior.md#command-hints-command_hints-display) | Display | As 1.8.9. | The Tab key asks for the words that fit. | The list opens by itself once you pause. Up and Down select, Tab or a click fills in, Escape closes it. |
 | [Saving Indicator](docs/behavior.md#saving-indicator-saving_indicator-display) | Display | As 1.8.9. | Nothing tells you that the game saves your own world. | "Saving world" appears in the bottom right corner for a moment, every 45 seconds and when you pause. |
 
@@ -427,7 +429,7 @@ Newer versions control much of what a world does with game rules. The mod adds t
 | `commandModificationBlockLimit` | `32768` | same | The most blocks one `/fill` or `/clone` may cover. |
 | `disablePlayerMovementCheck` | `false` | same | The server no longer puts back players who move too far at once. |
 | `doImmediateRespawn` | `false` | same | Players respawn without the death screen, except in hardcore. |
-| `doLimitedCrafting` | `false` | same | Players can only make what they have learned to make. As in 26.4.1, they learn a recipe when they get something it takes, such as planks for a door, and keep it for good. [Recipe Book](docs/behavior.md#recipe-book-recipe_book-client-feel) then only lists those recipes. |
+| `doLimitedCrafting` | `false` | same | Players can only make what they have learned to make. As in 26.4.1, they learn a recipe when they get something it takes, such as planks for a door, and keep it for good. [Recipe Book](docs/behavior.md#recipe-book-recipe_book-client-feel) then only lists those recipes, and [Recipe Command](docs/behavior.md#recipe-command-recipe_command-server-rule) teaches them and takes them away. |
 | `doVinesSpread` | `true` | same | Vines grow. |
 | `doWeatherCycle` | `true` | same | The weather changes. |
 | `drowningDamage` | `true` | same | Drowning hurts players. |
@@ -659,6 +661,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | [定位命令 /locate](docs/behavior.md#locate-command-locate_command-server-rule) | 服务端规则 | 和 1.8.9 一样。 | 没有这个命令。 | /locate structure 会告诉你最近的村庄、要塞等结构在哪里。 |
 | [游戏刻命令 /tick](docs/behavior.md#tick-command-tick_command-server-rule) | 服务端规则 | 和 1.8.9 一样。 | 没有这个命令。 | /tick 可以冻结世界、逐刻前进、放慢或加速，玩家仍然可以活动。 |
 | [进度](docs/behavior.md#advancements-advancements-server-rule) | 服务端规则 | 和 1.8.9 一样。 | 一张固定的成就表。 | 进度组成的树，数据包可以添加新的。按 L 键打开。没装模组的玩家仍然用成就。 |
+| [配方命令](docs/behavior.md#recipe-command-recipe_command-server-rule) | 服务端规则 | 和 1.8.9 一样。 | 没有这个命令。 | `/recipe give` 和 `/recipe take` 让玩家学会配方或者忘掉配方。对“[新配方](docs/behavior.md#new-recipes-new_recipes-display)”和游戏规则 [`doLimitedCrafting`](docs/behavior.md#limited-crafting) 有用。 |
 | [/execute 子命令](docs/behavior.md#execute-subcommands-execute_command-server-rule) | 服务端规则 | 和 1.8.9 一样。 | /execute <实体> <x> <y> <z> [detect ……] <命令>。 | 还可以自由组合 as、at、positioned、facing、if、unless、store、run，并可以用 @s 指代执行者。 |
 | [新版目标选择器](docs/behavior.md#newer-target-selectors-target_selectors-server-rule) | 服务端规则 | 和 1.8.9 一样。 | @p、@a、@r、@e，选项写成 r=5、c=1、lm=10 等。 | 还有 @s 和 @n，以及 distance=..5、limit、sort、tag、nbt、scores 等选项，中间可以有空格。 |
 | [^ 坐标](docs/behavior.md#coordinates-with--local_coordinates-server-rule) | 服务端规则 | 和 1.8.9 一样。 | 只有数字和 ~。 | 还可以写 ^左 ^上 ^前，跟着执行者面朝的方向走。/execute 的旧写法里不能用。 |
@@ -779,7 +782,8 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | [保存快捷栏](docs/behavior.md#saved-hotbars-saved_hotbars-display) | 显示 | 和 1.8.9 一样。 | 不能保存。 | 按住 C 再按数字保存快捷栏，按住 X 再按数字取出。按键可以在“控制”里改。 |
 | [创造模式分类](docs/behavior.md#creative-tabs-creative_tabs-display) | 显示 | 和 1.8.9 一样。 | 建筑方块、装饰性方块、红石、交通运输等。 | 建筑方块、染色方块、自然方块等，顺序也和 26.4.1 一样。“保存快捷栏”选 26.4.1 时多一页放保存好的快捷栏，物品提示里写着它在哪几页。 |
 | [交易列表](docs/behavior.md#trade-list-trade_list-client-feel) | 客户端手感 | 和 1.8.9 一样。 | 用箭头逐个翻看，物品要自己放。 | 点列表里的一笔就能选中，需要的物品会自动放进去，也就是替你依次点那些格子。按 R 键可以再来一次。 |
-| [配方书](docs/behavior.md#recipe-book-recipe_book-client-feel) | 客户端手感 | 和 1.8.9 一样。 | 没有这本书。 | 点按钮打开，可以搜索，点一下配方就会把材料摆进格子，也就是替你依次点那些格子。按 R 键可以再来一次。所有配方一开始就全部列出。 |
+| [配方书](docs/behavior.md#recipe-book-recipe_book-client-feel) | 客户端手感 | 和 1.8.9 一样。 | 没有这本书。 | 点按钮打开，可以搜索，点一下配方就会把材料摆进格子，也就是替你依次点那些格子。按 R 键可以再来一次。书里有哪些配方由“[新配方](docs/behavior.md#new-recipes-new_recipes-display)”决定。 |
+| [新配方](docs/behavior.md#new-recipes-new_recipes-display) | 显示 | 和 1.8.9 一样。 | 没有这本书。在这里，书里一开始就有全部配方。 | 只有学会了的配方，比如捡到过材料的那些。有新配方时弹出提示，书里也会让它们跳动一次。服务器也要装这个模组。 |
 | [命令提示](docs/behavior.md#command-hints-command_hints-display) | 显示 | 和 1.8.9 一样。 | 按 Tab 才会给出能用的词。 | 停下输入后列表会自己出现。上下方向键选择，按 Tab 或点击填入，按 Esc 关闭。 |
 | [自动保存的提示](docs/behavior.md#saving-indicator-saving_indicator-display) | 显示 | 和 1.8.9 一样。 | 保存你自己的世界时没有提示。 | 右下角短暂显示“保存世界中”，每 45 秒一次，暂停时也有。 |
 
@@ -922,7 +926,7 @@ Screenshots taken by the tests are saved to `build/run/clientGameTest/screenshot
 | `commandModificationBlockLimit` | `32768` | 相同 | 一条 `/fill` 或 `/clone` 最多能覆盖多少个方块。 |
 | `disablePlayerMovementCheck` | `false` | 相同 | 服务器不再拉回一次移动太远的玩家。 |
 | `doImmediateRespawn` | `false` | 相同 | 玩家死亡后直接重生，不显示死亡界面（极限模式除外）。 |
-| `doLimitedCrafting` | `false` | 相同 | 玩家只能合成学会了的东西。和 26.4.1 一样，得到某个配方用到的材料就会学会它（例如得到木板就会做门），学会后一直有效。这时[配方书](docs/behavior.md#recipe-book-recipe_book-client-feel)也只列出学会了的配方。 |
+| `doLimitedCrafting` | `false` | 相同 | 玩家只能合成学会了的东西。和 26.4.1 一样，得到某个配方用到的材料就会学会它（例如得到木板就会做门），学会后一直有效。这时[配方书](docs/behavior.md#recipe-book-recipe_book-client-feel)也只列出学会了的配方，用[配方命令](docs/behavior.md#recipe-command-recipe_command-server-rule)可以让玩家学会或者忘掉配方。 |
 | `doVinesSpread` | `true` | 相同 | 藤蔓会生长。 |
 | `doWeatherCycle` | `true` | 相同 | 天气会变化。 |
 | `drowningDamage` | `true` | 相同 | 溺水会伤害玩家。 |

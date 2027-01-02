@@ -21,7 +21,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
@@ -43,6 +45,7 @@ public final class Unlocks {
 
 	private final int recipeCount;
 	private final Map<IRecipe, String> names = new IdentityHashMap<>();
+	private final Map<String, IRecipe> byName = new TreeMap<>();
 	private final Map<Item, Map<Integer, Set<String>>> byItem = new HashMap<>();
 	private final Set<String> fromTheStart = new LinkedHashSet<>();
 	private final Set<String> inWater = new LinkedHashSet<>();
@@ -67,9 +70,17 @@ public final class Unlocks {
 		others.put(this.inWater, list.getAsJsonArray("in_water"));
 		others.put(this.withTenStacks, list.getAsJsonArray("with_ten_stacks"));
 		byResult.forEach((result, makers) -> {
+			int count = 0;
 			for (int i = 0; i < makers.size(); i++) {
-				String name = result + (i == 0 ? "" : FURTHER + (i + 1));
-				this.names.put(makers.get(i), name);
+				IRecipe maker = makers.get(i);
+				String name = makers.subList(0, i).stream().filter(earlier -> isSameWithAnyCoal(earlier, maker)).findFirst().map(this.names::get)
+						.orElse(null);
+				if (name == null) {
+					count++;
+					name = result + (count == 1 ? "" : FURTHER + count);
+					this.byName.put(name, maker);
+				}
+				this.names.put(maker, name);
 				boolean isElsewhere = false;
 				for (Map.Entry<Set<String>, JsonArray> other : others.entrySet()) {
 					for (JsonElement listedResult : other.getValue()) {
@@ -94,6 +105,37 @@ public final class Unlocks {
 		for (ItemStack item : with.isEmpty() ? ingredients : with) {
 			this.byItem.computeIfAbsent(item.getItem(), key -> new HashMap<>()).computeIfAbsent(item.getMetadata(), key -> new LinkedHashSet<>()).add(name);
 		}
+	}
+
+	/** 1.8.9 has two recipes, one with coal and one with charcoal, where 26.4.1 has one for both. */
+	private static boolean isSameWithAnyCoal(final IRecipe one, final IRecipe other) {
+		List<List<ItemStack>> cells = Ingredients.of(one);
+		List<List<ItemStack>> others = Ingredients.of(other);
+		boolean hasCoal = false;
+		for (int i = 0; i < cells.size() && cells.size() == others.size(); i++) {
+			if (isCoal(cells.get(i)) && isCoal(others.get(i))) {
+				hasCoal = true;
+			} else if (!isSame(cells.get(i), others.get(i))) {
+				return false;
+			}
+		}
+		return hasCoal && cells.size() == others.size();
+	}
+
+	private static boolean isCoal(final List<ItemStack> cell) {
+		return cell.size() == 1 && cell.get(0) != null && cell.get(0).getItem() == Items.coal;
+	}
+
+	private static boolean isSame(final List<ItemStack> cell, final List<ItemStack> other) {
+		if (cell.size() != other.size()) {
+			return false;
+		}
+		for (int i = 0; i < cell.size(); i++) {
+			if (!ItemStack.areItemStacksEqual(cell.get(i), other.get(i))) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private static Set<ItemStack> ingredients(final IRecipe recipe) {
@@ -142,6 +184,21 @@ public final class Unlocks {
 	/** Returns null for a recipe that nobody has to know. */
 	public String name(final IRecipe recipe) {
 		return this.names.get(recipe);
+	}
+
+	/** Returns null if there is none with this name. */
+	public IRecipe recipe(final String name) {
+		return this.byName.get(name);
+	}
+
+	/** The names of all recipes that players can learn. */
+	public Set<String> allNames() {
+		return Collections.unmodifiableSet(this.byName.keySet());
+	}
+
+	/** Whether a message tells players that they have learned this recipe. Everyone has those from the start. */
+	boolean isNews(final String name) {
+		return !this.fromTheStart.contains(name);
 	}
 
 	/** The recipe of what is in a crafting grid, or null if nobody has to know it, or there is none, as for repairs. */

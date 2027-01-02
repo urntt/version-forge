@@ -2,6 +2,7 @@ package com.urntt.version.client.advancement;
 
 import com.urntt.version.advancement.Shown;
 import com.urntt.version.client.screen.Sprites;
+import com.urntt.version.client.toast.Toasts;
 import java.util.Collections;
 import java.util.List;
 import net.minecraft.client.Minecraft;

@@ -72,6 +72,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 		course.place(TABLE, Blocks.crafting_table.getDefaultState());
 		course.stand(0.5, GROUND, 0.5, 0.0F);
 		context.runOnClient(client -> WindowFocus.pretend(client, true));
+		Settings.configure(context, config -> config.setRecipeBook(false, false));
 		this.checkWithoutBook(context);
 		Settings.choose(context, Features.RECIPE_BOOK, GameVersion.V26_4_1);
 		this.checkInventory(context);
@@ -401,6 +402,10 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 		FakeMouse.click(context, BOOK_X + x, BOOK_Y + y);
 	}
 
+	static void turnPage(final ClientGameTestContext context) {
+		clickBook(context, 11 + 82 + 5, 31 + 106 + 8);
+	}
+
 	private static void clickTab(final ClientGameTestContext context, final int tab) {
 		clickBook(context, -30 + 10, 3 + 27 * tab + 13);
 	}
@@ -479,7 +484,7 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 				+ (stack.getMetadata() == 0 || stack.isItemStackDamageable() ? "" : "@" + stack.getMetadata());
 	}
 
-	private static Object book(final Minecraft client) {
+	static Object book(final Minecraft client) {
 		Object[] part = new Object[1];
 		ScreenParts.of(client.currentScreen).ifPresent(found -> part[0] = found);
 		check(part[0] != null, "there should be a recipe book");
@@ -539,6 +544,11 @@ final class VersionRecipeBookGameTest implements ClientGameTest {
 	private static String drawn(final Minecraft client, final Predicate<DrawnItem> filter) {
 		return DrawnItems.of(() -> draw(client, 0, 0)).stream().filter(filter).map(item -> name(item.stack) + " " + x(item) + " " + y(item))
 				.collect(Collectors.toList()).toString();
+	}
+
+	/** The items on the open book, and on its tabs. */
+	static List<DrawnItem> bookItems(final Minecraft client) {
+		return DrawnItems.of(() -> draw(client, 0, 0)).stream().filter(item -> x(item) < BOOK_X + 11 + COLUMNS * PLACE).collect(Collectors.toList());
 	}
 
 	private static boolean isTab(final DrawnItem item) {

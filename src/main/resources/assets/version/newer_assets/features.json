@@ -941,6 +941,15 @@
 			"gui/sprites/gamemode_switcher/slot"
 		]
 	},
+	"new_recipes": {
+		"textures": [
+			"gui/sprites/toast/recipe"
+		],
+		"sounds": [
+			"ui.toast.in",
+			"ui.toast.out"
+		]
+	},
 	"offhand": {
 		"textures": [
 			"gui/sprites/container/slot/shield",

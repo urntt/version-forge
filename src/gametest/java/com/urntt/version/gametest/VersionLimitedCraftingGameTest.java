@@ -72,7 +72,8 @@ final class VersionLimitedCraftingGameTest implements ClientGameTest {
 				if (name == null) {
 					special++;
 				} else {
-					check(names.add(name), "two recipes have the name " + name);
+					// 1.8.9 has one with coal and one with charcoal.
+					check(names.add(name) || name.equals("torch") || name.equals("fire_charge"), "two recipes have the name " + name);
 				}
 			}
 			Set<String> learned = new TreeSet<>();

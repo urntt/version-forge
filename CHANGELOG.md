@@ -71,6 +71,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Boats: rowed with two oars, faster, unbreakable by crashes, and with room for two.
 - Trade List and Command Hints: a list of a villager's trades that also puts in what they cost, and a list of what can come next in a command.
 - Recipe Book: a list of all recipes next to the inventory and the crafting table, which also puts in what they take. The key R repeats the last recipe, or trade.
+- New Recipes: a recipe book that only has what you have learned to make, with a message about new recipes. Administrators teach recipes and take them away with `/recipe` (Recipe Command).
 - Advancements: 49 advancements in five trees instead of the achievements, for players with the mod. Data packs can add more. The key L opens them, and administrators have `/advancement` and `/reload`.
 - Ender Pearl Cooldown, Monster Spawn Light, Experience Orb Merging, and Bed Respawn Point: newer rules for pearls, monsters, experience, and beds.
 - Slime Block Bounces: how high you bounce, and whether dropped items do.

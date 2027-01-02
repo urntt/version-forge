@@ -189,9 +189,13 @@ public final class VersionNetworking {
 		send(player, LocatorPayload.CHANNEL, waypoints::write);
 	}
 
-	/** Tells the client of {@code player} what they can craft. Returns whether it has the mod. */
-	public static boolean sendRecipes(final EntityPlayerMP player, final RecipesPayload recipes) {
+	/** Tells the client of {@code player}, if it has the mod, what they have learned to craft. */
+	public static void sendRecipes(final EntityPlayerMP player, final RecipesPayload recipes) {
 		send(player, RecipesPayload.CHANNEL, recipes::write);
+	}
+
+	/** Whether {@link #sendRecipes} reaches the client of {@code player}. */
+	public static boolean takesRecipes(final EntityPlayerMP player) {
 		return accepts(player, RecipesPayload.CHANNEL);
 	}
 

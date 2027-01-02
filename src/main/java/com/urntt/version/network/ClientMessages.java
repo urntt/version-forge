@@ -3,6 +3,7 @@ package com.urntt.version.network;
 import com.urntt.version.VersionMod;
 import com.urntt.version.boat.Boats;
 import com.urntt.version.boat.RowedBoat;
+import com.urntt.version.recipe.KnownRecipes;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.network.NetHandlerPlayServer;
@@ -23,7 +24,7 @@ public final class ClientMessages {
 	/** Called on both sides while the game starts. */
 	public static void register() {
 		ClientMessages messages = new ClientMessages();
-		for (String channel : new String[] {OffhandPayload.CHANNEL, BoatPayload.ROWED_CHANNEL}) {
+		for (String channel : new String[] {OffhandPayload.CHANNEL, BoatPayload.ROWED_CHANNEL, SeenRecipesPayload.CHANNEL}) {
 			NetworkRegistry.INSTANCE.newEventDrivenChannel(channel).register(messages);
 		}
 	}
@@ -38,6 +39,9 @@ public final class ClientMessages {
 			if (event.packet.channel().equals(BoatPayload.ROWED_CHANNEL)) {
 				BoatPayload boat = BoatPayload.read(buffer);
 				connection.playerEntity.mcServer.addScheduledTask(() -> moveBoat(connection.playerEntity, boat));
+			} else if (event.packet.channel().equals(SeenRecipesPayload.CHANNEL)) {
+				SeenRecipesPayload recipes = SeenRecipesPayload.read(buffer);
+				connection.playerEntity.mcServer.addScheduledTask(() -> KnownRecipes.of(connection.playerEntity).onSeen(recipes.names()));
 			} else {
 				OffhandPayload payload = OffhandPayload.read(buffer);
 				connection.playerEntity.mcServer.addScheduledTask(() -> payload.applyTo(connection.playerEntity));

@@ -4,9 +4,11 @@ import com.urntt.version.entity.PersistentData;
 import com.urntt.version.gamerule.NewerGameRule;
 import com.urntt.version.network.RecipesPayload;
 import com.urntt.version.network.VersionNetworking;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -18,27 +20,35 @@ import net.minecraft.nbt.NBTTagString;
 import net.minecraftforge.common.util.Constants;
 
 /**
- * The recipes that a player has learned ({@code ServerRecipeBook}). They only matter while
+ * The recipes that a player has learned ({@code ServerRecipeBook}). What they can make only depends on them while
  * {@link NewerGameRule#DO_LIMITED_CRAFTING} is on, but players also learn them before that.
  */
 public final class KnownRecipes {
-	private static final String DATA = "version:recipes";
+	private static final String NAMES = "version:recipes";
+	private static final String UNSEEN = "version:unseen_recipes";
+	private static final String TAKEN = "version:taken_recipes";
 	private static final int TEN_STACKS = 10;
 	private static final Map<EntityPlayerMP, KnownRecipes> ALL = Collections.synchronizedMap(new WeakHashMap<>());
 
 	private final EntityPlayerMP player;
-	private final Set<String> names = new LinkedHashSet<>();
-	/** What the client has been told. */
+	private final Set<String> names;
+	/** Those that the recipe book has not shown yet. */
+	private final Set<String> unseen;
+	/**
+	 * Those that a command took. 26.4.1 teaches recipes with hidden advancements, which are made by then, so that the items
+	 * do not teach them again.
+	 */
+	private final Set<String> taken;
+	/** What the client has yet to be told of, besides the rest. */
+	private final Set<String> news = new LinkedHashSet<>();
 	private boolean wasLimited;
-	private int toldCount;
 	private boolean isTold;
 
 	private KnownRecipes(final EntityPlayerMP player) {
 		this.player = player;
-		NBTTagList saved = PersistentData.of(player).getTagList(DATA, Constants.NBT.TAG_STRING);
-		for (int i = 0; i < saved.tagCount(); i++) {
-			this.names.add(saved.getStringTagAt(i));
-		}
+		this.names = this.load(NAMES);
+		this.unseen = this.load(UNSEEN);
+		this.taken = this.load(TAKEN);
 		this.learn(Unlocks.get().fromTheStart());
 	}
 
@@ -51,11 +61,73 @@ public final class KnownRecipes {
 		return known;
 	}
 
+	private Set<String> load(final String part) {
+		Set<String> loaded = new LinkedHashSet<>();
+		NBTTagList saved = PersistentData.of(this.player).getTagList(part, Constants.NBT.TAG_STRING);
+		for (int i = 0; i < saved.tagCount(); i++) {
+			loaded.add(saved.getStringTagAt(i));
+		}
+		return loaded;
+	}
+
+	private void save(final String part, final Set<String> names) {
+		NBTTagList saved = new NBTTagList();
+		names.forEach(name -> saved.appendTag(new NBTTagString(name)));
+		PersistentData.of(this.player).setTag(part, saved);
+	}
+
+	private void saveAll() {
+		this.save(NAMES, this.names);
+		this.save(UNSEEN, this.unseen);
+		this.save(TAKEN, this.taken);
+	}
+
+	/** What the player finds out from items and places. */
 	private void learn(final Collection<String> learned) {
-		if (this.names.addAll(learned)) {
-			NBTTagList saved = new NBTTagList();
-			this.names.forEach(name -> saved.appendTag(new NBTTagString(name)));
-			PersistentData.of(this.player).setTag(DATA, saved);
+		List<String> free = new ArrayList<>(learned);
+		free.removeAll(this.taken);
+		this.give(free);
+	}
+
+	/** Teaches recipes, and returns how many of them the player did not know. */
+	public int give(final Collection<String> given) {
+		int count = 0;
+		for (String name : given) {
+			if (this.names.add(name)) {
+				this.unseen.add(name);
+				this.news.add(name);
+				this.taken.remove(name);
+				count++;
+			}
+		}
+		if (count > 0) {
+			this.saveAll();
+		}
+		return count;
+	}
+
+	/** Makes the player forget recipes, and returns how many of them they knew. */
+	public int take(final Collection<String> forgotten) {
+		int count = 0;
+		for (String name : forgotten) {
+			if (this.names.remove(name)) {
+				this.unseen.remove(name);
+				this.news.remove(name);
+				this.taken.add(name);
+				count++;
+			}
+		}
+		if (count > 0) {
+			this.isTold = false;
+			this.saveAll();
+		}
+		return count;
+	}
+
+	/** The player has seen these in the recipe book. */
+	public void onSeen(final Collection<String> seen) {
+		if (this.unseen.removeAll(seen)) {
+			this.save(UNSEEN, this.unseen);
 		}
 	}
 
@@ -76,7 +148,7 @@ public final class KnownRecipes {
 	}
 
 	void onCrafted(final IRecipe recipe) {
-		this.learn(Collections.singleton(Unlocks.get().name(recipe)));
+		this.give(Collections.singleton(Unlocks.get().name(recipe)));
 	}
 
 	void tick() {
@@ -84,12 +156,26 @@ public final class KnownRecipes {
 			this.learn(Unlocks.get().inWater());
 		}
 		boolean isLimited = isLimited(this.player);
-		if ((!this.isTold || isLimited != this.wasLimited || isLimited && this.names.size() != this.toldCount)
-				&& VersionNetworking.sendRecipes(this.player, new RecipesPayload(isLimited, isLimited ? this.names : Collections.emptySet()))) {
+		if (!VersionNetworking.takesRecipes(this.player)) {
+			return;
+		}
+		if (!this.isTold || isLimited != this.wasLimited) {
+			Set<String> older = new LinkedHashSet<>(this.names);
+			older.removeAll(this.news);
+			this.tell(isLimited, true, older, Collections.emptySet());
 			this.isTold = true;
 			this.wasLimited = isLimited;
-			this.toldCount = this.names.size();
 		}
+		if (!this.news.isEmpty()) {
+			Set<String> announced = new LinkedHashSet<>(this.news);
+			announced.removeIf(name -> !Unlocks.get().isNews(name));
+			this.tell(isLimited, false, this.news, announced);
+			this.news.clear();
+		}
+	}
+
+	private void tell(final boolean isLimited, final boolean isWhole, final Set<String> told, final Set<String> announced) {
+		VersionNetworking.sendRecipes(this.player, new RecipesPayload(isLimited, isWhole, told, this.unseen, announced));
 	}
 
 	static boolean isLimited(final EntityPlayerMP player) {

@@ -6914,6 +6914,12 @@
 			"offset": 14209431,
 			"compressed": 150
 		},
+		"textures/gui/sprites/toast/recipe.png": {
+			"sha1": "af9f02e2008228787ad580e9141e89b8e03bd722",
+			"size": 157,
+			"offset": 14209883,
+			"compressed": 148
+		},
 		"textures/gui/sprites/widget/button_highlighted.png": {
 			"sha1": "d2fbd6d805506112eef3fc314571e1c6b7318f99",
 			"size": 1703,

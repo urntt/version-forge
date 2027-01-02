@@ -13,8 +13,10 @@ import com.urntt.version.mixin.client.hud.ContainerScreenAccessor;
 import com.urntt.version.mixin.client.recipe.InventoryPlaceInvoker;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.FontRenderer;
@@ -34,6 +36,7 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StringUtils;
 import net.minecraftforge.fml.client.config.GuiUtils;
@@ -97,6 +100,11 @@ public final class RecipeBook implements ScreenPart {
 	private static final int RESULT_BORDER = 4;
 	/** How many ticks one of several recipes or ingredients is shown. */
 	private static final int TURN = 30;
+	/** How long new recipes grow and shrink, in milliseconds, by how much, and around which point of their place. */
+	private static final float GROWING_TIME = 750.0F;
+	private static final float GROWTH = 0.1F;
+	private static final int GROWING_X = 8;
+	private static final int GROWING_Y = 12;
 
 	private static final int WHITE = 0xFFFFFF;
 	private static final int MISSING = 0x30FF0000;
@@ -119,6 +127,8 @@ public final class RecipeBook implements ScreenPart {
 	private Supplies supplies;
 	/** What {@link OwnRecipes#state} was when the list was made. */
 	private Object known;
+	/** Places and tabs with new recipes, and when they began to grow and shrink, in milliseconds. */
+	private final Map<Object, Long> growing = new IdentityHashMap<>();
 	private int time;
 	/** The recipe in the grid, or null. */
 	private BookRecipe lastPlaced;
@@ -181,7 +191,7 @@ public final class RecipeBook implements ScreenPart {
 		this.search.setText(text);
 		this.variants = null;
 		this.moveWindow();
-		this.refresh(false);
+		this.refresh(false, true);
 	}
 
 	private void moveWindow() {
@@ -202,7 +212,7 @@ public final class RecipeBook implements ScreenPart {
 		this.variants = null;
 		this.focusSearch(false);
 		this.moveWindow();
-		this.refresh(false);
+		this.refresh(false, true);
 	}
 
 	@Override
@@ -224,7 +234,8 @@ public final class RecipeBook implements ScreenPart {
 		}
 		this.search.updateCursorCounter();
 		if (!this.filler.supplies().isSameAs(this.supplies) || ClientProxy.ownRecipes().state() != this.known) {
-			this.refresh(false);
+			boolean isToldMore = ClientProxy.ownRecipes().state() != this.known;
+			this.refresh(false, isToldMore);
 		}
 		if (this.screen instanceof GuiInventory) {
 			// The list of status effects may have moved the window.
@@ -234,6 +245,11 @@ public final class RecipeBook implements ScreenPart {
 
 	/** Finds out what to list. */
 	private void refresh(final boolean isFromFirstPage) {
+		this.refresh(isFromFirstPage, false);
+	}
+
+	/** @param pointsOutTabs whether the tabs with new recipes grow and shrink once */
+	private void refresh(final boolean isFromFirstPage, final boolean pointsOutTabs) {
 		this.supplies = this.filler.supplies();
 		this.known = ClientProxy.ownRecipes().state();
 		RecipeCatalog catalog = RecipeCatalog.get();
@@ -247,6 +263,54 @@ public final class RecipeBook implements ScreenPart {
 		if (isFromFirstPage || this.page >= this.pageCount()) {
 			this.page = 0;
 		}
+		if (pointsOutTabs && isOpen()) {
+			this.pointOutTabs();
+		}
+		this.pointOutPlaces();
+	}
+
+	private void pointOutTabs() {
+		for (RecipeCatalog.Tab each : this.tabs()) {
+			if (each != RecipeCatalog.Tab.ALL
+					&& RecipeCatalog.get().shelves(each).stream().anyMatch(shelf -> this.listed(shelf).stream().anyMatch(BookRecipe::isNew))) {
+				this.growing.put(each, Minecraft.getSystemTime());
+			}
+		}
+	}
+
+	/** Lets the places of this page with new recipes grow and shrink. These recipes are not new any more then. */
+	private void pointOutPlaces() {
+		if (!isOpen()) {
+			return;
+		}
+		for (int place = 0; place < this.placeCount(); place++) {
+			RecipeShelf shelf = this.shelfAt(place);
+			List<BookRecipe> fresh = new ArrayList<>(this.listed(shelf));
+			fresh.removeIf(recipe -> !recipe.isNew());
+			if (!fresh.isEmpty()) {
+				BookRecipe.onSeen(fresh);
+				this.growing.put(shelf, Minecraft.getSystemTime());
+			}
+		}
+	}
+
+	/** How large to draw a place or a tab right now. */
+	private float size(final Object part) {
+		Long start = this.growing.get(part);
+		float progress = start == null ? 1.0F : (Minecraft.getSystemTime() - start) / GROWING_TIME;
+		return progress >= 1.0F ? 1.0F : 1.0F + GROWTH * MathHelper.sin(progress * (float) Math.PI);
+	}
+
+	/** Changes the size of what is drawn until {@link GlStateManager#popMatrix()}, around a point. */
+	private static void scaleAround(final float x, final float y, final float width, final float height) {
+		GlStateManager.pushMatrix();
+		GlStateManager.translate(x, y, 0.0F);
+		GlStateManager.scale(width, height, 1.0F);
+		GlStateManager.translate(-x, -y, 0.0F);
+	}
+
+	private int placeCount() {
+		return Math.min(PLACES, this.found.size() - this.page * PLACES);
 	}
 
 	/** Looks for the text in the descriptions of what the recipes make, or, if it has a colon, in the items' ids. */
@@ -368,6 +432,7 @@ public final class RecipeBook implements ScreenPart {
 	private void drawTab(final RecipeCatalog.Tab each, final int top) {
 		boolean isSelected = each == this.tab;
 		int left = this.x + TAB_X - (isSelected ? 2 : 0);
+		scaleAround(left + TAB_WIDTH / 2.0F, top + TAB_HEIGHT / 2.0F, 1.0F, this.size(each));
 		Sprites.draw(isSelected ? "recipe_book/tab_selected" : "recipe_book/tab", left, top, TAB_WIDTH, TAB_HEIGHT);
 		int iconsWidth = each.secondIcon() == null ? ITEM_SIZE : ITEM_SIZE + SECOND_ICON;
 		int iconX = left + (TAB_WIDTH - iconsWidth) / 2 - (each.secondIcon() == null ? 0 : 1);
@@ -376,6 +441,7 @@ public final class RecipeBook implements ScreenPart {
 		if (each.secondIcon() != null) {
 			drawItem(each.secondIcon(), iconX + SECOND_ICON, iconY);
 		}
+		GlStateManager.popMatrix();
 	}
 
 	private void drawPage(final int mouseX, final int mouseY) {
@@ -386,7 +452,7 @@ public final class RecipeBook implements ScreenPart {
 					this.y + PAGE_Y + PAGE_NUMBER_Y, WHITE);
 		}
 		int hovered = this.placeAt(mouseX, mouseY);
-		for (int place = 0; place < Math.min(PLACES, this.found.size() - this.page * PLACES); place++) {
+		for (int place = 0; place < this.placeCount(); place++) {
 			this.drawPlace(this.shelfAt(place), this.x + PAGE_X + place % COLUMNS * PLACE_SIZE,
 					this.y + PAGE_Y + place / COLUMNS * PLACE_SIZE, place == hovered);
 		}
@@ -403,6 +469,8 @@ public final class RecipeBook implements ScreenPart {
 	private void drawPlace(final RecipeShelf shelf, final int left, final int top, final boolean isHovered) {
 		List<BookRecipe> listed = this.listed(shelf);
 		boolean isOneOfMany = listed.size() > 1;
+		float size = this.size(shelf);
+		scaleAround(left + GROWING_X, top + GROWING_Y, size, size);
 		Sprites.draw("recipe_book/slot_" + (isOneOfMany ? "many_" : "") + (shelf.craftable().isEmpty() ? "uncraftable" : "craftable"),
 				left, top, PLACE_SIZE, PLACE_SIZE);
 		if (isHovered) {
@@ -418,6 +486,7 @@ public final class RecipeBook implements ScreenPart {
 		if (isHovered) {
 			Sprites.draw("recipe_book/slot_highlight_front", left, top, PLACE_SIZE, PLACE_SIZE);
 		}
+		GlStateManager.popMatrix();
 	}
 
 	static void drawItem(final ItemStack stack, final int left, final int top) {
@@ -592,13 +661,15 @@ public final class RecipeBook implements ScreenPart {
 		} else if (this.isOverFilter(mouseX, mouseY)) {
 			this.playClick();
 			config().setRecipeBook(true, !isFiltering());
-			this.refresh(false);
+			this.refresh(false, true);
 		} else if (this.isOverBack(mouseX, mouseY)) {
 			this.playClick();
 			this.page--;
+			this.pointOutPlaces();
 		} else if (this.isOverForward(mouseX, mouseY)) {
 			this.playClick();
 			this.page++;
+			this.pointOutPlaces();
 		}
 	}
 

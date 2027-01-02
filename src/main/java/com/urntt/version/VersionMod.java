@@ -7,6 +7,7 @@ import com.urntt.version.block.ChestPairEvents;
 import com.urntt.version.boat.BoatPlacement;
 import com.urntt.version.command.AdvancementCommand;
 import com.urntt.version.command.LocateCommand;
+import com.urntt.version.command.RecipeCommand;
 import com.urntt.version.command.ReloadCommand;
 import com.urntt.version.command.TickCommand;
 import com.urntt.version.command.VersionCommand;
@@ -145,6 +146,7 @@ public final class VersionMod {
 		event.registerServerCommand(new LocateCommand());
 		event.registerServerCommand(new TickCommand());
 		event.registerServerCommand(new AdvancementCommand());
+		event.registerServerCommand(new RecipeCommand());
 		event.registerServerCommand(new ReloadCommand());
 		event.registerServerCommand(new DataCommand());
 		event.registerServerCommand(new ItemCommand());

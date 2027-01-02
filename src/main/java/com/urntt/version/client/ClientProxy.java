@@ -5,7 +5,6 @@ import com.urntt.version.VersionRules;
 import com.urntt.version.block.BlockBoxes;
 import com.urntt.version.client.advancement.AdvancementsMenu;
 import com.urntt.version.client.advancement.ClientAdvancements;
-import com.urntt.version.client.advancement.Toasts;
 import com.urntt.version.client.assets.NewerAssetEvents;
 import com.urntt.version.client.boat.OwnBoat;
 import com.urntt.version.client.camera.CinematicCamera;
@@ -48,6 +47,8 @@ import com.urntt.version.client.sound.NewerSounds;
 import com.urntt.version.client.sound.SoundOutput;
 import com.urntt.version.client.sound.SoundReplacements;
 import com.urntt.version.client.sound.Subtitles;
+import com.urntt.version.client.toast.AdvancementToast;
+import com.urntt.version.client.toast.Toasts;
 import com.urntt.version.feature.Choices;
 import com.urntt.version.feature.Feature;
 import com.urntt.version.feature.GameVersion;
@@ -106,7 +107,7 @@ public final class ClientProxy extends CommonProxy {
 	private static final ChunkFade CHUNK_FADE = new ChunkFade();
 	private static final SongToast SONG_TOAST = new SongToast(Minecraft::getSystemTime);
 	private static final Clouds CLOUDS = new Clouds();
-	private static final ClientAdvancements ADVANCEMENTS = new ClientAdvancements(TOASTS::add);
+	private static final ClientAdvancements ADVANCEMENTS = new ClientAdvancements(shown -> TOASTS.add(new AdvancementToast(shown)));
 
 	private static KeyBinding advancementsKey;
 	private static KeyBinding repeatKey;

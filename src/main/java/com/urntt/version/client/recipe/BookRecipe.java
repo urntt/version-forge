@@ -4,7 +4,9 @@ import com.urntt.version.client.ClientProxy;
 import com.urntt.version.mixin.client.recipe.ShapedOreRecipeAccessor;
 import com.urntt.version.recipe.Ingredients;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.stream.Collectors;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
@@ -98,9 +100,18 @@ final class BookRecipe {
 		return kinds.isEmpty() ? null : kinds.get(time % kinds.size());
 	}
 
-	/** Whether the player knows it, or does not have to. */
-	boolean isKnown() {
-		return ClientProxy.ownRecipes().allows(this.recipe);
+	/** Whether the book has it for this player. */
+	boolean isListed() {
+		return ClientProxy.ownRecipes().lists(this.recipe);
+	}
+
+	/** Whether the player has learned it since they last saw it in the book. */
+	boolean isNew() {
+		return ClientProxy.ownRecipes().isNew(this.recipe);
+	}
+
+	static void onSeen(final Collection<BookRecipe> recipes) {
+		ClientProxy.ownRecipes().onSeen(recipes.stream().map(recipe -> recipe.recipe).collect(Collectors.toList()));
 	}
 
 	boolean fits(final int gridWidth, final int gridHeight) {

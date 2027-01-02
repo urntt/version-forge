@@ -473,6 +473,9 @@ public final class Features {
 	/** What players can achieve: 1.8.9's fixed list; now trees that data packs can add to. */
 	public static final Feature ADVANCEMENTS = Feature.of("advancements", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
 
+	/** Whether {@code /recipe} teaches players recipes and makes them forget them. */
+	public static final Feature RECIPE_COMMAND = Feature.of("recipe_command", Category.SERVER_RULES, Kind.SERVER_RULE, Protocol.V1_12);
+
 	/**
 	 * Commands: since 1.13, {@code /execute} puts together as whom, where, and whether a command runs, and can store what comes
 	 * of it. The form of 1.8.9 goes on to work.
@@ -929,6 +932,9 @@ public final class Features {
 	/** The book that lists the recipes next to the inventory and the crafting table, which came with 1.12. */
 	public static final Feature RECIPE_BOOK = Feature.of("recipe_book", Category.HUD, Kind.CLIENT_FEEL, Protocol.V1_12);
 
+	/** Whether that book only lists what the player has learned and points out what is new, of which a message tells. */
+	public static final Feature NEW_RECIPES = Feature.display("new_recipes", Category.HUD);
+
 	/** The list of words that can come next in a command, which opens while the player types since 1.13. */
 	public static final Feature COMMAND_HINTS = Feature.display("command_hints", Category.HUD);
 
@@ -960,7 +966,7 @@ public final class Features {
 			KNOCKBACK, ATTACK_EXHAUSTION, EXHAUSTION, WEAPONS, SHARPNESS, STRENGTH, ARMOR, PROTECTION, REGEN, NOTCH_APPLE, SPLASH_POTIONS, POTION_TIMES, SWORD_BLOCK,
 			ROD_HIT, HOOK_ITEMS, OPEN_WATER, PUNCH_RESISTANCE, SHOOTER_MOTION, PROJECTILE_SPREAD, WATER_FALL, FALL_DAMAGE, RESPAWN_PROTECTION, TRAMPLING, AIR_REFILL, ARROW_WATER, PEACEFUL_FOOD,
 			ENTITY_PRECISION, PEARL_COOLDOWN, SOFT_LANDING, BED_BOUNCE, SLIME_BOUNCE, BED_SPAWN, SPAWN_DARK, SKELETON_FIGHT, BABY_ZOMBIE_SUN, ORB_MERGE,
-			SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS,
+			SIGN_EDIT, CHAT_LENGTH, LOCATE_COMMAND, TICK_COMMAND, ADVANCEMENTS, RECIPE_COMMAND,
 			EXECUTE_COMMAND, TARGET_SELECTORS, LOCAL_COORDINATES, COMMAND_FORMS, DATA_COMMANDS, ENTITY_COMMANDS, WORLD_COMMANDS,
 			FUNCTION_COMMANDS, TEAM_COMMANDS, DISPLAY_COMMANDS,
 			OFFHAND, BOATS, GLOWING, LEVITATION, MENDING, SWEEPING_EDGE, WALKER_ENCHANTS, CURSES, LINGERING_POTIONS,
@@ -975,7 +981,7 @@ public final class Features {
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, BREAK_PARTICLES, DAMAGE_HEARTS, BODY_TURN, CAPE, NAME_TAGS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,
 			TOOLTIP_ATTRIBUTES, ITEM_NAME_COLOR, ACTION_BAR_SHADOW, HEART_FLASH, BOAT_FOOD, CROSSHAIR_F5, CHAT_POSITION, TAB_LIST, PICK_INVENTORY, ARMOR_SWAP,
 			BOSS_BARS, SCREEN_TEXTURES, NAMES, GUI_SCALE, DEBUG_KEYS, MODE_SWITCHER, SAVED_HOTBARS, CREATIVE_TABS,
-			TRADE_LIST, RECIPE_BOOK, COMMAND_HINTS, SAVING_INDICATOR));
+			TRADE_LIST, RECIPE_BOOK, NEW_RECIPES, COMMAND_HINTS, SAVING_INDICATOR));
 
 	private static final Map<String, Feature> BY_ID = byId();
 

@@ -1,6 +1,7 @@
 package com.urntt.version.client.advancement;
 
 import com.urntt.version.client.screen.Sprites;
+import com.urntt.version.client.toast.Toasts;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 
