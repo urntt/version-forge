@@ -279,7 +279,8 @@ final class VersionBubbleColumnsGameTest implements ClientGameTest {
 		course.put(base.getX() + 0.5, GROUND, base.getZ() + 4.5, 0.0F);
 		context.runOnClient(client -> client.effectRenderer.clearEffects(client.theWorld));
 		boolean[] found = new boolean[3];
-		for (int tick = 0; tick < 60; tick++) {
+		// Bubbles appear by chance, so those that get to the surface can take a while.
+		for (int tick = 0; tick < 60 || found[0] && !found[2] && tick < 600; tick++) {
 			context.waitTick();
 			context.runOnClient(client -> particles(client).stream().filter(particle -> Math.abs(particle.posX - base.getX() - 0.5) < 2.0).forEach(particle -> {
 				String kind = particle.getClass().getSimpleName();

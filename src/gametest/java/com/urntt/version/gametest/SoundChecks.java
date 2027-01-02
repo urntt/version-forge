@@ -56,6 +56,8 @@ final class SoundChecks {
 		context.runCommand("gamerule doMobSpawning false");
 		context.runCommand("gamerule doDaylightCycle false");
 		context.runCommand("gamerule doFireTick false");
+		// Dry farmland does not stay.
+		context.runCommand("gamerule randomTickSpeed 0");
 		context.runCommand("gamemode survival @a");
 		lookAt(context, 0.0F, 39.0F);
 	}

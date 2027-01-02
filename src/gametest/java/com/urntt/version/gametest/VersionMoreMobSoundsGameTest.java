@@ -36,6 +36,7 @@ import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityPotion;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -265,7 +266,11 @@ final class VersionMoreMobSoundsGameTest implements ClientGameTest {
 		EntityWitch witch = checks.spawn(EntityWitch::new, VersionMoreMobSoundsGameTest::calm);
 		context.runOnClient(client -> ((EntityLiving) client.theWorld.getEntityByID(witch.getEntityId())).livingSoundTime = NEVER);
 		EntityLivingBase target = checks.spawn(EntityPig::new, VersionMoreMobSoundsGameTest::calm, new Vec3(-3.5, GROUND, 2.5));
-		checks.onServer("a witch that throws", FEET, world -> witch.attackEntityWithRangedAttack(target, 1.0F), "entity.witch.throw 1 0.8 1.2");
+		checks.onServer("a witch that throws", FEET, world -> {
+			witch.attackEntityWithRangedAttack(target, 1.0F);
+			// It would also poison the witch, which is heard.
+			world.getEntities(EntityPotion.class, potion -> true).forEach(Entity::setDead);
+		}, "entity.witch.throw 1 0.8 1.2");
 		checks.onServer("a witch that drinks", FEET, world -> {
 			witch.setHealth(witch.getMaxHealth() - 1.0F);
 			for (int tick = 0; tick < POTION_TICKS && !witch.getAggressive(); tick++) {
