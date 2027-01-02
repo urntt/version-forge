@@ -1,5 +1,6 @@
 package com.urntt.version.mixin.water;
 
+import com.urntt.version.sound.MoreSounds;
 import com.urntt.version.water.Waterlogging;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
@@ -58,6 +59,7 @@ public abstract class BucketInBlockMixin extends Item {
 				cir.setReturnValue(this.fillBucket(stack, player, Items.water_bucket));
 			} else {
 				Waterlogging.add(world, pos);
+				MoreSounds.playBy(player, pos, MoreSounds.BUCKET_EMPTY);
 				cir.setReturnValue(player.capabilities.isCreativeMode ? stack : new ItemStack(Items.bucket));
 			}
 		}

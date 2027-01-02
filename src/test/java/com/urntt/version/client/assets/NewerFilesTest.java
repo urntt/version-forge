@@ -26,11 +26,16 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Predicate;
-import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
 /** Checks the lists of the newer release's files, and that the mod has something of its own for each. */
 class NewerFilesTest {
+	/** What players do to blocks with an item. */
+	private static final List<String> IN_BLOCKS = Arrays.asList("item.bucket.empty", "item.bucket.empty_lava", "item.crop.plant", "item.nether_wart.plant",
+			"item.bone_meal.use", "entity.armor_stand.place");
+	private static final List<String> NEUTRAL = Arrays.asList("item.bottle.fill", "entity.mooshroom.", "entity.fishing_bobber.", "entity.ender_eye.",
+			"entity.item_frame.", "entity.painting.", "entity.armor_stand.", "entity.squid.", "entity.snow_golem.");
+
 	private final NewerFiles files = NewerFiles.load();
 
 	@Test
@@ -65,14 +70,10 @@ class NewerFilesTest {
 	/** What plays while the newer sounds are missing. Those that take the place of 1.8.9's need nothing, as 1.8.9's play then. */
 	@Test
 	void everySoundEventHasSoundsOfVanilla() throws IOException, IllegalAccessException {
-		JsonObject own;
-		try (Reader reader = new InputStreamReader(NewerFilesTest.class.getResourceAsStream("/assets/version/sounds.json"),
-				StandardCharsets.UTF_8)) {
-			own = new JsonParser().parse(reader).getAsJsonObject();
-		}
+		JsonObject own = read("sounds.json");
 		List<String> replacing = Arrays.asList(Features.SOUNDS.id(), Features.BLOCK_SOUNDS.id());
-		Set<String> needed = this.events(user -> !replacing.contains(user));
-		Set<String> replacements = this.events(replacing::contains);
+		Set<String> needed = events(user -> !replacing.contains(user));
+		Set<String> replacements = events(replacing::contains);
 		for (Map.Entry<String, JsonElement> event : own.entrySet()) {
 			JsonObject sounds = event.getValue().getAsJsonObject();
 			if (!needed.contains(event.getKey())) {
@@ -99,15 +100,34 @@ class NewerFilesTest {
 		if (event.startsWith("ui.toast.")) {
 			return "master";
 		}
-		return event.startsWith("block.") && !event.endsWith("_inside") ? "block" : "player";
+		if (event.startsWith("ambient.")) {
+			return "ambient";
+		}
+		if (event.startsWith("entity.witch.") || event.equals("block.end_portal.spawn")) {
+			return "hostile";
+		}
+		if (event.startsWith("block.") && !event.endsWith("_inside") || IN_BLOCKS.contains(event)) {
+			return "block";
+		}
+		return event.startsWith("item.lead.") || NEUTRAL.stream().anyMatch(event::startsWith) ? "neutral" : "player";
 	}
 
-	/** The sound events whose files are used by one of the features that {@code users} takes. */
-	private Set<String> events(final Predicate<String> users) {
-		Set<NewerFile> used = new HashSet<>();
-		this.files.users().stream().filter(users).forEach(user -> used.addAll(this.files.neededBy(user)));
-		return this.files.soundEvents().keySet().stream().filter(event -> used.containsAll(this.files.filesOf(event)))
-				.collect(Collectors.toCollection(TreeSet::new));
+	/** The sound events that the features which {@code users} takes play. Some have the same files. */
+	private static Set<String> events(final Predicate<String> users) throws IOException {
+		Set<String> events = new TreeSet<>();
+		for (Map.Entry<String, JsonElement> user : read("newer_assets/features.json").entrySet()) {
+			JsonElement sounds = user.getValue().getAsJsonObject().get("sounds");
+			if (sounds != null && users.test(user.getKey())) {
+				sounds.getAsJsonArray().forEach(event -> events.add(event.getAsString()));
+			}
+		}
+		return events;
+	}
+
+	private static JsonObject read(final String name) throws IOException {
+		try (Reader reader = new InputStreamReader(NewerFilesTest.class.getResourceAsStream("/assets/version/" + name), StandardCharsets.UTF_8)) {
+			return new JsonParser().parse(reader).getAsJsonObject();
+		}
 	}
 
 	/** Songs and languages are too large to get them all at once. */

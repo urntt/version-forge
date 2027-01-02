@@ -48,7 +48,8 @@ public final class VersionNetworking {
 			HurtPayload.CHANNEL, MovePayload.CHANNEL, TickPayload.CHANNEL, GlowPayload.CHANNEL,
 			HandsPayload.CHANNEL, LocatorPayload.CHANNEL, BoatPayload.CORRECTED_CHANNEL, AdvancementsPayload.CHANNEL,
 			PotionPayload.CHANNEL, EffectsPayload.CHANNEL, CloudPayload.CHANNEL, ChestsPayload.CHANNEL, WaterPayload.CHANNEL, BossBarsPayload.CHANNEL, BiomesPayload.CHANNEL,
-			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL, HeartsPayload.CHANNEL, RecipesPayload.CHANNEL);
+			StopSoundPayload.CHANNEL, CollisionsPayload.CHANNEL, HeartsPayload.CHANNEL, RecipesPayload.CHANNEL,
+			SoundPayload.CHANNEL);
 	/** How far away players learn about a hit; its sounds reach 16 blocks, and its particle is shown up to 32. */
 	private static final double ATTACK_RANGE = 32.0;
 
@@ -236,6 +237,11 @@ public final class VersionNetworking {
 				send((EntityPlayerMP) player, BiomesPayload.CHANNEL, biomes::write);
 			}
 		}
+	}
+
+	/** Lets {@code player} hear a sound, if their client has the mod and they want to. */
+	public static void sendSound(final EntityPlayerMP player, final SoundPayload sound) {
+		send(player, SoundPayload.CHANNEL, sound::write);
 	}
 
 	/** Lets sounds of {@code player} end. 1.8.9 itself cannot do that. */

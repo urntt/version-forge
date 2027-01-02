@@ -671,6 +671,12 @@ public final class Features {
 	public static final Feature BLOCK_SOUNDS = Feature.display("block_sounds", Category.BLOCKS);
 
 	/**
+	 * What is silent in 1.8.9, such as buckets, placed doors and seeds, item frames, enchanting tables, beacons, squids, and witches;
+	 * now most of what happens has a sound.
+	 */
+	public static final Feature MORE_SOUNDS = Feature.display("more_sounds", Category.BLOCKS);
+
+	/**
 	 * The background music, and when it plays: 1.8.9's songs; now more, and other ones in some biomes and under water.
 	 */
 	public static final Feature MUSIC = Feature.display("music", Category.BLOCKS);
@@ -975,7 +981,7 @@ public final class Features {
 			ANVIL_SHAPE, MINING_FATIGUE, CARPET_SHAPE, BLOCK_BOXES, FREE_TRAPDOOR, FREE_PLACING, ATTACHING, CHEST_PAIRS,
 			BUCKET_AIM, WATERLOGGING, WATER_LIGHT, BUBBLE_COLUMNS, CROP_OUTLINE, FENCE_OUTLINE, WIRE_OUTLINE,
 			SMALL_OUTLINE, STAIR_OUTLINE, MINING_WHILE_USING, SPAWNER_MOB, BEACON_BEAM, END_PORTAL, ATTACK_SOUNDS,
-			ARMOR_SOUNDS, SOUNDS, BLOCK_SOUNDS, MUSIC, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
+			ARMOR_SOUNDS, SOUNDS, BLOCK_SOUNDS, MORE_SOUNDS, MUSIC, FIRST_PERSON_ITEMS, THIRD_PERSON_ITEMS, SNEAK_HELD_ITEM, OWN_SNEAK_OFFSET, USE_DIP, USE_SWING,
 			DROP_SWING, HELD_COUNT, HELD_WEAR, ROD_LINE, HURT_TINT, GLINT, POTION_GLINT, POTION_COLORS, EFFECT_PARTICLES, BLOCK_ITEM_TEXTURES,
 			MOB_TEXTURES, SWING_WHILE_USING, PICKUP_ANIM, THROWN_ITEMS,
 			FIREBALLS, DROPPED_ITEMS, FLAT_DROPPED_ITEMS, BREAK_PARTICLES, DAMAGE_HEARTS, BODY_TURN, CAPE, NAME_TAGS, AIR_BUBBLES, HUD_EFFECTS, INVENTORY_EFFECTS, DURABILITY_BAR,

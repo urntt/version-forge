@@ -14,6 +14,7 @@ import com.urntt.version.client.entity.TeamCollisions;
 import com.urntt.version.client.hand.Hands;
 import com.urntt.version.client.potion.CarriedPotions;
 import com.urntt.version.client.potion.EffectParticles;
+import com.urntt.version.client.sound.AddedSounds;
 import com.urntt.version.client.sound.StoppedSounds;
 import com.urntt.version.client.water.ClientRelighting;
 import com.urntt.version.client.water.ColumnAmbience;
@@ -38,6 +39,7 @@ import com.urntt.version.network.LocatorPayload;
 import com.urntt.version.network.MovePayload;
 import com.urntt.version.network.PotionPayload;
 import com.urntt.version.network.RecipesPayload;
+import com.urntt.version.network.SoundPayload;
 import com.urntt.version.network.StopSoundPayload;
 import com.urntt.version.network.SuggestionsPayload;
 import com.urntt.version.network.TickPayload;
@@ -236,6 +238,10 @@ public final class ClientEventHandler {
 				case StopSoundPayload.CHANNEL:
 					final StopSoundPayload sound = StopSoundPayload.read(payload);
 					this.minecraft.addScheduledTask(() -> StoppedSounds.stop(sound));
+					break;
+				case SoundPayload.CHANNEL:
+					final SoundPayload added = SoundPayload.read(payload);
+					this.minecraft.addScheduledTask(() -> AddedSounds.onTold(added));
 					break;
 				case CollisionsPayload.CHANNEL:
 					final CollisionsPayload collisions = CollisionsPayload.read(payload);

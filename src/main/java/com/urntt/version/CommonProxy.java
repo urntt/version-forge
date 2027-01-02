@@ -1,6 +1,7 @@
 package com.urntt.version;
 
 import com.urntt.version.feature.Feature;
+import com.urntt.version.feature.Features;
 import com.urntt.version.feature.GameVersion;
 import com.urntt.version.world.SimulationDistance;
 import java.io.File;
@@ -49,6 +50,15 @@ public class CommonProxy {
 	/** Whether the player of this client knows {@code recipe}, or does not have to. */
 	public boolean knowsRecipe(final IRecipe recipe) {
 		return true;
+	}
+
+	/** Whether this client is on a server with the mod. */
+	public boolean hasServerMod() {
+		return false;
+	}
+
+	/** Lets the client hear a sound of {@link Features#MORE_SOUNDS}, if the player wants to. */
+	public void playSound(final String name, final double x, final double y, final double z, final float volume, final float pitch) {
 	}
 
 	/** Lets the client hear an oar of a newer boat in water or on land. */

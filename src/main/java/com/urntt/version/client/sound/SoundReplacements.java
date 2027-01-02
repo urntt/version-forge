@@ -1,5 +1,6 @@
 package com.urntt.version.client.sound;
 
+import com.urntt.version.VersionMod;
 import com.urntt.version.VersionRules;
 import com.urntt.version.client.ClientProxy;
 import com.urntt.version.feature.Feature;
@@ -81,6 +82,10 @@ public final class SoundReplacements {
 		if (sound instanceof SongSound) {
 			return ((SongSound) sound).entry();
 		}
+		if (sound.getSoundLocation().getResourceDomain().equals(VersionMod.MOD_ID) && sound.getAttenuationType() != ISound.AttenuationType.NONE) {
+			this.range = range(PlayedSound.newer(sound.getSoundLocation().getResourcePath(), sound.getVolume(), sound.getPitch()), vanilla);
+			return vanilla;
+		}
 		if (sound.getVolume() <= 0.0F || !this.isInWorld(sound) || isFromPack(this.minecraft, vanilla.getSoundPoolEntryLocation())) {
 			return vanilla;
 		}
@@ -92,13 +97,18 @@ public final class SoundReplacements {
 			return new SoundPoolEntry(vanilla.getSoundPoolEntryLocation(), vanilla.getPitch(), 0.0, vanilla.isStreamingSound());
 		}
 		SoundPoolEntry entry = newer.event().equals(sound.getSoundLocation()) ? vanilla : this.event(newer).cloneEntry();
-		this.range = Math.max(newer.volume() * (float) entry.getVolume(), 1.0F) * range(newer.event());
+		this.range = range(newer, entry);
 		return new SoundPoolEntry(entry.getSoundPoolEntryLocation(), entry.getPitch() * newer.pitch() / sound.getPitch(),
 				entry.getVolume() * newer.volume() / sound.getVolume(), entry.isStreamingSound());
 	}
 
-	private static int range(final ResourceLocation event) {
-		return event.getResourceDomain().equals(VANILLA) ? RANGE : ClientProxy.newerAssets().range(event.getResourcePath());
+	private static float range(final PlayedSound sound, final SoundPoolEntry entry) {
+		return Math.max(sound.volume() * (float) entry.getVolume(), 1.0F) * range(sound.event());
+	}
+
+	/** How far the sounds of {@code event} are heard that are not louder than usual. */
+	static int range(final ResourceLocation event) {
+		return event.getResourceDomain().equals(VersionMod.MOD_ID) ? ClientProxy.newerAssets().range(event.getResourcePath()) : RANGE;
 	}
 
 	/** How far to hear the sound for which {@link #entry} has just chosen a file, instead of {@code vanilla}. */

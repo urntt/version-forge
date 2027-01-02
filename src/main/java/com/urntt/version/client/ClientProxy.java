@@ -41,6 +41,7 @@ import com.urntt.version.client.potion.Clouds;
 import com.urntt.version.client.potion.PotionModels;
 import com.urntt.version.client.recipe.OwnRecipes;
 import com.urntt.version.client.screen.ScreenParts;
+import com.urntt.version.client.sound.AddedSounds;
 import com.urntt.version.client.sound.ArmorSounds;
 import com.urntt.version.client.sound.NewerMusic;
 import com.urntt.version.client.sound.NewerSounds;
@@ -141,6 +142,7 @@ public final class ClientProxy extends CommonProxy {
 		MinecraftForge.EVENT_BUS.register(new ScreenParts());
 		MinecraftForge.EVENT_BUS.register(SUBTITLES);
 		MinecraftForge.EVENT_BUS.register(SOUND_REPLACEMENTS);
+		MinecraftForge.EVENT_BUS.register(new AddedSounds());
 		MinecraftForge.EVENT_BUS.register(soundOutput);
 		MinecraftForge.EVENT_BUS.register(new HighContrast());
 		MinecraftForge.EVENT_BUS.register(SAVING_INDICATOR);
@@ -214,6 +216,16 @@ public final class ClientProxy extends CommonProxy {
 	@Override
 	public int simulationDistance() {
 		return hostSimulationDistance;
+	}
+
+	@Override
+	public boolean hasServerMod() {
+		return controller.hasServerMod();
+	}
+
+	@Override
+	public void playSound(final String name, final double x, final double y, final double z, final float volume, final float pitch) {
+		AddedSounds.play(name, x, y, z, volume, pitch);
 	}
 
 	@Override

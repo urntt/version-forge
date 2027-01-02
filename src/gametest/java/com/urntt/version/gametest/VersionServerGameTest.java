@@ -22,10 +22,16 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.monster.EntityIronGolem;
+import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.network.play.server.S3FPacketCustomPayload;
 import net.minecraft.util.BlockPos;
@@ -40,6 +46,8 @@ final class VersionServerGameTest implements ClientGameTest {
 	/** Enough for the server's answer to a hit, and too few for the target to recover from it. */
 	private static final int ANSWER_TICKS = 3;
 	private static final int BLOCK_TICKS = 10;
+	/** Beacons look around every 80 ticks. */
+	private static final int BEACON_TICKS = 85;
 	private static final double JUMP_AHEAD = 12.0;
 	private static final long NIGHT = 18000L;
 	private static final long TICKS_PER_DAY = 24000L;
@@ -256,6 +264,7 @@ final class VersionServerGameTest implements ClientGameTest {
 			config.setServers(Collections.<String>emptyList());
 		});
 		checkOwnAttackSounds(context, server);
+		checkOwnSounds(context, server);
 		context.leaveServer();
 	}
 
@@ -292,6 +301,119 @@ final class VersionServerGameTest implements ClientGameTest {
 		});
 		context.waitTicks(ANSWER_TICKS);
 		return PlayedSounds.takeNames(context, "entity.player.attack.");
+	}
+
+	/** What the client hears of {@link Features#MORE_SOUNDS} when nobody tells it. */
+	private static void checkOwnSounds(final ClientGameTestContext context, final DedicatedServer server) {
+		for (GameVersion version : new GameVersion[] {GameVersion.V1_8_9, GameVersion.V26_4_1}) {
+			Settings.choose(context, Features.MORE_SOUNDS, version);
+			boolean isNewer = version == GameVersion.V26_4_1;
+			String player = context.computeOnClient(client -> client.thePlayer.getName());
+			BlockPos place = context.computeOnClient(client -> new BlockPos(client.thePlayer)).south(2);
+			server.run(String.format("tp %s %d %d %d 0 39", player, place.getX(), place.getY(), place.getZ() - 2), "Teleported");
+			context.waitFor("the player to look down", client -> client.thePlayer.rotationPitch == 39.0F && client.thePlayer.rotationYaw == 0.0F);
+
+			hold(context, server, "water_bucket");
+			checkSounds(context, isNewer, "item.bucket.empty", client -> use(client));
+			hold(context, server, "bucket");
+			checkSounds(context, isNewer, "item.bucket.fill", client -> use(client));
+			hold(context, server, "wooden_door");
+			PlayedSounds.take(context);
+			HeardSounds.take(context);
+			context.runOnClient(client -> click(client, place.down(), EnumFacing.UP));
+			context.waitTicks(ANSWER_TICKS);
+			long doors = HeardSounds.take(context).stream().filter(heard -> heard.sound().getSoundLocation().getResourcePath().equals("dig.wood")).count();
+			check(doors == (isNewer ? 1 : 0), "a door should be placed " + (isNewer ? "with a sound" : "silently") + ", was heard " + doors + " times");
+			setBlock(context, server, place, "air");
+
+			setBlock(context, server, place.up().south(), "stone");
+			hold(context, server, "item_frame");
+			checkSounds(context, isNewer, "entity.item_frame.place", client -> click(client, place.up().south(), EnumFacing.NORTH));
+			context.waitFor("the item frame", client -> entity(client, EntityItemFrame.class) != null);
+			hold(context, server, "apple");
+			checkSounds(context, isNewer, "entity.item_frame.add_item", client -> interact(client, EntityItemFrame.class));
+			context.waitFor("the apple", client -> entity(client, EntityItemFrame.class).getDisplayedItem() != null);
+			checkSounds(context, isNewer, "entity.item_frame.rotate_item", client -> interact(client, EntityItemFrame.class));
+			checkSounds(context, isNewer, "entity.item_frame.remove_item", client -> attack(client, EntityItemFrame.class));
+			context.waitFor("the empty frame", client -> entity(client, EntityItemFrame.class).getDisplayedItem() == null);
+			checkSounds(context, isNewer, "entity.item_frame.break", client -> attack(client, EntityItemFrame.class));
+			context.waitFor("the end of the frame", client -> entity(client, EntityItemFrame.class) == null);
+			setBlock(context, server, place.up().south(), "air");
+
+			server.run("execute " + player + " ~ ~ ~ summon SnowMan ~2 ~ ~ {NoAI:1b}", "successfully summoned");
+			context.waitFor("the snow golem", client -> entity(client, EntitySnowman.class) != null);
+			hold(context, server, "lead");
+			checkSounds(context, isNewer, "item.lead.tied", client -> interact(client, EntitySnowman.class));
+			context.waitFor("the lead", client -> entity(client, EntitySnowman.class).getLeashed());
+			checkSounds(context, isNewer, "item.lead.untied", client -> interact(client, EntitySnowman.class));
+			checkSounds(context, isNewer, "entity.snow_golem.hurt", client -> attack(client, EntitySnowman.class));
+			checkSounds(context, isNewer, "entity.snow_golem.death", client -> server.run("kill @e[type=SnowMan]", "Killed Snow Golem"));
+			context.waitFor("the end of the snow golem", client -> entity(client, EntitySnowman.class) == null);
+
+			setBlock(context, server, place, "iron_block");
+			BlockPos beacon = place.up();
+			server.run(String.format("fill %d %d %d %d %d %d iron_block", place.getX() - 1, place.getY(), place.getZ() - 1, place.getX() + 1,
+					place.getY(), place.getZ() + 1), "blocks filled");
+			PlayedSounds.take(context);
+			setBlock(context, server, beacon, "beacon");
+			context.waitTicks(BEACON_TICKS);
+			String on = PlayedSounds.takeNames(context, "block.beacon.");
+			setBlock(context, server, beacon, "air");
+			String off = PlayedSounds.takeNames(context, "block.beacon.");
+			LOGGER.info("On a server without the mod, a beacon sounds like \"{}\" and \"{}\"", on, off);
+			check(isNewer ? on.matches("activate ambient( ambient)?") && off.equals("deactivate") : on.isEmpty() && off.isEmpty(),
+					"a beacon should " + (isNewer ? "turn on, hum, and turn off" : "be silent") + ", was \"" + on + "\" and \"" + off + "\"");
+			server.run(String.format("fill %d %d %d %d %d %d air", place.getX() - 1, place.getY(), place.getZ() - 1, place.getX() + 1,
+					place.getY(), place.getZ() + 1), "blocks filled");
+		}
+		Settings.choose(context, Features.MORE_SOUNDS, GameVersion.VANILLA);
+	}
+
+	private static void checkSounds(final ClientGameTestContext context, final boolean isNewer, final String expected, final Consumer<Minecraft> action) {
+		PlayedSounds.take(context);
+		context.runOnClient(action);
+		context.waitTicks(ANSWER_TICKS);
+		String played = PlayedSounds.takeNames(context, "");
+		LOGGER.info("On a server without the mod, {} sounds like \"{}\"", expected, played);
+		check(played.equals(isNewer ? expected : ""), "the client should hear \"" + (isNewer ? expected : "") + "\", was \"" + played + "\"");
+	}
+
+	private static void hold(final ClientGameTestContext context, final DedicatedServer server, final String item) {
+		server.run("replaceitem entity @a slot.hotbar.0 " + item, "Replaced slot 0");
+		context.waitFor("the player to hold " + item, client -> client.thePlayer.getHeldItem() != null
+				&& client.thePlayer.getHeldItem().getItem() == Item.getByNameOrId(item));
+	}
+
+	/** The game also says that the block could not be placed when air takes the place of a beacon. */
+	private static void setBlock(final ClientGameTestContext context, final DedicatedServer server, final BlockPos pos, final String block) {
+		server.run(String.format("setblock %d %d %d %s", pos.getX(), pos.getY(), pos.getZ(), block), "laced");
+		context.waitFor(block + " at " + pos, client -> client.theWorld.getBlockState(pos).getBlock() == Block.getBlockFromName(block));
+	}
+
+	private static void use(final Minecraft client) {
+		client.playerController.sendUseItem(client.thePlayer, client.theWorld, client.thePlayer.getHeldItem());
+	}
+
+	private static void click(final Minecraft client, final BlockPos pos, final EnumFacing side) {
+		client.playerController.onPlayerRightClick(client.thePlayer, client.theWorld, client.thePlayer.getHeldItem(), pos, side,
+				new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5));
+	}
+
+	private static void interact(final Minecraft client, final Class<? extends Entity> kind) {
+		client.playerController.interactWithEntitySendPacket(client.thePlayer, entity(client, kind));
+	}
+
+	private static void attack(final Minecraft client, final Class<? extends Entity> kind) {
+		client.playerController.attackEntity(client.thePlayer, entity(client, kind));
+	}
+
+	private static <T extends Entity> T entity(final Minecraft client, final Class<T> kind) {
+		for (Entity entity : client.theWorld.loadedEntityList) {
+			if (kind.isInstance(entity)) {
+				return kind.cast(entity);
+			}
+		}
+		return null;
 	}
 
 	private static EntityIronGolem golem(final Minecraft client) {

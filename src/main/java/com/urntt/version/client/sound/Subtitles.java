@@ -45,8 +45,6 @@ public final class Subtitles {
 	private static final String STEP_PREFIX = "step.";
 	/** Hitting a block plays the sound of its steps at half the pitch, which is 1 or 1.5 for steps. */
 	private static final float HIGHEST_HIT_PITCH = 0.9F;
-	/** How far a sound is heard that is not louder than usual. */
-	private static final float RANGE = 16.0F;
 	private static final long DISPLAY_MILLIS = 3_000L;
 	private static final long LOOPING_BRIGHT_MILLIS = 500L;
 	private static final float BRIGHT = 255.0F;
@@ -106,7 +104,7 @@ public final class Subtitles {
 			}
 		}
 		float range = sound.getAttenuationType() == ISound.AttenuationType.NONE
-				? Float.POSITIVE_INFINITY : Math.max(sound.getVolume(), 1.0F) * RANGE;
+				? Float.POSITIVE_INFINITY : Math.max(sound.getVolume(), 1.0F) * SoundReplacements.range(sound.getSoundLocation());
 		this.subtitles.add(new Subtitle(key, range, position, sound.canRepeat() && sound.getRepeatDelay() == 0));
 	}
 

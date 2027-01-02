@@ -35,6 +35,34 @@
 			"ambient/nether/nether_wastes/mood4",
 			"ambient/nether/nether_wastes/mood5"
 		],
+		"ambient.underwater.enter": [
+			{
+				"name": "ambient/underwater/enter1",
+				"volume": 0.5
+			},
+			{
+				"name": "ambient/underwater/enter2",
+				"volume": 0.5
+			},
+			{
+				"name": "ambient/underwater/enter3",
+				"volume": 0.5
+			}
+		],
+		"ambient.underwater.exit": [
+			{
+				"name": "ambient/underwater/exit1",
+				"volume": 0.3
+			},
+			{
+				"name": "ambient/underwater/exit2",
+				"volume": 0.3
+			},
+			{
+				"name": "ambient/underwater/exit3",
+				"volume": 0.3
+			}
+		],
 		"block.anvil.destroy": [
 			{
 				"name": "random/anvil_break",
@@ -53,6 +81,24 @@
 				"volume": 0.5
 			}
 		],
+		"block.beacon.activate": [
+			"block/beacon/activate"
+		],
+		"block.beacon.ambient": [
+			{
+				"attenuation_distance": 7,
+				"name": "block/beacon/ambient",
+				"volume": 0.9
+			}
+		],
+		"block.beacon.deactivate": [
+			"block/beacon/deactivate"
+		],
+		"block.beacon.power_select": [
+			"block/beacon/power1",
+			"block/beacon/power2",
+			"block/beacon/power3"
+		],
 		"block.big_dripleaf.break": [
 			"block/big_dripleaf/break1",
 			"block/big_dripleaf/break2",
@@ -60,6 +106,10 @@
 			"block/big_dripleaf/break4",
 			"block/big_dripleaf/break5",
 			"block/big_dripleaf/break6"
+		],
+		"block.brewing_stand.brew": [
+			"block/brewing_stand/brew1",
+			"block/brewing_stand/brew2"
 		],
 		"block.bubble_column.bubble_pop": [
 			{
@@ -193,6 +243,19 @@
 				"volume": 0.9
 			}
 		],
+		"block.enchantment_table.use": [
+			"block/enchantment_table/enchant1",
+			"block/enchantment_table/enchant2",
+			"block/enchantment_table/enchant3"
+		],
+		"block.end_portal.spawn": [
+			"block/end_portal/endportal"
+		],
+		"block.end_portal_frame.fill": [
+			"block/end_portal/eyeplace1",
+			"block/end_portal/eyeplace2",
+			"block/end_portal/eyeplace3"
+		],
 		"block.ender_chest.close": [
 			{
 				"name": "block/enderchest/close",
@@ -224,6 +287,13 @@
 				"name": "block/fence_gate/open2",
 				"volume": 0.9
 			}
+		],
+		"block.furnace.fire_crackle": [
+			"block/furnace/fire_crackle1",
+			"block/furnace/fire_crackle2",
+			"block/furnace/fire_crackle3",
+			"block/furnace/fire_crackle4",
+			"block/furnace/fire_crackle5"
 		],
 		"block.grass.break": [
 			"dig/grass1",
@@ -364,6 +434,12 @@
 		],
 		"block.lever.click": [
 			"random/click"
+		],
+		"block.lily_pad.place": [
+			"block/waterlily/place1",
+			"block/waterlily/place2",
+			"block/waterlily/place3",
+			"block/waterlily/place4"
 		],
 		"block.metal_pressure_plate.click_off": [
 			{
@@ -814,6 +890,30 @@
 			"enchant/thorns/hit2",
 			"enchant/thorns/hit3",
 			"enchant/thorns/hit4"
+		],
+		"entity.armor_stand.break": [
+			"entity/armorstand/break1",
+			"entity/armorstand/break2",
+			"entity/armorstand/break3",
+			"entity/armorstand/break4"
+		],
+		"entity.armor_stand.fall": [
+			"dig/wood1",
+			"dig/wood2",
+			"dig/wood3",
+			"dig/wood4"
+		],
+		"entity.armor_stand.hit": [
+			"entity/armorstand/hit1",
+			"entity/armorstand/hit2",
+			"entity/armorstand/hit3",
+			"entity/armorstand/hit4"
+		],
+		"entity.armor_stand.place": [
+			"dig/stone1",
+			"dig/stone2",
+			"dig/stone3",
+			"dig/stone4"
 		],
 		"entity.baby_cat.ambient": [
 			{
@@ -1302,12 +1402,37 @@
 				"volume": 0.5
 			}
 		],
+		"entity.cow.milk": [
+			"entity/cow/milk1",
+			"entity/cow/milk2",
+			"entity/cow/milk3"
+		],
 		"entity.donkey.chest": [
 			"mob/chicken/plop"
+		],
+		"entity.ender_eye.death": [
+			{
+				"name": "entity/endereye/dead1",
+				"volume": 1.3
+			},
+			{
+				"name": "entity/endereye/dead2",
+				"volume": 1.3
+			}
 		],
 		"entity.ender_eye.launch": [
 			"entity/endereye/endereye_launch1",
 			"entity/endereye/endereye_launch2"
+		],
+		"entity.fishing_bobber.retrieve": [
+			{
+				"name": "entity/bobber/retrieve1",
+				"pitch": 2.4
+			},
+			{
+				"name": "entity/bobber/retrieve2",
+				"pitch": 2.4
+			}
 		],
 		"entity.fishing_bobber.throw": [
 			"entity/bobber/castfast"
@@ -1342,6 +1467,64 @@
 				"volume": 0.5
 			}
 		],
+		"entity.item_frame.add_item": [
+			"entity/itemframe/add_item1",
+			"entity/itemframe/add_item2",
+			"entity/itemframe/add_item3",
+			"entity/itemframe/add_item4"
+		],
+		"entity.item_frame.break": [
+			"entity/itemframe/break1",
+			"entity/itemframe/break2",
+			"entity/itemframe/break3"
+		],
+		"entity.item_frame.place": [
+			"entity/itemframe/place1",
+			"entity/itemframe/place2",
+			"entity/itemframe/place3",
+			"entity/itemframe/place4"
+		],
+		"entity.item_frame.remove_item": [
+			"entity/itemframe/remove_item1",
+			"entity/itemframe/remove_item2",
+			"entity/itemframe/remove_item3",
+			"entity/itemframe/remove_item4"
+		],
+		"entity.item_frame.rotate_item": [
+			"entity/itemframe/rotate_item1",
+			"entity/itemframe/rotate_item2",
+			"entity/itemframe/rotate_item3",
+			"entity/itemframe/rotate_item4"
+		],
+		"entity.mooshroom.milk": [
+			"mob/mooshroom/milk1",
+			{
+				"name": "mob/mooshroom/milk1",
+				"pitch": 0.9
+			},
+			{
+				"name": "mob/mooshroom/milk1",
+				"pitch": 1.1
+			},
+			"mob/mooshroom/milk2",
+			{
+				"name": "mob/mooshroom/milk2",
+				"pitch": 0.9
+			},
+			{
+				"name": "mob/mooshroom/milk2",
+				"pitch": 1.1
+			},
+			"mob/mooshroom/milk3",
+			{
+				"name": "mob/mooshroom/milk3",
+				"pitch": 0.9
+			},
+			{
+				"name": "mob/mooshroom/milk3",
+				"pitch": 1.1
+			}
+		],
 		"entity.ocelot.hurt": [
 			{
 				"name": "mob/cat/hitt1",
@@ -1355,6 +1538,17 @@
 				"name": "mob/cat/hitt3",
 				"volume": 0.45
 			}
+		],
+		"entity.painting.break": [
+			"entity/painting/break1",
+			"entity/painting/break2",
+			"entity/painting/break3"
+		],
+		"entity.painting.place": [
+			"entity/painting/place1",
+			"entity/painting/place2",
+			"entity/painting/place3",
+			"entity/painting/place4"
 		],
 		"entity.player.attack.crit": [
 			{
@@ -1503,6 +1697,10 @@
 			"liquid/swim17",
 			"liquid/swim18"
 		],
+		"entity.player.teleport": [
+			"mob/endermen/portal",
+			"mob/endermen/portal2"
+		],
 		"entity.rabbit.attack": [
 			"mob/rabbit/attack1",
 			"mob/rabbit/attack2",
@@ -1512,6 +1710,66 @@
 		"entity.slime.attack": [
 			"mob/slime/attack1",
 			"mob/slime/attack2"
+		],
+		"entity.snow_golem.death": [
+			"entity/snowman/death1",
+			"entity/snowman/death2",
+			"entity/snowman/death3"
+		],
+		"entity.snow_golem.hurt": [
+			"entity/snowman/hurt1",
+			"entity/snowman/hurt2",
+			"entity/snowman/hurt3"
+		],
+		"entity.squid.ambient": [
+			"mob/squid/ambient1",
+			"mob/squid/ambient2",
+			"mob/squid/ambient3",
+			"mob/squid/ambient4",
+			"mob/squid/ambient5"
+		],
+		"entity.squid.death": [
+			"mob/squid/death1",
+			"mob/squid/death2",
+			"mob/squid/death3"
+		],
+		"entity.squid.hurt": [
+			"mob/squid/hurt1",
+			"mob/squid/hurt2",
+			"mob/squid/hurt3",
+			"mob/squid/hurt4"
+		],
+		"entity.witch.ambient": [
+			"entity/witch/ambient1",
+			"entity/witch/ambient2",
+			"entity/witch/ambient3",
+			"entity/witch/ambient4",
+			"entity/witch/ambient5",
+			{
+				"name": "entity/witch/ambient5",
+				"pitch": 0.9
+			}
+		],
+		"entity.witch.death": [
+			"entity/witch/death1",
+			"entity/witch/death2",
+			"entity/witch/death3"
+		],
+		"entity.witch.drink": [
+			"entity/witch/drink1",
+			"entity/witch/drink2",
+			"entity/witch/drink3",
+			"entity/witch/drink4"
+		],
+		"entity.witch.hurt": [
+			"entity/witch/hurt1",
+			"entity/witch/hurt2",
+			"entity/witch/hurt3"
+		],
+		"entity.witch.throw": [
+			"entity/witch/throw1",
+			"entity/witch/throw2",
+			"entity/witch/throw3"
 		],
 		"entity.wither_skeleton.ambient": [
 			"mob/wither_skeleton/idle1",
@@ -1594,11 +1852,228 @@
 			"item/armor/equip_leather5",
 			"item/armor/equip_leather6"
 		],
+		"item.bone_meal.use": [
+			"item/bonemeal/bonemeal1",
+			{
+				"name": "item/bonemeal/bonemeal1",
+				"pitch": 0.9
+			},
+			{
+				"name": "item/bonemeal/bonemeal1",
+				"pitch": 1.1
+			},
+			"item/bonemeal/bonemeal2",
+			{
+				"name": "item/bonemeal/bonemeal2",
+				"pitch": 0.9
+			},
+			{
+				"name": "item/bonemeal/bonemeal2",
+				"pitch": 1.1
+			},
+			"item/bonemeal/bonemeal3",
+			{
+				"name": "item/bonemeal/bonemeal3",
+				"pitch": 0.9
+			},
+			{
+				"name": "item/bonemeal/bonemeal3",
+				"pitch": 1.1
+			},
+			"item/bonemeal/bonemeal4",
+			{
+				"name": "item/bonemeal/bonemeal4",
+				"pitch": 0.9
+			},
+			{
+				"name": "item/bonemeal/bonemeal4",
+				"pitch": 1.1
+			},
+			"item/bonemeal/bonemeal5",
+			{
+				"name": "item/bonemeal/bonemeal5",
+				"pitch": 0.9
+			},
+			{
+				"name": "item/bonemeal/bonemeal5",
+				"pitch": 1.1
+			}
+		],
+		"item.bottle.fill": [
+			"item/bottle/fill1",
+			"item/bottle/fill2",
+			"item/bottle/fill3",
+			"item/bottle/fill4"
+		],
+		"item.bucket.empty": [
+			"item/bucket/empty1",
+			{
+				"name": "item/bucket/empty1",
+				"pitch": 0.9
+			},
+			"item/bucket/empty2",
+			"item/bucket/empty3"
+		],
+		"item.bucket.empty_lava": [
+			"item/bucket/empty_lava1",
+			"item/bucket/empty_lava2",
+			"item/bucket/empty_lava3"
+		],
+		"item.bucket.fill": [
+			"item/bucket/fill1",
+			"item/bucket/fill2",
+			"item/bucket/fill3"
+		],
+		"item.bucket.fill_lava": [
+			"item/bucket/fill_lava1",
+			"item/bucket/fill_lava2",
+			"item/bucket/fill_lava3"
+		],
+		"item.crop.plant": [
+			{
+				"name": "item/plant/crop1",
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop1",
+				"pitch": 1.2,
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop2",
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop2",
+				"pitch": 1.2,
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop3",
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop3",
+				"pitch": 1.2,
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop4",
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop4",
+				"pitch": 1.2,
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop5",
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop5",
+				"pitch": 1.2,
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop6",
+				"volume": 0.45
+			},
+			{
+				"name": "item/plant/crop6",
+				"pitch": 1.2,
+				"volume": 0.45
+			}
+		],
+		"item.dye.use": [
+			"item/dye/dye",
+			{
+				"name": "item/dye/dye",
+				"pitch": 0.9
+			},
+			{
+				"name": "item/dye/dye",
+				"pitch": 0.95
+			},
+			{
+				"name": "item/dye/dye",
+				"pitch": 1.1
+			}
+		],
 		"item.hoe.till": [
 			"item/hoe/till1",
 			"item/hoe/till2",
 			"item/hoe/till3",
 			"item/hoe/till4"
+		],
+		"item.lead.break": [
+			"entity/leashknot/break"
+		],
+		"item.lead.tied": [
+			"entity/leashknot/leash1",
+			"entity/leashknot/leash2",
+			"entity/leashknot/leash3"
+		],
+		"item.lead.untied": [
+			"entity/leashknot/unleash1",
+			"entity/leashknot/unleash2",
+			"entity/leashknot/unleash3"
+		],
+		"item.nether_wart.plant": [
+			{
+				"name": "item/plant/netherwart1",
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart1",
+				"pitch": 1.12,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart2",
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart2",
+				"pitch": 1.12,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart3",
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart3",
+				"pitch": 1.12,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart4",
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart4",
+				"pitch": 1.12,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart5",
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart5",
+				"pitch": 1.12,
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart6",
+				"volume": 0.9
+			},
+			{
+				"name": "item/plant/netherwart6",
+				"pitch": 1.12,
+				"volume": 0.9
+			}
 		],
 		"particle.soul_escape": [
 			{
@@ -1666,6 +2141,11 @@
 				"name": "enchant/soulspeed/soulspeed13",
 				"volume": 0.25
 			}
+		],
+		"ui.cartography_table.take_result": [
+			"ui/cartography_table/drawmap1",
+			"ui/cartography_table/drawmap2",
+			"ui/cartography_table/drawmap3"
 		],
 		"ui.hud.bubble_pop": [
 			"ui/hud/hud_bubble"
@@ -1818,6 +2298,30 @@
 			"sha1": "5b21bad52e8963d8ac1bbaea347e3ab6a3da0574",
 			"size": 30326
 		},
+		"sounds/ambient/underwater/enter1.ogg": {
+			"sha1": "7ba5854050897c8ef2efd8b1e4f878807154808a",
+			"size": 26107
+		},
+		"sounds/ambient/underwater/enter2.ogg": {
+			"sha1": "8f501d40a4f75b8ebea3718ec6de8b9bee9bef6c",
+			"size": 24505
+		},
+		"sounds/ambient/underwater/enter3.ogg": {
+			"sha1": "ca75ecfa65f05b616911574da104a3b58448eb2a",
+			"size": 23879
+		},
+		"sounds/ambient/underwater/exit1.ogg": {
+			"sha1": "1811fdab411fd2501e8aa5a325de18db0282b693",
+			"size": 31375
+		},
+		"sounds/ambient/underwater/exit2.ogg": {
+			"sha1": "125de45cae330e1e1c370482bc62c0f8c916d259",
+			"size": 25129
+		},
+		"sounds/ambient/underwater/exit3.ogg": {
+			"sha1": "aa952fbf823bf799bbd023de31442569ea8b6688",
+			"size": 25414
+		},
 		"sounds/ambient/weather/rain1.ogg": {
 			"sha1": "59d8157fa79a96eb6557e4ff440aa7482edbbd52",
 			"size": 23112
@@ -1874,6 +2378,30 @@
 			"sha1": "2f30dcc0a8d06de7737886fdd2ee7012a924eab7",
 			"size": 6903
 		},
+		"sounds/block/beacon/activate.ogg": {
+			"sha1": "28892890033064296ba36dfc9462be578d7b969a",
+			"size": 19240
+		},
+		"sounds/block/beacon/ambient.ogg": {
+			"sha1": "288152797238fee61acb9c8e93aacb7728be8104",
+			"size": 44958
+		},
+		"sounds/block/beacon/deactivate.ogg": {
+			"sha1": "44bd337eda14f18dd7d5c3366b91a5cea7e34bc0",
+			"size": 23228
+		},
+		"sounds/block/beacon/power1.ogg": {
+			"sha1": "4b7a8bb552b47179761301bd7db481543e2404cf",
+			"size": 29981
+		},
+		"sounds/block/beacon/power2.ogg": {
+			"sha1": "64b957ed6cb8e25f645cf3edd16df2dd83c04cb6",
+			"size": 30350
+		},
+		"sounds/block/beacon/power3.ogg": {
+			"sha1": "8818eee402e23133873b51aa5ca4791f12fb3667",
+			"size": 29959
+		},
 		"sounds/block/big_dripleaf/break1.ogg": {
 			"sha1": "bb431f5babfe02d34f3de4bf8c0e13bf3eda3a8f",
 			"size": 6417
@@ -1897,6 +2425,14 @@
 		"sounds/block/big_dripleaf/break6.ogg": {
 			"sha1": "325a713ca5fc3580f022bb73fb58b48afc24e501",
 			"size": 6630
+		},
+		"sounds/block/brewing_stand/brew1.ogg": {
+			"sha1": "ee0676820023142b84adf7065db872070ff86edb",
+			"size": 11582
+		},
+		"sounds/block/brewing_stand/brew2.ogg": {
+			"sha1": "68a3447a6924f6cf0d1f970024bd0cb664972ac7",
+			"size": 13620
 		},
 		"sounds/block/bubble_column/bubble1.ogg": {
 			"sha1": "631b1e3d64b315c432792ae015ba06083f34ef42",
@@ -2022,6 +2558,34 @@
 			"sha1": "ccb20a2db1107737f4ba087a9047d6dddb85aae8",
 			"size": 6494
 		},
+		"sounds/block/enchantment_table/enchant1.ogg": {
+			"sha1": "81fb73a754948f5d3f66972eb8404c12caf3d440",
+			"size": 14724
+		},
+		"sounds/block/enchantment_table/enchant2.ogg": {
+			"sha1": "3da9a539fa3df4e70c6ab3eda39244288d83d3c4",
+			"size": 14768
+		},
+		"sounds/block/enchantment_table/enchant3.ogg": {
+			"sha1": "62579dcf7b4bee2dfed7b64b94191bc2fee59cf3",
+			"size": 16522
+		},
+		"sounds/block/end_portal/endportal.ogg": {
+			"sha1": "26cd0eda5615a02f1954de91dbf03d30670c031a",
+			"size": 72318
+		},
+		"sounds/block/end_portal/eyeplace1.ogg": {
+			"sha1": "4a005d06d7684a38172f6cc763470e28b511c012",
+			"size": 12547
+		},
+		"sounds/block/end_portal/eyeplace2.ogg": {
+			"sha1": "86e50969063621cfdf9388d207cc20e83195e763",
+			"size": 14214
+		},
+		"sounds/block/end_portal/eyeplace3.ogg": {
+			"sha1": "95a4c1e7dc57e1d8fb1dec2349d7474968ecce30",
+			"size": 14466
+		},
 		"sounds/block/enderchest/close.ogg": {
 			"sha1": "a76ef9378fc732b6df8902a9e1f1bc2ec6ce7fd0",
 			"size": 7747
@@ -2045,6 +2609,26 @@
 		"sounds/block/fence_gate/open2.ogg": {
 			"sha1": "13bba294847b1d20b68a004f62fb8fb8b06c9fa6",
 			"size": 7445
+		},
+		"sounds/block/furnace/fire_crackle1.ogg": {
+			"sha1": "e2678af72ebaa5d6e1d89935d1a540d3120f3593",
+			"size": 24733
+		},
+		"sounds/block/furnace/fire_crackle2.ogg": {
+			"sha1": "7bab209c06bf6883932c31542ac068548224dbba",
+			"size": 22971
+		},
+		"sounds/block/furnace/fire_crackle3.ogg": {
+			"sha1": "70675b5c54517a6276ab311ee9302d0c331fa73b",
+			"size": 20703
+		},
+		"sounds/block/furnace/fire_crackle4.ogg": {
+			"sha1": "3169821e109e3d5cf94a33d835e19534aded7db1",
+			"size": 20784
+		},
+		"sounds/block/furnace/fire_crackle5.ogg": {
+			"sha1": "eece842840cd93d36ad7a8bc459cf8e431da208f",
+			"size": 24118
 		},
 		"sounds/block/ice/break1.ogg": {
 			"sha1": "6ef7dddd2e80dee69269fef55d844fcb828632ae",
@@ -2678,6 +3262,22 @@
 			"sha1": "8d0c2f3eae53fe7fa1f9b55b9088c75d601c712c",
 			"size": 8081
 		},
+		"sounds/block/waterlily/place1.ogg": {
+			"sha1": "a836d78166d52951fe5aa76cf4a9bfc582e07907",
+			"size": 5569
+		},
+		"sounds/block/waterlily/place2.ogg": {
+			"sha1": "176d2f7cec51bf54d1702230d038de817912659e",
+			"size": 5333
+		},
+		"sounds/block/waterlily/place3.ogg": {
+			"sha1": "8b5a04fbaf70e8526752e7cdf4e915eeb76a2bc0",
+			"size": 5624
+		},
+		"sounds/block/waterlily/place4.ogg": {
+			"sha1": "44fe93631e6cb71ac33c8902cc1ad74219e9b527",
+			"size": 5623
+		},
 		"sounds/block/wooden_door/close1.ogg": {
 			"sha1": "2c9c67b6239e6201059540c0f720e6b8837bc754",
 			"size": 6886
@@ -2778,6 +3378,38 @@
 			"sha1": "4945ba65b8429e8ecb7e37a1fbcce386931accb7",
 			"size": 6024
 		},
+		"sounds/dig/stone1.ogg": {
+			"sha1": "4ec831592ae2bcbac1b4047a9f9f72a2de5ca834",
+			"size": 7434
+		},
+		"sounds/dig/stone2.ogg": {
+			"sha1": "7afc0a50da1e1f92499c9c45c7ea912808d9a9ea",
+			"size": 7635
+		},
+		"sounds/dig/stone3.ogg": {
+			"sha1": "dc61bcd12bea28fc6a3427b62e458c4d1922f3fc",
+			"size": 7381
+		},
+		"sounds/dig/stone4.ogg": {
+			"sha1": "d8bfc754f9ced2f50521f7bb94503ec456887ddc",
+			"size": 7288
+		},
+		"sounds/dig/wood1.ogg": {
+			"sha1": "ef59a7ee4163d8b06fcda67e356ffe717756adda",
+			"size": 7283
+		},
+		"sounds/dig/wood2.ogg": {
+			"sha1": "e6c0a8a18eb9c866042b44595ba9f40e3a691153",
+			"size": 7110
+		},
+		"sounds/dig/wood3.ogg": {
+			"sha1": "8e7b1f82f4d68c04e8fdd43fb631079e4e36badc",
+			"size": 7371
+		},
+		"sounds/dig/wood4.ogg": {
+			"sha1": "be74b375d7adfe9470afec83707cda6f35275fa1",
+			"size": 7497
+		},
 		"sounds/enchant/soulspeed/soulspeed1.ogg": {
 			"sha1": "e6c779bd9afddd64386267151d5be140378e5c2a",
 			"size": 32448
@@ -2846,6 +3478,38 @@
 			"sha1": "a191d7d12d62e0d9a3a9e8628657f477f722370c",
 			"size": 8346
 		},
+		"sounds/entity/armorstand/break1.ogg": {
+			"sha1": "abd7d55ed1f4cefef84a935937a0893dea150a45",
+			"size": 8316
+		},
+		"sounds/entity/armorstand/break2.ogg": {
+			"sha1": "935fbfb4b3dea314ead96418f06ac31b4d6fe55c",
+			"size": 7330
+		},
+		"sounds/entity/armorstand/break3.ogg": {
+			"sha1": "98c98486abde4419300c0a8ead95b922e153ff03",
+			"size": 7170
+		},
+		"sounds/entity/armorstand/break4.ogg": {
+			"sha1": "87253391dd7e646128e05e386c0af8d9c67c15c1",
+			"size": 6632
+		},
+		"sounds/entity/armorstand/hit1.ogg": {
+			"sha1": "a021158e44a44ca64443eb86d591847374349daa",
+			"size": 7804
+		},
+		"sounds/entity/armorstand/hit2.ogg": {
+			"sha1": "d9ca1f6db0fd7108c3806a99e8d70f4f6e9ba45c",
+			"size": 6852
+		},
+		"sounds/entity/armorstand/hit3.ogg": {
+			"sha1": "984d3aaaba9e8bfd10a7edb77de46b975be8e25a",
+			"size": 6455
+		},
+		"sounds/entity/armorstand/hit4.ogg": {
+			"sha1": "87b1f12d7daa327c65c66ac44569eca9ab4bc4d7",
+			"size": 6426
+		},
 		"sounds/entity/boat/paddle_land1.ogg": {
 			"sha1": "64bfe63e0e769c4048fc87a4e30e58836ef14cf1",
 			"size": 8153
@@ -2906,6 +3570,34 @@
 			"sha1": "101a748961ca243023a09cf65b686f397f3d11d9",
 			"size": 7361
 		},
+		"sounds/entity/bobber/retrieve1.ogg": {
+			"sha1": "990232db6a8b7edfb8e7fd0e167b79c2eef9c37d",
+			"size": 7134
+		},
+		"sounds/entity/bobber/retrieve2.ogg": {
+			"sha1": "d07f7fc78faef5c32fd7dd1dc908f7dc98240259",
+			"size": 7484
+		},
+		"sounds/entity/cow/milk1.ogg": {
+			"sha1": "1602a54a8a6542aabc8e61c93103c387309ecf18",
+			"size": 14836
+		},
+		"sounds/entity/cow/milk2.ogg": {
+			"sha1": "0a970d2c73e3566f27f466ace7ca11aac92432d8",
+			"size": 13266
+		},
+		"sounds/entity/cow/milk3.ogg": {
+			"sha1": "0f968681ee6786f33eeb7acd5ecc66274c0d8722",
+			"size": 13719
+		},
+		"sounds/entity/endereye/dead1.ogg": {
+			"sha1": "75a6cf26c59fcbd34fcd4036b01ae4bb4b31d399",
+			"size": 20536
+		},
+		"sounds/entity/endereye/dead2.ogg": {
+			"sha1": "1ee51af69babaa870152ca7d936f419deed7312a",
+			"size": 21428
+		},
 		"sounds/entity/endereye/endereye_launch1.ogg": {
 			"sha1": "ff13ffdb77813d916bd2cc25c2f3ac3d872a6313",
 			"size": 16979
@@ -2913,6 +3605,138 @@
 		"sounds/entity/endereye/endereye_launch2.ogg": {
 			"sha1": "1825ee6ee58c2b237b00c5274496bff9e08aeeba",
 			"size": 16068
+		},
+		"sounds/entity/itemframe/add_item1.ogg": {
+			"sha1": "99d745c29649c84492a072bc1c9002a51695cf81",
+			"size": 4774
+		},
+		"sounds/entity/itemframe/add_item2.ogg": {
+			"sha1": "69a4a003e93004641e0ab5c2a743265d9c0ca77d",
+			"size": 4671
+		},
+		"sounds/entity/itemframe/add_item3.ogg": {
+			"sha1": "95d8be2cd93f60079dace71b4393c949b48fb461",
+			"size": 4801
+		},
+		"sounds/entity/itemframe/add_item4.ogg": {
+			"sha1": "0ae74c540e774f938ab085bb17207ccad1738c01",
+			"size": 5019
+		},
+		"sounds/entity/itemframe/break1.ogg": {
+			"sha1": "55353cde7e6449249f33513f10dc43e7f6f9fe56",
+			"size": 5349
+		},
+		"sounds/entity/itemframe/break2.ogg": {
+			"sha1": "4e50de01407050ed8e51722ef6f021c8e1f4ca5f",
+			"size": 5410
+		},
+		"sounds/entity/itemframe/break3.ogg": {
+			"sha1": "56b0c91d5c0dbf2d9ada5cbb5404130e7e505bf9",
+			"size": 5337
+		},
+		"sounds/entity/itemframe/place1.ogg": {
+			"sha1": "dc788a6b10cd82aea9fb56f4c67eccaf53656fe2",
+			"size": 5860
+		},
+		"sounds/entity/itemframe/place2.ogg": {
+			"sha1": "bb56db9d9bee7e10519d8010ccd350983ee4be87",
+			"size": 5453
+		},
+		"sounds/entity/itemframe/place3.ogg": {
+			"sha1": "e9b9d6122cc2aba27ba876e5d6fc9fbb44d45e1b",
+			"size": 5594
+		},
+		"sounds/entity/itemframe/place4.ogg": {
+			"sha1": "dce04a1db885f8291e719977f560b96707df8147",
+			"size": 4998
+		},
+		"sounds/entity/itemframe/remove_item1.ogg": {
+			"sha1": "00765b2e5a821e8b22c8b555fd32d887ec805aed",
+			"size": 4531
+		},
+		"sounds/entity/itemframe/remove_item2.ogg": {
+			"sha1": "ff85720a0188679f7e861a96ae25f6230fd895e9",
+			"size": 4834
+		},
+		"sounds/entity/itemframe/remove_item3.ogg": {
+			"sha1": "718445399fdbe1b89eaa779c3875dece106732e0",
+			"size": 4751
+		},
+		"sounds/entity/itemframe/remove_item4.ogg": {
+			"sha1": "e39709df8a61157842ef81742242eee76f7f435b",
+			"size": 4631
+		},
+		"sounds/entity/itemframe/rotate_item1.ogg": {
+			"sha1": "277e91e5e04b06ecd3ff231e8912873d2e1d5700",
+			"size": 4507
+		},
+		"sounds/entity/itemframe/rotate_item2.ogg": {
+			"sha1": "c00c9f50501b1880e577822e6fe2cefa64904c8b",
+			"size": 4323
+		},
+		"sounds/entity/itemframe/rotate_item3.ogg": {
+			"sha1": "202d7c719c841a48ed52cae567fdc6b35ec79ab8",
+			"size": 4416
+		},
+		"sounds/entity/itemframe/rotate_item4.ogg": {
+			"sha1": "66a1ef29c6f8d833bbaaf6401b380cdc22ca4a01",
+			"size": 4489
+		},
+		"sounds/entity/leashknot/break.ogg": {
+			"sha1": "098fce2f950a3780970359869e709131e88ccf84",
+			"size": 12113
+		},
+		"sounds/entity/leashknot/leash1.ogg": {
+			"sha1": "d3471594990759e65b92d9d325c839cf1599598f",
+			"size": 6604
+		},
+		"sounds/entity/leashknot/leash2.ogg": {
+			"sha1": "3cf0610c73617c572dc079fd3d42759fae11546f",
+			"size": 6364
+		},
+		"sounds/entity/leashknot/leash3.ogg": {
+			"sha1": "1d0f4d6fcd3329385e035f810e66da970cd35ef3",
+			"size": 6687
+		},
+		"sounds/entity/leashknot/unleash1.ogg": {
+			"sha1": "8021a5503ec3e492aac6fc5da859091cf905d4cd",
+			"size": 7329
+		},
+		"sounds/entity/leashknot/unleash2.ogg": {
+			"sha1": "3e1c63a265eb5d14c4b76e342455370cd4b428a3",
+			"size": 7608
+		},
+		"sounds/entity/leashknot/unleash3.ogg": {
+			"sha1": "40791b42d490bbf7aba949dbccdc29cf2389922b",
+			"size": 8069
+		},
+		"sounds/entity/painting/break1.ogg": {
+			"sha1": "b42538a11f5ec415ebbd996b6d8dec26d567718b",
+			"size": 6189
+		},
+		"sounds/entity/painting/break2.ogg": {
+			"sha1": "b358e15873b87382205f737919d36ab262b5fd9c",
+			"size": 5938
+		},
+		"sounds/entity/painting/break3.ogg": {
+			"sha1": "91547587db850771aba7fcd5eb830cf680f45ab2",
+			"size": 5820
+		},
+		"sounds/entity/painting/place1.ogg": {
+			"sha1": "da5b5c99010a20667923ce0393d50fc2be5e250e",
+			"size": 5094
+		},
+		"sounds/entity/painting/place2.ogg": {
+			"sha1": "b3772ead112bd894903522889cad0c748626a004",
+			"size": 5090
+		},
+		"sounds/entity/painting/place3.ogg": {
+			"sha1": "025f732e23e817832bda44466091cfe896cb08ff",
+			"size": 5151
+		},
+		"sounds/entity/painting/place4.ogg": {
+			"sha1": "5ae6add80b9fd5dc84ea5399c3a621e4f31928b4",
+			"size": 5296
 		},
 		"sounds/entity/player/attack/crit1.ogg": {
 			"sha1": "caa8f5d2de3c3fa53eca358967e930a45cafca18",
@@ -3009,6 +3833,102 @@
 		"sounds/entity/player/attack/weak4.ogg": {
 			"sha1": "0f30dad25ab6d5570ab52bdcc2c03e26cb7cf6cb",
 			"size": 4837
+		},
+		"sounds/entity/snowman/death1.ogg": {
+			"sha1": "2cd6168b26195743bcf0bed440ad45743ecbbb34",
+			"size": 10840
+		},
+		"sounds/entity/snowman/death2.ogg": {
+			"sha1": "1ad98d0724af8b2e34319cd6da92f307586d7862",
+			"size": 10688
+		},
+		"sounds/entity/snowman/death3.ogg": {
+			"sha1": "a5e571cb47ef1595626aba0c828ad816fe49a1e0",
+			"size": 9540
+		},
+		"sounds/entity/snowman/hurt1.ogg": {
+			"sha1": "c6405b145de8a51fd46d41eec8fa6082e29ed18e",
+			"size": 7111
+		},
+		"sounds/entity/snowman/hurt2.ogg": {
+			"sha1": "8724b09ee35adb9ace9e61d670e5f353d1bfe11a",
+			"size": 7487
+		},
+		"sounds/entity/snowman/hurt3.ogg": {
+			"sha1": "5094896e7cad39b5e02171fcfb46e4fd1f39faa5",
+			"size": 6813
+		},
+		"sounds/entity/witch/ambient1.ogg": {
+			"sha1": "312745ed858214dfc2215346cd9a3012c90018b5",
+			"size": 11558
+		},
+		"sounds/entity/witch/ambient2.ogg": {
+			"sha1": "46444368ff9406554c1110381c97fb0e378da08d",
+			"size": 10226
+		},
+		"sounds/entity/witch/ambient3.ogg": {
+			"sha1": "a442af18ceda67f72569a6cae4189557d9ce1c32",
+			"size": 12436
+		},
+		"sounds/entity/witch/ambient4.ogg": {
+			"sha1": "3ba11d50f64611ffcf47ebd2c36658db136c22b9",
+			"size": 12635
+		},
+		"sounds/entity/witch/ambient5.ogg": {
+			"sha1": "487c27a5cd45da871d968c1525143a0c6666b5d6",
+			"size": 6904
+		},
+		"sounds/entity/witch/death1.ogg": {
+			"sha1": "651b016a545d9abcd5593e80c95b9a757a02041d",
+			"size": 11360
+		},
+		"sounds/entity/witch/death2.ogg": {
+			"sha1": "1cd7a5c2740f295ee14c60b1a16036440a4e4beb",
+			"size": 10782
+		},
+		"sounds/entity/witch/death3.ogg": {
+			"sha1": "8808491b110a6e15d0599d5108978f46a7140099",
+			"size": 8456
+		},
+		"sounds/entity/witch/drink1.ogg": {
+			"sha1": "b12eb3b7df1ad600424bb01975e363955deccf8e",
+			"size": 6611
+		},
+		"sounds/entity/witch/drink2.ogg": {
+			"sha1": "98c5637be3a8318c6dd0dc1f0404f15ebc01fc1b",
+			"size": 6988
+		},
+		"sounds/entity/witch/drink3.ogg": {
+			"sha1": "42d31886efa49e957123b2e1d2a0433e475eb449",
+			"size": 6352
+		},
+		"sounds/entity/witch/drink4.ogg": {
+			"sha1": "778b0704d697e97d4c7ecf6cb3ef2802b73b6d1b",
+			"size": 6764
+		},
+		"sounds/entity/witch/hurt1.ogg": {
+			"sha1": "e650acca8d23cc14b08b7c287c99e6f1490f9b6c",
+			"size": 6869
+		},
+		"sounds/entity/witch/hurt2.ogg": {
+			"sha1": "c5c6ab39ac52459ec0738696b244baf231387d2c",
+			"size": 7165
+		},
+		"sounds/entity/witch/hurt3.ogg": {
+			"sha1": "71d54c16492583678134b4d6e2c7f960f72df97a",
+			"size": 7304
+		},
+		"sounds/entity/witch/throw1.ogg": {
+			"sha1": "a2ba5981d87d17865c72fb54463bfaa344888851",
+			"size": 5097
+		},
+		"sounds/entity/witch/throw2.ogg": {
+			"sha1": "895d6705151e0df42c7f95e62935159da7324976",
+			"size": 5030
+		},
+		"sounds/entity/witch/throw3.ogg": {
+			"sha1": "8188fca013d11018a5fa2ebfe1543e8595576831",
+			"size": 5588
 		},
 		"sounds/item/armor/equip_chain1.ogg": {
 			"sha1": "16a50dd79cc72f718738607427b07a3bddbaab80",
@@ -3154,6 +4074,94 @@
 			"sha1": "f4f12db42aa3ae8138adbcaf7a2e2d236ab094b0",
 			"size": 7226
 		},
+		"sounds/item/bonemeal/bonemeal1.ogg": {
+			"sha1": "36bc5d9141cf26819f795772caaf69bbe213fc1e",
+			"size": 12701
+		},
+		"sounds/item/bonemeal/bonemeal2.ogg": {
+			"sha1": "6dc95a1516b8e454d48cd789453110f4ae770809",
+			"size": 13129
+		},
+		"sounds/item/bonemeal/bonemeal3.ogg": {
+			"sha1": "a99e7021b3ad14414532a2c988728094a1e29967",
+			"size": 13664
+		},
+		"sounds/item/bonemeal/bonemeal4.ogg": {
+			"sha1": "8f569038378aab43810f2b1c2f4054da7b21c3b7",
+			"size": 12526
+		},
+		"sounds/item/bonemeal/bonemeal5.ogg": {
+			"sha1": "2ea7872655ca486677b75f64775ef59357ac2d32",
+			"size": 12835
+		},
+		"sounds/item/bottle/fill1.ogg": {
+			"sha1": "da07a6d437bb99d76d9b31520b63883638497b72",
+			"size": 9376
+		},
+		"sounds/item/bottle/fill2.ogg": {
+			"sha1": "5805befbac0824eb2ca27821bf7a47cf2b9ce1c2",
+			"size": 9734
+		},
+		"sounds/item/bottle/fill3.ogg": {
+			"sha1": "47a19ce6642f535dc040be1fb812612b38af5d37",
+			"size": 9299
+		},
+		"sounds/item/bottle/fill4.ogg": {
+			"sha1": "bcab7bec9fc226bdd88f07868f1d9ce1834198ff",
+			"size": 9648
+		},
+		"sounds/item/bucket/empty1.ogg": {
+			"sha1": "f75e57175b69ab1e6c408ab3f32160c8416a8675",
+			"size": 10813
+		},
+		"sounds/item/bucket/empty2.ogg": {
+			"sha1": "270c29f3c5cbc795c36bd3e41fb9c367ab91ae0f",
+			"size": 10547
+		},
+		"sounds/item/bucket/empty3.ogg": {
+			"sha1": "ef7610b0effe7d9ae641938cc7cc317158a59b91",
+			"size": 10217
+		},
+		"sounds/item/bucket/empty_lava1.ogg": {
+			"sha1": "c78cf4fe10dcc6e3e47b01f7008ee8396b02d2bd",
+			"size": 10648
+		},
+		"sounds/item/bucket/empty_lava2.ogg": {
+			"sha1": "b2fa3db0c8363b9c454f9a04f93eebb11409229e",
+			"size": 12210
+		},
+		"sounds/item/bucket/empty_lava3.ogg": {
+			"sha1": "6376cabb22a0e3042b25cb7443a5a75bffe6e4a6",
+			"size": 12217
+		},
+		"sounds/item/bucket/fill1.ogg": {
+			"sha1": "a8436a6aa1015791109dfce0ebc7d47399338c7f",
+			"size": 10208
+		},
+		"sounds/item/bucket/fill2.ogg": {
+			"sha1": "21e1cc7289a188e7424f451b787257063f20a61e",
+			"size": 9574
+		},
+		"sounds/item/bucket/fill3.ogg": {
+			"sha1": "7a34a4136adc49b5a656010daad587b73de65786",
+			"size": 9864
+		},
+		"sounds/item/bucket/fill_lava1.ogg": {
+			"sha1": "46c8440dcc94a4874d2926708eced9f73a13be0f",
+			"size": 9618
+		},
+		"sounds/item/bucket/fill_lava2.ogg": {
+			"sha1": "8c9c80d0e76124c462434740a97e925546e0de11",
+			"size": 9618
+		},
+		"sounds/item/bucket/fill_lava3.ogg": {
+			"sha1": "fa66a080afaf3d8a87939789053b326e76e43323",
+			"size": 9669
+		},
+		"sounds/item/dye/dye.ogg": {
+			"sha1": "d17c3ae92560cb8fb21ac26511c592bbec3d9696",
+			"size": 8142
+		},
 		"sounds/item/hoe/till1.ogg": {
 			"sha1": "8c45f63f3b50b8445dee67dba0cccabe66e983be",
 			"size": 6561
@@ -3169,6 +4177,30 @@
 		"sounds/item/hoe/till4.ogg": {
 			"sha1": "0e9a4a2859f4ea0548460398f6a7e7cdd595ce08",
 			"size": 7028
+		},
+		"sounds/item/plant/crop1.ogg": {
+			"sha1": "2d01aa86f7a45e27cc61f6875c39f1f844aa7fd6",
+			"size": 8337
+		},
+		"sounds/item/plant/crop2.ogg": {
+			"sha1": "107c9f66683a7c7d2fefc74dca1fb82117107831",
+			"size": 9512
+		},
+		"sounds/item/plant/crop3.ogg": {
+			"sha1": "442f78be85189bb938e703b19aad7d4823914a7b",
+			"size": 8026
+		},
+		"sounds/item/plant/crop4.ogg": {
+			"sha1": "0fba25df72d77f0434e0db24dce97aa7a98020ce",
+			"size": 9046
+		},
+		"sounds/item/plant/crop5.ogg": {
+			"sha1": "0524d6385119aa8478e5b9610bbcb06db6266f24",
+			"size": 9438
+		},
+		"sounds/item/plant/crop6.ogg": {
+			"sha1": "0e28e932a15ad310b652f070a7f0bc2edb9da141",
+			"size": 9751
 		},
 		"sounds/item/plant/netherwart1.ogg": {
 			"sha1": "8136a8c6e0ea3eb99377689d2652d41013731958",
@@ -3402,6 +4434,14 @@
 			"sha1": "b893fcb8cd5a120eb443a6fb6cdf9ca1ff9ac2c4",
 			"size": 4364
 		},
+		"sounds/mob/endermen/portal.ogg": {
+			"sha1": "15eb7f0940b43b5422524c8f20db44b72b310233",
+			"size": 11343
+		},
+		"sounds/mob/endermen/portal2.ogg": {
+			"sha1": "e513adbd9b3ea95b7c2d5726c8ae7a5f497e0328",
+			"size": 8158
+		},
 		"sounds/mob/guardian/guardian_idle1.ogg": {
 			"sha1": "9ada20da7c229e7598261d8a60c66e3dbc496507",
 			"size": 14992
@@ -3558,6 +4598,18 @@
 			"sha1": "246278736976219de64df5d7ef1ca905b5924efb",
 			"size": 12945
 		},
+		"sounds/mob/mooshroom/milk1.ogg": {
+			"sha1": "cc1ec7ebed87b9f830861891b382661948d08c4b",
+			"size": 7651
+		},
+		"sounds/mob/mooshroom/milk2.ogg": {
+			"sha1": "e9eb51e116b47c1ed0709efdc1fe163300fda8e4",
+			"size": 8662
+		},
+		"sounds/mob/mooshroom/milk3.ogg": {
+			"sha1": "d0134cd4f1b2fbfd3639f293d92d7ec43fd6ded9",
+			"size": 7250
+		},
 		"sounds/mob/pig/baby_pig/ambient1.ogg": {
 			"sha1": "fbaf7f18482f336696aebe1f0ed8d114094f3980",
 			"size": 6776
@@ -3641,6 +4693,54 @@
 		"sounds/mob/slime/attack2.ogg": {
 			"sha1": "5fb99bb93fb8a88844a7026b5ac3c906f053761e",
 			"size": 7975
+		},
+		"sounds/mob/squid/ambient1.ogg": {
+			"sha1": "1c6fa92e6807125c5bf0b02fc9e314ed1965effd",
+			"size": 10873
+		},
+		"sounds/mob/squid/ambient2.ogg": {
+			"sha1": "3eb667e446603d7c1580058b7d2656c723634760",
+			"size": 9625
+		},
+		"sounds/mob/squid/ambient3.ogg": {
+			"sha1": "88147cc91f326e76e8f9a9e6a1d933e2bcbfdfbd",
+			"size": 10159
+		},
+		"sounds/mob/squid/ambient4.ogg": {
+			"sha1": "99e20768fc500ab537217faf07b595ecd2ff0e0e",
+			"size": 7985
+		},
+		"sounds/mob/squid/ambient5.ogg": {
+			"sha1": "e66ebcb01ea2f6574eae97488b395577b9126b01",
+			"size": 10827
+		},
+		"sounds/mob/squid/death1.ogg": {
+			"sha1": "1d9f38d0c00e713a9eed7af294991a506a4a90d6",
+			"size": 13621
+		},
+		"sounds/mob/squid/death2.ogg": {
+			"sha1": "68f86009552982c9744c4b849359d8b520775d6a",
+			"size": 14015
+		},
+		"sounds/mob/squid/death3.ogg": {
+			"sha1": "c5fa55a050ccb8299a36d4870351271d5e91ffa0",
+			"size": 11347
+		},
+		"sounds/mob/squid/hurt1.ogg": {
+			"sha1": "af91a350ba5dd980f311af44d66c99a79cd5b424",
+			"size": 8690
+		},
+		"sounds/mob/squid/hurt2.ogg": {
+			"sha1": "5bebb1b6dad45a0f47c1912f6e8983c7ae24d38c",
+			"size": 7195
+		},
+		"sounds/mob/squid/hurt3.ogg": {
+			"sha1": "0d6733f7369dde9283c6259f58b97ba1c443ada6",
+			"size": 7169
+		},
+		"sounds/mob/squid/hurt4.ogg": {
+			"sha1": "4314f3a555a3208fab284d6f0dc4b95903203fbe",
+			"size": 6880
 		},
 		"sounds/mob/wither_skeleton/death1.ogg": {
 			"sha1": "5c016e18ac7a942da00fa06522166b6210c8b3e6",
@@ -3933,6 +5033,18 @@
 		"sounds/tile/piston/out.ogg": {
 			"sha1": "3901af42f72bbf980a1c7b05bc9a0022d6620c8f",
 			"size": 8061
+		},
+		"sounds/ui/cartography_table/drawmap1.ogg": {
+			"sha1": "0fefe0a800702935cef8ff888cb2d711f0220628",
+			"size": 10432
+		},
+		"sounds/ui/cartography_table/drawmap2.ogg": {
+			"sha1": "c806bde5aa9dd27c81832f82c7a27a208f5b0a04",
+			"size": 9440
+		},
+		"sounds/ui/cartography_table/drawmap3.ogg": {
+			"sha1": "5935a6c4874744a39f96527e5eca40ac94fb0b74",
+			"size": 10590
 		},
 		"sounds/ui/hud/hud_bubble.ogg": {
 			"sha1": "08706ea135117fcc5b3385e817c3ad27765f03d7",

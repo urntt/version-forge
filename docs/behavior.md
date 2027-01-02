@@ -1107,15 +1107,31 @@ What a player's hit is follows from 26.4.1's `Player.attack` (`Attack`): knockin
 - **1.8.9**: one sound for many things. `random.chestopen` is every chest, `random.door_open` every door, trapdoor, and fence gate, `random.click` buttons, plates, and levers, `mob.zombie.say` zombie villagers, too, and note blocks know five instruments.
 - **26.4.1**: the events were split and renamed (1.9), and many got other recordings, volumes, or pitches: rain, caves, pistons, wooden buttons and plates, chests, doors, anvils, grass, gravel, sand, wooden steps, hoes, cats, chickens, horses, guardians, swimming, thorns, and throwing fishing rods and eyes of ender. Young chickens, pigs, wolves, cats, and horses have sounds of their own. A note block plays another ten instruments on wool, gold, iron, clay, soul sand, glowstone, emerald, hay, packed ice, and pumpkins. Most other sounds are the same recordings under new names, so they are not here.
 - **Here.** `SoundReplacements` lets the game go on with 1.8.9's sound, by which other mods, `/playsound`, and the subtitles know it, but takes the newer file, its volume, and its range (`WorldSounds`). The block at the place of the sound or the nearest mob of that kind, within two blocks, tells which one it is. 1.8.9 plays some sounds that it does not have, such as a slime's attack; they are heard now, too. Mobs whose hurt and death sounds share one event cannot be told apart. If a resource pack of the player changes the file that 1.8.9 would play, it stays.
-- **Not covered.** What is silent in 1.8.9, such as filling a bucket or closing a brewing stand.
+- **Not covered.** What is silent in 1.8.9, such as filling a bucket: see [More Sounds](#more-sounds-more_sounds-display).
 - **Measured.** Which file plays, with its volume and pitch, for each of the rules, with the mob or the block there and without; that a sound of 1.8.9 plays while a newer file is missing, and that the resource pack's sound stays.
 
 ### Block Sounds (`block_sounds`, display)
 
 - **1.8.9**: `Block.stepSound` has one sound for breaking, one for steps, hits, and falls, and one for placing, for each of about ten materials.
-- **26.4.1** (`SoundType`): the same five moments, with more materials. Those that 1.8.9's blocks got are for netherrack, soul sand, nether bricks, nether wart, quartz ore, ice, packed ice, cobwebs, sponges, vines, crops, lily pads, iron, and spawners. The slab of nether bricks and wet sponges have them, too. Placing crops, lily pads, and nether wart is silent in 1.8.9 and stays so.
+- **26.4.1** (`SoundType`): the same five moments, with more materials. Those that 1.8.9's blocks got are for netherrack, soul sand, nether bricks, nether wart, quartz ore, ice, packed ice, cobwebs, sponges, vines, crops, lily pads, iron, and spawners. The slab of nether bricks and wet sponges have them, too. Placing crops, lily pads, and nether wart is silent in 1.8.9: see [More Sounds](#more-sounds-more_sounds-display).
 - **Here.** `BlockSounds` takes the newer file for 1.8.9's sound, as [Sounds](#sounds-sounds-display) does. The game plays a step's sound at 0.5 times the pitch for a hit and at 0.75 times for a fall, and that of placing at 0.8 times, which tells them apart. The sound of a block that another player places comes before the block, so it waits for a tick.
 - **Measured.** The files for breaking, placing, hitting, falling on, and walking on each of the blocks, with their volume and pitch; a block that another player places; and that stone slabs and dry sponges keep apart from the others.
+
+### More Sounds (`more_sounds`, display)
+
+- **1.8.9**: much happens silently. Only blocks that an `ItemBlock` places have a sound then, `EntityArmorStand` makes itself silent, and squids, witches, and snow golems have no sounds at all.
+- **26.4.1**: 51 events for it, added from 1.9 to 1.21:
+  - Buckets and bottles that are filled and emptied, also by dispensers and at cauldrons; cows and mooshrooms that are milked.
+  - Doors, signs, banners, heads, beds, redstone, and cocoa beans that are placed, with the sound of their block at half the volume above 1 and at 0.8 times the pitch; seeds, nether wart, and lily pads, with their own.
+  - Bone meal, dye on sheep and collars, empty maps, fishing lines that come back, ender pearls that take their thrower along, and eyes of ender that fall or shatter.
+  - Enchanting, brewing, furnaces (every tenth time that they show a flame), and beacons: turning on and off, choosing a power, and a hum every 80 ticks that is only heard for 7 blocks.
+  - An eye in the frame of an end portal. When the portal opens, every player on the server hears it from two blocks away in its direction, unless the game rule `globalSoundEvents` is off (`LevelEventHandler`).
+  - Item frames, paintings, armor stands, and leads that are placed, used, and taken off; a lead that tears.
+  - Squids, witches, and snow golems: what they say, and when they are hurt and die. Snow golems say nothing in 26.4.1, either. Witches that drink and throw.
+  - The player's head, when it gets under water and out of it.
+- **Here.** The mixins in `mixin/sound` call `MoreSounds`, which tells clients with the mod within 16 blocks (`SoundPayload`), and each client decides whether to play it (`AddedSounds`). As in 26.4.1, the client plays at once what its own player does with an item, and the server leaves that player out. Without the mod on the server, the client plays what it notices by itself: what its own player does with items, frames, paintings, and leads, beacons, and when mobs are hurt, die, and say something; it does not hear what others do with items, what happens in cauldrons, enchanting tables, brewing stands, and dispensers, nor beds, armor stands, leads at fences, villagers, and witches that drink and throw. Bone meal, furnaces, and diving need no server. Until the newer files are there, similar sounds of 1.8.9 play.
+- **Not covered.** The ambience under water and in the Nether, which goes on all the time, and blocks that 1.8.9 does not let players use in that way.
+- **Measured.** Each of the sounds with its volume, pitch, and place, once from the player's own click and once from another player's, and silence with 1.8.9's version; that failed tries, silent mobs, and hits that do nothing make none; that it ends 16 blocks away; how far the hum of a beacon is heard; which sound plays without the files; and what is left on a server without the mod.
 
 ### Background Music (`music`, display)
 

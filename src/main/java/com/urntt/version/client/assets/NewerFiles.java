@@ -218,7 +218,11 @@ public final class NewerFiles {
 
 	/** How many blocks away the sounds of {@code event} are heard that are not louder than usual, the same for each. */
 	int range(final String event) {
-		JsonElement first = this.source.getAsJsonObject(SOUNDS).getAsJsonArray(event).get(0);
+		JsonArray sounds = this.source.getAsJsonObject(SOUNDS).getAsJsonArray(event);
+		if (sounds == null) {
+			return USUAL_RANGE;
+		}
+		JsonElement first = sounds.get(0);
 		return first.isJsonObject() && first.getAsJsonObject().has(RANGE) ? first.getAsJsonObject().get(RANGE).getAsInt() : USUAL_RANGE;
 	}
 
